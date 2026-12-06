@@ -62,6 +62,7 @@ Archetype :: struct {
 	aliases:     []string,
 	series:      []string,
 	margins:     string, // "right" (the default) or "both"
+	image:       string, // the picture for a link to the article, e.g. "/images/name.png" at 1200x630
 
 	year, month, day: int `json:"-"`,
 }
@@ -153,13 +154,19 @@ write_header :: proc(w: io.Writer, info: union{Archetype, string}, summary: stri
 	case Archetype:
 		desc := v.description if v.description != "" else summary
 
-		fmt.wprintfln(w, `<meta name="twitter:card" content="summary" />`)
+		ellipsis := "..." if desc == summary && len(summary) != len(original_summary) else ""
+
+		// "twitter:" is read by X, and "og:" by nearly everything else
+		fmt.wprintfln(w, `<meta name="twitter:card" content="%s" />`, "summary_large_image" if v.image != "" else "summary")
 		fmt.wprintfln(w, `<meta name="twitter:title" content="%s" />`, v.title)
-		fmt.wprintf(w, `<meta name="twitter:description" content="%s`, desc)
-		if desc == summary && len(summary) != len(original_summary) {
-			fmt.wprintf(w, `...`)
+		fmt.wprintfln(w, `<meta name="twitter:description" content="%s%s" />`, desc, ellipsis)
+		fmt.wprintfln(w, `<meta property="og:type" content="article" />`)
+		fmt.wprintfln(w, `<meta property="og:title" content="%s" />`, v.title)
+		fmt.wprintfln(w, `<meta property="og:description" content="%s%s" />`, desc, ellipsis)
+		if v.image != "" {
+			fmt.wprintfln(w, `<meta name="twitter:image" content="https://www.gingerbill.org%s" />`, v.image)
+			fmt.wprintfln(w, `<meta property="og:image" content="https://www.gingerbill.org%s" />`, v.image)
 		}
-		fmt.wprintfln(w, `" />`)
 	}
 
 	switch v in info {
