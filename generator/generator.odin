@@ -702,10 +702,6 @@ handle_article :: proc(website: ^Website, fi: os.File_Info) -> bool {
 build_article_listing :: proc(website: ^Website, w: io.Writer) {
 	io.write_string(w, "<h1>Articles</h1>\n\n")
 
-	slice.sort_by_key(website.articles[:], proc(a: Article) -> string {
-		return a.date
-	})
-
 	io.write_string(w, `<ul class="articles">`+"\n")
 
 	#reverse for article in website.articles {
@@ -767,9 +763,6 @@ build_rss_feed :: proc(website: ^Website) -> bool {
 		io.write_string(w, "\t<link>https://www.gingerbill.org/article/</link>\n")
 		io.write_string(w, "\t<description>Articles by gingerBill</description>\n")
 
-		slice.sort_by_key(website.articles[:], proc(a: Article) -> string {
-			return a.date
-		})
 		#reverse for article in website.articles {
 			io.write_string(w, "\t<item>\n")
 			defer io.write_string(w, "\t</item>\n")
@@ -917,6 +910,11 @@ handle_articles :: proc(website: ^Website, path: string) -> os.Error {
 			return nil
 		}
 	}
+
+	// oldest first, with the parts of a series which share a date in their order
+	slice.sort_by(website.articles[:], proc(a, b: Article) -> bool {
+		return a.date < b.date if a.date != b.date else a.part < b.part
+	})
 
 	_ = build_article_index(website)
 
