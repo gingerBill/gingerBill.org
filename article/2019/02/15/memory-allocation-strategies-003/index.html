@@ -13,6 +13,9 @@
 	<meta name="theme-color" content="#ffffff" /><meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="Memory Allocation Strategies - Part 3" />
 <meta name="twitter:description" content="Stack Allocators" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Memory Allocation Strategies - Part 3" />
+<meta property="og:description" content="Stack Allocators" />
  <title>Memory Allocation Strategies - Part 3 - gingerBill</title>
 	<link rel="stylesheet" href="/css/normalize.css" />
 	<link rel="stylesheet" href="/css/style.css?v=4" />
@@ -49,7 +52,7 @@
 			<li><a href="/article/index.xml">Subscribe</a></li>
 		</ul>
 	</nav>
-</header><main><article class="article-meta">
+</header><main class="margins-right"><article class="article-meta">
 <header>
 <h1>Memory Allocation Strategies - Part 3</h1>
 
@@ -79,7 +82,7 @@
 <li>Store the previous offset</li>
 <li>Store the size of the allocation</li>
 </ul>
-<p>In this article, I will cover the first two approaches, the first of which I will refer to as a <em>loose stack</em> or <em>small stack</em> as it stores very little information in the header. The third approach is useful if you want to query the size of an allocation dynamically.⁠<label class="sidenote-number" tabindex="0"><sup>1</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-entry"><span class="sidenote-mark">1</span> I rarely need this as I usually track the size of the allocation manually.</span></span></p>
+<p>In this article, I will cover the first two approaches, the first of which I will refer to as a <em>loose stack</em> or <em>small stack</em> as it stores very little information in the header. The third approach is useful if you want to query the size of an allocation dynamically.⁠<label class="sidenote-number" tabindex="0"><sup>1</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">1</span> I rarely need this as I usually track the size of the allocation manually.</span></p>
 <h1 id="heading-1-4">Implementation of the Loose/Small Stack Allocator</h1/>
 <p>The stack allocator will act like an arena allocator in many regards except for the ability to free memory on a per-allocation basis. The complete stack allocator will have the following procedures:</p>
 <ul>
@@ -217,7 +220,7 @@ void *stack_alloc(Stack *s, size_t size) {
 }
 </code></pre>
 <h2 id="heading-2-9">Resize</h2/>
-<p>Resizing an allocation is sometimes useful in an stack allocator. As we don’t store the previous offset for this particular version, we will just reallocate new memory if there needs to be a change in allocation size.⁠<label class="sidenote-number" tabindex="0"><sup>2</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-entry"><span class="sidenote-mark">2</span> It is an exercise for the reader to figure out how to make this more efficient by not allocating more memory if it is was the previous allocation.</span></span></p>
+<p>Resizing an allocation is sometimes useful in an stack allocator. As we don’t store the previous offset for this particular version, we will just reallocate new memory if there needs to be a change in allocation size.⁠<label class="sidenote-number" tabindex="0"><sup>2</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">2</span> It is an exercise for the reader to figure out how to make this more efficient by not allocating more memory if it is was the previous allocation.</span></p>
 <pre><code class="c">void *stack_resize_align(Stack *s, void *ptr, size_t old_size, size_t new_size, size_t alignment) {
 	if (ptr == NULL) {
 		return stack_alloc_align(s, new_size, alignment);
@@ -276,7 +279,7 @@ struct Stack {
 	size_t curr_offset;
 };
 </code></pre>
-<p>This new header is a lot larger compared to the simple padding approach,⁠<label class="sidenote-number" tabindex="0"><sup>3</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-entry"><span class="sidenote-mark">3</span> You can reduce the size of the header by using smaller integers but this does reduce the size of the allocations that can be used.</span></span> but it does mean that LIFO for frees can be enforced. There only needs to be a few adjustments to the code. The resize procedure is left as an exercise for the reader.</p>
+<p>This new header is a lot larger compared to the simple padding approach,⁠<label class="sidenote-number" tabindex="0"><sup>3</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">3</span> You can reduce the size of the header by using smaller integers but this does reduce the size of the allocations that can be used.</span> but it does mean that LIFO for frees can be enforced. There only needs to be a few adjustments to the code. The resize procedure is left as an exercise for the reader.</p>
 <h3 id="heading-3-12"><code>stack_alloc_align</code></h3/>
 <pre><code class="c">...
 
@@ -308,7 +311,7 @@ s-&gt;curr_offset = s-&gt;prev_offset;
 s-&gt;prev_offset = header-&gt;prev_offset;
 </code></pre>
 <h1 id="heading-1-14">Comments and Conclusion</h1/>
-<p>The stack allocator is the first of many allocators that will use the concept of a <em>header</em> for allocations. In this basic form of a stack allocator, unless you want the LIFO behaviour enforced, I would personally recommend using an arena allocator with the <code>Temp_Arena_Memory</code> construct instead. However if you require something like C++’s constructors and destructors, a stack allocator will be more friendly to that framework (RAII).⁠<label class="sidenote-number" tabindex="0"><sup>4</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-entry"><span class="sidenote-mark">4</span> <a href="https://wikipedia.org/wiki/Placement_syntax">https://wikipedia.org/wiki/Placement_syntax</a></span></span></p>
+<p>The stack allocator is the first of many allocators that will use the concept of a <em>header</em> for allocations. In this basic form of a stack allocator, unless you want the LIFO behaviour enforced, I would personally recommend using an arena allocator with the <code>Temp_Arena_Memory</code> construct instead. However if you require something like C++’s constructors and destructors, a stack allocator will be more friendly to that framework (RAII).⁠<label class="sidenote-number" tabindex="0"><sup>4</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">4</span> <a href="https://wikipedia.org/wiki/Placement_syntax">https://wikipedia.org/wiki/Placement_syntax</a></span></p>
 <p>You can extend the stack allocator even further by having two different offsets: one that starts at the beginning and increments forwards, and another that starts at the end and increments backwards. This is called a double-ended stack and allows for the maximization of memory usage whilst keeping fragmentation extremely low (as long as the offset never overlap).</p>
 <p>In the next article, I will discuss <em>pool allocators</em> and how they are extremely useful for creating and destroying things in completely random order of the same size.</p>
 </article></main>
@@ -340,18 +343,64 @@ s-&gt;prev_offset = header-&gt;prev_offset;
 		let queued = false;
 		function stack() {
 			queued = false;
-			let bottom = -Infinity;
+			// the stylesheet says whether there is a margin on both sides at this width
+			let both = getComputedStyle(main).getPropertyValue('--sidenote-margins').trim() === 'both';
+			let bottom = {left: -Infinity, right: -Infinity};
+
+			// a figure, or its caption, which reaches into a margin takes that room from the notes
+			let column = main.getBoundingClientRect();
+			let reach = column.width/20;
+			let blocked = {left: [], right: []};
+			main.querySelectorAll('figure').forEach(function(figure){
+				let rect = figure.getBoundingClientRect();
+				if (rect.left < column.left - reach) {
+					blocked.left.push(rect);
+				}
+				if (rect.right > column.right + reach) {
+					blocked.right.push(rect);
+				}
+				let caption = figure.querySelector('figcaption');
+				if (caption && caption.getBoundingClientRect().left > column.right) {
+					blocked.right.push(caption.getBoundingClientRect());
+				}
+			});
+
+			// where a note would start on a side: under the last note there and clear of any figure
+			function place(side, rect, gap) {
+				let top = Math.max(rect.top, bottom[side]);
+				blocked[side].forEach(function(area){
+					if (top < area.bottom + gap && top + rect.height + gap > area.top) {
+						top = area.bottom + gap;
+					}
+				});
+				return top;
+			}
+
 			main.querySelectorAll('.sidenote').forEach(function(box){
 				box.style.marginTop = '';
+				box.classList.remove('left');
 				let rect = box.getBoundingClientRect();
 				if (rect.height === 0) {
 					return; // hidden on narrow screens
 				}
-				let shift = Math.max(0, bottom - rect.top);
-				if (shift > 0) {
-					box.style.marginTop = shift + 'px';
+				let gap = parseFloat(getComputedStyle(box).fontSize)/2;
+
+				// a note goes on the right, and only on the left when it would sit nearer to
+				// the line of its number there
+				let side = 'right';
+				let top = place('right', rect, gap);
+				if (both) {
+					let left = place('left', rect, gap);
+					if (left < top) {
+						side = 'left';
+						top = left;
+						box.classList.add('left');
+					}
 				}
-				bottom = rect.bottom + shift + parseFloat(getComputedStyle(box).fontSize)/2;
+				if (top > rect.top) {
+					box.style.marginTop = (top - rect.top) + 'px';
+				}
+				bottom[side] = top + rect.height + gap;
 			});
 		}
 		function queue() {

@@ -49,6 +49,10 @@
 </header><h1>Articles</h1>
 
 <ul class="articles">
+	<li><a href="/article/2026/12/06/why-is-a-mile-5280-feet/">Why Is a Mile 5,280 Feet?</a>
+<p class="description">Walk a mile in my shoes, but whose mile?</p>
+<p class="date">2026-12-06</p>
+</li>
 	<li><a href="/article/2026/10/28/free-software-per-accidens/">Free Software, Per Accidens</a>
 <p class="date">2026-10-28</p>
 </li>
@@ -228,18 +232,64 @@
 		let queued = false;
 		function stack() {
 			queued = false;
-			let bottom = -Infinity;
+			// the stylesheet says whether there is a margin on both sides at this width
+			let both = getComputedStyle(main).getPropertyValue('--sidenote-margins').trim() === 'both';
+			let bottom = {left: -Infinity, right: -Infinity};
+
+			// a figure, or its caption, which reaches into a margin takes that room from the notes
+			let column = main.getBoundingClientRect();
+			let reach = column.width/20;
+			let blocked = {left: [], right: []};
+			main.querySelectorAll('figure').forEach(function(figure){
+				let rect = figure.getBoundingClientRect();
+				if (rect.left < column.left - reach) {
+					blocked.left.push(rect);
+				}
+				if (rect.right > column.right + reach) {
+					blocked.right.push(rect);
+				}
+				let caption = figure.querySelector('figcaption');
+				if (caption && caption.getBoundingClientRect().left > column.right) {
+					blocked.right.push(caption.getBoundingClientRect());
+				}
+			});
+
+			// where a note would start on a side: under the last note there and clear of any figure
+			function place(side, rect, gap) {
+				let top = Math.max(rect.top, bottom[side]);
+				blocked[side].forEach(function(area){
+					if (top < area.bottom + gap && top + rect.height + gap > area.top) {
+						top = area.bottom + gap;
+					}
+				});
+				return top;
+			}
+
 			main.querySelectorAll('.sidenote').forEach(function(box){
 				box.style.marginTop = '';
+				box.classList.remove('left');
 				let rect = box.getBoundingClientRect();
 				if (rect.height === 0) {
 					return; // hidden on narrow screens
 				}
-				let shift = Math.max(0, bottom - rect.top);
-				if (shift > 0) {
-					box.style.marginTop = shift + 'px';
+				let gap = parseFloat(getComputedStyle(box).fontSize)/2;
+
+				// a note goes on the right, and only on the left when it would sit nearer to
+				// the line of its number there
+				let side = 'right';
+				let top = place('right', rect, gap);
+				if (both) {
+					let left = place('left', rect, gap);
+					if (left < top) {
+						side = 'left';
+						top = left;
+						box.classList.add('left');
+					}
 				}
-				bottom = rect.bottom + shift + parseFloat(getComputedStyle(box).fontSize)/2;
+				if (top > rect.top) {
+					box.style.marginTop = (top - rect.top) + 'px';
+				}
+				bottom[side] = top + rect.height + gap;
 			});
 		}
 		function queue() {

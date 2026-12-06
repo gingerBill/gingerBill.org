@@ -13,6 +13,9 @@
 	<meta name="theme-color" content="#ffffff" /><meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="Memory Allocation Strategies - Part 6" />
 <meta name="twitter:description" content="Buddy Allocators" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Memory Allocation Strategies - Part 6" />
+<meta property="og:description" content="Buddy Allocators" />
  <title>Memory Allocation Strategies - Part 6 - gingerBill</title>
 	<link rel="stylesheet" href="/css/normalize.css" />
 	<link rel="stylesheet" href="/css/style.css?v=4" />
@@ -49,7 +52,7 @@
 			<li><a href="/article/index.xml">Subscribe</a></li>
 		</ul>
 	</nav>
-</header><main><article class="article-meta">
+</header><main class="margins-right"><article class="article-meta">
 <header>
 <h1>Memory Allocation Strategies - Part 6</h1>
 
@@ -62,9 +65,9 @@
 </header>
 <h1 id="heading-1-1">Buddy Memory Allocation</h1/>
 <p>In the previous article, we discussed the <a href="/article/2021/11/30/memory-allocation-strategies-005/">free list allocator</a> and how it is commonly implemented with a <a href="https://www.gingerbill.org/article/2021/11/30/memory-allocation-strategies-005/#linked-list-approach">linked list</a> or a <a href="https://www.gingerbill.org/article/2021/11/30/memory-allocation-strategies-005/#red-black-tree-approach">red-black tree</a>. In this article, the Buddy Algorithm and how it applies to memory allocation strategies.</p>
-<p>In the previous article, the red black tree approach was briefly discussed as a way to improve the time complexity for searching for a free memory block, and get <em>best-fit</em> as a consequence. One of the big problems with free lists is that they are <em>very</em> susceptible to <a href="https://wikipedia.org/wiki/Fragmentation_(computing)">internal memory fragmentation</a> due to allocations being of any size. If we still require the properties of free lists but want to reduce internal memory fragmentation, the <a href="https://wikipedia.org/wiki/Buddy_memory_allocation">Buddy algorithm</a>⁠<label class="sidenote-number" tabindex="0"><sup>1</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-entry"><span class="sidenote-mark">1</span> The Wikipedia article is not that easy to understand, especially from the basic table diagram given in the <em>Example</em> section. (Accessed 2021-12-01)</span></span> works in a similar principle.</p>
+<p>In the previous article, the red black tree approach was briefly discussed as a way to improve the time complexity for searching for a free memory block, and get <em>best-fit</em> as a consequence. One of the big problems with free lists is that they are <em>very</em> susceptible to <a href="https://wikipedia.org/wiki/Fragmentation_(computing)">internal memory fragmentation</a> due to allocations being of any size. If we still require the properties of free lists but want to reduce internal memory fragmentation, the <a href="https://wikipedia.org/wiki/Buddy_memory_allocation">Buddy algorithm</a>⁠<label class="sidenote-number" tabindex="0"><sup>1</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">1</span> The Wikipedia article is not that easy to understand, especially from the basic table diagram given in the <em>Example</em> section. (Accessed 2021-12-01)</span> works in a similar principle.</p>
 <h1 id="heading-1-2">The Algorithm</h1/>
-<p>The <em>Buddy Algorithm</em> assumes that the backing memory block is a power-of-two in bytes. When an allocation is requested, the allocator looks for a block whose size is at least the size of the requested allocation (similar to a free list). If the requested allocation size is less than half of the block, it is split into two (left and right), and the two resulting blocks are called “buddies”.⁠<label class="sidenote-number" tabindex="0"><sup>2</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-entry"><span class="sidenote-mark">2</span> Just like Jackie Chan and Chris Tucker in <a href="https://www.imdb.com/title/tt0120812/">Rush Hour</a>.</span></span> If this requested allocation size is still less than half the size of the left buddy, the buddy block is recursively split until the resulting buddy is as small as possible to fit the requested allocation size.</p>
+<p>The <em>Buddy Algorithm</em> assumes that the backing memory block is a power-of-two in bytes. When an allocation is requested, the allocator looks for a block whose size is at least the size of the requested allocation (similar to a free list). If the requested allocation size is less than half of the block, it is split into two (left and right), and the two resulting blocks are called “buddies”.⁠<label class="sidenote-number" tabindex="0"><sup>2</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">2</span> Just like Jackie Chan and Chris Tucker in <a href="https://www.imdb.com/title/tt0120812/">Rush Hour</a>.</span> If this requested allocation size is still less than half the size of the left buddy, the buddy block is recursively split until the resulting buddy is as small as possible to fit the requested allocation size.</p>
 <p>When a block is released, we can try to performance coalescence on buddies (contiguous neighbouring blocks). Similar to <a href="/article/2021/11/30/memory-allocation-strategies-005/#free-and-coalescence">free lists</a>, there are particular conditions that are needed. Coalescence cannot be performed if a block is has no (free) buddy, the block is still in use, or the buddy block is partially used.</p>
 <p><img src="/images/memory-allocation-strategies/buddy_allocator.svg#center" alt="Buddy Allocator Splitting Algorithm" /></p>
 <h1 id="heading-1-3">The Implementation</h1/>
@@ -105,7 +108,7 @@ struct Buddy_Block { // Allocation header (metadata)
 }
 </code></pre>
 <h2 id="heading-2-6">Finding the Best Block</h2/>
-<p>Searching for a free block that matches the requested allocation size can be achieved by traversing an (implicit) linked list bounded by <code>head</code> and <code>tail</code> pointers.⁠<label class="sidenote-number" tabindex="0"><sup>3</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-entry"><span class="sidenote-mark">3</span> The tail is just <code>(Buddy_Block *)((char *)data + size)</code> of the backing memory buffer, representing a sentinel value of the memory boundary, it is not a true block.</span><span class="sidenote-entry"><span class="sidenote-mark">4</span> The allocator may have enough memory left but none of it is contiguous due to too much internal fragmentation.</span></span> If a block for the requested allocation size cannot be found, but there is a larger free block, the above splitting algorithm is used. If there is no free block available, the following procedure with return <code>NULL</code> to represent that the allocator is (possibly) out of memory.⁠<label class="sidenote-number" tabindex="0"><sup>4</sup></label></p>
+<p>Searching for a free block that matches the requested allocation size can be achieved by traversing an (implicit) linked list bounded by <code>head</code> and <code>tail</code> pointers.⁠<label class="sidenote-number" tabindex="0"><sup>3</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">3</span> The tail is just <code>(Buddy_Block *)((char *)data + size)</code> of the backing memory buffer, representing a sentinel value of the memory boundary, it is not a true block.</span> If a block for the requested allocation size cannot be found, but there is a larger free block, the above splitting algorithm is used. If there is no free block available, the following procedure with return <code>NULL</code> to represent that the allocator is (possibly) out of memory.⁠<label class="sidenote-number" tabindex="0"><sup>4</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">4</span> The allocator may have enough memory left but none of it is contiguous due to too much internal fragmentation.</span></p>
 <pre><code class="c">Buddy_Block *buddy_block_find_best(Buddy_Block *head, Buddy_Block *tail, size_t size) {
     // Assumes size != 0
     
@@ -173,7 +176,7 @@ struct Buddy_Block { // Allocation header (metadata)
     return NULL;
 }
 </code></pre>
-<p>This algorithm can suffer from undue internal fragmentation. As an exercise for the reader, you can coalesce on neighbouring free buddies⁠<label class="sidenote-number" tabindex="0"><sup>5</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-entry"><span class="sidenote-mark">5</span> All becoming a single buddy, trying to be someone else: https://www.imdb.com/title/tt0120601/</span></span> as you iterate.</p>
+<p>This algorithm can suffer from undue internal fragmentation. As an exercise for the reader, you can coalesce on neighbouring free buddies⁠<label class="sidenote-number" tabindex="0"><sup>5</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">5</span> All becoming a single buddy, trying to be someone else: https://www.imdb.com/title/tt0120601/</span> as you iterate.</p>
 <h2 id="heading-2-7">Initialization</h2/>
 <p>Initialization of the buddy allocator itself is relatively simple. The allocator itself stores three pieces of information: the <code>head</code> block (same the backing memory data), a sentinel pointer <code>tail</code> which represents the upper memory boundary of the backing memory data (<code>(char *)head + size)</code>, which means it is not a “real” block), and the alignment for each allocation. The procedure <code>buddy_allocator_init</code> below does some minor checks for the data itself with <code>assert</code>ions.</p>
 <p>n.b. This implementation of a buddy allocator does require that all allocations must have the same alignment in order to simplify the code a lot. Buddy allocators are usually a single strategy as part of a more complicated allocator and thus the assumption of alignment is less of an issue in practice.</p>
@@ -331,18 +334,64 @@ void *buddy_allocator_alloc(Buddy_Allocator *b, size_t size) {
 		let queued = false;
 		function stack() {
 			queued = false;
-			let bottom = -Infinity;
+			// the stylesheet says whether there is a margin on both sides at this width
+			let both = getComputedStyle(main).getPropertyValue('--sidenote-margins').trim() === 'both';
+			let bottom = {left: -Infinity, right: -Infinity};
+
+			// a figure, or its caption, which reaches into a margin takes that room from the notes
+			let column = main.getBoundingClientRect();
+			let reach = column.width/20;
+			let blocked = {left: [], right: []};
+			main.querySelectorAll('figure').forEach(function(figure){
+				let rect = figure.getBoundingClientRect();
+				if (rect.left < column.left - reach) {
+					blocked.left.push(rect);
+				}
+				if (rect.right > column.right + reach) {
+					blocked.right.push(rect);
+				}
+				let caption = figure.querySelector('figcaption');
+				if (caption && caption.getBoundingClientRect().left > column.right) {
+					blocked.right.push(caption.getBoundingClientRect());
+				}
+			});
+
+			// where a note would start on a side: under the last note there and clear of any figure
+			function place(side, rect, gap) {
+				let top = Math.max(rect.top, bottom[side]);
+				blocked[side].forEach(function(area){
+					if (top < area.bottom + gap && top + rect.height + gap > area.top) {
+						top = area.bottom + gap;
+					}
+				});
+				return top;
+			}
+
 			main.querySelectorAll('.sidenote').forEach(function(box){
 				box.style.marginTop = '';
+				box.classList.remove('left');
 				let rect = box.getBoundingClientRect();
 				if (rect.height === 0) {
 					return; // hidden on narrow screens
 				}
-				let shift = Math.max(0, bottom - rect.top);
-				if (shift > 0) {
-					box.style.marginTop = shift + 'px';
+				let gap = parseFloat(getComputedStyle(box).fontSize)/2;
+
+				// a note goes on the right, and only on the left when it would sit nearer to
+				// the line of its number there
+				let side = 'right';
+				let top = place('right', rect, gap);
+				if (both) {
+					let left = place('left', rect, gap);
+					if (left < top) {
+						side = 'left';
+						top = left;
+						box.classList.add('left');
+					}
 				}
-				bottom = rect.bottom + shift + parseFloat(getComputedStyle(box).fontSize)/2;
+				if (top > rect.top) {
+					box.style.marginTop = (top - rect.top) + 'px';
+				}
+				bottom[side] = top + rect.height + gap;
 			});
 		}
 		function queue() {

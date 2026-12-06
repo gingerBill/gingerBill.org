@@ -650,6 +650,18 @@ figure.hang-left figcaption {
   text-align: left;
 }
 
+/* with one margin, the labels reach into the space on the left of the text */
+@media only screen and (min-width: 1201px) {
+  figure.hang-left {
+    width: 122%;
+    margin-left: -22%;
+  }
+  /* back under the text (22/122) */
+  figure.hang-left figcaption {
+    margin-left: 18%;
+  }
+}
+
 /* An article with "margins": "both" has its text in the middle of a wide screen
    and a margin on each side of it. stackSidenotes reads --sidenote-margins and
    gives a note the class "left" when it goes in the left one. */

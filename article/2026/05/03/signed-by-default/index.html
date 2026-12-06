@@ -13,6 +13,9 @@
 	<meta name="theme-color" content="#ffffff" /><meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="Signed By Default Camp" />
 <meta name="twitter:description" content="As with many discussions in the programming space, there are &#34;wars&#34; between different ways of doing things. These are typically about minor aesthetic preferences, such as:Tabs vs Spaces for indentation vs  vs  for naming conventions vs  for strings (if the language allows both)1TBS vs K&amp;R vs Allman for  brace stylesThese wars are largely pointless; what actually matters is coherency and consistency in your coding style. However, when it comes to designing a language, some binary choices have a massive impact. This article focuses on one such ..." />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Signed By Default Camp" />
+<meta property="og:description" content="As with many discussions in the programming space, there are &#34;wars&#34; between different ways of doing things. These are typically about minor aesthetic preferences, such as:Tabs vs Spaces for indentation vs  vs  for naming conventions vs  for strings (if the language allows both)1TBS vs K&amp;R vs Allman for  brace stylesThese wars are largely pointless; what actually matters is coherency and consistency in your coding style. However, when it comes to designing a language, some binary choices have a massive impact. This article focuses on one such ..." />
  <title>Signed By Default Camp - gingerBill</title>
 	<link rel="stylesheet" href="/css/normalize.css" />
 	<link rel="stylesheet" href="/css/style.css?v=4" />
@@ -49,7 +52,7 @@
 			<li><a href="/article/index.xml">Subscribe</a></li>
 		</ul>
 	</nav>
-</header><main><article class="article-meta">
+</header><main class="margins-right"><article class="article-meta">
 <header>
 <h1>Signed By Default Camp</h1>
 
@@ -67,10 +70,10 @@
 <p>These wars are largely pointless; what actually matters is coherency and consistency in your coding style. However, when it comes to designing a language, some binary choices have a massive impact. This article focuses on one such choice: whether to default to signed or unsigned integers.</p>
 <p>A fellow language designer, Christoffer Lernö, of the <a href="https://c3-lang.org/">C3 language</a> has written an article regarding his decision to change from unsigned integers to signed integers as the default integer kind for C3: <a href="https://c3-lang.org/blog/unsigned-sizes-a-five-year-mistake/">Unsigned sizes: a five year mistake</a>. I highly recommend the article as it does cover the discovery process and trade-offs that have to be made when designing a programming language.</p>
 <h2 id="heading-2-1">The Different Camps</h2/>
-<p>When designing <a href="https://odin-lang.org/">Odin</a>, I explicitly chose signed-by-default. I used to be in the unsigned-by-default camp many years before I even started Odin, but I’ve seen too many people make mistakes with unsigned arithmetic.⁠<label class="sidenote-number" tabindex="0"><sup>1</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-entry"><span class="sidenote-mark">1</span> It could be argued that unsigned is better “in theory”, but signed works better “in practice”. Personally, if something doesn’t work “in theory” in practice, then the “theory” was wrong to begin with and merely a false hypothesis.</span></span></p>
+<p>When designing <a href="https://odin-lang.org/">Odin</a>, I explicitly chose signed-by-default. I used to be in the unsigned-by-default camp many years before I even started Odin, but I’ve seen too many people make mistakes with unsigned arithmetic.⁠<label class="sidenote-number" tabindex="0"><sup>1</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">1</span> It could be argued that unsigned is better “in theory”, but signed works better “in practice”. Personally, if something doesn’t work “in theory” in practice, then the “theory” was wrong to begin with and merely a false hypothesis.</span></p>
 <p>The most common problem is the mentality of using unsigned types to “enforce” that a value is never negative. The irony is that these same people do arithmetic assuming normal algebra rules apply, where subexpressions (e.g. the <code>a-b</code> part of <code>a-b+c</code>) can go negative even if the final result is positive. This leads to infinite loops and out-of-bounds errors. The “never negative” mentality is a fundamental misunderstanding of how integers work on the machine. You could call it a skill issue, but it’s so widespread that I don’t think that’s a fair dismissal.</p>
-<p>My colleague is in the <a href="https://graphitemaster.github.io/aau/">Almost Always Unsigned</a>⁠<label class="sidenote-number" tabindex="0"><sup>2</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-entry"><span class="sidenote-mark">2</span> I highly recommend reading this article too to see the edge cases and pathological cases with signed integers.</span></span> camp. My biggest disagreement with him on this topic is that staying in that camp requires being <strong>highly</strong> competent and careful with every single operation, and even most highly competent programmers aren’t that careful all of the time. He knows all the edge cases and pathological cases, which I don’t think most unsigned-by-default advocates actually do. But the ones who do are exactly the people for whom the default integer kind matters least.</p>
-<p>I also defined all integer arithmetic in Odin to be wrapping, both unsigned and signed, along with defining the results of operations like <code>x / 0</code>⁠<label class="sidenote-number" tabindex="0"><sup>3</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-entry"><span class="sidenote-mark">3</span> The user can define division-by-zero behavior compiler-wide or file-wide (trap, zero, self, or all-bits). The default is trapping, but there are good cases for defined division by zero, especially in proofing algorithms.</span></span> and <code>INT_MAX - INT_MIN</code> so that they are not “undefined/illegal behaviour”.</p>
+<p>My colleague is in the <a href="https://graphitemaster.github.io/aau/">Almost Always Unsigned</a>⁠<label class="sidenote-number" tabindex="0"><sup>2</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">2</span> I highly recommend reading this article too to see the edge cases and pathological cases with signed integers.</span> camp. My biggest disagreement with him on this topic is that staying in that camp requires being <strong>highly</strong> competent and careful with every single operation, and even most highly competent programmers aren’t that careful all of the time. He knows all the edge cases and pathological cases, which I don’t think most unsigned-by-default advocates actually do. But the ones who do are exactly the people for whom the default integer kind matters least.</p>
+<p>I also defined all integer arithmetic in Odin to be wrapping, both unsigned and signed, along with defining the results of operations like <code>x / 0</code>⁠<label class="sidenote-number" tabindex="0"><sup>3</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">3</span> The user can define division-by-zero behavior compiler-wide or file-wide (trap, zero, self, or all-bits). The default is trapping, but there are good cases for defined division by zero, especially in proofing algorithms.</span> and <code>INT_MAX - INT_MIN</code> so that they are not “undefined/illegal behaviour”.</p>
 <p>Lastly, it matters whether the language supports implicit numeric conversions. Many languages still perform implicit integer conversions, especially when no <strong>value</strong> information is lost. In Odin I disallowed even this, for many reasons, but a big one is that <strong>type</strong> information is lost even if the <strong>value</strong> is preserved. Making all conversions explicit makes intent clearer and gives the programmer the choice. As the article notes, many unsigned bugs in C arise from implicit conversions between signed and unsigned. Language design should account for the mistakes of past languages and understand the context they were made in, rather than reject entire ideas wholesale.</p>
 <h2 id="heading-2-2">Possible Implicit Conversion Rules</h2/>
 <p>Implicit integer conversion rules can be complex or very simplistic, and different rulesets lead to different outcomes. Take this example:</p>
@@ -86,7 +89,7 @@ c: u16 = a * b
 <li>Convert to the largest integer size, then implicitly truncate</li>
 <li>Bidirectional (top-down) type conversions</li>
 </ol>
-<p>Option 0 makes this a type error and forces the user to specify the intended behavior. Option 1⁠<label class="sidenote-number" tabindex="0"><sup>4</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-entry"><span class="sidenote-mark">4</span> Of these approaches, I believe option 1 to be the objectively worse approach to choose from when designing a language. It leads to the most bugs in practice if value information is wanted to preserved, and does not allow for any performance optimizations allowing for widening.</span></span> either wraps to 8 bits (even though <code>53 * 34</code> fits in 16 bits) or treats the overflow as illegal or traps. Option 2 is similar to what C does: the operation becomes <code>u16(u32(a) * u32(b))</code>, preserving the most value information and likely performing better with a natural integer size. Option 3 is the same idea but uses a larger intermediate type such as <code>u64</code> or <code>u128</code>. Option 4 is my preferred approach if I wanted implicit conversions: propagate the type hint from the left-hand side top-down so that it serves as the widest type down the syntax tree, resulting in <code>u16(a) * u16(b)</code> directly.</p>
+<p>Option 0 makes this a type error and forces the user to specify the intended behavior. Option 1⁠<label class="sidenote-number" tabindex="0"><sup>4</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">4</span> Of these approaches, I believe option 1 to be the objectively worse approach to choose from when designing a language. It leads to the most bugs in practice if value information is wanted to preserved, and does not allow for any performance optimizations allowing for widening.</span> either wraps to 8 bits (even though <code>53 * 34</code> fits in 16 bits) or treats the overflow as illegal or traps. Option 2 is similar to what C does: the operation becomes <code>u16(u32(a) * u32(b))</code>, preserving the most value information and likely performing better with a natural integer size. Option 3 is the same idea but uses a larger intermediate type such as <code>u64</code> or <code>u128</code>. Option 4 is my preferred approach if I wanted implicit conversions: propagate the type hint from the left-hand side top-down so that it serves as the widest type down the syntax tree, resulting in <code>u16(a) * u16(b)</code> directly.</p>
 <h2 id="heading-2-3">Overflow/Underflow, Wombling Free</h2/>
 <p>Some languages, such as Rust, treat overflowing arithmetic as a trap in debug builds (with a significant runtime cost) but as wrapping in release builds. I don’t like behavior that changes based on optimization level; I want things to behave the same unless I explicitly ask otherwise.</p>
 <p>A separate question is which is worse when it happens: overflow or underflow, with signed or unsigned. I’d argue that overflow is far less common than going below zero for both signed and unsigned integers. And because of this, underflow on unsigned integers is the more common bug, and more likely to cause serious problems than simply having a negative value.</p>
@@ -119,18 +122,64 @@ c: u16 = a * b
 		let queued = false;
 		function stack() {
 			queued = false;
-			let bottom = -Infinity;
+			// the stylesheet says whether there is a margin on both sides at this width
+			let both = getComputedStyle(main).getPropertyValue('--sidenote-margins').trim() === 'both';
+			let bottom = {left: -Infinity, right: -Infinity};
+
+			// a figure, or its caption, which reaches into a margin takes that room from the notes
+			let column = main.getBoundingClientRect();
+			let reach = column.width/20;
+			let blocked = {left: [], right: []};
+			main.querySelectorAll('figure').forEach(function(figure){
+				let rect = figure.getBoundingClientRect();
+				if (rect.left < column.left - reach) {
+					blocked.left.push(rect);
+				}
+				if (rect.right > column.right + reach) {
+					blocked.right.push(rect);
+				}
+				let caption = figure.querySelector('figcaption');
+				if (caption && caption.getBoundingClientRect().left > column.right) {
+					blocked.right.push(caption.getBoundingClientRect());
+				}
+			});
+
+			// where a note would start on a side: under the last note there and clear of any figure
+			function place(side, rect, gap) {
+				let top = Math.max(rect.top, bottom[side]);
+				blocked[side].forEach(function(area){
+					if (top < area.bottom + gap && top + rect.height + gap > area.top) {
+						top = area.bottom + gap;
+					}
+				});
+				return top;
+			}
+
 			main.querySelectorAll('.sidenote').forEach(function(box){
 				box.style.marginTop = '';
+				box.classList.remove('left');
 				let rect = box.getBoundingClientRect();
 				if (rect.height === 0) {
 					return; // hidden on narrow screens
 				}
-				let shift = Math.max(0, bottom - rect.top);
-				if (shift > 0) {
-					box.style.marginTop = shift + 'px';
+				let gap = parseFloat(getComputedStyle(box).fontSize)/2;
+
+				// a note goes on the right, and only on the left when it would sit nearer to
+				// the line of its number there
+				let side = 'right';
+				let top = place('right', rect, gap);
+				if (both) {
+					let left = place('left', rect, gap);
+					if (left < top) {
+						side = 'left';
+						top = left;
+						box.classList.add('left');
+					}
 				}
-				bottom = rect.bottom + shift + parseFloat(getComputedStyle(box).fontSize)/2;
+				if (top > rect.top) {
+					box.style.marginTop = (top - rect.top) + 'px';
+				}
+				bottom[side] = top + rect.height + gap;
 			});
 		}
 		function queue() {

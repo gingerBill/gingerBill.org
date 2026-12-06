@@ -13,6 +13,9 @@
 	<meta name="theme-color" content="#ffffff" /><meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="context—Odin's Most Misunderstood Feature" />
 <meta name="twitter:description" content="Even with the documentation on the topic, many people completely misunderstand what the  system is for, and what problem it actually solves.For those not familiar with Odin, in each scope, there is an implicit value named . This context variable is local to each scope and is implicitly passed by pointer to any procedure call in that scope (if the procedure has the Odin calling convention).The main purpose of the implicit  system is for the ability to intercept third-party code and libraries and modify their functionality. One such case is modifying how a..." />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="context—Odin's Most Misunderstood Feature" />
+<meta property="og:description" content="Even with the documentation on the topic, many people completely misunderstand what the  system is for, and what problem it actually solves.For those not familiar with Odin, in each scope, there is an implicit value named . This context variable is local to each scope and is implicitly passed by pointer to any procedure call in that scope (if the procedure has the Odin calling convention).The main purpose of the implicit  system is for the ability to intercept third-party code and libraries and modify their functionality. One such case is modifying how a..." />
  <title>context—Odin's Most Misunderstood Feature - gingerBill</title>
 	<link rel="stylesheet" href="/css/normalize.css" />
 	<link rel="stylesheet" href="/css/style.css?v=4" />
@@ -49,7 +52,7 @@
 			<li><a href="/article/index.xml">Subscribe</a></li>
 		</ul>
 	</nav>
-</header><main><article class="article-meta">
+</header><main class="margins-right"><article class="article-meta">
 <header>
 <h1>context—Odin’s Most Misunderstood Feature</h1>
 
@@ -72,7 +75,7 @@
 <h2 id="heading-2-2">What is Provided by the <code>context</code>?</h2/>
 <h3 id="heading-3-3">The Allocators</h3/>
 <p>There are two allocators on the <code>context.allocator</code> and <code>context.temp_allocator</code>. I expect most people to never use custom allocators whatsoever (which is empirically true), but I do also want to encourage things like using the <code>context.temp_allocator</code> because it allows for many useful benefits, especially those that most people don’t even realize are a thing. For many people, they usually just want to do nothing with the <code>context</code> (assuming they know about it) or set the <code>context.allocator</code> to the <code>mem.Tracking_Allocator</code> and be done; that’s pretty much it.</p>
-<p>You could argue that it is “better” to pass allocators⁠<label class="sidenote-number" tabindex="0"><sup>1</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-entry"><span class="sidenote-mark">1</span> If you want to disallow <code>allocator := context.allocator</code> like defaults in Odin on a per-file basis, you can do so with the get tag <code>#+vet explicit-allocators</code>.</span></span> around explicitly, but from my own experience in C with this exact interface (made and used well before I even made Odin), I found that I got in a very very lazy habit of not actually passing around allocators properly. This overly explicitness with a generalized interface lead to more allocation bugs than if I had used specific allocators on a per-system basis.</p>
+<p>You could argue that it is “better” to pass allocators⁠<label class="sidenote-number" tabindex="0"><sup>1</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">1</span> If you want to disallow <code>allocator := context.allocator</code> like defaults in Odin on a per-file basis, you can do so with the get tag <code>#+vet explicit-allocators</code>.</span> around explicitly, but from my own experience in C with this exact interface (made and used well before I even made Odin), I found that I got in a very very lazy habit of not actually passing around allocators properly. This overly explicitness with a generalized interface lead to more allocation bugs than if I had used specific allocators on a per-system basis.</p>
 <p>When explicit allocators are wanted, you rarely want the generic interface too, and usually a specific allocator instead e.g. <code>virtual.Arena</code>. As I have previously expressed in my <a href="https://www.gingerbill.org/series/memory-allocation-strategies/">Memory Allocation Strategies</a> series, an allocator can be used to represent a specific set of lifetimes for a set of allocations—arenas being the most common kind but other allocators such as pools, basic free lists, etc may be useful.</p>
 <p>However because most people will still default to a traditional <code>malloc</code>/<code>free</code> style of dynamic memory allocation, having a generic interface which can be overridden/intercepted/tracked is extremely useful to be able to do, especially in third-party libraries/code.</p>
 <p><strong>n.b.</strong> Odin’s <code>context.allocator</code> defaults to a heap-like allocator on most platforms, and <code>context.temp_allocator</code> defaults to a growing arena-like allocator.</p>
@@ -152,18 +155,64 @@
 		let queued = false;
 		function stack() {
 			queued = false;
-			let bottom = -Infinity;
+			// the stylesheet says whether there is a margin on both sides at this width
+			let both = getComputedStyle(main).getPropertyValue('--sidenote-margins').trim() === 'both';
+			let bottom = {left: -Infinity, right: -Infinity};
+
+			// a figure, or its caption, which reaches into a margin takes that room from the notes
+			let column = main.getBoundingClientRect();
+			let reach = column.width/20;
+			let blocked = {left: [], right: []};
+			main.querySelectorAll('figure').forEach(function(figure){
+				let rect = figure.getBoundingClientRect();
+				if (rect.left < column.left - reach) {
+					blocked.left.push(rect);
+				}
+				if (rect.right > column.right + reach) {
+					blocked.right.push(rect);
+				}
+				let caption = figure.querySelector('figcaption');
+				if (caption && caption.getBoundingClientRect().left > column.right) {
+					blocked.right.push(caption.getBoundingClientRect());
+				}
+			});
+
+			// where a note would start on a side: under the last note there and clear of any figure
+			function place(side, rect, gap) {
+				let top = Math.max(rect.top, bottom[side]);
+				blocked[side].forEach(function(area){
+					if (top < area.bottom + gap && top + rect.height + gap > area.top) {
+						top = area.bottom + gap;
+					}
+				});
+				return top;
+			}
+
 			main.querySelectorAll('.sidenote').forEach(function(box){
 				box.style.marginTop = '';
+				box.classList.remove('left');
 				let rect = box.getBoundingClientRect();
 				if (rect.height === 0) {
 					return; // hidden on narrow screens
 				}
-				let shift = Math.max(0, bottom - rect.top);
-				if (shift > 0) {
-					box.style.marginTop = shift + 'px';
+				let gap = parseFloat(getComputedStyle(box).fontSize)/2;
+
+				// a note goes on the right, and only on the left when it would sit nearer to
+				// the line of its number there
+				let side = 'right';
+				let top = place('right', rect, gap);
+				if (both) {
+					let left = place('left', rect, gap);
+					if (left < top) {
+						side = 'left';
+						top = left;
+						box.classList.add('left');
+					}
 				}
-				bottom = rect.bottom + shift + parseFloat(getComputedStyle(box).fontSize)/2;
+				if (top > rect.top) {
+					box.style.marginTop = (top - rect.top) + 'px';
+				}
+				bottom[side] = top + rect.height + gap;
 			});
 		}
 		function queue() {
