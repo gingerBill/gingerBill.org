@@ -86,6 +86,7 @@ body {
 
 main {
   width: 60%;
+  position: relative; /* a sidenote in a table is placed against the text column */
 }
 @media only screen and (max-width: 1200px) {
   body {
@@ -168,6 +169,37 @@ footer {
   padding: 1em 0 2em 0;
   text-align: left;
   color: #ccc;
+}
+
+/* a sum set as a line to itself, in the font of the text and not as code */
+.equation {
+  margin: 1em 0;
+  text-align: center;
+  font-size: 1.25em;
+}
+
+/* a section break: a fleuron between two rules, which match hr */
+.fleuron {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  margin: 0.5em 0;
+  font-size: 2.75em;
+  line-height: 1;
+  color: #fd8000;
+}
+.fleuron::before,
+.fleuron::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid #ccc;
+}
+
+@media (prefers-color-scheme: dark) {
+  .fleuron::before,
+  .fleuron::after {
+    border-top: 1px solid #888;
+  }
 }
 
 hr {
@@ -539,7 +571,8 @@ img[src$='#center'] {
 
 /* A sidenote is taken out of the flow rather than floated, since justif.js can
    only lay out a paragraph whose notes take up no room in its lines. Each one
-   holds all of a paragraph's notes, so they never overlap. */
+   starts on the line of its number, and stackSidenotes (footer.html) moves any
+   which would overlap the one above it. */
 .sidenote {
   float: none;
   clear: none;
@@ -565,11 +598,6 @@ main p,
 main li,
 main blockquote {
   position: relative;
-}
-
-.sidenote-entry {
-  display: block;
-  margin-bottom: 0.5em;
 }
 
 .sidenote a,
@@ -606,6 +634,77 @@ label.margin-toggle:not(.sidenote-number) {
   display: none;
 }
 
+/* A figure whose labels take up the left 250 of the 720 units of its drawing */
+figure.hang-left {
+  margin: 1.5em 0;
+}
+figure.hang-left svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+figure.hang-left figcaption {
+  margin-top: 0.5em;
+  font-size: 0.85em;
+  font-style: italic;
+  text-align: left;
+}
+
+/* An article with "margins": "both" has its text in the middle of a wide screen
+   and a margin on each side of it. stackSidenotes reads --sidenote-margins and
+   gives a note the class "left" when it goes in the left one. */
+@media only screen and (min-width: 1400px) {
+  body:has(main.margins-both) {
+    width: auto;
+    max-width: 1560px;
+    padding: 0 2%;
+  }
+  main.margins-both,
+  body:has(main.margins-both) > header,
+  body:has(main.margins-both) > footer {
+    width: 44%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  main.margins-both {
+    --sidenote-margins: both;
+  }
+  main.margins-both .sidenote {
+    width: 56%;
+    left: 106%;
+  }
+  main.margins-both .sidenote.left {
+    left: auto;
+    right: 106%;
+  }
+
+  /* the labels hang in the left margin, which leaves the drawing exactly as wide
+     as the text (720/462 of it, moved left by 250/462), and the caption goes in
+     the right margin as a sidenote would */
+  main.margins-both figure.hang-left {
+    position: relative;
+    width: 155.8%;
+    margin-left: -54.1%;
+  }
+  main.margins-both figure.hang-left figcaption {
+    position: absolute;
+    top: 0;
+    left: 103.9%;
+    width: 35.9%;
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.2;
+  }
+}
+
+/* a repeated note is in the margin beside its first number only; on a narrow
+   screen it also opens under each later one */
+@media only screen and (min-width: 1201px) {
+  .sidenote-repeat {
+    display: none;
+  }
+}
+
 @media only screen and (max-width: 1200px) {
   label.margin-toggle:not(.sidenote-number) {
     display: inline;
@@ -622,7 +721,7 @@ label.margin-toggle:not(.sidenote-number) {
 
   /* a hidden sidenote stays out of the flow, so justif.js can still lay out its
      paragraph; focusing any of the paragraph's numbers shows its notes inline */
-  :is(p, li, blockquote):has(label.sidenote-number:focus) .sidenote,
+  :is(p, li, blockquote, td, th):has(label.sidenote-number:focus) .sidenote,
   .sidenote:focus-within,
   .margin-toggle:checked + .marginnote {
     display: block;
