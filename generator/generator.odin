@@ -41,6 +41,8 @@ Article :: struct {
 	description: string,
 
 	year, month, day: int,
+	part:             int, // where it comes in its series, or 0 to go by its date
+	image:            string,
 
 	summary: string,
 }
@@ -63,6 +65,8 @@ Archetype :: struct {
 	series:      []string,
 	margins:     string, // "right" (the default) or "both"
 	image:       string, // the picture for a link to the article, e.g. "/images/name.png" at 1200x630
+	part:        int,    // where it comes in its series, for parts which share a date
+	contents:    bool,   // list its sections under its TL;DR
 
 	year, month, day: int `json:"-"`,
 }
@@ -78,6 +82,8 @@ add_article :: proc(website: ^Website, url: string, a: Archetype, summary: strin
 		year        = a.year,
 		month       = a.month,
 		day         = a.day,
+		part        = a.part,
+		image       = strings.clone(a.image, allocator),
 	}
 	append(&website.articles, a)
 	return a
@@ -200,6 +206,22 @@ sidenote_md_to_html :: proc(text: string, allocator: runtime.Allocator) -> strin
 	return strings.clone(body, allocator)
 }
 
+// The sections of an article as a list of links to them, which relies on render_html
+// giving each heading an id.
+write_contents :: proc(w: io.Writer, html: string) {
+	OPEN :: `<h2 id="`
+
+	io.write_string(w, `<nav class="contents">`+"\n"+`<p>Contents</p>`+"\n"+`<ol>`+"\n")
+	rest := html
+	for start := strings.index(rest, OPEN); start >= 0; start = strings.index(rest, OPEN) {
+		id, _, after := strings.partition(rest[start+len(OPEN):], `">`)
+		title: string
+		title, _, rest = strings.partition(after, `</h2`)
+		fmt.wprintfln(w, `<li><a href="#%s">%s</a></li>`, id, title)
+	}
+	io.write_string(w, `</ol>`+"\n"+`</nav>`+"\n")
+}
+
 @(require_results)
 build_article :: proc(website: ^Website, fi: os.File_Info, archetype: Archetype, html: string, summary: string) -> bool {
 	b := strings.builder_make(website.scratch_allocator)
@@ -228,7 +250,8 @@ build_article :: proc(website: ^Website, fi: os.File_Info, archetype: Archetype,
 		for series in archetype.series {
 			series_url := strings.to_lower(series, website.scratch_allocator)
 			series_url, _ = strings.replace_all(series_url, " ", "-", website.scratch_allocator)
-			fmt.wprintfln(w, `<p><span class="series">Series:</span> <a href="/series/%s">%s</a></p>`, series_url, series)
+			// build_series replaces the comment and the word with the part that this article is
+			fmt.wprintfln(w, `<p><span class="series"><!--series-part:%s-->Series:</span> <a href="/series/%s">%s</a></p>`, series_url, series_url, series)
 		}
 
 		fmt.wprintfln(w, `<p><span class="date">%s</span></p>`, archetype.date)
@@ -237,7 +260,24 @@ build_article :: proc(website: ^Website, fi: os.File_Info, archetype: Archetype,
 		}
 	}
 
-	io.write_string(w, html)
+	if archetype.contents {
+		// under the rule which ends the TL;DR, or above everything in an article with no rule
+		intro, rule, body := strings.partition(html, "<hr />\n")
+		if rule == "" {
+			intro, body = "", html
+		}
+		io.write_string(w, intro)
+		io.write_string(w, rule)
+		write_contents(w, html)
+		io.write_string(w, body)
+	} else {
+		io.write_string(w, html)
+	}
+	for series in archetype.series {
+		series_url := strings.to_lower(series, website.scratch_allocator)
+		series_url, _ = strings.replace_all(series_url, " ", "-", website.scratch_allocator)
+		fmt.wprintfln(w, `<!--series-nav:%s-->`, series_url)
+	}
 	io.write_string(w, `</article></main>`+"\n")
 
 	write_footer(w)
@@ -555,14 +595,25 @@ tables_to_html :: proc(website: ^Website, text: string) -> string {
 		return strings.has_prefix(line, "|") && strings.contains(line, "-") && strings.trim(line, "|-: ") == ""
 	}
 
-	write_row :: proc(website: ^Website, w: io.Writer, line: string, tag: string) {
-		cells := strings.trim_space(line)
-		cells = strings.trim_prefix(cells, "|")
-		cells = strings.trim_suffix(cells, "|")
+	@(require_results)
+	trim_row :: proc(line: string) -> string {
+		line := strings.trim_space(line)
+		line = strings.trim_prefix(line, "|")
+		line = strings.trim_suffix(line, "|")
+		return line
+	}
+
+	// a column whose separator cell is `---:` is aligned to the right, as it is in any other markdown
+	write_row :: proc(website: ^Website, w: io.Writer, line, separator, tag: string) {
+		cells  := trim_row(line)
+		aligns := trim_row(separator)
 
 		io.write_string(w, "<tr>")
 		for cell in strings.split_iterator(&cells, "|") {
-			fmt.wprintf(w, "<%s>%s</%s>", tag, sidenote_md_to_html(strings.trim_space(cell), website.scratch_allocator), tag)
+			align, _ := strings.split_iterator(&aligns, "|")
+			align = strings.trim_space(align)
+			class := ` class="right"` if strings.has_suffix(align, ":") && !strings.has_prefix(align, ":") else ""
+			fmt.wprintf(w, "<%s%s>%s</%s>", tag, class, sidenote_md_to_html(strings.trim_space(cell), website.scratch_allocator), tag)
 		}
 		io.write_string(w, "</tr>\n")
 	}
@@ -581,14 +632,14 @@ tables_to_html :: proc(website: ^Website, text: string) -> string {
 		}
 
 		io.write_string(w, "<table>\n<thead>\n")
-		write_row(website, w, line, "th")
+		write_row(website, w, line, separator, "th")
 		io.write_string(w, "</thead>\n<tbody>\n")
 
 		_, _ = strings.split_lines_iterator(&text) // the separator
 		for {
 			row, _, _ := strings.partition(text, "\n")
 			is_row(row) or_break
-			write_row(website, w, row, "td")
+			write_row(website, w, row, separator, "td")
 			_, _ = strings.split_lines_iterator(&text)
 		}
 		io.write_string(w, "</tbody>\n</table>\n")
@@ -957,24 +1008,80 @@ build_series :: proc(website: ^Website, name: string, series: ^Series) -> bool {
 
 	write_header(w, fmt.aprintf("%s - gingerBill", name, allocator=website.scratch_allocator))
 
-	fmt.wprintf(w, "<h1>%s&mdash;Article Series</h1>\n\n", series.name)
+	fmt.wprintf(w, "<h1>%s</h1>\n", series.name)
+	fmt.wprintf(w, `<p class="series-count">A series in %d part%s</p>`+"\n\n", len(series.articles), "" if len(series.articles) == 1 else "s")
 
-	slice.sort_by_key(series.articles[:], proc(a: Article) -> string {
-		return a.date
+	slice.sort_by(series.articles[:], proc(a, b: Article) -> bool {
+		return a.part < b.part if a.part != b.part else a.date < b.date
 	})
+	for article, i in series.articles[1:] {
+		if article.part != 0 && article.part == series.articles[i].part {
+			fmt.eprintln("Series", series.name, "has 2 articles which are part", article.part)
+		}
+	}
+
+	@(require_results)
+	part_of :: proc(article: Article, index: int) -> int {
+		return article.part if article.part != 0 else index+1
+	}
+
+	// An article is written before the rest of its series is known, so it leaves 2 comments behind,
+	// which are filled in here with the part that it is and the parts on either side of it
+	for article, i in series.articles {
+		path := fmt.aprintf("%s%sindex.html", PUBLIC_PREFIX, article.url, allocator=website.scratch_allocator)
+		data, err := os.read_entire_file(path, website.scratch_allocator)
+		if err != nil {
+			continue
+		}
+
+		nb := strings.builder_make(website.scratch_allocator)
+		nw := strings.to_writer(&nb)
+		io.write_string(nw, `<nav class="series-nav">`)
+		if i > 0 {
+			other := series.articles[i-1]
+			fmt.wprintf(nw, `<a class="prev" href="%s"><small>Part %d</small>&larr; %s</a>`, other.url, part_of(other, i-1), sidenote_md_to_html(other.title, website.scratch_allocator))
+		}
+		if i+1 < len(series.articles) {
+			other := series.articles[i+1]
+			fmt.wprintf(nw, `<a class="next" href="%s"><small>Part %d</small>%s &rarr;</a>`, other.url, part_of(other, i+1), sidenote_md_to_html(other.title, website.scratch_allocator))
+		}
+		io.write_string(nw, `</nav>`)
+
+		page := string(data)
+		page, _ = strings.replace_all(page,
+			fmt.aprintf("<!--series-part:%s-->Series:", series.url_name, allocator=website.scratch_allocator),
+			fmt.aprintf("Part %d of", part_of(article, i), allocator=website.scratch_allocator),
+			website.scratch_allocator,
+		)
+		page, _ = strings.replace_all(page,
+			fmt.aprintf("<!--series-nav:%s-->", series.url_name, allocator=website.scratch_allocator),
+			strings.to_string(nb),
+			website.scratch_allocator,
+		)
+		_ = os.write_entire_file(path, page)
+	}
+
+	// each part is set like a line of a contents page, with the picture for its link beside it if it has one
 	{
-		io.write_string(w, `<ul class="articles">`+"\n")
+		io.write_string(w, `<ul class="series">`+"\n")
 		defer io.write_string(w, `</ul>`+"\n")
 
-		for article in series.articles {
+		for article, i in series.articles {
 			io.write_string(w, "\t<li>")
 			defer io.write_string(w, "</li>\n")
 
-			fmt.wprintf(w, `<a href="%s">%s</a>`+"\n", article.url, sidenote_md_to_html(article.title, website.scratch_allocator))
+			io.write_string(w, `<div class="entry">`)
+			fmt.wprintf(w,
+				`<p class="line"><span class="part">Part %d</span><a href="%s">%s</a><span class="leader"></span><span class="date">%s</span></p>`,
+				part_of(article, i), article.url, sidenote_md_to_html(article.title, website.scratch_allocator), article.date,
+			)
 			if article.description != "" {
-				fmt.wprintf(w, `<p class="description">%s</p>`+"\n", article.description)
+				fmt.wprintf(w, `<p class="description">%s</p>`, article.description)
 			}
-			fmt.wprintf(w, `<p class="date">%s</p>`+"\n", article.date)
+			io.write_string(w, `</div>`)
+			if article.image != "" {
+				fmt.wprintf(w, `<a class="card" href="%s"><img src="%s" alt="" loading="lazy"></a>`, article.url, article.image)
+			}
 		}
 	}
 
