@@ -61,6 +61,7 @@ Archetype :: struct {
 	tags:        []string,
 	aliases:     []string,
 	series:      []string,
+	margins:     string, // "right" (the default) or "both"
 
 	year, month, day: int `json:"-"`,
 }
@@ -133,6 +134,10 @@ validate_archetype :: proc(a: ^Archetype, allocator: runtime.Allocator) -> bool 
 		a.author = "Ginger Bill"
 	}
 
+	if a.margins == "" {
+		a.margins = "right"
+	}
+
 	return true
 }
 
@@ -195,7 +200,7 @@ build_article :: proc(website: ^Website, fi: os.File_Info, archetype: Archetype,
 
 	write_header(w, archetype, summary)
 
-	io.write_string(w, `<main><article class="article-meta">`+"\n")
+	fmt.wprintfln(w, `<main class="margins-%s"><article class="article-meta">`, archetype.margins)
 	{
 		io.write_string(w, `<header>`+"\n")
 		defer io.write_string(w, `</header>`+"\n")
@@ -268,9 +273,11 @@ build_article :: proc(website: ^Website, fi: os.File_Info, archetype: Archetype,
 */
 preprocessor_pass_over_article :: proc(website: ^Website, text: string) -> string {
 	Margin_Note :: struct {
-		label: string,
-		desc:  string,
-		block: int,
+		label:  string,
+		desc:   string,
+		number: int,  // shared by every reference to the same label
+		repeat: bool, // not the first reference to its label
+		block:  int,
 	}
 
 	@(require_results)
@@ -316,6 +323,8 @@ preprocessor_pass_over_article :: proc(website: ^Website, text: string) -> strin
 
 		margin_notes = make([dynamic]Margin_Note, website.scratch_allocator)
 
+		labels := 0
+
 		for len(text) > 0 {
 			i := strings.index(text, "[^")
 			if i < 0 {
@@ -341,15 +350,27 @@ preprocessor_pass_over_article :: proc(website: ^Website, text: string) -> strin
 				margin_note_desc := strings.trim_space(margin_note_text[i+2:j])
 				text = margin_note_text[j:]
 
-				#reverse for &f in margin_notes {
+				for &f in margin_notes {
 					if f.label == margin_note_label {
 						f.desc = margin_note_desc
-						break
 					}
 				}
 			} else {
 				text = margin_note_text[i+1:]
-				append(&margin_notes, Margin_Note{margin_note_label, "", block_of(original, offset)})
+
+				// a repeated reference keeps the number and the text of the first one
+				note := Margin_Note{label = margin_note_label, block = block_of(original, offset)}
+				for f in margin_notes {
+					if f.label == margin_note_label {
+						note.number, note.desc, note.repeat = f.number, f.desc, true
+						break
+					}
+				}
+				if !note.repeat {
+					labels += 1
+					note.number = labels
+				}
+				append(&margin_notes, note)
 			}
 		}
 
@@ -463,20 +484,23 @@ preprocessor_pass_over_article :: proc(website: ^Website, text: string) -> strin
 				assert(f.label == margin_note_label)
 
 				if follows {
-					fmt.wprintf(w, `<label class="sidenote-number" tabindex="0"><sup>,&nbsp;%d</sup></label>`, index+1)
+					fmt.wprintf(w, `<label class="sidenote-number" tabindex="0"><sup>,&nbsp;%d</sup></label>`, f.number)
 				} else {
-					fmt.wprintf(w, `&#8288;<label class="sidenote-number" tabindex="0"><sup>%d</sup></label>`, index+1)
+					fmt.wprintf(w, `&#8288;<label class="sidenote-number" tabindex="0"><sup>%d</sup></label>`, f.number)
 				}
 
-				if index == 0 || margin_notes[index-1].block != f.block {
-					io.write_string(w, `<span class="sidenote" tabindex="-1">`)
-					for g, j in margin_notes[index:] {
-						if g.block != f.block {
-							break
-						}
-						fmt.wprintf(w, `<span class="sidenote-entry"><span class="sidenote-mark">%d</span> %s</span>`, index+j+1, sidenote_md_to_html(g.desc, website.scratch_allocator))
+				// each note goes in the margin beside its own number. A repeat is only shown
+				// where the notes open inline, as its note is not beside it, and a note
+				// referenced twice in one block is shown once
+				shown := false
+				for g in margin_notes[:index] {
+					if g.block == f.block && g.number == f.number {
+						shown = true
+						break
 					}
-					io.write_string(w, `</span>`)
+				}
+				if !shown {
+					fmt.wprintf(w, `<span class="sidenote%s" tabindex="-1"><span class="sidenote-mark">%d</span> %s</span>`, " sidenote-repeat" if f.repeat else "", f.number, sidenote_md_to_html(f.desc, website.scratch_allocator))
 				}
 				follows_margin_note = precedes
 			}
@@ -501,6 +525,67 @@ preprocessor_pass_over_article :: proc(website: ^Website, text: string) -> strin
 	}
 
 	fmt.assertf(margin_notes_used == len(margin_notes), "%v vs %v %v", margin_notes_used, len(margin_notes), margin_notes)
+
+	return strings.to_string(b)
+}
+
+/*
+	Handle Tables
+
+	| Head | Head |
+	|------|------|
+	| Cell | Cell |
+*/
+tables_to_html :: proc(website: ^Website, text: string) -> string {
+	@(require_results)
+	is_row :: proc(line: string) -> bool {
+		return strings.has_prefix(strings.trim_space(line), "|")
+	}
+
+	@(require_results)
+	is_separator :: proc(line: string) -> bool {
+		line := strings.trim_space(line)
+		return strings.has_prefix(line, "|") && strings.contains(line, "-") && strings.trim(line, "|-: ") == ""
+	}
+
+	write_row :: proc(website: ^Website, w: io.Writer, line: string, tag: string) {
+		cells := strings.trim_space(line)
+		cells = strings.trim_prefix(cells, "|")
+		cells = strings.trim_suffix(cells, "|")
+
+		io.write_string(w, "<tr>")
+		for cell in strings.split_iterator(&cells, "|") {
+			fmt.wprintf(w, "<%s>%s</%s>", tag, sidenote_md_to_html(strings.trim_space(cell), website.scratch_allocator), tag)
+		}
+		io.write_string(w, "</tr>\n")
+	}
+
+	text := text
+
+	b := strings.builder_make(website.scratch_allocator)
+	w := strings.to_writer(&b)
+
+	for line in strings.split_lines_iterator(&text) {
+		separator, _, _ := strings.partition(text, "\n")
+		if !is_row(line) || !is_separator(separator) {
+			io.write_string(w, line)
+			io.write_string(w, "\n")
+			continue
+		}
+
+		io.write_string(w, "<table>\n<thead>\n")
+		write_row(website, w, line, "th")
+		io.write_string(w, "</thead>\n<tbody>\n")
+
+		_, _ = strings.split_lines_iterator(&text) // the separator
+		for {
+			row, _, _ := strings.partition(text, "\n")
+			is_row(row) or_break
+			write_row(website, w, row, "td")
+			_, _ = strings.split_lines_iterator(&text)
+		}
+		io.write_string(w, "</tbody>\n</table>\n")
+	}
 
 	return strings.to_string(b)
 }
@@ -546,6 +631,7 @@ handle_article :: proc(website: ^Website, fi: os.File_Info) -> bool {
 	article := strings.trim_space(text[archetype_end+len(archetype_end_text):])
 
 	article = preprocessor_pass_over_article(website, article)
+	article = tables_to_html(website, article)
 
 
 	article_html := render_html(&website.scratch_arena, article)

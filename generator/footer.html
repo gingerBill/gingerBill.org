@@ -25,18 +25,32 @@
 		let queued = false;
 		function stack() {
 			queued = false;
-			let bottom = -Infinity;
+			// the stylesheet says whether there is a margin on both sides at this width
+			let both = getComputedStyle(main).getPropertyValue('--sidenote-margins').trim() === 'both';
+			let bottom = {left: -Infinity, right: -Infinity};
 			main.querySelectorAll('.sidenote').forEach(function(box){
 				box.style.marginTop = '';
+				box.classList.remove('left');
 				let rect = box.getBoundingClientRect();
 				if (rect.height === 0) {
 					return; // hidden on narrow screens
 				}
-				let shift = Math.max(0, bottom - rect.top);
+				// a note goes on the side where it sits nearest to the line of its number,
+				// and on the emptier side when that is the same on both
+				let side = 'right';
+				if (both) {
+					let left  = Math.max(0, bottom.left  - rect.top);
+					let right = Math.max(0, bottom.right - rect.top);
+					if (left < right || (left === right && bottom.left < bottom.right)) {
+						side = 'left';
+						box.classList.add('left');
+					}
+				}
+				let shift = Math.max(0, bottom[side] - rect.top);
 				if (shift > 0) {
 					box.style.marginTop = shift + 'px';
 				}
-				bottom = rect.bottom + shift + parseFloat(getComputedStyle(box).fontSize)/2;
+				bottom[side] = rect.bottom + shift + parseFloat(getComputedStyle(box).fontSize)/2;
 			});
 		}
 		function queue() {
