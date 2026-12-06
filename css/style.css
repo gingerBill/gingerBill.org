@@ -408,6 +408,92 @@ ul.articles .date {
   }
 }
 
+/* the page of a series: each part as a line of a contents page */
+.series-count {
+  font-style: italic;
+  color: #666;
+  margin-top: -0.5em;
+}
+ul.series {
+  margin-left: 0;
+  padding-left: 0;
+}
+ul.series li {
+  list-style-type: none;
+  display: flex;
+  align-items: center;
+  gap: 1.1em;
+  margin-bottom: 0.9em;
+}
+ul.series .entry {
+  flex: 1;
+  min-width: 0;
+}
+ul.series p {
+  margin: 0;
+  text-align: left;
+}
+ul.series .line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+}
+ul.series .part {
+  font-style: italic;
+  color: #666;
+  min-width: 3.6em;
+  white-space: nowrap;
+}
+ul.series .leader {
+  flex: 1;
+  border-bottom: 1px dotted #999;
+  transform: translateY(-0.25em);
+}
+ul.series .date {
+  color: #666;
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+ul.series .description {
+  font-style: italic;
+  color: #444;
+  margin-left: 4.2em;
+}
+ul.series .card img {
+  display: block;
+  width: 170px;
+  max-width: none;
+  border: 1px solid #ccc;
+}
+@media (prefers-color-scheme: dark) {
+  .series-count, ul.series .part {
+    color: #999;
+  }
+  ul.series .date {
+    color: #888;
+  }
+  ul.series .description {
+    color: #bbb;
+  }
+  ul.series .leader {
+    border-bottom-color: #555;
+  }
+  ul.series .card img {
+    border-color: #333;
+  }
+}
+@media only screen and (max-width: 700px) {
+  ul.series .card, ul.series .leader {
+    display: none;
+  }
+  ul.series .line {
+    flex-wrap: wrap;
+  }
+  ul.series .description {
+    margin-left: 0;
+  }
+}
+
 ul.sub-articles li {
   list-style-type: disc;
   margin-bottom: 0;
@@ -492,6 +578,51 @@ article table tr:nth-child(2n) {
 article table td, article table th {
   border: 1px solid #dfe2e5;
   padding: 0.4em 0.85em;
+}
+
+/* A table in an article with "margins": "both" is ruled as the figures are:
+   a rule above and below and one under the headings, faint rules between the
+   columns, and nothing down the outside. */
+main.margins-both table {
+  --table-rule:  #888;
+  --table-faint: #ddd;
+  border: none;
+  border-top:    1.5px solid var(--table-rule);
+  border-bottom: 1.5px solid var(--table-rule);
+  margin: 1.5em auto;
+  font-variant-numeric: tabular-nums;
+}
+main.margins-both table tr {
+  border: none;
+}
+main.margins-both table td, main.margins-both table th {
+  border: none;
+  padding: 0.25em 0.85em;
+  text-align: left;
+  vertical-align: top;
+}
+main.margins-both table th {
+  font-weight: normal;
+  font-style: italic;
+  border-bottom: 1px solid var(--table-rule);
+}
+main.margins-both table td + td, main.margins-both table th + th {
+  border-left: 1px solid var(--table-faint);
+}
+main.margins-both table td:first-child, main.margins-both table th:first-child {
+  padding-left: 0;
+}
+main.margins-both table td:last-child, main.margins-both table th:last-child {
+  padding-right: 0;
+}
+main.margins-both table .right {
+  text-align: right;
+}
+@media (prefers-color-scheme: dark) {
+  main.margins-both table {
+    --table-rule:  #bbb;
+    --table-faint: #3a3a3a;
+  }
 }
 
 .footnotes ol li {
@@ -650,6 +781,98 @@ figure.hang-left figcaption {
   text-align: left;
 }
 
+/* a figure carries a second drawing, with each label above its own line, for a
+   screen with no margin for the labels to hang in */
+figure.hang-left svg.narrow {
+  display: none;
+}
+@media only screen and (max-width: 1200px) {
+  figure.hang-left svg.wide {
+    display: none;
+  }
+  figure.hang-left svg.narrow {
+    display: block;
+  }
+}
+
+/* the parts of a series on either side of this one, at the foot of an article */
+.series-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 2em;
+  margin-top: 2em;
+  padding-top: 0.6em;
+  border-top: 1px solid #ccc;
+}
+.series-nav .next {
+  margin-left: auto;
+  text-align: right;
+}
+.series-nav small {
+  display: block;
+  font-style: italic;
+  opacity: 0.7;
+}
+@media (prefers-color-scheme: dark) {
+  .series-nav {
+    border-top: 1px solid #888;
+  }
+}
+
+/* the sections of an article with "contents": true, as a band between the rule
+   under its TL;DR and a rule of its own, with quiet numbers and links */
+nav.contents {
+  margin: -0.7em 0 1.5em;
+  padding-bottom: 0.9em;
+  border-bottom: 1px solid #ccc;
+}
+nav.contents p {
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+  opacity: 0.7;
+  margin: 0 0 0.4em;
+}
+nav.contents ol {
+  columns: 2;
+  column-gap: 2.5em;
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+  counter-reset: section;
+}
+nav.contents li {
+  counter-increment: section;
+  display: flex;
+  gap: 0.7em;
+  margin: 0.1em 0;
+  break-inside: avoid;
+}
+nav.contents li::before {
+  content: counter(section);
+  min-width: 1.3em;
+  text-align: right;
+  font-style: italic;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.55;
+}
+nav.contents a {
+  color: inherit;
+  text-decoration: none;
+}
+nav.contents a:hover {
+  color: #fd8000;
+}
+@media (prefers-color-scheme: dark) {
+  nav.contents {
+    border-bottom-color: #888;
+  }
+}
+@media only screen and (max-width: 700px) {
+  nav.contents ol {
+    columns: 1;
+  }
+}
+
 /* with one margin, the labels reach into the space on the left of the text */
 @media only screen and (min-width: 1201px) {
   figure.hang-left {
@@ -692,7 +915,8 @@ figure.hang-left figcaption {
 
   /* the labels hang in the left margin, which leaves the drawing exactly as wide
      as the text (720/462 of it, moved left by 250/462), and the caption goes in
-     the right margin as a sidenote would */
+     the right margin, level with the bottom of the drawing, which leaves the
+     space beside its top for the notes of the paragraph above */
   main.margins-both figure.hang-left {
     position: relative;
     width: 155.8%;
@@ -700,7 +924,7 @@ figure.hang-left figcaption {
   }
   main.margins-both figure.hang-left figcaption {
     position: absolute;
-    top: 0;
+    bottom: 0;
     left: 103.9%;
     width: 35.9%;
     margin: 0;
