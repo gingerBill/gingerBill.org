@@ -18,7 +18,7 @@
 <meta property="og:description" content="Buddy Allocators" />
  <title>Memory Allocation Strategies - Part 6 - gingerBill</title>
 	<link rel="stylesheet" href="/css/normalize.css" />
-	<link rel="stylesheet" href="/css/style.css?v=5" />
+	<link rel="stylesheet" href="/css/style.css?v=11" />
 	<link rel="stylesheet" href="/highlight/style.css" />
 	<script type="module" blocking="render" src="/js/justif/auto.js" data-justif-selector=":is(p, li, dd, blockquote, figcaption):not(td *)"></script>
 	<script>
@@ -59,7 +59,7 @@
 <h2>Buddy Allocators</h2>
 
 <div class="info" id="article-info">
-<p><span class="series">Series:</span> <a href="/series/memory-allocation-strategies">Memory Allocation Strategies</a></p>
+<p><span class="series">Part 6 of</span> <a href="/series/memory-allocation-strategies">Memory Allocation Strategies</a></p>
 <p><span class="date">2021-12-02</span></p>
 </div>
 </header>
@@ -305,6 +305,7 @@ void *buddy_allocator_alloc(Buddy_Allocator *b, size_t size) {
 <h1 id="heading-1-10">Conclusion</h1/>
 <p>The buddy allocator is a powerful allocator and a conceptually simple algorithm but implementing it efficiently is a lot harder than all of the previous allocators that have been discussed in this series.</p>
 <p>In the next set of articles, I will discuss the a lot about virtual memory; how it works, how we can utilize it, and its benefits.</p>
+<nav class="series-nav"><a class="prev" href="/article/2021/11/30/memory-allocation-strategies-005/"><small>Part 5</small>&larr; Memory Allocation Strategies - Part 5</a></nav>
 </article></main>
 <footer>© 2007–2026 Ginger Bill</footer>
 <!-- </div> -->

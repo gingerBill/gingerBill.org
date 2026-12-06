@@ -18,7 +18,7 @@
 <meta property="og:description" content="Stack Allocators" />
  <title>Memory Allocation Strategies - Part 3 - gingerBill</title>
 	<link rel="stylesheet" href="/css/normalize.css" />
-	<link rel="stylesheet" href="/css/style.css?v=5" />
+	<link rel="stylesheet" href="/css/style.css?v=11" />
 	<link rel="stylesheet" href="/highlight/style.css" />
 	<script type="module" blocking="render" src="/js/justif/auto.js" data-justif-selector=":is(p, li, dd, blockquote, figcaption):not(td *)"></script>
 	<script>
@@ -59,7 +59,7 @@
 <h2>Stack Allocators</h2>
 
 <div class="info" id="article-info">
-<p><span class="series">Series:</span> <a href="/series/memory-allocation-strategies">Memory Allocation Strategies</a></p>
+<p><span class="series">Part 3 of</span> <a href="/series/memory-allocation-strategies">Memory Allocation Strategies</a></p>
 <p><span class="date">2019-02-15</span></p>
 </div>
 </header>
@@ -314,6 +314,7 @@ s-&gt;prev_offset = header-&gt;prev_offset;
 <p>The stack allocator is the first of many allocators that will use the concept of a <em>header</em> for allocations. In this basic form of a stack allocator, unless you want the LIFO behaviour enforced, I would personally recommend using an arena allocator with the <code>Temp_Arena_Memory</code> construct instead. However if you require something like C++’s constructors and destructors, a stack allocator will be more friendly to that framework (RAII).⁠<label class="sidenote-number" tabindex="0"><sup>4</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">4</span> <a href="https://wikipedia.org/wiki/Placement_syntax">https://wikipedia.org/wiki/Placement_syntax</a></span></p>
 <p>You can extend the stack allocator even further by having two different offsets: one that starts at the beginning and increments forwards, and another that starts at the end and increments backwards. This is called a double-ended stack and allows for the maximization of memory usage whilst keeping fragmentation extremely low (as long as the offset never overlap).</p>
 <p>In the next article, I will discuss <em>pool allocators</em> and how they are extremely useful for creating and destroying things in completely random order of the same size.</p>
+<nav class="series-nav"><a class="prev" href="/article/2019/02/08/memory-allocation-strategies-002/"><small>Part 2</small>&larr; Memory Allocation Strategies - Part 2</a><a class="next" href="/article/2019/02/16/memory-allocation-strategies-004/"><small>Part 4</small>Memory Allocation Strategies - Part 4 &rarr;</a></nav>
 </article></main>
 <footer>© 2007–2026 Ginger Bill</footer>
 <!-- </div> -->

@@ -18,7 +18,7 @@
 <meta property="og:description" content="TL;DR  pointer dereferences are empirically the easiest class of invalid memory addresses to catch at runtime, and are the least common kind of invalid memory addresses that happen in memory unsafe languages. The trivial solutions to remove the &#34;problem&#34;  pointers have numerous trade-offs which are not obvious, and the cause of why people think it is a &#34;problem&#34; comes from a specific kind of individual-element mindset.Part Two of this article clarifies a lot more: Mitigating the Billion Dollar MistakeMost people have probably heard of the..." />
  <title>Was it really a Billion Dollar Mistake? - gingerBill</title>
 	<link rel="stylesheet" href="/css/normalize.css" />
-	<link rel="stylesheet" href="/css/style.css?v=5" />
+	<link rel="stylesheet" href="/css/style.css?v=11" />
 	<link rel="stylesheet" href="/highlight/style.css" />
 	<script type="module" blocking="render" src="/js/justif/auto.js" data-justif-selector=":is(p, li, dd, blockquote, figcaption):not(td *)"></script>
 	<script>
@@ -57,7 +57,7 @@
 <h1>Was it really a Billion Dollar Mistake?</h1>
 
 <div class="info" id="article-info">
-<p><span class="series">Series:</span> <a href="/series/the-billion-dollar-mistake">The Billion Dollar Mistake</a></p>
+<p><span class="series">Part 1 of</span> <a href="/series/the-billion-dollar-mistake">The Billion Dollar Mistake</a></p>
 <p><span class="date">2026-01-02</span></p>
 </div>
 </header>
@@ -140,6 +140,7 @@
 <p><code>null</code> pointer dereferences are empirically the easiest class of invalid memory addresses to catch at runtime, and are the least common kind of invalid memory addresses that happen in memory unsafe languages. And the cause of why people think it is a “problem” comes from a specific kind of individual-element mindset.</p>
 <p>In statically typed compiled manual-memory managed languages, it’s not as much of a problem empirically compared to the set of invalid memory address problems, of which most of them are solved with a different mindset.</p>
 <p><strong>Part Two</strong> of this article clarifies a lot more: <a href="/article/2026/01/11/mitigating-the-billion-dollar-mistake/">Mitigating the Billion Dollar Mistake</a></p>
+<nav class="series-nav"><a class="next" href="/article/2026/01/11/mitigating-the-billion-dollar-mistake/"><small>Part 2</small>Mitigating the Billion Dollar Mistake &rarr;</a></nav>
 </article></main>
 <footer>© 2007–2026 Ginger Bill</footer>
 <!-- </div> -->

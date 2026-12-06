@@ -18,7 +18,7 @@
 <meta property="og:description" content="This article is continuation to: Was it really a Billion Dollar Mistake?.After reading a lot of the comments on numerous social media sites on the original article, I think I need to clarify a lot more.The main points I wanted to clarify:Null pointer dereferences are empirically the easiest class of invalid memory addresses to catch at runtime, and are the least common kind of invalid memory addresses that happen in memory unsafe languages.I do think it was a costly mistake but the &#34;obvious solutions&#34; to the problem are probably just as costly, i..." />
  <title>Mitigating the Billion Dollar Mistake - gingerBill</title>
 	<link rel="stylesheet" href="/css/normalize.css" />
-	<link rel="stylesheet" href="/css/style.css?v=5" />
+	<link rel="stylesheet" href="/css/style.css?v=11" />
 	<link rel="stylesheet" href="/highlight/style.css" />
 	<script type="module" blocking="render" src="/js/justif/auto.js" data-justif-selector=":is(p, li, dd, blockquote, figcaption):not(td *)"></script>
 	<script>
@@ -57,7 +57,7 @@
 <h1>Mitigating the Billion Dollar Mistake</h1>
 
 <div class="info" id="article-info">
-<p><span class="series">Series:</span> <a href="/series/the-billion-dollar-mistake">The Billion Dollar Mistake</a></p>
+<p><span class="series">Part 2 of</span> <a href="/series/the-billion-dollar-mistake">The Billion Dollar Mistake</a></p>
 <p><span class="date">2026-01-11</span></p>
 </div>
 </header>
@@ -187,6 +187,7 @@ ptr := allocate_something() or_return
 <p>But I’d argue most people are not applying their opinions consistently when it comes to the category of “panic on failure”, and NPEs are no different; they only seem more of a problem to them either because of the existence of the name of the “Billion Dollar Mistake” or because they encounter it more.</p>
 <p>I know a lot of people view the <em>explicit individual initialization of every element everywhere</em> approach as the “obvious solution”, as it seems like low-hanging fruit. As a kid, I was told to not pick low-hanging fruit, especially anything below my waist. Just because it looks easy to pick, a lot of it might not be unpicked for a reason. It does not mean that you should or should not pick that fruit, but rather you need to consider the trade-offs.</p>
 <p>If you honestly think the costs of <em>explicit individual initialization of every element everywhere</em> are worth it for the language you are working in or developing, then great! But at least know the trade-offs of that approach. For Odin, I thought it was not worth the cost—compared to the alternative ways of mitigating the problem empirically.</p>
+<nav class="series-nav"><a class="prev" href="/article/2026/01/02/was-it-really-a-billion-dollar-mistake/"><small>Part 1</small>&larr; Was it really a Billion Dollar Mistake?</a></nav>
 </article></main>
 <footer>© 2007–2026 Ginger Bill</footer>
 <!-- </div> -->

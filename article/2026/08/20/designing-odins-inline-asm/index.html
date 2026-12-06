@@ -18,7 +18,7 @@
 <meta property="og:description" content="TL;DR: I believe Odin&#39;s inline assembly is currently the best out of any language.The most important aspects are of this article listed below. I am not aware of any other assembly (GCC/Clang/Rust/Go...) that would combine all of these aspects:Inline assembly is organized into  &#34;templates&#34;, similar to and callable as procedures. templates integrate with rest of the code, through bindings specifying clobbers, pinned, tied, and scratch registers.Assembly syntax is unified across ISAs and consistent with Odin syntax.Assembly is fully type checked..." />
  <title>Everyone Says Assembly Is Untyped—Everyone Is Wrong - gingerBill</title>
 	<link rel="stylesheet" href="/css/normalize.css" />
-	<link rel="stylesheet" href="/css/style.css?v=5" />
+	<link rel="stylesheet" href="/css/style.css?v=11" />
 	<link rel="stylesheet" href="/highlight/style.css" />
 	<script type="module" blocking="render" src="/js/justif/auto.js" data-justif-selector=":is(p, li, dd, blockquote, figcaption):not(td *)"></script>
 	<script>
@@ -57,7 +57,7 @@
 <h1>Everyone Says Assembly Is Untyped—Everyone Is Wrong</h1>
 
 <div class="info" id="article-info">
-<p><span class="series">Series:</span> <a href="/series/syntax-and-how-it-matters">Syntax and how it Matters</a></p>
+<p><span class="series">Part 4 of</span> <a href="/series/syntax-and-how-it-matters">Syntax and how it Matters</a></p>
 <p><span class="date">2026-08-20</span></p>
 </div>
 </header>
@@ -350,6 +350,7 @@ tzcnt :: asm(x: u64) -&gt; (count: u64, was_zero: bool) [
 <p>It integrates with the type system instead of ignoring it. It speaks the host language’s polyadic return values natively, because assembly genuinely <em>is</em> polyadic and typed. It gives you explicit, named control over ties, pins, scratch, and width-views instead of hiding intent inside constraint letters. It uses one coherent syntax across every ISA. It is hygienic, so it inlines safely and mangles its own labels. It replaces whole categories of intrinsics. And above all, the compiler <em>understands</em> what you wrote well enough to give you real diagnostics—not just typo fixes, but redundant directives, missing effects, and things which should diverge but don’t.</p>
 <p>None of this comes from a “grand type theory”. It is all from the same place all of Odin’s design comes from: doing the thing people actually want, not doing the thing everyone treats as a necessary evil, and asking what it would look like if it respected the language it lived in.</p>
 <p>Assembly was typed the whole time. We just had to stop pretending it wasn’t and embrace its very nature.</p>
+<nav class="series-nav"><a class="prev" href="/article/2026/02/23/designing-odins-casting-syntax/"><small>Part 3</small>&larr; Designing Odin’s Casting Syntax</a></nav>
 </article></main>
 <footer>© 2007–2026 Ginger Bill</footer>
 <!-- </div> -->

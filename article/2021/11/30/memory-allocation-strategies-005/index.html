@@ -18,7 +18,7 @@
 <meta property="og:description" content="Free List Allocators" />
  <title>Memory Allocation Strategies - Part 5 - gingerBill</title>
 	<link rel="stylesheet" href="/css/normalize.css" />
-	<link rel="stylesheet" href="/css/style.css?v=5" />
+	<link rel="stylesheet" href="/css/style.css?v=11" />
 	<link rel="stylesheet" href="/highlight/style.css" />
 	<script type="module" blocking="render" src="/js/justif/auto.js" data-justif-selector=":is(p, li, dd, blockquote, figcaption):not(td *)"></script>
 	<script>
@@ -59,7 +59,7 @@
 <h2>Free List Allocators</h2>
 
 <div class="info" id="article-info">
-<p><span class="series">Series:</span> <a href="/series/memory-allocation-strategies">Memory Allocation Strategies</a></p>
+<p><span class="series">Part 5 of</span> <a href="/series/memory-allocation-strategies">Memory Allocation Strategies</a></p>
 <p><span class="date">2021-11-30</span></p>
 </div>
 </header>
@@ -309,6 +309,7 @@ void free_list_node_remove(Free_List_Node **phead, Free_List_Node *prev_node, Fr
 <h1 id="heading-1-10">Conclusion</h1/>
 <p>The free list allocator is a very useful allocator for when you need to general purpose allocator that requires allocations of arbitrary size and out of order deallocations.</p>
 <p>In the next article, I will discuss the <a href="/article/2021/12/02/memory-allocation-strategies-006/">buddy memory allocator</a>.</p>
+<nav class="series-nav"><a class="prev" href="/article/2019/02/16/memory-allocation-strategies-004/"><small>Part 4</small>&larr; Memory Allocation Strategies - Part 4</a><a class="next" href="/article/2021/12/02/memory-allocation-strategies-006/"><small>Part 6</small>Memory Allocation Strategies - Part 6 &rarr;</a></nav>
 </article></main>
 <footer>© 2007–2026 Ginger Bill</footer>
 <!-- </div> -->

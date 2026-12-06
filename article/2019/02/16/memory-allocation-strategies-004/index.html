@@ -18,7 +18,7 @@
 <meta property="og:description" content="Pool Allocators" />
  <title>Memory Allocation Strategies - Part 4 - gingerBill</title>
 	<link rel="stylesheet" href="/css/normalize.css" />
-	<link rel="stylesheet" href="/css/style.css?v=5" />
+	<link rel="stylesheet" href="/css/style.css?v=11" />
 	<link rel="stylesheet" href="/highlight/style.css" />
 	<script type="module" blocking="render" src="/js/justif/auto.js" data-justif-selector=":is(p, li, dd, blockquote, figcaption):not(td *)"></script>
 	<script>
@@ -59,7 +59,7 @@
 <h2>Pool Allocators</h2>
 
 <div class="info" id="article-info">
-<p><span class="series">Series:</span> <a href="/series/memory-allocation-strategies">Memory Allocation Strategies</a></p>
+<p><span class="series">Part 4 of</span> <a href="/series/memory-allocation-strategies">Memory Allocation Strategies</a></p>
 <p><span class="date">2019-02-16</span></p>
 </div>
 </header>
@@ -199,6 +199,7 @@ void pool_init(Pool *p, void *backing_buffer, size_t backing_buffer_length,
 <h1 id="heading-1-11">Conclusion</h1/>
 <p>The pool allocator is a very useful allocator for when you need to allocator “things” in <em>chunks</em> and the things within those chunks share the same lifetime. The full source code is <a href="/code/memory-allocation-strategies/part004.c">available here</a>.</p>
 <p>In the next article, I will discuss <a href="/article/2021/11/30/memory-allocation-strategies-005/">free list memory allocators</a>.</p>
+<nav class="series-nav"><a class="prev" href="/article/2019/02/15/memory-allocation-strategies-003/"><small>Part 3</small>&larr; Memory Allocation Strategies - Part 3</a><a class="next" href="/article/2021/11/30/memory-allocation-strategies-005/"><small>Part 5</small>Memory Allocation Strategies - Part 5 &rarr;</a></nav>
 </article></main>
 <footer>© 2007–2026 Ginger Bill</footer>
 <!-- </div> -->
