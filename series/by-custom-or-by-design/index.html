@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en-gb">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+	<link rel="manifest" href="/site.webmanifest" />
+	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5" />
+	<meta name="msapplication-TileColor" content="#da532c" />
+	<meta name="theme-color" content="#ffffff" /> <title>By Custom or By Design - gingerBill</title>
+	<link rel="stylesheet" href="/css/normalize.css" />
+	<link rel="stylesheet" href="/css/style.css?v=4" />
+	<link rel="stylesheet" href="/highlight/style.css" />
+	<script type="module" blocking="render" src="/js/justif/auto.js" data-justif-selector=":is(p, li, dd, blockquote, figcaption):not(td *)"></script>
+	<script>
+		// justif.js leaves the padding of inline code that ends a line out of the line's width;
+		// Firefox then wraps that line and justif.js stretches it, so leave those to the browser
+		if (/\bGecko\/\d/.test(navigator.userAgent) && CSS.supports('selector(:has(a))')) {
+			let justif = document.querySelector('script[data-justif-selector]');
+			justif.dataset.justifSelector += ':not(:has(code))';
+		}
+	</script>
+	<script src="/highlight/highlight.pack.js"></script>
+	<script>hljs.initHighlightingOnLoad();</script>
+	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-67516878-1"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('js', new Date());
+
+		gtag('config', 'UA-67516878-1');
+	</script>
+</head>
+<body>
+<!-- <div class="wrapper"> -->
+<header>
+	<nav>
+		<h1 id="logo"><a href="/"><span class="ginger">ginger</span>Bill</a></h1>
+		<ul class="menu">
+			<li><a href="/">Home</a></li>
+			<li><a href="/article/">Articles</a></li>
+			<li><a href="https://odin-lang.org">Odin</a></li>
+			<li><a href="/article/index.xml">Subscribe</a></li>
+		</ul>
+	</nav>
+</header><h1>By Custom or By Design&mdash;Article Series</h1>
+
+<ul class="articles">
+	<li><a href="/article/2026/12/06/why-is-a-mile-5280-feet/">Why Is a Mile 5,280 Feet?</a>
+<p class="description">Walk a mile in my shoes, but whose mile?</p>
+<p class="date">2026-12-06</p>
+</li>
+</ul>
+<footer>© 2007–2026 Ginger Bill</footer>
+<!-- </div> -->
+</body>
+<script async src="//mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+<script>
+	(function addHeadingLinks(){
+		let article = document.getElementsByClassName('article-meta')[0];
+		let headings = article.querySelectorAll('h1, h2, h3');
+		headings.forEach(function(heading){
+			if (heading.id) {
+				let a = document.createElement('a');
+				a.innerHTML = heading.innerHTML;
+				a.href = '#'+heading.id;
+				heading.innerHTML = '';
+				heading.appendChild(a);
+			}
+		});
+	})();
+</script>
+<script>
+	(function stackSidenotes(){
+		let main = document.getElementsByTagName('main')[0];
+		if (!main) {
+			return;
+		}
+		let queued = false;
+		function stack() {
+			queued = false;
+			// the stylesheet says whether there is a margin on both sides at this width
+			let both = getComputedStyle(main).getPropertyValue('--sidenote-margins').trim() === 'both';
+			let bottom = {left: -Infinity, right: -Infinity};
+
+			// a figure, or its caption, which reaches into a margin takes that room from the notes
+			let column = main.getBoundingClientRect();
+			let reach = column.width/20;
+			let blocked = {left: [], right: []};
+			main.querySelectorAll('figure').forEach(function(figure){
+				let rect = figure.getBoundingClientRect();
+				if (rect.left < column.left - reach) {
+					blocked.left.push(rect);
+				}
+				if (rect.right > column.right + reach) {
+					blocked.right.push(rect);
+				}
+				let caption = figure.querySelector('figcaption');
+				if (caption && caption.getBoundingClientRect().left > column.right) {
+					blocked.right.push(caption.getBoundingClientRect());
+				}
+			});
+
+			// where a note would start on a side: under the last note there and clear of any figure
+			function place(side, rect, gap) {
+				let top = Math.max(rect.top, bottom[side]);
+				blocked[side].forEach(function(area){
+					if (top < area.bottom + gap && top + rect.height + gap > area.top) {
+						top = area.bottom + gap;
+					}
+				});
+				return top;
+			}
+
+			main.querySelectorAll('.sidenote').forEach(function(box){
+				box.style.marginTop = '';
+				box.classList.remove('left');
+				let rect = box.getBoundingClientRect();
+				if (rect.height === 0) {
+					return; // hidden on narrow screens
+				}
+				let gap = parseFloat(getComputedStyle(box).fontSize)/2;
+
+				// a note goes on the right, and only on the left when it would sit nearer to
+				// the line of its number there
+				let side = 'right';
+				let top = place('right', rect, gap);
+				if (both) {
+					let left = place('left', rect, gap);
+					if (left < top) {
+						side = 'left';
+						top = left;
+						box.classList.add('left');
+					}
+				}
+				if (top > rect.top) {
+					box.style.marginTop = (top - rect.top) + 'px';
+				}
+				bottom[side] = top + rect.height + gap;
+			});
+		}
+		function queue() {
+			if (!queued) {
+				queued = true;
+				requestAnimationFrame(stack);
+			}
+		}
+
+		// justif.js re-renders paragraphs on resize and font loads, and MathJax changes them too
+		new MutationObserver(queue).observe(main, {childList: true, subtree: true});
+		window.addEventListener('resize', queue);
+		document.fonts.ready.then(queue);
+		queue();
+	})();
+</script>
+</html>
