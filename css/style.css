@@ -1060,3 +1060,58 @@ aside.detail > :last-child {
     border-radius: 2px;
   }
 }
+
+/* The pendulum of "Made to Measure" swings once a second. It is drawn at rest at
+   the end of its swing, which is how it stays for a reader who has asked for less
+   motion. The keyframes are the motion of a real pendulum let go at 21 degrees
+   (which is not quite a cosine) and not the small-angle one of the figure. */
+@keyframes pendulum-swing {
+  0% { transform: rotate(0.000deg); }
+  4.1667% { transform: rotate(0.179deg); }
+  8.3333% { transform: rotate(0.712deg); }
+  12.5% { transform: rotate(1.591deg); }
+  16.6667% { transform: rotate(2.801deg); }
+  20.8333% { transform: rotate(4.323deg); }
+  25% { transform: rotate(6.131deg); }
+  29.1667% { transform: rotate(8.195deg); }
+  33.3333% { transform: rotate(10.481deg); }
+  37.5% { transform: rotate(12.948deg); }
+  41.6667% { transform: rotate(15.555deg); }
+  45.8333% { transform: rotate(18.258deg); }
+  50% { transform: rotate(21.008deg); }
+  54.1667% { transform: rotate(23.758deg); }
+  58.3333% { transform: rotate(26.461deg); }
+  62.5% { transform: rotate(29.070deg); }
+  66.6667% { transform: rotate(31.539deg); }
+  70.8333% { transform: rotate(33.826deg); }
+  75% { transform: rotate(35.892deg); }
+  79.1667% { transform: rotate(37.703deg); }
+  83.3333% { transform: rotate(39.228deg); }
+  87.5% { transform: rotate(40.441deg); }
+  91.6667% { transform: rotate(41.323deg); }
+  95.8333% { transform: rotate(41.860deg); }
+  100% { transform: rotate(42.042deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  figure svg .pendulum {
+    animation: pendulum-swing 1s linear infinite alternate;
+  }
+  figure:hover svg .pendulum, figure:hover svg .transit-star {
+    animation-play-state: paused;
+  }
+}
+
+/* The star in the eyepiece of the transit telescope drifts along its dotted track
+   and is on the wire at the middle of each pass. It goes from right to left, as
+   the telescope turns the view over. At rest it is drawn on the wire. */
+@keyframes transit-star {
+  0%   { transform: translate(51px, -8px); opacity: 0; }
+  8%   { opacity: 1; }
+  92%  { opacity: 1; }
+  100% { transform: translate(-51px, 8px); opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  figure svg .transit-star {
+    animation: transit-star 10s linear infinite;
+  }
+}
