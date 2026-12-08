@@ -67,13 +67,13 @@ So back to answering the question, I need to start with why anybody would want a
 
 In favour of the people who designed the metre, the problem they were solving was a real one (not just some masturbatory pleasure exercise). Many of the people who suffered from the ills of their unit system asked for it to be solved. As I stated at the end of [Part 2](/article/2026/12/06/horses-for-courses/), France on the eve of the Revolution was calculated to have had 700 or 800 names for its measures and ~250,000 local sizes under them[^names-250k]. The lists of grievances which were drawn up across the country in 1789 asked for people to have one weight and one measure[^complaint].
 
-[^names-250k]: Ken Alder, *The Measure of All Things* (2002), who gives the 250,000 as an estimate made at the time.
+[^names-250k]: Ken Alder, [*The Measure of All Things*](https://www.simonandschuster.com/books/The-Measure-of-All-Things/Ken-Alder/9780743249027) (2002), who gives the 250,000 as an estimate made at the time.
 
 [^complaint]: The demand in the *cahiers de doléances* of 1789 ran *un dieu, un roi, une loi, un poids et une mesure*, as quoted in a [paper on measurement in 18<sup>th</sup>-century France](https://eprints.whiterose.ac.uk/id/eprint/97693/1/Metrology%2C%20the%20body%20as%20measure%20in%20Les%20Liaisons%20dangereuses%2C%20revised.pdf). There is more on this in [Part 2](/article/2026/12/06/horses-for-courses/), under "Is This Just an English Thing?".
 
 As I argued in [Part 2](/article/2026/12/06/horses-for-courses/), this kind of variety only looks like "chaos" from the outside, because a wool merchant never had to know what a glazier's stone weighed, and that is true within a trade even to this day. This stops being true as soon as some unit/measure crosses all of the trades, and by the 18<sup>th</sup> century numerous measures did (grain, taxes, and the State itself). A measure which belonged to a lord was also a measure which the lord could change, and Witold Kula has an entire chapter on dues in kind being raised by nothing more than a larger bushel or a heaped one in place of a struck one[^kula-again]. This is the same kind of place where those "odd" numbers in [Parts 1](/article/2026/12/06/why-is-a-mile-5280-feet/) and [2](/article/2026/12/06/horses-for-courses/) arise from, being the seam between one system and another. And by 1789, France was mostly seams upon seams.
 
-[^kula-again]: Witold Kula, *Measures and Men*, translated by R. Szreter (Princeton, 1986), chapter 7, "How was Grain Measured?", and James C. Scott, *Seeing Like a State* (Yale, 1998), chapter 1, who gives Kula's figure of about a quarter for what a heaped bushel added over a struck one.
+[^kula-again]: Witold Kula, [*Measures and Men*](https://press.princeton.edu/books/hardcover/9780691639079/measures-and-men), translated by R. Szreter (Princeton, 1986), chapter 7, "How was Grain Measured?", and James C. Scott, [*Seeing Like a State*](https://www.degruyterbrill.com/document/doi/10.12987/9780300252989/html) (Yale, 1998), chapter 1, who gives Kula's figure of about a quarter for what a heaped bushel added over a struck one.
 
 ## Was the Metre a New Idea?
 
@@ -171,7 +171,7 @@ I think the case for this design is a strong one, and I want to state it plainly
 
 Ken Alder has a wonderful book on the story of the survey that I recommend reading, so I am not going to try to compete with his book, rather all that means is that I am only going to use it as an outline[^alder].
 
-[^alder]: Ken Alder, *The Measure of All Things* (2002). I have relied here on the reviews in [*Physics Today*](https://physicstoday.aip.org/reviews/the-measure-of-all-things-the-seven-year-odyssey-and-hidden-error-that-transformed-the-world) (Bruce Stephenson, 2003) and [*American Scientist*](https://www.americanscientist.org/node/3227), and the book itself is the place to go.
+[^alder]: Ken Alder, [*The Measure of All Things*](https://www.simonandschuster.com/books/The-Measure-of-All-Things/Ken-Alder/9780743249027) (2002). I have relied here on the reviews in [*Physics Today*](https://physicstoday.aip.org/reviews/the-measure-of-all-things-the-seven-year-odyssey-and-hidden-error-that-transformed-the-world) (Bruce Stephenson, 2003) and [*American Scientist*](https://www.americanscientist.org/node/3227), and the book itself is the place to go.
 
 In June 1792 two astronomers set off from Paris in opposite directions. Jean-Baptiste Delambre went north to [Dunkirk](https://en.wikipedia.org/wiki/Dunkirk) and Pierre Méchain south to Barcelona. Between them they were to measure the arc by triangulation, establishing a chain of triangles from one hilltop and church tower to the next. They were to determine the latitude at each end from the stars and it all took them 7 years. The whole point of the triangulation was that you only ever had to measure one length on the ground (the base) as all the other lengths of all the other sides of the triangles were then derived from the angles via trigonometry. 
 
@@ -373,7 +373,7 @@ Lagrange (who was on the same commission) is said to have gone the other way. Wh
 
 I have to confess (and I'm only half serious) to having a degree of sympathy with the numerous dozenal societies who have been arguing for years that it would have been far simpler to build the whole thing on twelve[^dozenal]. They're absolutely right that it would have been, but they were just a few thousand years too late.
 
-[^dozenal]: The Dozenal Society of America describes itself as existing for the "research and education of the public in the use of dozenal". I have rather more time for them than I probably should.
+[^dozenal]: The [Dozenal Society of America](https://dozenal.org/) describes itself as existing for the "research and education of the public in the use of dozenal". I have rather more time for them than I probably should.
 
 Even the 1795 law which established the system did not stick to the tens; it actually has an article which states that each of the decimal measures of weight and capacity shall have both its double and its half and gives the double litre and the half litre as the example[^double-demi]. Halving came back on day one and that is precisely what I found with the stone in [Part 2](/article/2026/12/06/horses-for-courses/). I argued it was made 14 pounds rather than 13 so that it could be halved and doubled with nothing more than a balance.
 
@@ -562,7 +562,7 @@ It was resented most in the countryside of course, where it also got rid of the 
 
 [^dimanche]: That is "Mr Sunday" and "Citizen Tenth-day", *décadi* being the 10<sup>th</sup> and last day of the new week. Their titles are half of the joke, as *Monsieur* was the old form of address and *Citoyen* was the one which the Revolution had put in its place.
 
-[^calendar]: From Shaw's book, *Time and the French Revolution* (2011). Shaw's own point is that the reactions were more mixed than simple refusal, and that some towns took to it quickly.
+[^calendar]: From Shaw's book, [*Time and the French Revolution*](https://www.cambridge.org/core/books/time-and-the-french-revolution/C9968A6FEE08830EAAA45E7BD77AA008) (2011). Shaw's own point is that the reactions were more mixed than simple refusal, and that some towns took to it quickly.
 
 The government then had to push very hard, as for most people the new calendar never displaced the old one, and in 1798 a run of laws tried to force it. Official acts had to be dated by it, shops had to shut on the 10<sup>th</sup> day, and marriages could only be held on the 10<sup>th</sup> day. Dating anything by the old calendar in a newspaper or a notice was a fine of 10 francs, or 50 for an official, and markets and fairs were ordered on to the new days. None of it worked, as few priests moved their services, and at Montréjeau in the south about 4,000 people turned up to a market on its old day and the gendarmes could not stop them[^calendar-laws]. In the end Sunday came back, the two kinds of rest day were being observed side by side, and the calendar was abolished from 1<sup>st</sup> January 1806[^calendar-end].
 
@@ -606,7 +606,7 @@ Hayek's term for that mindset was "constructivist rationalism": the idea that hu
 
 [^natural-tens]: The same [article](https://www.worldhistory.org/French_Republican_Calendar/) again.
 
-[^constructivism]: Friedrich Hayek, *Law, Legislation and Liberty*, volume 1, *Rules and Order* (1973), chapter 1, "Reason and Evolution".
+[^constructivism]: Friedrich Hayek, [*Law, Legislation and Liberty*](https://www.bibliovault.org/BV.book.epl?ISBN=9780226320861), volume 1, *Rules and Order* (1973), chapter 1, "Reason and Evolution".
 
 None of these people were idiots and the error they made was not in the arithmetic. The components of the plan which had a standard size underneath them (i.e. a metre or so, a kilogram or so and a litre or so)[^sizes-above] were ones that could be absorbed into the normal course of life. The components which had nothing underneath them couldn't. The hours and the week were by far the oldest and most widely distributed of all the units. The day of 24 hours was of Egyptian origin, the 60s of Babylonian origin[^old-hours] and the week of 7 days was the Roman norm from the year 321[^old-week]. There was nothing underneath them to hide a change behind and they were the first elements of the plan to be abandoned. No one today seriously suggests that we should decimalize 24, 60, 60 and 7 and I think that's a point well worth bearing in mind the next time someone says that base 10 is the obviously sensible choice.
 

@@ -27,7 +27,7 @@ I have a gripe with pretty much every explanation I have ever read (or watched) 
 
 [^pop-chain]: [University of Wisconsin forestry handout](https://forestry.extension.wisc.edu/files/2023/05/fem_045.pdf) and [Ken Meyer's notes](https://kenmeyer.neocities.org/mile2.pdf) both explain the 5,280 by the 66-foot chain and go no further.
 
-[^gunter]: The usual citation is Edmund Gunter, *De Sectore et Radio* (1620). I have not seen Gunter's own description of it, and Nicholson (1912) only says "about 1600".
+[^gunter]: The usual citation is Edmund Gunter, *De Sectore et Radio* (1620). I have not seen Gunter's own description of it, and [Nicholson (1912)](https://www.gutenberg.org/ebooks/56290) only says "about 1600".
 
 [^1593]: *An Acte againste newe Buyldinges*, 35 Eliz. I c. 6, s. 8 (royal assent on 10 April 1593), in [*Statutes at Large*](https://books.google.com/books?id=2KZFAAAAcAAJ) (1763), vol. II, p. 676. The original reads "a Myle to conteyne Eight Furlonges, and everie Furlonge to conteyne Fortie Lugges or Poles, and every Lugg or Pole to conteyne Sixtene Foote and Halfe", as quoted in [this paper](https://churchofchrist.org/one-mile-square/).
 
@@ -103,7 +103,7 @@ Both of these furlongs were in use at the same time (sometimes in the same book)
 
 Somebody had to sit down and work that out, and there is a Canterbury text which does the same sum in the other direction and gets a mile of 7½ furlongs, 3 perches, and 2 hands[^canterbury]. These are people converting by hand between 2 different units that happen to share a name. Confusingly, that very same sentence of Arnold's also says that 600 "feet" make a furlong, and I honestly do not know which foot he meant by that, but I will come back to it later.
 
-[^canterbury]: The Latin is on sizes.com under "mile", which says it was written by a monk at Canterbury about a century after the text defining the perch by the king's iron yard. I have not been able to find which manuscript it is. It begins *Quinque pedes faciunt passum unum. Centum viginti quinque passus faciunt stadium unum. Octo stadia faciunt unum miliare* (5 feet to the pace, 125 paces to the *stadium*, 8 *stadia* to the mile) and then converts using the common perch of 16½ feet. The sum works, as 7½ × 660 + 3 × 16½ = 4,999½ feet, and 2 palms of 3 inches make up the rest.
+[^canterbury]: The Latin is on sizes.com under ["mile"](https://www.sizes.com/units/mile.htm), which says it was written by a monk at Canterbury about a century after the text defining the perch by the king's iron yard. I have not been able to find which manuscript it is. It begins *Quinque pedes faciunt passum unum. Centum viginti quinque passus faciunt stadium unum. Octo stadia faciunt unum miliare* (5 feet to the pace, 125 paces to the *stadium*, 8 *stadia* to the mile) and then converts using the common perch of 16½ feet. The sum works, as 7½ × 660 + 3 × 16½ = 4,999½ feet, and 2 palms of 3 inches make up the rest.
 
 And to make things worse, neither of these was the mile that people actually travelled by. For most of the Middle Ages, the mile on English roads was a much longer one, and since nobody ever defined it, it has to be recovered from old maps and itineraries by comparing the distances they state against the real ones[^oldmile].
 
@@ -121,15 +121,15 @@ And to make things worse, neither of these was the mile that people actually tra
 
 [^speed-map]: John Speed, *Hantshire described and divided* (1611), from his *Theatre of the Empire of Great Britain*. There is a copy in the [Hampshire Cultural Trust's collection](https://collections.hampshireculture.org.uk/object/john-speeds-map-hampshire-1611), and Old Hampshire Mapped has its [scale line](https://oldhampshiremapped.org.uk/hantsmap/speed1/SPD1SCL.htm) ("The Scale of Miles"), which comes out at 1.22 statute miles.
 
-[^oldmile]: Figures from Old Hampshire Mapped, ["The Old English Mile"](https://oldhampshiremapped.org.uk/hantsmap/topics/oldmile.htm), which draws on Close (1930), Karslake (1931), and Petrie (1884).
+[^oldmile]: Figures from Old Hampshire Mapped, ["The Old English Mile"](https://oldhampshiremapped.org.uk/hantsmap/topics/oldmile.htm), which draws on Close (1930), Karslake (1931), and [Petrie (1884)](https://www.cambridge.org/core/journals/proceedings-of-the-royal-society-of-edinburgh/article/2-the-old-english-mile/22BBACEB773956845A86B54F4AD12E49).
 
 A mile of 1.25 statute miles is 10 of the farmer's furlongs (about 2,012 m), and a mile of 1.5 is 12 of them, which was also the length of the medieval league[^league]. Flinders Petrie argued back in the 1880s that the "old English mile" had been 10 furlongs since at least the 13<sup>th</sup> century[^petrie], which is one reading of the evidence and not a settled one. But what is clear is that the mile people travelled by was around a quarter longer than ours[^old-mile-size], and that it had nothing whatsoever to do with 5,000 feet.
 
-[^league]: Nicholson (1912), chapter V, where the English league is *duodecim quaranteinis*, i.e. 12 furlongs. The Chronicle of Battle Abbey gives its perch as 16 feet (Nicholson, p. 86, and Reguin (2012), p. 232).
+[^league]: [Nicholson (1912)](https://www.gutenberg.org/ebooks/56290), chapter V, where the English league is *duodecim quaranteinis*, i.e. 12 furlongs. The Chronicle of Battle Abbey gives its perch as 16 feet ([Nicholson](https://www.gutenberg.org/ebooks/56290), p. 86, and [Reguin (2012)](https://journals.lib.unb.ca/index.php/flor/article/view/21929), p. 232).
 
 [^old-mile-size]: About 1.3 statute miles, varying by time and place, in J. H. Andrews, ["Sir Richard Bingham and the Mapping of Western Ireland"](https://web.archive.org/web/20120217211448/http://www.ria.ie/publications/journals/ProcCI/2003/PC03/PDF/103C03.pdf), *Proceedings of the Royal Irish Academy* 103C (2003), p. 70, and I. M. Evans, ["A Cartographic Evaluation of the Old English Mile"](https://www.jstor.org/stable/1797211), *The Geographical Journal* 141(2) (1975), p. 259. H. J. Chaney, "Weights and Measures", *Encyclopaedia Britannica*, 11<sup>th</sup> edition (1911), vol. 28, p. 484, gives 79,200 or 79,320 inches, or 1.25.
 
-[^petrie]: W. M. Flinders Petrie, "The Old English Mile", *Proceedings of the Royal Society of Edinburgh* 12 (1884), pp. 254–266.
+[^petrie]: W. M. Flinders Petrie, ["The Old English Mile"](https://www.cambridge.org/core/journals/proceedings-of-the-royal-society-of-edinburgh/article/2-the-old-english-mile/22BBACEB773956845A86B54F4AD12E49), *Proceedings of the Royal Society of Edinburgh* 12 (1884), pp. 254–266.
 
 By the 16<sup>th</sup> century, England had a long mile on the roads, a book mile of 5,000 feet in London, and two furlongs with the same name. Not at all confusing…
 
@@ -143,7 +143,7 @@ Parliament did not invent anything with regards to the units, rather both of the
 
 Why the farmer's furlong and not the bookish one? As far as I can tell, it is because rents, holdings, and deeds were all measured in rods and furlongs, meaning that changing the furlong would have meant changing every single field in England, whereas nothing really depended on the mile. It was the one unit that could be moved without anybody losing anything[^why-field].
 
-[^why-field]: This is the reason given by the [Online Etymology Dictionary](https://www.etymonline.com/word/furlong) under *furlong*, and by sizes.com under "mile". I have not found who said it first.
+[^why-field]: This is the reason given by the [Online Etymology Dictionary](https://www.etymonline.com/word/furlong) under *furlong*, and by sizes.com under ["mile"](https://www.sizes.com/units/mile.htm). I have not found who said it first.
 
 It also didn't take effect straight away, or anything close to it. John Cowell's law dictionary of 1607 still gives both 5,000 and 5,280 feet for the mile[^cowell]. Ogilby's road atlas of 1675[^ogilby-map] was the first to use the statute mile for the main roads, and even he used customary miles for places off them. Morden's county maps of 1695[^morden-map] carry 2 or 3 different scale bars at once (which Petrie read as miles of 10, 9, and 8 furlongs, although the scale bars I have found measurements for do not fit that especially well), and on maps of Hampshire the statute mile only really becomes the norm around the middle of the 18<sup>th</sup> century[^maps]. It took the Weights and Measures Act of 1824[^1824] to finish the job, over 2 centuries after the "definition".
 
@@ -151,7 +151,7 @@ It also didn't take effect straight away, or anything close to it. John Cowell's
 
 [^morden-map]: Robert Morden's county maps for Gibson's 1695 edition of Camden's *Britannia*. [Hampshire](https://oldhampshiremapped.org.uk/hantsmap/morden2/MRD2SCL.htm) has 2 scale lines, at about 1.23 and 1.13 statute miles ([research notes](https://oldhampshiremapped.org.uk/hantscat/html/HMAP0168.htm)). Most counties have 3, labelled "Great", "Middle", and "Small". On [Essex](https://oldessexmaps.co.uk/gallery17C/morden1695.html) they measure 78, 73, and 68.2 mm, and on the [North Riding of Yorkshire](https://lakesguides.co.uk/html/maps/m02555.htm) 64.3, 62.6, and 56.2 mm. By my own arithmetic, that works out to be 1.14:1.07:1 and 1.14:1.11:1, where Petrie's reading needs 1.25:1.125:1.
 
-[^cowell]: John Cowell, *The Interpreter* (1607), under "mile", which I only have second-hand from sizes.com under "mile". Cowell took 5,280 feet to be the mile meant in contracts and statutes.
+[^cowell]: John Cowell, [*The Interpreter*](https://archive.org/details/interpretero_cowe_1607_00) (1607), under "mile", which I only have second-hand from sizes.com under ["mile"](https://www.sizes.com/units/mile.htm). Cowell took 5,280 feet to be the mile meant in contracts and statutes.
 
 [^maps]: Old Hampshire Mapped, ["The Old English Mile"](https://oldhampshiremapped.org.uk/hantsmap/topics/oldmile.htm), which measured each county map against the National Grid. Ogilby (1675) is 1.01 statute miles, Morden (1695) is 1.23 with scale bars of about 1.29, 1.17, and 1.07, and the maps from Kitchin (1751) to Faden (1796) are 0.97 to 1.03.
 
@@ -163,9 +163,9 @@ So it looks like the 5,280 is 8 × 660, where the 8 is of Roman origin. Which me
 
 A furlong is literally a "furrow long"[^furrow-word], meaning the length of the furrow in a ploughed strip, and that strip was the acre. An acre was 40 rods long and 4 rods wide[^acre], and the rod was, by tradition, the ploughman's own tool, i.e. the pole he drove the oxen with, which he could then lay on the ground to mark off the width of a strip[^nicholson].
 
-[^acre]: The Composition of Yards and Perches, in *Statutes of the Realm*, vol. I, p. 206. Ruffhead's [*Statutes at Large*](https://books.google.com/books?id=Un1RAAAAYAAJ&q=%22quod+tria+grana%22&pg=PA421) (1765) has it as "40 perches in length and 4 in breadth make an acre".
+[^acre]: The Composition of Yards and Perches, in [*Statutes of the Realm*](https://catalog.hathitrust.org/Record/009014360), vol. I, p. 206. Ruffhead's [*Statutes at Large*](https://books.google.com/books?id=Un1RAAAAYAAJ&q=%22quod+tria+grana%22&pg=PA421) (1765) has it as "40 perches in length and 4 in breadth make an acre".
 
-[^nicholson]: Nicholson, *Men and Measures* (1912), chapter V. Bear in mind that it was written in 1912.
+[^nicholson]: Nicholson, [*Men and Measures*](https://www.gutenberg.org/ebooks/56290) (1912), chapter V. Bear in mind that it was written in 1912.
 
 So the round numbers are 4 and 40, but they are counts of **rods** and not feet. Nobody measured a furlong in feet, which is exactly why 660 looks odd to us and 40 is less suspect.
 
@@ -173,15 +173,15 @@ Before going any further, it helps to know what the fields these numbers come fr
 
 [^strips]: Frederic Seebohm, [*The English Village Community*](https://www.gutenberg.org/files/46354/46354-h/46354-h.htm) (1883), chapter I, pp. 2–6, on the open fields of Hitchin in Hertfordshire. The strips were *seliones* in Latin and the blocks *quarentenae*, the "forty" again.
 
-[^scattered]: Seebohm, pp. 7–8, with the count in the table on p. 16. He calculates each owner had about 3 times as many parcels again across the whole parish.
+[^scattered]: [Seebohm](https://www.gutenberg.org/files/46354/46354-h/46354-h.htm), pp. 7–8, with the count in the table on p. 16. He calculates each owner had about 3 times as many parcels again across the whole parish.
 
 So the acre was never really "an area" in the way we think of it now. It was one strip, i.e. one day's ploughing for the team, 1 furrow long and 4 rods wide, and a person's land was counted in how many of those strips they had.
 
 But why on earth would anybody scatter their land about like that? It is obviously inconvenient, and people at the time knew that it was[^inconvenient]. The oldest answer is also the one which has the most to do with units, and it comes from Frederic Seebohm in the 1880s[^coaration]. A team of 8 oxen was far more than one ordinary household could own, which meant the ploughing was done jointly, with each household putting in what it had (an ox or two, the irons, the plough itself, or the labour).
 
-[^inconvenient]: Seebohm, p. 124. Arthur Young was complaining about it in the 18<sup>th</sup> century, and it is what made the Enclosure Acts necessary.
+[^inconvenient]: [Seebohm](https://www.gutenberg.org/files/46354/46354-h/46354-h.htm), p. 124. Arthur Young was complaining about it in the 18<sup>th</sup> century, and it is what made the Enclosure Acts necessary.
 
-[^coaration]: Seebohm, chapter IV, section III, pp. 118–125. The Welsh strip was the *erw*, which meant both the strip and a day's joint ploughing (which ended at midday), and 12 of them made a round.
+[^coaration]: [Seebohm](https://www.gutenberg.org/files/46354/46354-h/46354-h.htm), chapter IV, section III, pp. 118–125. The Welsh strip was the *erw*, which meant both the strip and a day's joint ploughing (which ended at midday), and 12 of them made a round.
 
 The Welsh laws, which are attributed to Hywel Dda in the 10<sup>th</sup> century (although the manuscripts we have are later), describe how the results were shared[^welsh-laws]. Each day the team ploughed 1 strip, and the strips were handed out in a fixed order. The 1<sup>st</sup> went to the ploughman, the 2<sup>nd</sup> to whoever supplied the irons, the 3<sup>rd</sup> and 4<sup>th</sup> to the owners of the 2 best oxen, the 5<sup>th</sup> to the driver, the 6<sup>th</sup> to the 11<sup>th</sup> to the owners of the other 6 oxen, and the 12<sup>th</sup> to the upkeep of the plough. Then the round started again.
 
@@ -198,7 +198,7 @@ This is not the only explanation that I've found through my research, and histor
 
 [^other-theories]: They are called partible inheritance and piecemeal reclamation in ["The function of open-field farming"](https://www.tandfonline.com/doi/full/10.1080/01433768.2020.1753984), *Landscape History* (2020). McCloskey (1972) goes through both.
 
-[^vinogradoff]: Paul Vinogradoff, *Villainage in England* (Oxford, 1892). Maitland (1897) takes a similar view.
+[^vinogradoff]: Paul Vinogradoff, [*Villainage in England*](https://www.gutenberg.org/ebooks/38876) (Oxford, 1892). [Maitland (1897)](https://www.gutenberg.org/files/43255/43255-h/43255-h.htm) takes a similar view.
 
 [^mccloskey]: Donald (now Deirdre) N. McCloskey, ["The Enclosure of Open Fields"](https://www.2017.iasc-commons.org/wp-content/uploads/2016/10/McCloskey_The-enclosure-of-open-fields.pdf), *The Journal of Economic History* 32(1) (1972), pp. 15–35, which goes through the older explanations and rejects each of them. The argument is developed in ["The Prudent Peasant: New Findings on Open Fields"](https://resolve.cambridge.org/core/journals/journal-of-economic-history/article/prudent-peasant-new-findings-on-open-fields/601E04D97A14753C404FA56067C61B1E) (1991), in the same journal.
 
@@ -208,13 +208,13 @@ I am not going to pretend to settle a century-old argument between economic hist
 
 After all that, it still leaves the numbers themselves, because 40 and 4 are not obviously natural numbers either (4 kind of is, but not in combination with 40). Why would a furrow be 40 rods long? And why would an acre be 4 rods wide? As far as I can tell from my review of the literature, nobody at the time wrote down a reason for this, but there does seem to be a decent argument for the 40, and I believe Seebohm has the best point[^seebohm].
 
-[^seebohm]: Seebohm, chapter X, section V, pp. 384–388.
+[^seebohm]: [Seebohm](https://www.gutenberg.org/files/46354/46354-h/46354-h.htm), chapter X, section V, pp. 384–388.
 
 His argument starts from the Romans who also measured their land by ploughing, where their *actus* was the length of furrow that a yoke of 2 oxen could plough before needing a rest; it was set at 120 Roman feet, or 12 of their 10-foot rods (the Greek equivalent was 100 feet, i.e. 10 rods). Columella says outright that a furrow longer than that was too much for a pair of oxen to plough[^columella]. However, the heavy plough used north of the Alps was not pulled by 2 oxen but by 8 (4 yokes, i.e. a team 4 times the size can pull a furrow about 4 times as long); taking the 10 or 12 rods of the south of Europe to about 40 in the north[^eight-oxen].
 
-[^eight-oxen]: Seebohm, pp. 386–388. The team of 8 is also the plough team behind the Domesday carucate (Maitland (1897)). n.b. going from "4 times the oxen" to "4 times the furrow" is Seebohm's reasoning and not something any medieval source states.
+[^eight-oxen]: [Seebohm](https://www.gutenberg.org/files/46354/46354-h/46354-h.htm), pp. 386–388. The team of 8 is also the plough team behind the Domesday carucate ([Maitland (1897)](https://www.gutenberg.org/files/43255/43255-h/43255-h.htm)). n.b. going from "4 times the oxen" to "4 times the furrow" is Seebohm's reasoning and not something any medieval source states.
 
-[^columella]: Columella, *De Re Rustica*, II.2.27, as cited by Seebohm, p. 387, note 600, with the text and a translation on [LacusCurtius](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Columella/de_Re_Rustica/2*.html). Pliny says the same of the *actus* (*Natural History*, XVIII.3, in the translation of Bostock and Riley, 1855).
+[^columella]: Columella, *De Re Rustica*, II.2.27, as cited by [Seebohm](https://www.gutenberg.org/files/46354/46354-h/46354-h.htm), p. 387, note 600, with the text and a translation on [LacusCurtius](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Columella/de_Re_Rustica/2*.html). Pliny says the same of the *actus* (*Natural History*, XVIII.3, in the translation of Bostock and Riley, 1855).
 
 There is also the more practical reason for wanting the furrow to be long because the turning a team of 8 oxen around at the end of one would have been an enormous pain and you want to do that turn as rarely as possible[^turning]. And I'd add that 40 is a very comfortable number to stop at if you already count in scores (which was typical in the past), since it is just 2 of them[^scores].
 
@@ -224,17 +224,17 @@ There is also the more practical reason for wanting the furrow to be long becaus
 
 What makes me think Seebohm was on to something is that the 40 is not peculiar to England which is what you would expect if it comes from a tool (the plough) rather than a law. The exact same shape of 40 rods by 4 also turns up in Bavarian law in the 7<sup>th</sup> or 8<sup>th</sup> century (depending on who is dating the law) as the *andecena*; stated as a day's ploughing owed by the tenants of the church and was measured with a Roman rod of 10 feet. It turns up again in Frankish records of the 9<sup>th</sup> century[^seebohm-shape]. And the English documents around the Middle Ages have the Latin name for furlong as *quarentena*, which literally just means "a forty"[^quarentena].
 
-[^seebohm-shape]: Seebohm, pp. 384–385, who dates the Bavarian law to the 7<sup>th</sup> century. Reguin (2012) cites the same law, the *Lex Baiwariorum*, for the 8<sup>th</sup>.
+[^seebohm-shape]: [Seebohm](https://www.gutenberg.org/files/46354/46354-h/46354-h.htm), pp. 384–385, who dates the Bavarian law to the 7<sup>th</sup> century. [Reguin (2012)](https://journals.lib.unb.ca/index.php/flor/article/view/21929) cites the same law, the *Lex Baiwariorum*, for the 8<sup>th</sup>.
 
-[^quarentena]: Bosworth and Toller, under [*fur-lang*](https://bosworthtoller.com/46662), quote a law where "three miles and three furlongs" is *quarentenis* in the Latin. Nicholson (1912), chapter V, has the league as *duodecim quaranteinis*, i.e. 12 forties.
+[^quarentena]: Bosworth and Toller, under [*fur-lang*](https://bosworthtoller.com/46662), quote a law where "three miles and three furlongs" is *quarentenis* in the Latin. [Nicholson (1912)](https://www.gutenberg.org/ebooks/56290), chapter V, has the league as *duodecim quaranteinis*, i.e. 12 forties.
 
 Determining the reason for 4 is a little harder and the first thing to notice is that it is not really "4 rods" at all, but rather it is 4 roods. A strip 1 rod wide and a furlong long was called a rood (the same word as "rod") and an acre was 4 of those lying side-by-side. A strip was always divided along its length (as to keep the furrow long and the number of turns down) and it seems that half-acre strips were common[^rood-quarter]. Halve one of those again and you have the rood, which suggests that the 4 is what you get from halving twice. An acre of 4 rods can be split into halves and then quarters with nothing but the pole; just like how a gallon is 4 quarts for the same reason. Unfortunately the argument I am making here is an argument from convenience and I have no source which states it, but it is the best explanation I can offer at the moment.
 
-[^rood-quarter]: F. W. Maitland, [*Domesday Book and Beyond*](https://www.gutenberg.org/files/43255/43255-h/43255-h.htm) (1897), Essay III, section 1, at notes 1299 and 1300 of the Project Gutenberg edition, for "rood" and "rod" being the same word and the acre being divided along its length. K. P. Witney, ["Kentish Land Measurements of the Thirteenth Century"](https://www.kentarchaeology.org.uk/journal/109/kentish-land-measurements-thirteenth-century), *Archaeologia Cantiana* 109 (1991), finds the same in Kent, where a strip 1 *gyrd* wide was a quarter of an acre and was itself called a "rod". Seebohm, p. 3, has the half-acre strips at Hitchin.
+[^rood-quarter]: F. W. Maitland, [*Domesday Book and Beyond*](https://www.gutenberg.org/files/43255/43255-h/43255-h.htm) (1897), Essay III, section 1, at notes 1299 and 1300 of the Project Gutenberg edition, for "rood" and "rod" being the same word and the acre being divided along its length. K. P. Witney, ["Kentish Land Measurements of the Thirteenth Century"](https://www.kentarchaeology.org.uk/journal/109/kentish-land-measurements-thirteenth-century), *Archaeologia Cantiana* 109 (1991), finds the same in Kent, where a strip 1 *gyrd* wide was a quarter of an acre and was itself called a "rod". [Seebohm](https://www.gutenberg.org/files/46354/46354-h/46354-h.htm), p. 3, has the half-acre strips at Hitchin.
 
 Whether a strip 4 rods wide really was a day's ploughing[^day] is a separate question and there appears to be a medieval text which checks that. Walter of Henley's treatise on husbandry of the 13<sup>th</sup> century has a passage where he is trying to prove how much land one plough can work in a year[^walter]. He starts from the acre being 40 perches long and 4 wide, and since the king's perch is 16½ feet (we'll get back to that number later in this article), the acre is 66 feet wide. To plough it, he says, you go "thirty-six times round", which is 72 furrows of a furlong each. By the time the acre is ploughed the team has walked 72 furlongs (9 of today's miles, ~14.5 km)[^walter-sums]. He also argues it would be a very poor horse or ox that could not manage to walk that far in a day's work.
 
-[^day]: Maitland, pp. 377–379, on the acre and the day's work, and Seebohm, pp. 384–386.
+[^day]: [Maitland](https://www.gutenberg.org/files/43255/43255-h/43255-h.htm), pp. 377–379, on the acre and the day's work, and [Seebohm](https://www.gutenberg.org/files/46354/46354-h/46354-h.htm), pp. 384–386.
 
 [^walter]: Walter of Henley, *Husbandry*, translated by Elizabeth Lamond (1890), online at the [Internet Medieval Sourcebook](https://sourcebooks.fordham.edu/source/1275manors1.asp), with notes at [Martha Carlin's site](https://sites.uwm.edu/carlin/walter-of-henleys-husbandry/), and in full on the [Internet Archive](https://archive.org/details/walterofhenleysh00henluoft) (pp. 1–35). The manuscript Lamond used is said to be corrupt in this very passage, and the later edition by Dorothea Oschinsky (Oxford, 1971) is only in print.
 
@@ -244,9 +244,9 @@ Even then the "day" was not a fixed thing since the day's ploughing seems to hav
 
 But this agreement only held for the English pole, as the pole almost certainly came first, and the acre was laid out with it, and not the other way around. A rod of this length was being used to set out buildings centuries before any text describes an acre[^rod-buildings]. The acre also got bigger and smaller with whatever rod was used locally. The south of England had small acres made with rods of 12 or 15 feet and the north had large ones made with rods of 20 or 21[^acre-sizes]. And the Bavarian strip (I mentioned above) was the 40 rods by 4 but with a rod of only 10 Roman feet[^seebohm-shape], which makes it about a third of the size of an English acre[^bavarian-size]. All of this makes "40 rods by 4" look much more like a rule of thumb for laying out a day's ploughing with whatever pole you happened to have as *a tool* rather than like a measurement of what a team could actually do[^not-quarter].
 
-[^rod-buildings]: Eric Fernie, "Anglo-Saxon Lengths: The 'Northern' System, the Perch and the Foot", *Archaeological Journal* 142 (1985). In his later paper (Fernie (1991), p. 2) the range runs from the halls at Yeavering in the 7<sup>th</sup> century to Ely Cathedral in the 11<sup>th</sup>. The earliest English text I know of with the acre as 40 perches by 4 is the Composition of Yards and Perches, which is no earlier than the 13<sup>th</sup> century.
+[^rod-buildings]: Eric Fernie, "Anglo-Saxon Lengths: The 'Northern' System, the Perch and the Foot", *Archaeological Journal* 142 (1985). In his later paper ([Fernie (1991)](https://archaeologydataservice.ac.uk/catalogue/adsdata/arch-769-1/dissemination/pdf/vol35/35_001_005.pdf), p. 2) the range runs from the halls at Yeavering in the 7<sup>th</sup> century to Ely Cathedral in the 11<sup>th</sup>. The earliest English text I know of with the acre as 40 perches by 4 is the Composition of Yards and Perches, which is no earlier than the 13<sup>th</sup> century.
 
-[^acre-sizes]: Maitland, Essay III, section 1, at notes 1261 to 1265 of the Project Gutenberg edition, who also has customary acres of 107 to 120 perches in Hampshire and 134 in Dorset.
+[^acre-sizes]: [Maitland](https://www.gutenberg.org/files/43255/43255-h/43255-h.htm), Essay III, section 1, at notes 1261 to 1265 of the Project Gutenberg edition, who also has customary acres of 107 to 120 perches in Hampshire and 134 in Dorset.
 
 [^bavarian-size]: 400 × 40 Roman feet is about 1,400 m², against 4,047 m² for the acre, a ratio of 0.35.
 
@@ -254,7 +254,7 @@ But this agreement only held for the English pole, as the pole almost certainly 
 
 However as we have seen, "the rod" was not one length either, with Ronald Zupko accounting for around 20 different versions of the perch (another name for it) in English records, ranging from 9 to 26 feet depending on whether the land being measured was forest, waste, agricultural, or town[^zupko]. There was a Dorset goad of a little over 5 yards, a 6-yard rod in Cornwall, 7 yards in Lancashire and Ireland, and 8 in Cheshire[^local-rods]; and in Kent the *gyrd* was a cut pole of about 16 feet[^kent].
 
-[^local-rods]: Nicholson, *Men and Measures* (1912), pp. 84–85.
+[^local-rods]: Nicholson, [*Men and Measures*](https://www.gutenberg.org/ebooks/56290) (1912), pp. 84–85.
 
 [^kent]: K. P. Witney, ["Kentish Land Measurements of the Thirteenth Century"](https://www.kentarchaeology.org.uk/journal/109/kentish-land-measurements-thirteenth-century), *Archaeologia Cantiana* 109 (1991), pp. 29–39, who also finds a rod of 15 feet at Gillingham in the survey of 1284/5.
 
@@ -262,7 +262,7 @@ However as we have seen, "the rod" was not one length either, with Ronald Zupko 
 
 I am arguing they all shared the same name because the name refers to *the tool* and not a size. Rod, pole, perch, yard, and the French *verge* are all just words for a stick[^stick], which makes a rod the measuring pole that we use around here for this kind of land. Nobody expected the same length of a stick to be consistent until it became law to be a fixed measurement. This is what the second half of this article is going to be about, and I apologize in advance for its length.
 
-[^stick]: *Perch* is from the Latin *pertica* (a pole) and *yard* from the Old English *gyrd* (a stick or rod). Nicholson (1912), chapter V, notes that "yard", "rod", and *verge* run from 9 to 24 feet as measures.
+[^stick]: *Perch* is from the Latin *pertica* (a pole) and *yard* from the Old English *gyrd* (a stick or rod). [Nicholson (1912)](https://www.gutenberg.org/ebooks/56290), chapter V, notes that "yard", "rod", and *verge* run from 9 to 24 feet as measures.
 
 ## And the Chain?
 
@@ -294,11 +294,11 @@ The earliest place that I know of is a charter of 11<sup>th</sup> September 1169
 
 The text which made the figure law of 16½ feet is later and it is a rather short one known as the Composition of Yards and Perches[^acre]. It states the standard things like 3 barleycorns make an inch, 12 inches make a foot, 3 feet make a yard, and then 5½ yards make a perch (*quinque ulne & dimidia faciunt perticam*)[^composition-text]. It then goes on to state that an acre is 40 perches long and 4 wide. That is the entire content of that document. It does not give any reason for the 5½ and it does not mention any older measure which the perch replaced or was converted from.
 
-[^composition-text]: British Library, Cotton MS Claudius D 2, as printed in *Statutes of the Realm*, vol. I, pp. 206–207. The Latin phrase is from sizes.com under ["perch"](https://www.sizes.com/units/perch.htm). Note that *ulna* is usually "ell", and Ruffhead's *Statutes at Large* (1765) translates it as "yard".
+[^composition-text]: British Library, Cotton MS Claudius D 2, as printed in [*Statutes of the Realm*](https://catalog.hathitrust.org/Record/009014360), vol. I, pp. 206–207. The Latin phrase is from sizes.com under ["perch"](https://www.sizes.com/units/perch.htm). Note that *ulna* is usually "ell", and Ruffhead's [*Statutes at Large*](https://books.google.com/books?id=Un1RAAAAYAAJ&q=%22quod+tria+grana%22&pg=PA421) (1765) translates it as "yard".
 
 Annoyingly nobody knows when it was written either, with the *Statutes of the Realm* printing it under "statutes of uncertain date" and it was not a statute in the first place but a text which gained the force of law over time[^composition-status]. The evidence for its date is all indirect and this is everything I have been able to find, unfortunately.
 
-[^composition-status]: *Statutes of the Realm*, vol. I (1810), where it is among the statutes of uncertain date, and Ruffhead's [*Statutes at Large*](https://books.google.com/books?id=Un1RAAAAYAAJ&q=%22quod+tria+grana%22&pg=PA421) (1765) for the older citation.
+[^composition-status]: [*Statutes of the Realm*](https://catalog.hathitrust.org/Record/009014360), vol. I (1810), where it is among the statutes of uncertain date, and Ruffhead's [*Statutes at Large*](https://books.google.com/books?id=Un1RAAAAYAAJ&q=%22quod+tria+grana%22&pg=PA421) (1765) for the older citation.
 
 | Date | What it is the date of | Who says so |
 |---|---|---|
@@ -325,11 +325,11 @@ The safest thing that I can say about the composition is that it is a text of un
 
 Again to be clear about which rod and which foot I mean, since there have been plenty of both, this is about the English rod of the statute (the one 16½ feet long) and the English foot of the statute (the one of 12 inches, today's foot of 304.8 mm). It is not about rods or feet in general as people were measuring things with poles and with their feet long before either of these existed. So of those two, I am arguing the (English) rod is the older. A rod of ~5.03 m (16½ of today's feet to within a millimetre or two) has been found in the layout of English buildings from the 7<sup>th</sup> century to the 11<sup>th</sup>. Eric Fernie, who is about as cautious as anybody in this field, calls it the only Anglo-Saxon unit of length whose size is actually known[^rod-buildings]. In those buildings, the rod is divided into thirds and sixths, and the question of whether they were also divided into feet is exactly what is under dispute[^thirds].
 
-[^thirds]: Huggins (1983) calls the division into thirds and sixths certain, and reports Fernie agreeing (in November 1982) that the 5.03 m rod was in use at Yeavering. Fernie does not think any division into feet is needed, and in his 1991 paper (p. 3) he finds some grounds for thirds but much less evidence for sixths.
+[^thirds]: [Huggins (1983)](http://proceedings.caaconference.org/files/1983/12_Huggins_CAA_1983.pdf) calls the division into thirds and sixths certain, and reports Fernie agreeing (in November 1982) that the 5.03 m rod was in use at Yeavering. Fernie does not think any division into feet is needed, and in his [1991 paper](https://archaeologydataservice.ac.uk/catalogue/adsdata/arch-769-1/dissemination/pdf/vol35/35_001_005.pdf) (p. 3) he finds some grounds for thirds but much less evidence for sixths.
 
 The yard and the foot were counted in newer documents (well, at least as official standards). William of Malmesbury tells the story of Henry I (who reigned 1100–1135) fixing the ell by the length of his own arm (probably a legend but does date the idea)[^malmesbury], and the first time a physical standard of length was made and sent around the country was under Richard I. The Assize of Measures of 20 November 1196 requires woollen cloth to be 2 yards wide "measured with an iron rod". In 1197 the Exchequer spent £11 16s 6d on measures, gallons, iron rods, and weights to be sent to the counties[^assize], and the important part I want to note is that the Assize is about corn, drink, weights, and cloth. It says nothing whatsoever about land, the perch, or the foot.
 
-[^malmesbury]: William of Malmesbury, *Gesta Regum Anglorum*, Book V, as cited in the Magna Carta Project's commentary on clause 35. There is an English translation by J. A. Giles (1847) on [Project Gutenberg](https://www.gutenberg.org/ebooks/50778). Grierson (1972), p. 4, is reported as doubting part of the story (Reguin (2012), note 55).
+[^malmesbury]: William of Malmesbury, *Gesta Regum Anglorum*, Book V, as cited in the Magna Carta Project's [commentary on clause 35](https://magnacarta.cmp.uea.ac.uk/read/magna_carta_1215/Clause_35?com=aca). There is an English translation by J. A. Giles (1847) on [Project Gutenberg](https://www.gutenberg.org/ebooks/50778). Grierson (1972), p. 4, is reported as doubting part of the story ([Reguin (2012)](https://journals.lib.unb.ca/index.php/flor/article/view/21929), note 55).
 
 The sequence is then an old rod followed by somebody stating it as 16½ feet (by 1169), followed by the iron yards of 1196–97, followed by the Composition writing the same thing down as 5½ yards. Unfortunately what I cannot tell you from my review/research is which foot the charter of 1169 was counting in as there was no iron standard to check it against yet, which would not come for another 27 years. But since the figure is the same as the later one, I am presuming it was probably the same foot or at least one very close to it.
 
@@ -343,7 +343,7 @@ The first system was the land system of the rod, the furlong, and the acre (ever
 
 The second system was the crown's system of the inch, the foot, the yard, and the ell, which was used for cloth, building, and trade. These are the only units of length which ever had physical standards[^only-standards] and those standards date from 1196–97.
 
-[^only-standards]: Zupko (1978), note 15, p. 221.
+[^only-standards]: [Zupko (1978)](https://library.hungaricana.hu/en/view/ORSZ_KOZL_TechnTortSzle_10/?pg=210), note 15, p. 221.
 
 Here is the evidence that I have found that they were two separate systems:
 
@@ -370,9 +370,9 @@ The first thing to say is that the foot of the statute is not actually a physica
 
 Also, the length of these feet is much too long to be defined by an actual foot. A real bare foot is about 10 thumbs long and not 12. The usual figure for the old "natural foot" is about 250 mm[^natural-foot], and as it happens, the rod divided by 20 is 251.5 mm, or 9.9 of today's inches. The Roman *pes* was already too long in the same way, being 16 digits or 12 *unciae*, which makes it a unit built from the hand and merely called a foot[^pes].
 
-[^natural-foot]: Zupko (1978), note 2. My own foot is 12 inches, but I am told that this is not normal.
+[^natural-foot]: [Zupko (1978)](https://library.hungaricana.hu/en/view/ORSZ_KOZL_TechnTortSzle_10/?pg=210), note 2. My own foot is 12 inches, but I am told that this is not normal.
 
-[^pes]: Zupko (1978), note 2. 16 digits of about 18.5 mm is 296 mm.
+[^pes]: [Zupko (1978)](https://library.hungaricana.hu/en/view/ORSZ_KOZL_TechnTortSzle_10/?pg=210), note 2. 16 digits of about 18.5 mm is 296 mm.
 
 This also changes what the question about its length should be: if the foot is a third of the yard, then asking why the foot is as long as it is makes no sense on its own. Its length simply follows from the yard, and the real question is why the king's yard is the length that it is, to which the only answer anybody at the time gave is that it was an arm[^malmesbury]. (And the exact figure of 304.8 mm is a modern one in any case[^foot1959]. The medieval standards were only ever as accurate as the iron they were cut from.)
 
@@ -401,7 +401,7 @@ However I do think it is worth looking for a count, and the reason is the princi
 
 The danger with looking for round numbers is that you will always find one, and Fernie gives two rules for not fooling yourself[^fernie-rules]. The first is to work from real measurements of real buildings and not from plans, and to never rely on a single building. The second is to only accept a unit if it is documented somewhere other than in the measurements you are trying to explain. That second rule is the one which catches most hypotheses, because if you allow yourself to invent a unit of whatever length you like, then every measurement in the world is a round number of something[^conspiracy-theories].
 
-[^fernie-rules]: Fernie (1991), pp. 1–2.
+[^fernie-rules]: [Fernie (1991)](https://archaeologydataservice.ac.uk/catalogue/adsdata/arch-769-1/dissemination/pdf/vol35/35_001_005.pdf), pp. 1–2.
 
 [^conspiracy-theories]: This is how a lot of conspiracy theories happen, sadly.
 
@@ -421,7 +421,7 @@ What I like about this idea is that 6 ells to the rod is a pattern. A Scottish l
 
 [^scots-rood]: *The Acts of the Parliaments of Scotland*, vol. I, p. 751 (*Fragmenta Collecta*, no. 15), undated. The rood in the baronies is 6 ells, "that is" 18 feet "off a mydlyn mane", and in the burghs it is 20 feet of a middling man. Cochran-Patrick, [*Mediaeval Scotland*](https://electricscotland.com/history/mediaeval/chapter08.htm) (1892), chapter VIII, calls it the earliest surviving Scottish enactment on measures.
 
-[^nicholson-ells]: Nicholson (1912), pp. 84–86.
+[^nicholson-ells]: [Nicholson (1912)](https://www.gutenberg.org/ebooks/56290), pp. 84–86.
 
 However no English text ever calls the rod 6 ells, an ell of 33 inches is not attested in England, and the proportions of the body are loose enough to fit almost anything. A man of 1.68 m is also a little under the average for an Englishman, as the skeletons say that English men of around 1000 to 1100 were about 1.72 m[^heights].
 
@@ -447,7 +447,7 @@ However there are three problems with this idea. The Scottish text's own "feet o
 
 The third idea is that the pole was 18 feet of about 11 modern inches (279.4 mm), about the length of a foot with a thin medieval shoe on it. The Scottish text says so in words, as 18 feet of a middling man[^scots-rood]. 18 divides into thirds and sixths. And a foot of about 280 mm has actually been measured, at Jarrow by Bettess[^bettess] and in Norman stonework by Sunley[^sunley].
 
-[^bettess]: F. Bettess, "The Anglo-Saxon Foot: A Computerized Assessment", *Medieval Archaeology* 35 (1991), pp. 44–50, who finds a foot of 280 mm from 11 dimensions at Jarrow.
+[^bettess]: F. Bettess, ["The Anglo-Saxon Foot: A Computerized Assessment"](https://archaeologydataservice.ac.uk/catalogue/adsdata/arch-769-1/dissemination/pdf/vol35/35_044_050.pdf), *Medieval Archaeology* 35 (1991), pp. 44–50, who finds a foot of 280 mm from 11 dimensions at Jarrow.
 
 However, Fernie does not accept the 280 mm foot as an Anglo-Saxon standard[^fernie-1991] and 18 is only a round number because it is 6 times 3. I'd argue this is really the first candidate again with each of the 6 arms counted as 3 feet, which is exactly how the Scottish text puts it (6 ells, 18 feet).
 
@@ -513,21 +513,21 @@ And finally for completeness, the rod has also been said to be the length of the
 
 [^rhineland-sums]: 16 × 313.9 mm = 5,023 mm, against 5,029.2 mm. Nicholson's own figure is 16 feet 5.7 inches.
 
-[^battle]: Nicholson (1912), p. 86, and Reguin (2012), p. 232, both from the Chronicle of Battle Abbey.
+[^battle]: [Nicholson (1912)](https://www.gutenberg.org/ebooks/56290), p. 86, and [Reguin (2012)](https://journals.lib.unb.ca/index.php/flor/article/view/21929), p. 232, both from the Chronicle of Battle Abbey.
 
-[^rhineland-date]: It is the foot Willebrord Snellius used for his surveys of 1615 and 1621, at 313.9 mm (see the Royal Netherlands Academy's page on [units of length](https://dwc.knaw.nl/en/?p=285)). Fernie (1991), p. 3, uses 313.5 mm.
+[^rhineland-date]: It is the foot Willebrord Snellius used for his surveys of 1615 and 1621, at 313.9 mm (see the Royal Netherlands Academy's page on [units of length](https://dwc.knaw.nl/en/?p=285)). [Fernie (1991)](https://archaeologydataservice.ac.uk/catalogue/adsdata/arch-769-1/dissemination/pdf/vol35/35_001_005.pdf), p. 3, uses 313.5 mm.
 
-[^petrie-foot]: W. M. Flinders Petrie, "Weights and Measures", *Encyclopaedia Britannica*, 11<sup>th</sup> edition (1911), vol. 28, p. 481. Petrie called this foot "Belgic", and not "Saxon".
+[^petrie-foot]: W. M. Flinders Petrie, ["Weights and Measures"](https://archive.org/details/EncyclopaediaBritannicaDict.a.s.l.g.i.11thed.chisholm.1910-1911-1922.33vols), *Encyclopaedia Britannica*, 11<sup>th</sup> edition (1911), vol. 28, p. 481. Petrie called this foot "Belgic", and not "Saxon".
 
-[^manupes]: Reguin (2012), citing Connor (1987), pp. 45–46.
+[^manupes]: [Reguin (2012)](https://journals.lib.unb.ca/index.php/flor/article/view/21929), citing Connor (1987), pp. 45–46.
 
-[^zupko-n7]: Zupko (1978), note 7, p. 219. His only pointer is to his own earlier books.
+[^zupko-n7]: [Zupko (1978)](https://library.hungaricana.hu/en/view/ORSZ_KOZL_TechnTortSzle_10/?pg=210), note 7, p. 219. His only pointer is to his own earlier books.
 
-[^compromise-lineage]: Reguin (2012), note 14, who gives the chain as Pollock (1896), Maitland (1897), p. 374, Petrie, p. 481, Skinner (1967), pp. 91–95, and Zupko.
+[^compromise-lineage]: [Reguin (2012)](https://journals.lib.unb.ca/index.php/flor/article/view/21929), note 14, who gives the chain as Pollock (1896), [Maitland (1897)](https://www.gutenberg.org/files/43255/43255-h/43255-h.htm), p. 374, [Petrie](https://archive.org/details/EncyclopaediaBritannicaDict.a.s.l.g.i.11thed.chisholm.1910-1911-1922.33vols), p. 481, Skinner (1967), pp. 91–95, and Zupko.
 
 [^marshalls]: Anne Marshall and Garry Marshall, "A Survey and Analysis of the Buildings of Early and Middle Anglo-Saxon England", *Medieval Archaeology* 35 (1991), pp. 29–43 ([DOI](https://doi.org/10.5284/1071791)).
 
-[^kidson]: Peter Kidson, "A Metrological Investigation", *Journal of the Warburg and Courtauld Institutes* 53 (1990), pp. 71–97, which I have not read and only know from Fernie (1991), p. 4. The arithmetic is mine.
+[^kidson]: Peter Kidson, "A Metrological Investigation", *Journal of the Warburg and Courtauld Institutes* 53 (1990), pp. 71–97, which I have not read and only know from [Fernie (1991)](https://archaeologydataservice.ac.uk/catalogue/adsdata/arch-769-1/dissemination/pdf/vol35/35_001_005.pdf), p. 4. The arithmetic is mine.
 
 [^yeavering]: Bede, *Historia Ecclesiastica*, [II.14](https://ccel.org/ccel/bede/history.v.ii.xiv.html), where King Edwin is baptized at York in 627 and Paulinus then spends 36 days at the royal residence of *Ad Gefrin* (Yeavering), catechizing and baptizing in the river Glen.
 
