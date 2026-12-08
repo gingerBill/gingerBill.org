@@ -17,6 +17,7 @@ import "core:os"
 import cm "vendor:commonmark"
 
 PUBLIC_PREFIX :: "public"
+DRAFT_MARKER  :: "<!--draft-->"
 
 CMARK_OPTIONS :: cm.Options{.Unsafe, .Smart}
 
@@ -41,7 +42,8 @@ Article :: struct {
 	description: string,
 
 	year, month, day: int,
-	part:             int, // where it comes in its series, or 0 to go by its date
+	part:             int,  // where it comes in its series, or 0 to go by its date
+	preface:          bool, // comes before Part 1 of its series, and is only listed on the page of that series
 	image:            string,
 
 	summary: string,
@@ -67,6 +69,8 @@ Archetype :: struct {
 	image:       string, // the picture for a link to the article, e.g. "/images/name.png" at 1200x630
 	part:        int,    // where it comes in its series, for parts which share a date
 	contents:    bool,   // list its sections under its TL;DR
+	preface:     bool,   // the preface to its series: no part number, and left out of the list of articles and the feed
+	draft:       bool,   // built to /draft/<slug>/ (which git ignores) and linked from nowhere, until this is taken out
 
 	year, month, day: int `json:"-"`,
 }
@@ -83,6 +87,7 @@ add_article :: proc(website: ^Website, url: string, a: Archetype, summary: strin
 		month       = a.month,
 		day         = a.day,
 		part        = a.part,
+		preface     = a.preface,
 		image       = strings.clone(a.image, allocator),
 	}
 	append(&website.articles, a)
@@ -229,6 +234,10 @@ build_article :: proc(website: ^Website, fi: os.File_Info, archetype: Archetype,
 
 	write_header(w, archetype, summary)
 
+	if archetype.draft {
+		// the pre-push hook looks for this, so that a draft cannot be pushed by mistake
+		io.write_string(w, DRAFT_MARKER+"\n")
+	}
 	fmt.wprintfln(w, `<main class="margins-%s"><article class="article-meta">`, archetype.margins)
 	{
 		io.write_string(w, `<header>`+"\n")
@@ -250,6 +259,19 @@ build_article :: proc(website: ^Website, fi: os.File_Info, archetype: Archetype,
 		for series in archetype.series {
 			series_url := strings.to_lower(series, website.scratch_allocator)
 			series_url, _ = strings.replace_all(series_url, " ", "-", website.scratch_allocator)
+			if archetype.draft {
+				// a draft is not put into its series, so nothing will come back to fill its part in
+				what := "Draft of the preface to" if archetype.preface else "Draft in"
+				if !archetype.preface && archetype.part != 0 {
+					what = fmt.aprintf("Draft of Part %d of", archetype.part, allocator=website.scratch_allocator)
+				}
+				fmt.wprintfln(w, `<p><span class="series">%s</span> <a href="/series/%s">%s</a></p>`, what, series_url, series)
+				continue
+			}
+			if archetype.preface {
+				fmt.wprintfln(w, `<p><span class="series">Preface to</span> <a href="/series/%s">%s</a></p>`, series_url, series)
+				continue
+			}
 			// build_series replaces the comment and the word with the part that this article is
 			fmt.wprintfln(w, `<p><span class="series"><!--series-part:%s-->Series:</span> <a href="/series/%s">%s</a></p>`, series_url, series_url, series)
 		}
@@ -274,6 +296,9 @@ build_article :: proc(website: ^Website, fi: os.File_Info, archetype: Archetype,
 		io.write_string(w, html)
 	}
 	for series in archetype.series {
+		if archetype.draft {
+			break
+		}
 		series_url := strings.to_lower(series, website.scratch_allocator)
 		series_url, _ = strings.replace_all(series_url, " ", "-", website.scratch_allocator)
 		fmt.wprintfln(w, `<!--series-nav:%s-->`, series_url)
@@ -283,6 +308,16 @@ build_article :: proc(website: ^Website, fi: os.File_Info, archetype: Archetype,
 	write_footer(w)
 
 	path := fmt.aprintf(PUBLIC_PREFIX+"/article/%04d/%02d/%02d/%s/index.html", archetype.year, archetype.month, archetype.day, archetype.slug, allocator=website.scratch_allocator)
+	if archetype.draft {
+		// A draft is only a page to read locally. It is not an article yet, so it is in no list,
+		// feed or series, and the page it would have as an article is removed if it was ever built
+		_ = os.remove(path)
+		path = fmt.aprintf(PUBLIC_PREFIX+"/draft/%s/index.html", archetype.slug, allocator=website.scratch_allocator)
+		dir, _ := os.split_path(path)
+		_ = os.make_directory_all(dir)
+		fmt.println("[draft]   ", path[len(PUBLIC_PREFIX):len(path)-len("index.html")])
+		return os.write_entire_file(path, strings.to_string(b)) == nil
+	}
 	dir, _ := os.split_path(path)
 	_ = os.make_directory_all(dir)
 
@@ -705,6 +740,9 @@ build_article_listing :: proc(website: ^Website, w: io.Writer) {
 	io.write_string(w, `<ul class="articles">`+"\n")
 
 	#reverse for article in website.articles {
+		if article.preface {
+			continue
+		}
 		io.write_string(w, "\t<li>")
 		fmt.wprintf(w, `<a href="%s">%s</a>`+"\n", article.url, sidenote_md_to_html(article.title, website.scratch_allocator))
 		if article.description != "" {
@@ -764,6 +802,9 @@ build_rss_feed :: proc(website: ^Website) -> bool {
 		io.write_string(w, "\t<description>Articles by gingerBill</description>\n")
 
 		#reverse for article in website.articles {
+			if article.preface {
+				continue
+			}
 			io.write_string(w, "\t<item>\n")
 			defer io.write_string(w, "\t</item>\n")
 
@@ -1007,9 +1048,18 @@ build_series :: proc(website: ^Website, name: string, series: ^Series) -> bool {
 	write_header(w, fmt.aprintf("%s - gingerBill", name, allocator=website.scratch_allocator))
 
 	fmt.wprintf(w, "<h1>%s</h1>\n", series.name)
-	fmt.wprintf(w, `<p class="series-count">A series in %d part%s</p>`+"\n\n", len(series.articles), "" if len(series.articles) == 1 else "s")
+	
+	prefaces := 0
+	for article in series.articles {
+		prefaces += 1 if article.preface else 0
+	}
+	parts := len(series.articles) - prefaces
+	fmt.wprintf(w, `<p class="series-count">A series in %d part%s</p>`+"\n\n", parts, "" if parts == 1 else "s")
 
 	slice.sort_by(series.articles[:], proc(a, b: Article) -> bool {
+		if a.preface != b.preface {
+			return a.preface
+		}
 		return a.part < b.part if a.part != b.part else a.date < b.date
 	})
 	for article, i in series.articles[1:] {
@@ -1019,8 +1069,16 @@ build_series :: proc(website: ^Website, name: string, series: ^Series) -> bool {
 	}
 
 	@(require_results)
-	part_of :: proc(article: Article, index: int) -> int {
-		return article.part if article.part != 0 else index+1
+	part_of :: proc(article: Article, index, prefaces: int) -> int {
+		return article.part if article.part != 0 else index+1-prefaces
+	}
+
+	@(require_results)
+	label_of :: proc(website: ^Website, article: Article, index, prefaces: int) -> string {
+		if article.preface {
+			return "Preface"
+		}
+		return fmt.aprintf("Part %d", part_of(article, index, prefaces), allocator=website.scratch_allocator)
 	}
 
 	// An article is written before the rest of its series is known, so it leaves 2 comments behind,
@@ -1037,18 +1095,18 @@ build_series :: proc(website: ^Website, name: string, series: ^Series) -> bool {
 		io.write_string(nw, `<nav class="series-nav">`)
 		if i > 0 {
 			other := series.articles[i-1]
-			fmt.wprintf(nw, `<a class="prev" href="%s"><small>Part %d</small>&larr; %s</a>`, other.url, part_of(other, i-1), sidenote_md_to_html(other.title, website.scratch_allocator))
+			fmt.wprintf(nw, `<a class="prev" href="%s"><small>%s</small>&larr; %s</a>`, other.url, label_of(website, other, i-1, prefaces), sidenote_md_to_html(other.title, website.scratch_allocator))
 		}
 		if i+1 < len(series.articles) {
 			other := series.articles[i+1]
-			fmt.wprintf(nw, `<a class="next" href="%s"><small>Part %d</small>%s &rarr;</a>`, other.url, part_of(other, i+1), sidenote_md_to_html(other.title, website.scratch_allocator))
+			fmt.wprintf(nw, `<a class="next" href="%s"><small>%s</small>%s &rarr;</a>`, other.url, label_of(website, other, i+1, prefaces), sidenote_md_to_html(other.title, website.scratch_allocator))
 		}
 		io.write_string(nw, `</nav>`)
 
 		page := string(data)
 		page, _ = strings.replace_all(page,
 			fmt.aprintf("<!--series-part:%s-->Series:", series.url_name, allocator=website.scratch_allocator),
-			fmt.aprintf("Part %d of", part_of(article, i), allocator=website.scratch_allocator),
+			fmt.aprintf("Part %d of", part_of(article, i, prefaces), allocator=website.scratch_allocator),
 			website.scratch_allocator,
 		)
 		page, _ = strings.replace_all(page,
@@ -1065,13 +1123,22 @@ build_series :: proc(website: ^Website, name: string, series: ^Series) -> bool {
 		defer io.write_string(w, `</ul>`+"\n")
 
 		for article, i in series.articles {
+			if article.preface {
+				// not one of the parts, so it gets no dotted line, date or picture: only its name and what it is about
+				text := article.description if article.description != "" else sidenote_md_to_html(article.title, website.scratch_allocator)
+				fmt.wprintf(w,
+					"\t"+`<li class="preface"><div class="entry"><p class="line"><span class="part">Preface</span><a href="%s">%s</a></p></div></li>`+"\n",
+					article.url, text,
+				)
+				continue
+			}
 			io.write_string(w, "\t<li>")
 			defer io.write_string(w, "</li>\n")
 
 			io.write_string(w, `<div class="entry">`)
 			fmt.wprintf(w,
-				`<p class="line"><span class="part">Part %d</span><a href="%s">%s</a><span class="leader"></span><span class="date">%s</span></p>`,
-				part_of(article, i), article.url, sidenote_md_to_html(article.title, website.scratch_allocator), article.date,
+				`<p class="line"><span class="part">%s</span><a href="%s">%s</a><span class="leader"></span><span class="date">%s</span></p>`,
+				label_of(website, article, i, prefaces), article.url, sidenote_md_to_html(article.title, website.scratch_allocator), article.date,
 			)
 			if article.description != "" {
 				fmt.wprintf(w, `<p class="description">%s</p>`, article.description)

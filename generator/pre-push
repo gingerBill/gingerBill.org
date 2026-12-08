@@ -1,0 +1,11 @@
+#!/bin/sh
+# Refuses a push if any committed page is a draft.
+# The generator writes <!--draft--> into every draft it builds.
+# Install it once with:  copy generator\pre-push .git\hooks\pre-push
+found=$(git grep -l -e '<!--draft-->' HEAD -- '*.html' 2>/dev/null)
+if [ -n "$found" ]; then
+	echo "Push refused, as these pages are drafts:"
+	echo "$found"
+	exit 1
+fi
+exit 0
