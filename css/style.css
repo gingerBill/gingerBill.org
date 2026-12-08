@@ -425,6 +425,13 @@ ul.series li {
   gap: 1.1em;
   margin-bottom: 0.9em;
 }
+/* the preface to a series is one plain line above its numbered parts */
+ul.series li.preface {
+  margin-top: 0.9em;
+}
+ul.series li.preface a {
+  font-style: italic;
+}
 ul.series .entry {
   flex: 1;
   min-width: 0;
@@ -612,6 +619,11 @@ main.margins-both table td + td, main.margins-both table th + th {
 main.margins-both table td:first-child, main.margins-both table th:first-child {
   padding-left: 0;
 }
+/* the first column names its row, and a name is not broken across lines */
+main.margins-both table td:first-child {
+  -webkit-hyphens: manual;
+          hyphens: manual;
+}
 main.margins-both table td:last-child, main.margins-both table th:last-child {
   padding-right: 0;
 }
@@ -786,6 +798,10 @@ figure.hang-left figcaption {
 figure.hang-left svg.narrow {
   display: none;
 }
+/* a third drawing, for a figure which spans both margins of a wide screen */
+figure.full-width svg.full {
+  display: none;
+}
 @media only screen and (max-width: 1200px) {
   figure.hang-left svg.wide {
     display: none;
@@ -873,6 +889,28 @@ nav.contents a:hover {
   }
 }
 
+/* a passage of extra detail which a reader can skip, set as small print: indented
+   and in smaller type, with a label in the manner of nav.contents */
+aside.detail {
+  margin: 1.5em 0 1.5em 2.5em;
+  font-size: 0.88em;
+}
+@media only screen and (max-width: 700px) {
+  aside.detail {
+    margin-left: 1.2em;
+  }
+}
+aside.detail .label {
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+  opacity: 0.7;
+  margin: 0 0 0.3em;
+  text-align: left;
+}
+aside.detail > :last-child {
+  margin-bottom: 0;
+}
+
 /* with one margin, the labels reach into the space on the left of the text */
 @media only screen and (min-width: 1201px) {
   figure.hang-left {
@@ -930,6 +968,23 @@ nav.contents a:hover {
     margin: 0;
     font-size: 1rem;
     line-height: 1.2;
+  }
+  /* a figure with no labels to hang reaches across both margins (56% and a gap of
+     6% on each side of the text), and its caption goes back under the text */
+  main.margins-both figure.hang-left.full-width {
+    width: 224%;
+    margin-left: -62%;
+  }
+  main.margins-both figure.full-width svg.full {
+    display: block;
+  }
+  main.margins-both figure.full-width svg.wide {
+    display: none;
+  }
+  main.margins-both figure.hang-left.full-width figcaption {
+    position: static;
+    width: 44.64%;
+    margin: 0.5em 0 0 27.68%;
   }
 }
 
