@@ -586,10 +586,10 @@ If you know of a source for any of these which I have missed, please contact me 
 
 ## What Comes Next?
 
-In this part of the series, I hope I have shown that the origins of the mile were not unusual. A stone, a horse, and a gallon are all examples of units which were sized by the people who used them, with the written law coming a good deal after its widespread usage.
+In this particular installment of the series, I hope, has served to demonstrate that the origins and development of the mile was not unusual. A stone, a horse, and a gallon are all examples of units which were sized by the people who used them, with the written law coming a good deal after its widespread usage.
 
-The next article is going to be about the case where people *did* choose. France in 1789 had the same "tangle" of measures as everybody else (if not worse than the English), and they replaced it with a system which was designed tabula rasa, to be *for all time and for all people*.
+The next article is going to deal with the case where people *did* choose. France in 1789 had the same "tangle" of measures as everybody else (if not worse than the English), and they replaced it with a system which was designed tabula rasa, to be *for all time and for all people*.
 
-I am going to tell that story first as the people who made it saw it, because the by-design approach ought to be given its best case before I (or anybody else) try to argue against it. But I will argue against it, because the other side of that story is not commonly told either, at least not in the way I will present it. A good deal of what was tried in those years I can only describe as *madness*, and the system was never as cleanly "rational" nor decimal as most people believe it to be today[^double-demi].
+First of all, I want to recount this story from the perspective of the people who made, because the by-design approach ought to be given its best case before I (or anybody else) try to argue against it. But I will argue against it, because the other side of that story is not commonly told either, at least not in the way I will present it. A good deal of what was tried in those years I can only describe as *madness*, and the system was never as cleanly "rational" nor decimal as most people believe it to be today[^double-demi].
 
 [^double-demi]: The law of 18 Germinal, Year III (7<sup>th</sup> April 1795), in the English translation at [Liberty, Equality, Fraternity](https://revolution.chnm.org/d/463), which has "double liter and demiliter".
