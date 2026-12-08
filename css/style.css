@@ -1096,7 +1096,7 @@ aside.detail > :last-child {
   figure svg .pendulum {
     animation: pendulum-swing 1s linear infinite alternate;
   }
-  figure:hover svg .pendulum, figure:hover svg .transit-star {
+  figure:hover svg .transit-star {
     animation-play-state: paused;
   }
 }
