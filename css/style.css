@@ -630,6 +630,24 @@ main.margins-both table td:last-child, main.margins-both table th:last-child {
 main.margins-both table .right {
   text-align: right;
 }
+/* on a narrow screen the tables are set smaller, and no word in them is broken */
+@media (max-width: 700px) {
+  main.margins-both table {
+    font-size: 0.85em;
+  }
+  main.margins-both table td, main.margins-both table th {
+    -webkit-hyphens: manual;
+            hyphens: manual;
+    padding-left:  0.4em;
+    padding-right: 0.4em;
+  }
+  main.margins-both table td:first-child, main.margins-both table th:first-child {
+    padding-left: 0;
+  }
+  main.margins-both table td:last-child, main.margins-both table th:last-child {
+    padding-right: 0;
+  }
+}
 @media (prefers-color-scheme: dark) {
   main.margins-both table {
     --table-rule:  #bbb;
@@ -1114,4 +1132,31 @@ aside.detail > :last-child {
   figure svg .transit-star {
     animation: transit-star 10s linear infinite;
   }
+}
+
+/* A motto or an inscription, set apart in spaced capitals with its meaning under it */
+.motto {
+  margin: 1.4em 0 1.6em;
+  text-align: center;
+}
+.motto p {
+  margin: 0;
+  text-align: center;
+  -webkit-hyphens: none;
+          hyphens: none;
+}
+.motto .motto-words {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 1.02em;
+  line-height: 1.6;
+}
+/* on a narrow screen it breaks at the comma and nowhere else */
+.motto .motto-words span {
+  display: inline-block;
+}
+.motto .motto-meaning {
+  opacity: 0.7;
+  font-style: italic;
+  font-size: 0.95em;
 }
