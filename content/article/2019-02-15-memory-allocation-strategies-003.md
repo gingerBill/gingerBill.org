@@ -1,7 +1,6 @@
 ---
 {
-    "title": "Memory Allocation Strategies - Part 3",
-    "description": "Stack Allocators",
+    "title": "Stack Allocators",
     "slug": "memory-allocation-strategies-003",
     "author": "Ginger Bill",
     "date": "2019-02-15",
@@ -24,7 +23,7 @@ In the previous article, we looked at the [linear/arena allocator](/article/2019
 
 **Note:** A stack-like allocator means that the allocator acts like a data structure following the _last-in, first-out_ (LIFO) principle. This has nothing to do with _the stack_ or the _stack frame_.
 
-The stack allocator is the natural evolution from the arena allocator. The approach with the stack allocator is to manage memory in a stack-like fashion following the LIFO principle. Therefore, like a stack of books, if you put something on the top of the stack earlier, you need to pick that book up first before you get one underneath.
+The stack allocator is the natural evolution from the arena allocator. The approach with the stack allocator is to manage memory in a stack-like fashion following the LIFO principle. Therefore, like a stack of books, if you put something on the top of the stack last, you need to pick that book up first before you get one underneath.
 
 As with the arena allocator, an offset into the memory block will be stored and will be moved forwards on every allocation. The difference is that the offset can also be moved backwards when memory is _freed_. With an arena, you could only free all the memory all at once.
 
@@ -34,17 +33,17 @@ As with the extended arena in the [previous article](/article/2019/02/08/memory-
 
 ![Stack Allocator Layout](/images/memory-allocation-strategies/stack_allocator.svg#center)
 
-To allocate some memory from the stack allocator, as with the arena allocator, it is as simple as moving the offset forward whilst accounting for the header. In [Big-O notation](https://wikipedia.org/wiki/Big_O_notation), the allocation has complexity of _**O(1)**_ (constant).
+To allocate some memory from the stack allocator, as with the arena allocator, it is as simple as moving the offset forward whilst accounting for the header. In [Big-O notation](https://wikipedia.org/wiki/Big_O_notation), the allocation has a complexity of _**O(1)**_ (constant).
 
 ![Stack Allocator Alloc](/images/memory-allocation-strategies/stack_allocator_alloc.svg#center)
 
-To free a block, the header that is stored before the block of memory can be read in order to move the offset backwards. In Big-O notation, the freeing of this memory has complexity of _**O(1)**_ (constant).
+To free a block, the header that is stored before the block of memory can be read in order to move the offset backwards. In Big-O notation, the freeing of this memory has a complexity of _**O(1)**_ (constant).
 
 ![Stack Allocator Free](/images/memory-allocation-strategies/stack_allocator_free.svg#center)
 
 ## Header Storage
 
-You may have noticed that I never actually state what to store in the allocation header. The reason for this is because there are numerous approaches to stack allocators which store different data. There are three main approaches[^header-approaches]:
+You may have noticed that I never actually stated what to store in the allocation header. The reason for this is that there are numerous approaches to stack allocators which store different data. There are three main approaches[^header-approaches]:
 
 [^header-approaches]: These approaches can be combined and are not mutually exclusive.
 
@@ -62,7 +61,7 @@ The stack allocator will act like an arena allocator in many regards except for 
 * `stack_init` initialize the stack with a pre-allocated memory buffer
 * `stack_alloc` increments the offset to indicate the current buffer offset whilst taking into account the allocation header
 * `stack_free` frees the memory passed to it and decrements the offset to _free_ that memory
-* `stack_resize` first checks to see if the allocation being resized was the previously performed allocation and if so, the same pointer will be returned and the buffer offset is changed. Otherwise, stack_alloc will be called instead.
+* `stack_resize` allocates new memory and copies the old memory across to it, unless the size is unchanged
 * `stack_free_all` is used to free all the memory within the allocator by setting the buffer offsets to zero.
 
 ## Data Structures
@@ -85,11 +84,11 @@ struct Stack_Allocation_Header {
 };
 ```
 
-This padding stores the amount of bytes that has to be placed before the header in order to have the new allocation correctly aligned.
+This padding stores the number of bytes that have to be placed before the header in order to have the new allocation correctly aligned.
 
 ![Stack Allocator Header](/images/memory-allocation-strategies/stack_allocator_header.svg#center)
 
-**Note**: Storing the padding as a byte does limit the the maximum alignment that can used with this stack allocator to 128 bytes. If you require a higher alignment, increase the size of integer used to store the padding. To calculate the maximum alignment that the padding can be used for, use this equation:
+**Note**: Storing the padding as a byte does limit the maximum alignment that can be used with this stack allocator to 128 bytes. If you require a higher alignment, increase the size of integer used to store the padding. To calculate the maximum alignment that the padding can be used for, use this equation:
 
 <div>$$
 \text{Maximum Alignment in Bytes} = {2} ^ {8 \times \text{sizeof}(\text{padding}) - 1}
@@ -111,7 +110,7 @@ void stack_init(Stack *s, void *backing_buffer, size_t backing_buffer_length) {
 
 ## Alloc
 
-Unlike an arena, a stack allocator requires a header alongside the allocation. As previously stated above, the `calc_padding_with_header` procedure is similar to the `align_forward` procedure from the previous article, however it determines how much space is needed with respect to the header and the requested alignment. In the header, the amount padding needs to be stored and the address after that header needs to be returned.
+Unlike an arena, a stack allocator requires a header alongside the allocation. The `calc_padding_with_header` procedure is similar to the `align_forward` procedure from the previous article, however it determines how much space is needed with respect to the header and the requested alignment. In the header, the amount of padding needs to be stored and the address after that header needs to be returned.
 
 
 ```c
@@ -162,7 +161,7 @@ void *stack_alloc_align(Stack *s, size_t size, size_t alignment) {
 
 	curr_addr = (uintptr_t)s->buf + (uintptr_t)s->offset;
 	padding = calc_padding_with_header(curr_addr, (uintptr_t)alignment, sizeof(Stack_Allocation_Header));
-	if (s->offset + padding + size > s->buf_len) {
+	if (padding + size > s->buf_len - s->offset) {
 		// Stack allocator is out of memory
 		return NULL;
 	}
@@ -203,7 +202,7 @@ void stack_free(Stack *s, void *ptr) {
 			return;
 		}
 
-		if curr_addr >= start+(uintptr_t)s->offset {
+		if (curr_addr >= start+(uintptr_t)s->offset) {
 			// Allow double frees
 			return;
 		}
@@ -218,9 +217,9 @@ void stack_free(Stack *s, void *ptr) {
 
 ## Resize
 
-Resizing an allocation is sometimes useful in an stack allocator. As we don't store the previous offset for this particular version, we will just reallocate new memory if there needs to be a change in allocation size[^resize-homework].
+Resizing an allocation is sometimes useful in a stack allocator. As we don't store the previous offset for this particular version, we will just reallocate new memory if there needs to be a change in allocation size[^resize-homework].
 
-[^resize-homework]: It is an exercise for the reader to figure out how to make this more efficient by not allocating more memory if it is was the previous allocation.
+[^resize-homework]: It is an exercise for the reader to figure out how to make this more efficient by not allocating more memory if it was the previous allocation.
 
 ```c
 void *stack_resize_align(Stack *s, void *ptr, size_t old_size, size_t new_size, size_t alignment) {
@@ -247,12 +246,14 @@ void *stack_resize_align(Stack *s, void *ptr, size_t old_size, size_t new_size, 
 			return NULL;
 		}
 
-		if old_size == size {
+		if (old_size == new_size) {
 			return ptr;
 		}
 
 		new_ptr = stack_alloc_align(s, new_size, alignment);
-		memmove(new_ptr, ptr, min_size);
+		if (new_ptr != NULL) {
+			memmove(new_ptr, ptr, min_size);
+		}
 		return new_ptr;
 	}
 }
@@ -285,27 +286,25 @@ struct Stack_Allocation_Header {
 struct Stack {
 	unsigned char *buf;
 	size_t buf_len;
-	size_t prev_offset;
+	size_t prev_offset; // The offset of the last allocation
 	size_t curr_offset;
 };
 ```
 
-This new header is a lot larger compared to the simple padding approach[^large-header], but it does mean that LIFO for frees can be enforced. There only needs to be a few adjustments to the code. The resize procedure is left as an exercise for the reader.
+This new header is a lot larger compared to the simple padding approach[^large-header], but it does mean that LIFO for frees can be enforced. There only need to be a few adjustments to the code, where `offset` is now `curr_offset`. As the header now holds `size_t`s, the alignment must be at least `sizeof(size_t)` (and no longer needs to be limited to 128 bytes). The resize procedure is left as an exercise for the reader.
 [^large-header]: You can reduce the size of the header by using smaller integers but this does reduce the size of the allocations that can be used.
 
 ### `stack_alloc_align`
 ```c
 ...
 
-s->prev_offset = s->offset; // Store the previous offset
-s->offset += padding;
-
 next_addr = curr_addr + (uintptr_t)padding;
 header = (Stack_Allocation_Header *)(next_addr - sizeof(Stack_Allocation_Header));
 header->padding = padding;
-header->prev_offset = s->prev_offset; // store the previous offset in the header
+header->prev_offset = s->prev_offset; // Store the offset of the last allocation in the header
 
-s->offset += size;
+s->prev_offset = s->curr_offset; // This allocation is now the last one
+s->curr_offset += padding + size;
 ```
 
 ### `stack_free`
@@ -314,10 +313,10 @@ s->offset += size;
 
 header = (Stack_Allocation_Header *)(curr_addr - sizeof(Stack_Allocation_Header));
 
-// Calculate previous offset from the header and its address
+// Calculate the offset of this allocation from the header and its address
 prev_offset = (size_t)(curr_addr - (uintptr_t)header->padding - start);
 
-if (prev_offset != header->prev_offset) {
+if (prev_offset != s->prev_offset) {
 	assert(0 && "Out of order stack allocator free");
 	return;
 }
@@ -330,10 +329,10 @@ s->prev_offset = header->prev_offset;
 
 # Comments and Conclusion
 
-The stack allocator is the first of many allocators that will use the concept of a _header_ for allocations. In this basic form of a stack allocator, unless you want the LIFO behaviour enforced, I would personally recommend using an arena allocator with the `Temp_Arena_Memory` construct instead. However if you require something like C++'s constructors and destructors, a stack allocator will be more friendly to that framework (RAII)[^placement-new].
+The stack allocator is the first of many allocators that will use the concept of a _header_ for allocations. In this basic form of a stack allocator, unless you want the LIFO behaviour enforced, I would personally recommend using an arena allocator with the `Temp_Arena_Memory` construct instead. However, if you require something like C++'s constructors and destructors, a stack allocator will be more friendly to that framework (RAII)[^placement-new].
 
 [^placement-new]: <https://wikipedia.org/wiki/Placement_syntax>
 
-You can extend the stack allocator even further by having two different offsets: one that starts at the beginning and increments forwards, and another that starts at the end and increments backwards. This is called a double-ended stack and allows for the maximization of memory usage whilst keeping fragmentation extremely low (as long as the offset never overlap).
+You can extend the stack allocator even further by having two different offsets: one that starts at the beginning and increments forwards, and another that starts at the end and increments backwards. This is called a double-ended stack and allows for the maximization of memory usage whilst keeping fragmentation extremely low (as long as the offsets never overlap).
 
-In the next article, I will discuss _pool allocators_ and how they are extremely useful for creating and destroying things in completely random order of the same size.
+In the next article, I will discuss _pool allocators_ and how they are extremely useful for creating and destroying things of the same size in a completely random order.

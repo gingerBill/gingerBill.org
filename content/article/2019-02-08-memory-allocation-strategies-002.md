@@ -1,7 +1,6 @@
 ---
 {
-    "title": "Memory Allocation Strategies - Part 2",
-    "description": "Linear/Arena Allocators",
+    "title": "Linear/Arena Allocators",
     "slug": "memory-allocation-strategies-002",
     "author": "Ginger Bill",
     "date": "2019-02-08",
@@ -20,16 +19,16 @@
 
 # Linear Allocation
 
-The first memory allocation strategy that I will cover is also one of the simplest ones: linear allocation. As the name suggests,  memory is allocated linearly. Throughout this series, I will be using the concept of an _allocator_ as a means to allocate this memory. A linear allocator, is also known by other names such as an Arena or Region-based allocator. In this article, I will refer to this allocator an a _Arena_.
+The first memory allocation strategy that I will cover is also one of the simplest ones: linear allocation. As the name suggests, memory is allocated linearly. Throughout this series, I will be using the concept of an _allocator_ as a means to allocate this memory. A linear allocator is also known by other names such as an Arena or Region-based allocator. In this article, I will refer to this allocator as an _Arena_.
 
 ## Basic Logic
 
 The arena's logic only requires an offset (or pointer) to state the end of the last allocation[^other-data].
-[^other-data]: Other data may stored such as the offset of the beginning of the previous allocation or allocation count.
+[^other-data]: Other data may be stored such as the offset of the beginning of the previous allocation or allocation count.
 
 ![Linear Allocator Layout](/images/memory-allocation-strategies/linear_allocator.svg#center)
 
-To allocate some memory from the arena, it is as simple as moving the offset (or pointer) forward. In [Big-O notation](https://wikipedia.org/wiki/Big_O_notation), the allocation has complexity of _**O(1)**_ (constant).
+To allocate some memory from the arena, it is as simple as moving the offset (or pointer) forward. In [Big-O notation](https://wikipedia.org/wiki/Big_O_notation), the allocation has a complexity of _**O(1)**_ (constant).
 
 ![Linear Allocator Alloc](/images/memory-allocation-strategies/linear_allocator_alloc.svg#center)
 
@@ -39,7 +38,7 @@ Due to being the simplest allocator possible, the arena allocator does not allow
 ## Basic Implementation
 
 
-**Note:** The following code examples will be in written in C.
+**Note:** The following code examples will be written in C.
 
 
 The simplest arena allocator _could_ look like this:
@@ -51,7 +50,7 @@ static size_t arena_offset;
 
 void *arena_alloc(size_t size) {
 	// Check to see if the backing memory has space left
-	if (arena_offset+size <= arena_buffer_length) {
+	if (size <= arena_buffer_length - arena_offset) {
 		void *ptr = &arena_buffer[arena_offset];
 		arena_offset += size;
 		// Zero new memory by default
@@ -68,7 +67,7 @@ As you may be able to tell, this is as simple as it gets. There are two issues w
 * You cannot reuse this procedure for different arenas
 * The pointer returned may not be aligned correctly for the data you need
 
-The first issue can be easily solved by coupling that global data into a structure and passing that to the procedure `arena_alloc`. As for the second issue, this requires understanding about the basic issues of _unaligned memory_.
+The first issue can be easily solved by coupling that global data into a structure and passing that to the procedure `arena_alloc`. As for the second issue, this requires understanding the basic issues of _unaligned memory_.
 
 # Memory Alignment
 
@@ -81,7 +80,7 @@ I will not write too much about memory alignment in this series. If you would li
 
 ## Aligning a Memory Address
 
-On virtually all architectures, the amount of bytes that something must be aligned by must be a power of two (1, 2, 4, 8, 16, etc). This means we should create procedure to assert that the alignment is a power of two:
+On virtually all architectures, the number of bytes that something must be aligned by must be a power of two (1, 2, 4, 8, 16, etc). This means we should create a procedure to assert that the alignment is a power of two:
 
 ```c
 bool is_power_of_two(uintptr_t x) {
@@ -89,7 +88,7 @@ bool is_power_of_two(uintptr_t x) {
 }
 ```
 
-To align a memory address to the specified alignment is simple modulo arithmetic. You are looking to find how many bytes forward you need to go in order for the memory address is a multiple of the specified alignment.
+Aligning a memory address to the specified alignment is simple modulo arithmetic. You are looking to find how many bytes forward you need to go in order for the memory address to be a multiple of the specified alignment.
 
 ```c
 uintptr_t align_forward(uintptr_t ptr, size_t align) {
@@ -130,7 +129,7 @@ void *arena_alloc_align(Arena *a, size_t size, size_t align) {
 	offset -= (uintptr_t)a->buf; // Change to relative offset
 
 	// Check to see if the backing memory has space left
-	if (offset+size <= a->buf_len) {
+	if (offset <= a->buf_len && size <= a->buf_len - offset) {
 		void *ptr = &a->buf[offset];
 		a->prev_offset = offset;
 		a->curr_offset = offset+size;
@@ -189,7 +188,7 @@ void arena_free(Arena *a, void *ptr) {
 
 ## Resize
 
-Resizing an allocation is sometimes useful in an arena. To reduce waste of memory, it is useful to track the `prev_offset` and if the `old_memory` passed in equals the offset provided, just resize that memory block.
+Resizing an allocation is sometimes useful in an arena. To reduce waste of memory, it is useful to track the `prev_offset` and if the `old_memory` passed in is the previous allocation, just resize that memory block in place.
 
 ```c
 void *arena_resize_align(Arena *a, void *old_memory, size_t old_size, size_t new_size, size_t align) {
@@ -199,17 +198,24 @@ void *arena_resize_align(Arena *a, void *old_memory, size_t old_size, size_t new
 
 	if (old_mem == NULL || old_size == 0) {
 		return arena_alloc_align(a, new_size, align);
-	} else if (a->buf <= old_mem && old_mem < a->buf+buf_len) {
+	} else if (a->buf <= old_mem && old_mem < a->buf+a->buf_len) {
 		if (a->buf+a->prev_offset == old_mem) {
+			if (new_size > a->buf_len - a->prev_offset) {
+				// The arena is out of memory
+				return NULL;
+			}
 			a->curr_offset = a->prev_offset + new_size;
 			if (new_size > old_size) {
 				// Zero the new memory by default
-				memset(&a->buf[a->curr_offset], 0, new_size-old_size);
+				memset(&old_mem[old_size], 0, new_size-old_size);
 			}
 			return old_memory;
 		} else {
 			void *new_memory = arena_alloc_align(a, new_size, align);
 			size_t copy_size = old_size < new_size ? old_size : new_size;
+			if (new_memory == NULL) {
+				return NULL;
+			}
 			// Copy across old memory to the new memory
 			memmove(new_memory, old_memory, copy_size);
 			return new_memory;
@@ -260,7 +266,7 @@ arena_init(&a, backing_buffer, 256);
 
 You have now implemented your very first custom allocator! The full source code is [available here](/code/memory-allocation-strategies/part002.c).
 
-In the next article, I will be talking about the basic evolution of the _arena allocator_ in to a [_stack allocator_](/article/2019/02/15/memory-allocation-strategies-003/).
+In the next article, I will be talking about the basic evolution of the _arena allocator_ into a [_stack allocator_](/article/2019/02/15/memory-allocation-strategies-003/).
 
 # Extra Features
 
