@@ -1447,6 +1447,17 @@ aside.detail > :last-child {
    and code across both. The same notes which justif.js and stackSidenotes lay out for the
    screen are floated instead, so that each starts beside its number and below the note
    before it, with no script, which a browser does not rerun for paper. */
+/* footer.html sets the text at its width and size on paper (see below) for a moment before
+   printing, so that justif.js can set the lines of the paper. The paper is A4, 178 mm wide
+   inside its margins, and the text is 64% of that (114 mm). Its size of 14 px is a whole
+   quarter pixel, as on the screen (see p) */
+html.print-measure {
+  font-size: 12.8px;
+}
+html.print-measure main {
+  width: 114mm !important;
+}
+
 @media print {
   @page {
     size: A4;
@@ -1462,7 +1473,7 @@ aside.detail > :last-child {
   }
 
   html {
-    font-size: 13px;
+    font-size: 12.8px;
   }
   html, body {
     background: #fff !important;
@@ -1475,7 +1486,7 @@ aside.detail > :last-child {
     padding: 0 !important;
   }
   main {
-    width: 64% !important;
+    width: 114mm !important;
   }
   * {
     animation: none !important;
@@ -1503,23 +1514,37 @@ aside.detail > :last-child {
     color: #666;
   }
 
-  /* justif.js sets each line of the screen in a span of its own which does not wrap, with the
-     hyphen and break of a word split across two lines in spans between them. Paper is not as wide
-     as the screen, so the spans are let wrap and the hyphens and breaks are left out, which puts the
-     words back together, and the browser justifies and hyphenates the lines itself */
-  .justif-seg {
+  /* justif.js sets each line in a span of its own which does not wrap, with the hyphen and
+     break of a word split across two lines in spans between them. It sets the lines of the
+     paper before printing, but not those of a note or a caption, which are not as wide on
+     paper as on the screen, nor any if that did not happen. Those spans are let wrap and the
+     hyphens and breaks are left out, which puts the words back together, and the browser
+     justifies and hyphenates the lines itself */
+  .sidenote {
+    white-space: normal !important;
+  }
+  html:not(.print-measure) .justif-seg,
+  .sidenote .justif-seg,
+  figcaption .justif-seg {
     white-space: normal !important;
     word-spacing: normal !important;
     letter-spacing: normal !important;
     margin-inline: 0 !important;
   }
-  .justif-hyphen, .justif-break {
+  html:not(.print-measure) :is(.justif-hyphen, .justif-break),
+  .sidenote :is(.justif-hyphen, .justif-break),
+  figcaption :is(.justif-hyphen, .justif-break) {
     display: none !important;
   }
   main p, main li {
     text-align: justify !important;
     -webkit-hyphens: auto !important;
             hyphens: auto !important;
+  }
+  main nav.contents li {
+    text-align: left !important;
+    -webkit-hyphens: manual !important;
+            hyphens: manual !important;
   }
 
   a, .sidenote a {
@@ -1568,11 +1593,15 @@ aside.detail > :last-child {
     width: auto !important;
     margin: 0.4em 0 0 !important;
   }
+  /* and its number does not hang out of the cell, where the cell cuts it off */
+  main td .sidenote-mark, main th .sidenote-mark {
+    margin-left: 0;
+  }
 
-  /* figures, tables of 4 columns or more, and code take the text and the margin together
-     (156% of the text column), below any note which still runs down the margin */
+  /* figures, tables, and code take the text and the margin together (156% of the text
+     column), below any note which still runs down the margin */
   main figure,
-  main table:has(tr > :nth-child(4)),
+  main table,
   main pre {
     width: 156% !important;
     max-width: none !important;
