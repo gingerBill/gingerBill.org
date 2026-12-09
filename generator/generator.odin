@@ -166,30 +166,66 @@ validate_archetype :: proc(a: ^Archetype, allocator: runtime.Allocator) -> bool 
 	return true
 }
 
-write_header :: proc(w: io.Writer, info: union{Archetype, string}, summary: string = "") {
-	original_summary := summary
-	summary := summary
-	MAX_SUMMARY_SIZE :: 140*4
-	summary = summary[:min(len(summary), MAX_SUMMARY_SIZE)]
+// The start of a description, as much as a link to the page has room for: whole sentences if they fit, else whole words and "…"
+@(require_results)
+short_description :: proc(text: string) -> (short, ellipsis: string) {
+	MAX_DESCRIPTION :: 200
+
+	text := strings.trim_space(text)
+	if len(text) <= MAX_DESCRIPTION {
+		return text, ""
+	}
+	end := 0
+	for i in 1..<MAX_DESCRIPTION {
+		if text[i] == ' ' && strings.index_byte(".?!", text[i-1]) >= 0 {
+			end = i
+		}
+	}
+	// a sentence as short as "n.b." says too little to stand alone
+	if end >= 40 {
+		return text[:end], ""
+	}
+	end = strings.last_index_byte(text[:MAX_DESCRIPTION], ' ')
+	return strings.trim_right(text[:max(end, 0)], ",;:"), "…"
+}
+
+// info is an article or series for a page which is shown with a description when it is linked to, else only the title of the page.
+// url is where the page is, and series what starts its description, if it is part of a series
+write_header :: proc(w: io.Writer, info: union{Archetype, string}, summary := "", url := "", series := "") {
+	SITE :: "https://www.gingerbill.org"
 
 	io.write_string(w, #load("header-01.html", string))
 
 	#partial switch v in info {
 	case Archetype:
-		desc := v.description if v.description != "" else summary
+		desc, ellipsis := short_description(v.description if v.description != "" else summary)
 
-		ellipsis := "..." if desc == summary && len(summary) != len(original_summary) else ""
+		// a page with no picture of its own is shown with the logo, and as a small card rather than a large one
+		image := v.image if v.image != "" else "/apple-touch-icon.png"
 
+		fmt.wprintfln(w, `<meta name="description" content="%s%s%s" />`, series, desc, ellipsis)
+		if url != "" {
+			fmt.wprintfln(w, `<link rel="canonical" href="%s%s" />`, SITE, url)
+			fmt.wprintfln(w, `<meta property="og:url" content="%s%s" />`, SITE, url)
+		}
+		fmt.wprintfln(w, `<meta property="og:site_name" content="gingerBill" />`)
+		fmt.wprintfln(w, `<meta property="og:locale" content="en_GB" />`)
 		// "twitter:" is read by X, and "og:" by nearly everything else
 		fmt.wprintfln(w, `<meta name="twitter:card" content="%s" />`, "summary_large_image" if v.image != "" else "summary")
+		fmt.wprintfln(w, `<meta name="twitter:site" content="@TheGingerBill" />`)
+		fmt.wprintfln(w, `<meta name="twitter:creator" content="@TheGingerBill" />`)
 		fmt.wprintfln(w, `<meta name="twitter:title" content="%s" />`, v.title)
-		fmt.wprintfln(w, `<meta name="twitter:description" content="%s%s" />`, desc, ellipsis)
-		fmt.wprintfln(w, `<meta property="og:type" content="article" />`)
+		fmt.wprintfln(w, `<meta name="twitter:description" content="%s%s%s" />`, series, desc, ellipsis)
+		fmt.wprintfln(w, `<meta name="twitter:image" content="%s%s" />`, SITE, image)
 		fmt.wprintfln(w, `<meta property="og:title" content="%s" />`, v.title)
-		fmt.wprintfln(w, `<meta property="og:description" content="%s%s" />`, desc, ellipsis)
-		if v.image != "" {
-			fmt.wprintfln(w, `<meta name="twitter:image" content="https://www.gingerbill.org%s" />`, v.image)
-			fmt.wprintfln(w, `<meta property="og:image" content="https://www.gingerbill.org%s" />`, v.image)
+		fmt.wprintfln(w, `<meta property="og:description" content="%s%s%s" />`, series, desc, ellipsis)
+		fmt.wprintfln(w, `<meta property="og:image" content="%s%s" />`, SITE, image)
+		// a series is given as a page of its own, with no date
+		if v.slug != "" {
+			fmt.wprintfln(w, `<meta property="og:type" content="article" />`)
+			fmt.wprintfln(w, `<meta property="article:published_time" content="%s" />`, v.date)
+		} else {
+			fmt.wprintfln(w, `<meta property="og:type" content="website" />`)
 		}
 	}
 
@@ -245,7 +281,21 @@ build_article :: proc(website: ^Website, fi: os.File_Info, archetype: Archetype,
 	b := strings.builder_make(website.scratch_allocator)
 	w := strings.to_writer(&b)
 
-	write_header(w, archetype, summary)
+	page_url := fmt.aprintf("/article/%04d/%02d/%02d/%s/", archetype.year, archetype.month, archetype.day, archetype.slug, allocator=website.scratch_allocator)
+	if archetype.draft {
+		page_url = fmt.aprintf("/draft/%s/", archetype.slug, allocator=website.scratch_allocator)
+	}
+	// the description of a part of a series starts with which part it is. Which part that is is only known once
+	// every article is read, so it leaves a comment behind, which build_series fills in
+	series := ""
+	if len(archetype.series) != 0 && !archetype.draft {
+		if archetype.preface {
+			series = fmt.aprintf("Preface to %s. ", archetype.series[0], allocator=website.scratch_allocator)
+		} else {
+			series = fmt.aprintf("<!--series-description:%s-->", series_url_name(archetype.series[0], website.scratch_allocator), allocator=website.scratch_allocator)
+		}
+	}
+	write_header(w, archetype, summary, page_url, series)
 
 	if archetype.draft {
 		// the pre-push hook looks for this, so that a draft cannot be pushed by mistake
@@ -1151,7 +1201,7 @@ build_series :: proc(website: ^Website, name: string, series: ^Series) -> bool {
 	prefaces := len(series.articles) - parts
 	count    := series_count(website, series)
 
-	write_header(w, Archetype{title = name, description = count, image = series.image})
+	write_header(w, Archetype{title = name, description = count, image = series.image}, url = fmt.aprintf("/series/%s/", series.url_name, allocator=website.scratch_allocator))
 
 	title := fmt.aprintf("<h1>%s</h1>\n"+`<p class="series-count">%s</p>`,
 		sidenote_md_to_html(series.title if series.title != "" else series.name, website.scratch_allocator), count,
@@ -1212,6 +1262,11 @@ build_series :: proc(website: ^Website, name: string, series: ^Series) -> bool {
 		page, _ = strings.replace_all(page,
 			fmt.aprintf("<!--series-part:%s-->Series:", series.url_name, allocator=website.scratch_allocator),
 			fmt.aprintf("Part %d of", part_of(article, i, prefaces), allocator=website.scratch_allocator),
+			website.scratch_allocator,
+		)
+		page, _ = strings.replace_all(page,
+			fmt.aprintf("<!--series-description:%s-->", series.url_name, allocator=website.scratch_allocator),
+			fmt.aprintf("Part %d of %s. ", part_of(article, i, prefaces), series.name, allocator=website.scratch_allocator),
 			website.scratch_allocator,
 		)
 		page, _ = strings.replace_all(page,

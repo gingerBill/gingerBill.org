@@ -12,6 +12,8 @@ import cm "vendor:commonmark"
 Render_State :: struct {
 	w:       ^strings.Builder,
 	plain:   ^cm.Node,
+	skip:    ^cm.Node, // a node which a summary leaves out, with everything inside it
+	hidden:  int,      // how deep a summary is in a margin note or the number of one, which it leaves out
 
 	heading_count: int,
 }
@@ -329,7 +331,7 @@ render_html :: proc(arena: ^virtual.Arena, article: string) -> string {
 
 	buf := strings.builder_make()
 
-	state := Render_State{&buf, nil, 0}
+	state := Render_State{w = &buf}
 
 	iter := cm.iter_new(root)
 	defer cm.iter_free(iter)
@@ -359,6 +361,20 @@ render_summary_node :: proc(state: ^Render_State, node: ^cm.Node, ev_type: cm.Ev
 
 	entering := ev_type == .Enter
 
+	// a space between blocks, so that the last word of one does not run into the first of the next
+	space :: proc(state: ^Render_State) {
+		if len(state.w.buf) > 0 && state.w.buf[len(state.w.buf)-1] != ' ' {
+			strings.write_byte(state.w, ' ')
+		}
+	}
+
+	if state.skip != nil {
+		if state.skip == node && !entering {
+			state.skip = nil
+		}
+		return true
+	}
+
 	if state.plain == node {
 		state.plain = nil
 	}
@@ -378,17 +394,37 @@ render_summary_node :: proc(state: ^Render_State, node: ^cm.Node, ev_type: cm.Ev
 		// ignore
 	case .Document: // .First_Block
 		// ignore
+	case .Heading:
+		// the name of a section is not part of what the article says
+		if entering {
+			state.skip = node
+		}
 	case .Block_Quote,
-	     .List,
 	     .Item,
-	     .Heading,
+	     .Paragraph:
+		if !entering {
+			space(state)
+		}
+	case .Code:
+		if state.hidden == 0 {
+			escape_html(state, node.data[:node.len])
+		}
+	case .HTML_Inline:
+		// a margin note, and the number which marks its place, are not part of the sentence which they sit in
+		tag := string(node.data[:node.len])
+		switch {
+		case state.hidden > 0 && (strings.has_prefix(tag, "<span") || strings.has_prefix(tag, "<label")):
+			state.hidden += 1
+		case state.hidden > 0 && (strings.has_prefix(tag, "</span") || strings.has_prefix(tag, "</label")):
+			state.hidden -= 1
+		case strings.has_prefix(tag, `<label class="sidenote-number"`), strings.has_prefix(tag, `<span class="sidenote`):
+			state.hidden = 1
+		}
+	case .List,
 	     .Code_Block,
 	     .HTML_Block,
 	     .Custom_Block,
 	     .Thematic_Break, // .Last_Block
-	     .Paragraph,
-	     .Code,
-	     .HTML_Inline,
 	     .Custom_Inline,
 	     .Strong,
 	     .Emph,
@@ -397,9 +433,11 @@ render_summary_node :: proc(state: ^Render_State, node: ^cm.Node, ev_type: cm.Ev
 		// ignore
 
 	case .Text: // .First_Inline
-		escape_html(state, node.data[:node.len])
+		if state.hidden == 0 {
+			escape_html(state, node.data[:node.len])
+		}
 	case .Line_Break, .Soft_Break:
-		strings.write_byte(state.w, ' ')
+		space(state)
 	case:
 		panic("unhandled node")
 
@@ -421,7 +459,7 @@ render_summary :: proc(arena: ^virtual.Arena, article: string) -> string {
 
 	buf := strings.builder_make()
 
-	state := Render_State{&buf, nil, 0}
+	state := Render_State{w = &buf}
 
 	iter := cm.iter_new(root)
 	defer cm.iter_free(iter)
@@ -436,5 +474,7 @@ render_summary :: proc(arena: ^virtual.Arena, article: string) -> string {
 		render_summary_node(&state, curr, ev_type)
 	}
 
-	return strings.to_string(buf)
+	// the word joiner which keeps the number of a margin note on the line of the word before it
+	summary, _ := strings.remove_all(strings.to_string(buf), "\u2060")
+	return summary
 }
