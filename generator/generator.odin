@@ -45,21 +45,24 @@ Article :: struct {
 	part:             int,  // where it comes in its series, or 0 to go by its date
 	preface:          bool, // comes before Part 1 of its series, and is only listed on the page of that series
 	image:            string,
+	series:           string, // the name of the series it is part of, if any
 
 	summary: string,
 }
 
 Series :: struct {
-	name:     string,
-	url_name: string,
-	articles: [dynamic]Article,
+	name:       string,
+	url_name:   string,
+	articles:   [dynamic]Article,
+	using info: Series_Info,
 }
 
 // What a series may say about itself, in content/series/<its name as in its URL>.json
 Series_Info :: struct {
 	title:  string, // its name as set at the top of its page, in Markdown, where that is more than the name
 	image:  string, // the picture for a link to the series, e.g. "/images/name.png" at 1200x630
-	wide:   string, // a wide picture which the title is set on
+	wide:   string, // a wide picture which the title is set on, on its page and in the list of every series
+	focus:  string, // the place in the wide picture to keep in view where it is cropped, as CSS has it: "50% 30%"
 	credit: string, // what the wide picture is, in Markdown
 }
 
@@ -97,6 +100,7 @@ add_article :: proc(website: ^Website, url: string, a: Archetype, summary: strin
 		part        = a.part,
 		preface     = a.preface,
 		image       = strings.clone(a.image, allocator),
+		series      = strings.clone(a.series[0], allocator) if len(a.series) != 0 else "",
 	}
 	append(&website.articles, a)
 	return a
@@ -346,6 +350,9 @@ build_article :: proc(website: ^Website, fi: os.File_Info, archetype: Archetype,
 			s.name = name
 			s.url_name = strings.to_lower(series, website.scratch_allocator)
 			s.url_name, _ = strings.replace_all(s.url_name, " ", "-", website.perm_allocator)
+			if data, err := os.read_entire_file(fmt.aprintf("content/series/%s.json", s.url_name, allocator=website.scratch_allocator), website.scratch_allocator); err == nil {
+				json.unmarshal_string(string(data), &s.info, .JSON5, website.perm_allocator)
+			}
 			website.series[name] = s
 
 		}
@@ -742,7 +749,82 @@ handle_article :: proc(website: ^Website, fi: os.File_Info) -> bool {
 	return build_article(website, fi, archetype, article_html, summary)
 }
 
+// The parts of a series in their order, after its preface
+sort_series :: proc(series: ^Series) {
+	slice.sort_by(series.articles[:], proc(a, b: Article) -> bool {
+		if a.preface != b.preface {
+			return a.preface
+		}
+		return a.part < b.part if a.part != b.part else a.date < b.date
+	})
+}
+
+// How many parts a series has, and the part of it which an article is, once the series is in order.
+// A preface is not a part
+@(require_results)
+series_parts :: proc(series: ^Series, url := "") -> (count, part: int) {
+	for article in series.articles {
+		if article.preface {
+			continue
+		}
+		count += 1
+		if article.url == url {
+			part = article.part if article.part != 0 else count
+		}
+	}
+	return
+}
+
+@(require_results)
+series_count :: proc(website: ^Website, series: ^Series) -> string {
+	count, _ := series_parts(series)
+	return fmt.aprintf("A series in %d part%s", count, "" if count == 1 else "s", allocator=website.scratch_allocator)
+}
+
+// How a wide picture of a series is written, wherever it is shown
+@(require_results)
+series_picture :: proc(website: ^Website, series: ^Series) -> string {
+	if series.wide == "" {
+		return ""
+	}
+	focus := series.focus if series.focus != "" else "50% 50%"
+	return fmt.aprintf(`<img src="%s" alt="" style="object-position: %s">`, series.wide, focus, allocator=website.scratch_allocator)
+}
+
+// Every series as a panel, the one with the newest part first: its name and how long it is, set on its picture if it has one
+build_series_listing :: proc(website: ^Website, w: io.Writer) {
+	if len(website.series) == 0 {
+		return
+	}
+
+	all := make([dynamic]^Series, website.scratch_allocator)
+	for _, series in website.series {
+		sort_series(series)
+		append(&all, series)
+	}
+	slice.sort_by(all[:], proc(a, b: ^Series) -> bool {
+		return slice.last(a.articles[:]).date > slice.last(b.articles[:]).date
+	})
+
+	io.write_string(w, "<h1>Series</h1>\n\n"+`<div class="series-panels">`+"\n")
+	for series in all {
+		first, last := series.articles[0], slice.last(series.articles[:])
+		years := fmt.aprintf("%d", first.year, allocator=website.scratch_allocator)
+		if first.year != last.year {
+			years = fmt.aprintf("%d–%d", first.year, last.year, allocator=website.scratch_allocator)
+		}
+		fmt.wprintf(w, "\t"+`<a href="/series/%s"%s>%s<b>%s</b><span>%s, %s</span></a>`+"\n",
+			series.url_name, "" if series.wide != "" else ` class="plain"`, series_picture(website, series),
+			sidenote_md_to_html(series.title if series.title != "" else series.name, website.scratch_allocator),
+			series_count(website, series), years,
+		)
+	}
+	io.write_string(w, "</div>\n\n")
+}
+
 build_article_listing :: proc(website: ^Website, w: io.Writer) {
+	build_series_listing(website, w)
+
 	io.write_string(w, "<h1>Articles</h1>\n\n")
 
 	io.write_string(w, `<ul class="articles">`+"\n")
@@ -753,6 +835,10 @@ build_article_listing :: proc(website: ^Website, w: io.Writer) {
 		}
 		io.write_string(w, "\t<li>")
 		fmt.wprintf(w, `<a href="%s">%s</a>`+"\n", article.url, sidenote_md_to_html(article.title, website.scratch_allocator))
+		if series, ok := website.series[article.series]; ok {
+			_, part := series_parts(series, article.url)
+			fmt.wprintf(w, `<p class="part">Part %d of <a href="/series/%s">%s</a></p>`+"\n", part, series.url_name, series.name)
+		}
 		if article.description != "" {
 			fmt.wprintf(w, `<p class="description">%s</p>`+"\n", article.description)
 		}
@@ -1053,40 +1139,28 @@ build_series :: proc(website: ^Website, name: string, series: ^Series) -> bool {
 	b := strings.builder_make(website.scratch_allocator)
 	w := strings.to_writer(&b)
 
-	prefaces := 0
-	for article in series.articles {
-		prefaces += 1 if article.preface else 0
-	}
-	parts := len(series.articles) - prefaces
-	count := fmt.aprintf("A series in %d part%s", parts, "" if parts == 1 else "s", allocator=website.scratch_allocator)
+	sort_series(series)
 
-	info: Series_Info
-	if data, err := os.read_entire_file(fmt.aprintf("content/series/%s.json", series.url_name, allocator=website.scratch_allocator), website.scratch_allocator); err == nil {
-		json.unmarshal_string(string(data), &info, .JSON5, website.scratch_allocator)
-	}
+	parts, _ := series_parts(series)
+	prefaces := len(series.articles) - parts
+	count    := series_count(website, series)
 
-	write_header(w, Archetype{title = name, description = count, image = info.image})
+	write_header(w, Archetype{title = name, description = count, image = series.image})
 
 	title := fmt.aprintf("<h1>%s</h1>\n"+`<p class="series-count">%s</p>`,
-		sidenote_md_to_html(info.title if info.title != "" else series.name, website.scratch_allocator), count,
+		sidenote_md_to_html(series.title if series.title != "" else series.name, website.scratch_allocator), count,
 		allocator=website.scratch_allocator,
 	)
-	if info.wide != "" {
-		fmt.wprintf(w, `<div class="series-hero"><img src="%s" alt=""><div class="title">%s</div>`, info.wide, title)
-		if info.credit != "" {
-			fmt.wprintf(w, `<p class="credit">%s</p>`, sidenote_md_to_html(info.credit, website.scratch_allocator))
+	if series.wide != "" {
+		fmt.wprintf(w, `<div class="series-hero">%s<div class="title">%s</div>`, series_picture(website, series), title)
+		if series.credit != "" {
+			fmt.wprintf(w, `<p class="credit">%s</p>`, sidenote_md_to_html(series.credit, website.scratch_allocator))
 		}
 		io.write_string(w, "</div>\n\n")
 	} else {
 		fmt.wprintf(w, "%s\n\n", title)
 	}
 
-	slice.sort_by(series.articles[:], proc(a, b: Article) -> bool {
-		if a.preface != b.preface {
-			return a.preface
-		}
-		return a.part < b.part if a.part != b.part else a.date < b.date
-	})
 	for article, i in series.articles[1:] {
 		if article.part != 0 && article.part == series.articles[i].part {
 			fmt.eprintln("Series", series.name, "has 2 articles which are part", article.part)
