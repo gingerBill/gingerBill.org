@@ -431,6 +431,106 @@ ul.articles .date {
   }
 }
 
+/* the part of its series which an article is, under its name in a list of articles */
+ul.articles .part {
+  margin: 0;
+  font-size: 0.92em;
+  font-style: italic;
+  color: #666;
+}
+ul.articles .part a {
+  font-weight: 400;
+}
+
+/* every series as a panel, above a list of articles: its name set on its wide picture, or on a plain panel if it has none */
+.series-panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1em;
+  margin: 0.4em 0 1.8em;
+}
+@media only screen and (min-width: 1201px) {
+  .series-panels {
+    max-width: 60%;
+  }
+}
+.series-panels a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  aspect-ratio: 1200/520;
+  padding: 0.8em 1em;
+  overflow: hidden;
+  background: #120f0c;
+  color: #fff;
+  font-weight: 400;
+  font-style: italic;
+}
+.series-panels a:hover {
+  text-decoration: none;
+}
+.series-panels img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+.series-panels a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(15,15,15,0) 35%, rgba(15,15,15,0.88) 100%);
+}
+.series-panels a.plain {
+  background: #f1eee2;
+  color: #222;
+  border: 1px solid #ccc;
+}
+.series-panels a.plain::after {
+  display: none;
+}
+.series-panels b, .series-panels span {
+  position: relative;
+  z-index: 1;
+}
+.series-panels b {
+  font-weight: 400;
+  font-size: 1.5em;
+  line-height: 1.15;
+}
+.series-panels b em {
+  color: #fd8000;
+}
+.series-panels span {
+  font-size: 0.95em;
+  opacity: 0.8;
+}
+@media only screen and (max-width: 700px) {
+  .series-panels a {
+    aspect-ratio: 4/3;
+    padding: 0.6em 0.7em;
+  }
+  .series-panels b {
+    font-size: 1.1em;
+  }
+  .series-panels span {
+    font-size: 0.8em;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  ul.articles .part {
+    color: #999;
+  }
+  .series-panels a.plain {
+    background: #1d1d1d;
+    color: #ddd;
+    border-color: #333;
+  }
+}
+
 /* the page of a series: each part as a line of a contents page */
 .series-count {
   font-style: italic;
@@ -547,7 +647,6 @@ ul.series .card img {
   height: 100%;
   transform: translateX(-50%);
   object-fit: cover;
-  object-position: 50% 63%;
 }
 /* the picture darkens towards the title */
 .series-hero::after {
