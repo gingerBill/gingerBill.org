@@ -76,6 +76,8 @@ void pool_init(Pool *p, void *backing_buffer, size_t backing_buffer_length,
 	// Align backing buffer to the specified chunk alignment
 	uintptr_t initial_start = (uintptr_t)backing_buffer;
 	uintptr_t start = align_forward_uintptr(initial_start, (uintptr_t)chunk_alignment);
+	assert(backing_buffer_length >= (size_t)(start-initial_start) &&
+	       "Backing buffer is too small to align");
 	backing_buffer_length -= (size_t)(start-initial_start);
 
 	// Align chunk size up to the required chunk_alignment
@@ -88,7 +90,7 @@ void pool_init(Pool *p, void *backing_buffer, size_t backing_buffer_length,
 	       "Backing buffer length is smaller than the chunk size");
 
 	// Store the adjusted parameters
-	p->buf = (unsigned char *)backing_buffer;
+	p->buf = (unsigned char *)start;
 	p->buf_len = backing_buffer_length;
 	p->chunk_size = chunk_size;
 	p->head = NULL; // Free List Head
@@ -139,11 +141,14 @@ void pool_free_all(Pool *p) {
 	size_t chunk_count = p->buf_len / p->chunk_size;
 	size_t i;
 
+	// Start with an empty free list, so that no chunk is pushed onto it twice
+	p->head = NULL;
+
 	// Set all chunks to be free
 	for (i = 0; i < chunk_count; i++) {
 		void *ptr = &p->buf[i * p->chunk_size];
 		Pool_Free_Node *node = (Pool_Free_Node *)ptr;
-		// Push free node onto thte free list
+		// Push free node onto the free list
 		node->next = p->head;
 		p->head = node;
 	}

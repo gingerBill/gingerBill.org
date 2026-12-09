@@ -68,7 +68,7 @@ void *arena_alloc_align(Arena *a, size_t size, size_t align) {
 	offset -= (uintptr_t)a->buf; // Change to relative offset
 
 	// Check to see if the backing memory has space left
-	if (offset+size <= a->buf_len) {
+	if (offset <= a->buf_len && size <= a->buf_len - offset) {
 		void *ptr = &a->buf[offset];
 		a->prev_offset = offset;
 		a->curr_offset = offset+size;
@@ -97,17 +97,24 @@ void *arena_resize_align(Arena *a, void *old_memory, size_t old_size, size_t new
 
 	if (old_mem == NULL || old_size == 0) {
 		return arena_alloc_align(a, new_size, align);
-	} else if (a->buf <= old_mem && old_mem < a->buf+buf_len) {
+	} else if (a->buf <= old_mem && old_mem < a->buf+a->buf_len) {
 		if (a->buf+a->prev_offset == old_mem) {
+			if (new_size > a->buf_len - a->prev_offset) {
+				// The arena is out of memory
+				return NULL;
+			}
 			a->curr_offset = a->prev_offset + new_size;
 			if (new_size > old_size) {
 				// Zero the new memory by default
-				memset(&a->buf[a->curr_offset], 0, new_size-old_size);
+				memset(&old_mem[old_size], 0, new_size-old_size);
 			}
 			return old_memory;
 		} else {
 			void *new_memory = arena_alloc_align(a, new_size, align);
 			size_t copy_size = old_size < new_size ? old_size : new_size;
+			if (new_memory == NULL) {
+				return NULL;
+			}
 			// Copy across old memory to the new memory
 			memmove(new_memory, old_memory, copy_size);
 			return new_memory;
@@ -174,13 +181,13 @@ int main(int argc, char **argv) {
 		*f = 987;
 		memmove(str, "Hellope", 7);
 
-		printf("%p: %d\n", x, *x);
-		printf("%p: %f\n", f, *f);
-		printf("%p: %s\n", str, str);
+		printf("%p: %d\n", (void *)x, *x);
+		printf("%p: %f\n", (void *)f, *f);
+		printf("%p: %s\n", (void *)str, str);
 
 		str = arena_resize(&a, str, 10, 16);
 		memmove(str+7, " world!", 7);
-		printf("%p: %s\n", str, str);
+		printf("%p: %s\n", (void *)str, str);
 	}
 
 	arena_free_all(&a);

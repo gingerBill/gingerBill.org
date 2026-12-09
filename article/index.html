@@ -12,9 +12,9 @@
 	<meta name="msapplication-TileColor" content="#da532c" />
 	<meta name="theme-color" content="#fd8000" /> <title>Articles - gingerBill</title>
 	<link rel="stylesheet" href="/css/normalize.css" />
-	<link rel="stylesheet" href="/css/style.css?v=30" />
+	<link rel="stylesheet" href="/css/style.css?v=32" />
 	<link rel="stylesheet" href="/highlight/style.css" />
-	<script type="module" blocking="render" src="/js/justif/auto.js" data-justif-selector=":is(p, li, dd, blockquote, figcaption):not(td *)"></script>
+	<script type="module" blocking="render" src="/js/justif/auto.js" data-justif-selector=":is(p, li, dd, blockquote, figcaption):not(td *, nav *)"></script>
 	<script>
 		// justif.js leaves the padding of inline code that ends a line out of the line's width;
 		// Firefox then wraps that line and justif.js stretches it, so leave those to the browser
@@ -156,14 +156,12 @@
 	<li><a href="/article/2021/12/15/multiple-return-values-research/">Multiple Return Values Research</a>
 <p class="date">2021-12-15</p>
 </li>
-	<li><a href="/article/2021/12/02/memory-allocation-strategies-006/">Memory Allocation Strategies - Part 6</a>
+	<li><a href="/article/2021/12/02/memory-allocation-strategies-006/">Buddy Allocators</a>
 <p class="part">Part 6 of <a href="/series/memory-allocation-strategies">Memory Allocation Strategies</a></p>
-<p class="description">Buddy Allocators</p>
 <p class="date">2021-12-02</p>
 </li>
-	<li><a href="/article/2021/11/30/memory-allocation-strategies-005/">Memory Allocation Strategies - Part 5</a>
+	<li><a href="/article/2021/11/30/memory-allocation-strategies-005/">Free List Allocators</a>
 <p class="part">Part 5 of <a href="/series/memory-allocation-strategies">Memory Allocation Strategies</a></p>
-<p class="description">Free List Allocators</p>
 <p class="date">2021-11-30</p>
 </li>
 	<li><a href="/article/2021/09/06/value-propagation-experiment-part-2/">The Value Propagation Experiment Part 2</a>
@@ -202,24 +200,20 @@
 	<li><a href="/article/2019/03/10/quine-in-odin/">A Quine in Odin</a>
 <p class="date">2019-03-10</p>
 </li>
-	<li><a href="/article/2019/02/16/memory-allocation-strategies-004/">Memory Allocation Strategies - Part 4</a>
+	<li><a href="/article/2019/02/16/memory-allocation-strategies-004/">Pool Allocators</a>
 <p class="part">Part 4 of <a href="/series/memory-allocation-strategies">Memory Allocation Strategies</a></p>
-<p class="description">Pool Allocators</p>
 <p class="date">2019-02-16</p>
 </li>
-	<li><a href="/article/2019/02/15/memory-allocation-strategies-003/">Memory Allocation Strategies - Part 3</a>
+	<li><a href="/article/2019/02/15/memory-allocation-strategies-003/">Stack Allocators</a>
 <p class="part">Part 3 of <a href="/series/memory-allocation-strategies">Memory Allocation Strategies</a></p>
-<p class="description">Stack Allocators</p>
 <p class="date">2019-02-15</p>
 </li>
-	<li><a href="/article/2019/02/08/memory-allocation-strategies-002/">Memory Allocation Strategies - Part 2</a>
+	<li><a href="/article/2019/02/08/memory-allocation-strategies-002/">Linear/Arena Allocators</a>
 <p class="part">Part 2 of <a href="/series/memory-allocation-strategies">Memory Allocation Strategies</a></p>
-<p class="description">Linear/Arena Allocators</p>
 <p class="date">2019-02-08</p>
 </li>
-	<li><a href="/article/2019/02/01/memory-allocation-strategies-001/">Memory Allocation Strategies - Part 1</a>
+	<li><a href="/article/2019/02/01/memory-allocation-strategies-001/">Thinking About Memory and Allocation</a>
 <p class="part">Part 1 of <a href="/series/memory-allocation-strategies">Memory Allocation Strategies</a></p>
-<p class="description">Thinking About Memory and Allocation</p>
 <p class="date">2019-02-01</p>
 </li>
 	<li><a href="/article/2018/09/05/exceptions---and-why-odin-will-never-have-them/">Exceptions—And Why Odin Will Never Have Them</a>
@@ -413,6 +407,24 @@
 				d.svg.setAttribute('viewBox', d.view);
 			});
 		});
+	})();
+</script>
+<script>
+	// justif.js sets the lines at the width of the text on the screen, which is not that of paper,
+	// so before printing the text is set at the width and size it has on paper (see print-measure
+	// in style.css) and its lines are set again, and after it they are put back
+	(function justifyForPrint(){
+		function setLines(printing) {
+			if (!window.justif) {
+				return;
+			}
+			document.documentElement.classList.toggle('print-measure', printing);
+			window.justif.controllers.forEach(function(controller){
+				controller.refresh();
+			});
+		}
+		window.addEventListener('beforeprint', function(){ setLines(true); });
+		window.addEventListener('afterprint', function(){ setLines(false); });
 	})();
 </script>
 </html>

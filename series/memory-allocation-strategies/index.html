@@ -27,9 +27,9 @@
 <meta property="og:type" content="website" />
  <title>Memory Allocation Strategies - gingerBill</title>
 	<link rel="stylesheet" href="/css/normalize.css" />
-	<link rel="stylesheet" href="/css/style.css?v=30" />
+	<link rel="stylesheet" href="/css/style.css?v=32" />
 	<link rel="stylesheet" href="/highlight/style.css" />
-	<script type="module" blocking="render" src="/js/justif/auto.js" data-justif-selector=":is(p, li, dd, blockquote, figcaption):not(td *)"></script>
+	<script type="module" blocking="render" src="/js/justif/auto.js" data-justif-selector=":is(p, li, dd, blockquote, figcaption):not(td *, nav *)"></script>
 	<script>
 		// justif.js leaves the padding of inline code that ends a line out of the line's width;
 		// Firefox then wraps that line and justif.js stretches it, so leave those to the browser
@@ -64,12 +64,12 @@
 <p class="series-count">A series in 6 parts</p></div><p class="credit">Jan Davidsz. de Heem, <em>Still Life with Books and a Violin</em>, 1628</p></div>
 
 <ul class="series">
-	<li><div class="entry"><p class="line"><span class="part">Part 1</span><a href="/article/2019/02/01/memory-allocation-strategies-001/">Memory Allocation Strategies - Part 1</a><span class="leader"></span><span class="date">2019-02-01</span></p><p class="description">Thinking About Memory and Allocation</p></div></li>
-	<li><div class="entry"><p class="line"><span class="part">Part 2</span><a href="/article/2019/02/08/memory-allocation-strategies-002/">Memory Allocation Strategies - Part 2</a><span class="leader"></span><span class="date">2019-02-08</span></p><p class="description">Linear/Arena Allocators</p></div></li>
-	<li><div class="entry"><p class="line"><span class="part">Part 3</span><a href="/article/2019/02/15/memory-allocation-strategies-003/">Memory Allocation Strategies - Part 3</a><span class="leader"></span><span class="date">2019-02-15</span></p><p class="description">Stack Allocators</p></div></li>
-	<li><div class="entry"><p class="line"><span class="part">Part 4</span><a href="/article/2019/02/16/memory-allocation-strategies-004/">Memory Allocation Strategies - Part 4</a><span class="leader"></span><span class="date">2019-02-16</span></p><p class="description">Pool Allocators</p></div></li>
-	<li><div class="entry"><p class="line"><span class="part">Part 5</span><a href="/article/2021/11/30/memory-allocation-strategies-005/">Memory Allocation Strategies - Part 5</a><span class="leader"></span><span class="date">2021-11-30</span></p><p class="description">Free List Allocators</p></div></li>
-	<li><div class="entry"><p class="line"><span class="part">Part 6</span><a href="/article/2021/12/02/memory-allocation-strategies-006/">Memory Allocation Strategies - Part 6</a><span class="leader"></span><span class="date">2021-12-02</span></p><p class="description">Buddy Allocators</p></div></li>
+	<li><div class="entry"><p class="line"><span class="part">Part 1</span><a href="/article/2019/02/01/memory-allocation-strategies-001/">Thinking About Memory and Allocation</a><span class="leader"></span><span class="date">2019-02-01</span></p></div></li>
+	<li><div class="entry"><p class="line"><span class="part">Part 2</span><a href="/article/2019/02/08/memory-allocation-strategies-002/">Linear/Arena Allocators</a><span class="leader"></span><span class="date">2019-02-08</span></p></div></li>
+	<li><div class="entry"><p class="line"><span class="part">Part 3</span><a href="/article/2019/02/15/memory-allocation-strategies-003/">Stack Allocators</a><span class="leader"></span><span class="date">2019-02-15</span></p></div></li>
+	<li><div class="entry"><p class="line"><span class="part">Part 4</span><a href="/article/2019/02/16/memory-allocation-strategies-004/">Pool Allocators</a><span class="leader"></span><span class="date">2019-02-16</span></p></div></li>
+	<li><div class="entry"><p class="line"><span class="part">Part 5</span><a href="/article/2021/11/30/memory-allocation-strategies-005/">Free List Allocators</a><span class="leader"></span><span class="date">2021-11-30</span></p></div></li>
+	<li><div class="entry"><p class="line"><span class="part">Part 6</span><a href="/article/2021/12/02/memory-allocation-strategies-006/">Buddy Allocators</a><span class="leader"></span><span class="date">2021-12-02</span></p></div></li>
 </ul>
 <footer>© 2007–2026 Ginger Bill</footer>
 <!-- </div> -->
@@ -249,6 +249,24 @@
 				d.svg.setAttribute('viewBox', d.view);
 			});
 		});
+	})();
+</script>
+<script>
+	// justif.js sets the lines at the width of the text on the screen, which is not that of paper,
+	// so before printing the text is set at the width and size it has on paper (see print-measure
+	// in style.css) and its lines are set again, and after it they are put back
+	(function justifyForPrint(){
+		function setLines(printing) {
+			if (!window.justif) {
+				return;
+			}
+			document.documentElement.classList.toggle('print-measure', printing);
+			window.justif.controllers.forEach(function(controller){
+				controller.refresh();
+			});
+		}
+		window.addEventListener('beforeprint', function(){ setLines(true); });
+		window.addEventListener('afterprint', function(){ setLines(false); });
 	})();
 </script>
 </html>

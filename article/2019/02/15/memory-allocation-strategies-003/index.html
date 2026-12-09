@@ -10,7 +10,7 @@
 	<link rel="manifest" href="/site.webmanifest" />
 	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5" />
 	<meta name="msapplication-TileColor" content="#da532c" />
-	<meta name="theme-color" content="#fd8000" /><meta name="description" content="Part 3 of Memory Allocation Strategies. Stack Allocators" />
+	<meta name="theme-color" content="#fd8000" /><meta name="description" content="Part 3 of Memory Allocation Strategies. In the previous article, we looked at the linear/arena allocator, which is the simplest of all memory allocators. In this article, I will cover the fixed-sized stack-like allocator." />
 <link rel="canonical" href="https://www.gingerbill.org/article/2019/02/15/memory-allocation-strategies-003/" />
 <meta property="og:url" content="https://www.gingerbill.org/article/2019/02/15/memory-allocation-strategies-003/" />
 <meta property="og:site_name" content="gingerBill" />
@@ -18,19 +18,19 @@
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:site" content="@TheGingerBill" />
 <meta name="twitter:creator" content="@TheGingerBill" />
-<meta name="twitter:title" content="Memory Allocation Strategies - Part 3" />
-<meta name="twitter:description" content="Part 3 of Memory Allocation Strategies. Stack Allocators" />
+<meta name="twitter:title" content="Stack Allocators" />
+<meta name="twitter:description" content="Part 3 of Memory Allocation Strategies. In the previous article, we looked at the linear/arena allocator, which is the simplest of all memory allocators. In this article, I will cover the fixed-sized stack-like allocator." />
 <meta name="twitter:image" content="https://www.gingerbill.org/apple-touch-icon.png" />
-<meta property="og:title" content="Memory Allocation Strategies - Part 3" />
-<meta property="og:description" content="Part 3 of Memory Allocation Strategies. Stack Allocators" />
+<meta property="og:title" content="Stack Allocators" />
+<meta property="og:description" content="Part 3 of Memory Allocation Strategies. In the previous article, we looked at the linear/arena allocator, which is the simplest of all memory allocators. In this article, I will cover the fixed-sized stack-like allocator." />
 <meta property="og:image" content="https://www.gingerbill.org/apple-touch-icon.png" />
 <meta property="og:type" content="article" />
 <meta property="article:published_time" content="2019-02-15" />
- <title>Memory Allocation Strategies - Part 3 - gingerBill</title>
+ <title>Stack Allocators - gingerBill</title>
 	<link rel="stylesheet" href="/css/normalize.css" />
-	<link rel="stylesheet" href="/css/style.css?v=30" />
+	<link rel="stylesheet" href="/css/style.css?v=32" />
 	<link rel="stylesheet" href="/highlight/style.css" />
-	<script type="module" blocking="render" src="/js/justif/auto.js" data-justif-selector=":is(p, li, dd, blockquote, figcaption):not(td *)"></script>
+	<script type="module" blocking="render" src="/js/justif/auto.js" data-justif-selector=":is(p, li, dd, blockquote, figcaption):not(td *, nav *)"></script>
 	<script>
 		// justif.js leaves the padding of inline code that ends a line out of the line's width;
 		// Firefox then wraps that line and justif.js stretches it, so leave those to the browser
@@ -63,9 +63,7 @@
 	</nav>
 </header><main class="margins-right"><article class="article-meta">
 <header>
-<h1>Memory Allocation Strategies - Part 3</h1>
-
-<h2>Stack Allocators</h2>
+<h1>Stack Allocators</h1>
 
 <div class="info" id="article-info">
 <p><span class="series">Part 3 of</span> <a href="/series/memory-allocation-strategies">Memory Allocation Strategies</a></p>
@@ -76,17 +74,17 @@
 <h1 id="heading-1-1">Stack-Like (LIFO) Allocation</h1/>
 <p>In the previous article, we looked at the <a href="/article/2019/02/08/memory-allocation-strategies-002/">linear/arena allocator</a>, which is the simplest of all memory allocators. In this article, I will cover the fixed-sized stack-like allocator. Throughout this article, I will refer to this allocator as a <em>stack allocator</em>.</p>
 <p><strong>Note:</strong> A stack-like allocator means that the allocator acts like a data structure following the <em>last-in, first-out</em> (LIFO) principle. This has nothing to do with <em>the stack</em> or the <em>stack frame</em>.</p>
-<p>The stack allocator is the natural evolution from the arena allocator. The approach with the stack allocator is to manage memory in a stack-like fashion following the LIFO principle. Therefore, like a stack of books, if you put something on the top of the stack earlier, you need to pick that book up first before you get one underneath.</p>
+<p>The stack allocator is the natural evolution from the arena allocator. The approach with the stack allocator is to manage memory in a stack-like fashion following the LIFO principle. Therefore, like a stack of books, if you put something on the top of the stack last, you need to pick that book up first before you get one underneath.</p>
 <p>As with the arena allocator, an offset into the memory block will be stored and will be moved forwards on every allocation. The difference is that the offset can also be moved backwards when memory is <em>freed</em>. With an arena, you could only free all the memory all at once.</p>
 <h2 id="heading-2-2">Basic Logic</h2/>
 <p>As with the extended arena in the <a href="/article/2019/02/08/memory-allocation-strategies-002/">previous article</a>, the offset of the previous allocation needs to be tracked. This is required in order to free memory on a <em>per-allocation</em> basis. One approach is to store a <em>header</em> which stores information about that allocation. This <em>header</em> means that the allocator can know how far back it should move the offset to free that memory.</p>
 <p><img src="/images/memory-allocation-strategies/stack_allocator.svg#center" alt="Stack Allocator Layout" /></p>
-<p>To allocate some memory from the stack allocator, as with the arena allocator, it is as simple as moving the offset forward whilst accounting for the header. In <a href="https://wikipedia.org/wiki/Big_O_notation">Big-O notation</a>, the allocation has complexity of <em><strong>O(1)</strong></em> (constant).</p>
+<p>To allocate some memory from the stack allocator, as with the arena allocator, it is as simple as moving the offset forward whilst accounting for the header. In <a href="https://wikipedia.org/wiki/Big_O_notation">Big-O notation</a>, the allocation has a complexity of <em><strong>O(1)</strong></em> (constant).</p>
 <p><img src="/images/memory-allocation-strategies/stack_allocator_alloc.svg#center" alt="Stack Allocator Alloc" /></p>
-<p>To free a block, the header that is stored before the block of memory can be read in order to move the offset backwards. In Big-O notation, the freeing of this memory has complexity of <em><strong>O(1)</strong></em> (constant).</p>
+<p>To free a block, the header that is stored before the block of memory can be read in order to move the offset backwards. In Big-O notation, the freeing of this memory has a complexity of <em><strong>O(1)</strong></em> (constant).</p>
 <p><img src="/images/memory-allocation-strategies/stack_allocator_free.svg#center" alt="Stack Allocator Free" /></p>
 <h2 id="heading-2-3">Header Storage</h2/>
-<p>You may have noticed that I never actually state what to store in the allocation header. The reason for this is because there are numerous approaches to stack allocators which store different data. There are three main approaches</p>
+<p>You may have noticed that I never actually stated what to store in the allocation header. The reason for this is that there are numerous approaches to stack allocators which store different data. There are three main approaches</p>
 <ul>
 <li>Store the padding from the previous offset</li>
 <li>Store the previous offset</li>
@@ -99,7 +97,7 @@
 <li><code>stack_init</code> initialize the stack with a pre-allocated memory buffer</li>
 <li><code>stack_alloc</code> increments the offset to indicate the current buffer offset whilst taking into account the allocation header</li>
 <li><code>stack_free</code> frees the memory passed to it and decrements the offset to <em>free</em> that memory</li>
-<li><code>stack_resize</code> first checks to see if the allocation being resized was the previously performed allocation and if so, the same pointer will be returned and the buffer offset is changed. Otherwise, stack_alloc will be called instead.</li>
+<li><code>stack_resize</code> allocates new memory and copies the old memory across to it, unless the size is unchanged</li>
 <li><code>stack_free_all</code> is used to free all the memory within the allocator by setting the buffer offsets to zero.</li>
 </ul>
 <h2 id="heading-2-5">Data Structures</h2/>
@@ -117,9 +115,9 @@ struct Stack_Allocation_Header {
 	uint8_t padding;
 };
 </code></pre>
-<p>This padding stores the amount of bytes that has to be placed before the header in order to have the new allocation correctly aligned.</p>
+<p>This padding stores the number of bytes that have to be placed before the header in order to have the new allocation correctly aligned.</p>
 <p><img src="/images/memory-allocation-strategies/stack_allocator_header.svg#center" alt="Stack Allocator Header" /></p>
-<p><strong>Note</strong>: Storing the padding as a byte does limit the the maximum alignment that can used with this stack allocator to 128 bytes. If you require a higher alignment, increase the size of integer used to store the padding. To calculate the maximum alignment that the padding can be used for, use this equation:</p>
+<p><strong>Note</strong>: Storing the padding as a byte does limit the maximum alignment that can be used with this stack allocator to 128 bytes. If you require a higher alignment, increase the size of integer used to store the padding. To calculate the maximum alignment that the padding can be used for, use this equation:</p>
 <div>$$
 \text{Maximum Alignment in Bytes} = {2} ^ {8 \times \text{sizeof}(\text{padding}) - 1}
 $$</div>
@@ -132,7 +130,7 @@ $$</div>
 }
 </code></pre>
 <h2 id="heading-2-7">Alloc</h2/>
-<p>Unlike an arena, a stack allocator requires a header alongside the allocation. As previously stated above, the <code>calc_padding_with_header</code> procedure is similar to the <code>align_forward</code> procedure from the previous article, however it determines how much space is needed with respect to the header and the requested alignment. In the header, the amount padding needs to be stored and the address after that header needs to be returned.</p>
+<p>Unlike an arena, a stack allocator requires a header alongside the allocation. The <code>calc_padding_with_header</code> procedure is similar to the <code>align_forward</code> procedure from the previous article, however it determines how much space is needed with respect to the header and the requested alignment. In the header, the amount of padding needs to be stored and the address after that header needs to be returned.</p>
 <pre><code class="c">size_t calc_padding_with_header(uintptr_t ptr, uintptr_t alignment, size_t header_size) {
 	uintptr_t p, a, modulo, padding, needed_space;
 
@@ -180,7 +178,7 @@ void *stack_alloc_align(Stack *s, size_t size, size_t alignment) {
 
 	curr_addr = (uintptr_t)s-&gt;buf + (uintptr_t)s-&gt;offset;
 	padding = calc_padding_with_header(curr_addr, (uintptr_t)alignment, sizeof(Stack_Allocation_Header));
-	if (s-&gt;offset + padding + size &gt; s-&gt;buf_len) {
+	if (padding + size &gt; s-&gt;buf_len - s-&gt;offset) {
 		// Stack allocator is out of memory
 		return NULL;
 	}
@@ -217,7 +215,7 @@ void *stack_alloc(Stack *s, size_t size) {
 			return;
 		}
 
-		if curr_addr &gt;= start+(uintptr_t)s-&gt;offset {
+		if (curr_addr &gt;= start+(uintptr_t)s-&gt;offset) {
 			// Allow double frees
 			return;
 		}
@@ -230,7 +228,7 @@ void *stack_alloc(Stack *s, size_t size) {
 }
 </code></pre>
 <h2 id="heading-2-9">Resize</h2/>
-<p>Resizing an allocation is sometimes useful in an stack allocator. As we don’t store the previous offset for this particular version, we will just reallocate new memory if there needs to be a change in allocation size.⁠<label class="sidenote-number" tabindex="0"><sup>2</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">2</span> It is an exercise for the reader to figure out how to make this more efficient by not allocating more memory if it is was the previous allocation.</span></p>
+<p>Resizing an allocation is sometimes useful in a stack allocator. As we don’t store the previous offset for this particular version, we will just reallocate new memory if there needs to be a change in allocation size.⁠<label class="sidenote-number" tabindex="0"><sup>2</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">2</span> It is an exercise for the reader to figure out how to make this more efficient by not allocating more memory if it was the previous allocation.</span></p>
 <pre><code class="c">void *stack_resize_align(Stack *s, void *ptr, size_t old_size, size_t new_size, size_t alignment) {
 	if (ptr == NULL) {
 		return stack_alloc_align(s, new_size, alignment);
@@ -255,12 +253,14 @@ void *stack_alloc(Stack *s, size_t size) {
 			return NULL;
 		}
 
-		if old_size == size {
+		if (old_size == new_size) {
 			return ptr;
 		}
 
 		new_ptr = stack_alloc_align(s, new_size, alignment);
-		memmove(new_ptr, ptr, min_size);
+		if (new_ptr != NULL) {
+			memmove(new_ptr, ptr, min_size);
+		}
 		return new_ptr;
 	}
 }
@@ -285,33 +285,31 @@ void *stack_resize(Stack *s, void *ptr, size_t old_size, size_t new_size) {
 struct Stack {
 	unsigned char *buf;
 	size_t buf_len;
-	size_t prev_offset;
+	size_t prev_offset; // The offset of the last allocation
 	size_t curr_offset;
 };
 </code></pre>
-<p>This new header is a lot larger compared to the simple padding approach,⁠<label class="sidenote-number" tabindex="0"><sup>3</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">3</span> You can reduce the size of the header by using smaller integers but this does reduce the size of the allocations that can be used.</span> but it does mean that LIFO for frees can be enforced. There only needs to be a few adjustments to the code. The resize procedure is left as an exercise for the reader.</p>
+<p>This new header is a lot larger compared to the simple padding approach,⁠<label class="sidenote-number" tabindex="0"><sup>3</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">3</span> You can reduce the size of the header by using smaller integers but this does reduce the size of the allocations that can be used.</span> but it does mean that LIFO for frees can be enforced. There only need to be a few adjustments to the code, where <code>offset</code> is now <code>curr_offset</code>. As the header now holds <code>size_t</code>s, the alignment must be at least <code>sizeof(size_t)</code> (and no longer needs to be limited to 128 bytes). The resize procedure is left as an exercise for the reader.</p>
 <h3 id="heading-3-12"><code>stack_alloc_align</code></h3/>
 <pre><code class="c">...
-
-s-&gt;prev_offset = s-&gt;offset; // Store the previous offset
-s-&gt;offset += padding;
 
 next_addr = curr_addr + (uintptr_t)padding;
 header = (Stack_Allocation_Header *)(next_addr - sizeof(Stack_Allocation_Header));
 header-&gt;padding = padding;
-header-&gt;prev_offset = s-&gt;prev_offset; // store the previous offset in the header
+header-&gt;prev_offset = s-&gt;prev_offset; // Store the offset of the last allocation in the header
 
-s-&gt;offset += size;
+s-&gt;prev_offset = s-&gt;curr_offset; // This allocation is now the last one
+s-&gt;curr_offset += padding + size;
 </code></pre>
 <h3 id="heading-3-13"><code>stack_free</code></h3/>
 <pre><code class="c">...
 
 header = (Stack_Allocation_Header *)(curr_addr - sizeof(Stack_Allocation_Header));
 
-// Calculate previous offset from the header and its address
+// Calculate the offset of this allocation from the header and its address
 prev_offset = (size_t)(curr_addr - (uintptr_t)header-&gt;padding - start);
 
-if (prev_offset != header-&gt;prev_offset) {
+if (prev_offset != s-&gt;prev_offset) {
 	assert(0 &amp;&amp; &#34;Out of order stack allocator free&#34;);
 	return;
 }
@@ -321,10 +319,10 @@ s-&gt;curr_offset = s-&gt;prev_offset;
 s-&gt;prev_offset = header-&gt;prev_offset;
 </code></pre>
 <h1 id="heading-1-14">Comments and Conclusion</h1/>
-<p>The stack allocator is the first of many allocators that will use the concept of a <em>header</em> for allocations. In this basic form of a stack allocator, unless you want the LIFO behaviour enforced, I would personally recommend using an arena allocator with the <code>Temp_Arena_Memory</code> construct instead. However if you require something like C++’s constructors and destructors, a stack allocator will be more friendly to that framework (RAII).⁠<label class="sidenote-number" tabindex="0"><sup>4</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">4</span> <a href="https://wikipedia.org/wiki/Placement_syntax">https://wikipedia.org/wiki/Placement_syntax</a></span></p>
-<p>You can extend the stack allocator even further by having two different offsets: one that starts at the beginning and increments forwards, and another that starts at the end and increments backwards. This is called a double-ended stack and allows for the maximization of memory usage whilst keeping fragmentation extremely low (as long as the offset never overlap).</p>
-<p>In the next article, I will discuss <em>pool allocators</em> and how they are extremely useful for creating and destroying things in completely random order of the same size.</p>
-<nav class="series-nav"><a class="prev" href="/article/2019/02/08/memory-allocation-strategies-002/"><small>Part 2</small>&larr; Memory Allocation Strategies - Part 2</a><a class="next" href="/article/2019/02/16/memory-allocation-strategies-004/"><small>Part 4</small>Memory Allocation Strategies - Part 4 &rarr;</a></nav>
+<p>The stack allocator is the first of many allocators that will use the concept of a <em>header</em> for allocations. In this basic form of a stack allocator, unless you want the LIFO behaviour enforced, I would personally recommend using an arena allocator with the <code>Temp_Arena_Memory</code> construct instead. However, if you require something like C++’s constructors and destructors, a stack allocator will be more friendly to that framework (RAII).⁠<label class="sidenote-number" tabindex="0"><sup>4</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">4</span> <a href="https://wikipedia.org/wiki/Placement_syntax">https://wikipedia.org/wiki/Placement_syntax</a></span></p>
+<p>You can extend the stack allocator even further by having two different offsets: one that starts at the beginning and increments forwards, and another that starts at the end and increments backwards. This is called a double-ended stack and allows for the maximization of memory usage whilst keeping fragmentation extremely low (as long as the offsets never overlap).</p>
+<p>In the next article, I will discuss <em>pool allocators</em> and how they are extremely useful for creating and destroying things of the same size in a completely random order.</p>
+<nav class="series-nav"><a class="prev" href="/article/2019/02/08/memory-allocation-strategies-002/"><small>Part 2</small>&larr; Linear/Arena Allocators</a><a class="next" href="/article/2019/02/16/memory-allocation-strategies-004/"><small>Part 4</small>Pool Allocators &rarr;</a></nav>
 </article></main>
 <footer>© 2007–2026 Ginger Bill</footer>
 <!-- </div> -->
@@ -504,6 +502,24 @@ s-&gt;prev_offset = header-&gt;prev_offset;
 				d.svg.setAttribute('viewBox', d.view);
 			});
 		});
+	})();
+</script>
+<script>
+	// justif.js sets the lines at the width of the text on the screen, which is not that of paper,
+	// so before printing the text is set at the width and size it has on paper (see print-measure
+	// in style.css) and its lines are set again, and after it they are put back
+	(function justifyForPrint(){
+		function setLines(printing) {
+			if (!window.justif) {
+				return;
+			}
+			document.documentElement.classList.toggle('print-measure', printing);
+			window.justif.controllers.forEach(function(controller){
+				controller.refresh();
+			});
+		}
+		window.addEventListener('beforeprint', function(){ setLines(true); });
+		window.addEventListener('afterprint', function(){ setLines(false); });
 	})();
 </script>
 </html>

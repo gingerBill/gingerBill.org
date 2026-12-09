@@ -28,9 +28,9 @@
 <meta property="article:published_time" content="2026-08-20" />
  <title>Everyone Says Assembly Is Untyped—Everyone Is Wrong - gingerBill</title>
 	<link rel="stylesheet" href="/css/normalize.css" />
-	<link rel="stylesheet" href="/css/style.css?v=30" />
+	<link rel="stylesheet" href="/css/style.css?v=32" />
 	<link rel="stylesheet" href="/highlight/style.css" />
-	<script type="module" blocking="render" src="/js/justif/auto.js" data-justif-selector=":is(p, li, dd, blockquote, figcaption):not(td *)"></script>
+	<script type="module" blocking="render" src="/js/justif/auto.js" data-justif-selector=":is(p, li, dd, blockquote, figcaption):not(td *, nav *)"></script>
 	<script>
 		// justif.js leaves the padding of inline code that ends a line out of the line's width;
 		// Firefox then wraps that line and justif.js stretches it, so leave those to the browser
@@ -540,6 +540,24 @@ tzcnt :: asm(x: u64) -&gt; (count: u64, was_zero: bool) [
 				d.svg.setAttribute('viewBox', d.view);
 			});
 		});
+	})();
+</script>
+<script>
+	// justif.js sets the lines at the width of the text on the screen, which is not that of paper,
+	// so before printing the text is set at the width and size it has on paper (see print-measure
+	// in style.css) and its lines are set again, and after it they are put back
+	(function justifyForPrint(){
+		function setLines(printing) {
+			if (!window.justif) {
+				return;
+			}
+			document.documentElement.classList.toggle('print-measure', printing);
+			window.justif.controllers.forEach(function(controller){
+				controller.refresh();
+			});
+		}
+		window.addEventListener('beforeprint', function(){ setLines(true); });
+		window.addEventListener('afterprint', function(){ setLines(false); });
 	})();
 </script>
 </html>

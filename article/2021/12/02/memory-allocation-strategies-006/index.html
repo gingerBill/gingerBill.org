@@ -10,7 +10,7 @@
 	<link rel="manifest" href="/site.webmanifest" />
 	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5" />
 	<meta name="msapplication-TileColor" content="#da532c" />
-	<meta name="theme-color" content="#fd8000" /><meta name="description" content="Part 6 of Memory Allocation Strategies. Buddy Allocators" />
+	<meta name="theme-color" content="#fd8000" /><meta name="description" content="Part 6 of Memory Allocation Strategies. In the previous article, we discussed the free list allocator and how it is commonly implemented with a linked list or a red-black tree." />
 <link rel="canonical" href="https://www.gingerbill.org/article/2021/12/02/memory-allocation-strategies-006/" />
 <meta property="og:url" content="https://www.gingerbill.org/article/2021/12/02/memory-allocation-strategies-006/" />
 <meta property="og:site_name" content="gingerBill" />
@@ -18,19 +18,19 @@
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:site" content="@TheGingerBill" />
 <meta name="twitter:creator" content="@TheGingerBill" />
-<meta name="twitter:title" content="Memory Allocation Strategies - Part 6" />
-<meta name="twitter:description" content="Part 6 of Memory Allocation Strategies. Buddy Allocators" />
+<meta name="twitter:title" content="Buddy Allocators" />
+<meta name="twitter:description" content="Part 6 of Memory Allocation Strategies. In the previous article, we discussed the free list allocator and how it is commonly implemented with a linked list or a red-black tree." />
 <meta name="twitter:image" content="https://www.gingerbill.org/apple-touch-icon.png" />
-<meta property="og:title" content="Memory Allocation Strategies - Part 6" />
-<meta property="og:description" content="Part 6 of Memory Allocation Strategies. Buddy Allocators" />
+<meta property="og:title" content="Buddy Allocators" />
+<meta property="og:description" content="Part 6 of Memory Allocation Strategies. In the previous article, we discussed the free list allocator and how it is commonly implemented with a linked list or a red-black tree." />
 <meta property="og:image" content="https://www.gingerbill.org/apple-touch-icon.png" />
 <meta property="og:type" content="article" />
 <meta property="article:published_time" content="2021-12-02" />
- <title>Memory Allocation Strategies - Part 6 - gingerBill</title>
+ <title>Buddy Allocators - gingerBill</title>
 	<link rel="stylesheet" href="/css/normalize.css" />
-	<link rel="stylesheet" href="/css/style.css?v=30" />
+	<link rel="stylesheet" href="/css/style.css?v=32" />
 	<link rel="stylesheet" href="/highlight/style.css" />
-	<script type="module" blocking="render" src="/js/justif/auto.js" data-justif-selector=":is(p, li, dd, blockquote, figcaption):not(td *)"></script>
+	<script type="module" blocking="render" src="/js/justif/auto.js" data-justif-selector=":is(p, li, dd, blockquote, figcaption):not(td *, nav *)"></script>
 	<script>
 		// justif.js leaves the padding of inline code that ends a line out of the line's width;
 		// Firefox then wraps that line and justif.js stretches it, so leave those to the browser
@@ -63,9 +63,7 @@
 	</nav>
 </header><main class="margins-right"><article class="article-meta">
 <header>
-<h1>Memory Allocation Strategies - Part 6</h1>
-
-<h2>Buddy Allocators</h2>
+<h1>Buddy Allocators</h1>
 
 <div class="info" id="article-info">
 <p><span class="series">Part 6 of</span> <a href="/series/memory-allocation-strategies">Memory Allocation Strategies</a></p>
@@ -74,11 +72,11 @@
 </div>
 </header>
 <h1 id="heading-1-1">Buddy Memory Allocation</h1/>
-<p>In the previous article, we discussed the <a href="/article/2021/11/30/memory-allocation-strategies-005/">free list allocator</a> and how it is commonly implemented with a <a href="https://www.gingerbill.org/article/2021/11/30/memory-allocation-strategies-005/#linked-list-approach">linked list</a> or a <a href="https://www.gingerbill.org/article/2021/11/30/memory-allocation-strategies-005/#red-black-tree-approach">red-black tree</a>. In this article, the Buddy Algorithm and how it applies to memory allocation strategies.</p>
-<p>In the previous article, the red black tree approach was briefly discussed as a way to improve the time complexity for searching for a free memory block, and get <em>best-fit</em> as a consequence. One of the big problems with free lists is that they are <em>very</em> susceptible to <a href="https://wikipedia.org/wiki/Fragmentation_(computing)">internal memory fragmentation</a> due to allocations being of any size. If we still require the properties of free lists but want to reduce internal memory fragmentation, the <a href="https://wikipedia.org/wiki/Buddy_memory_allocation">Buddy algorithm</a>⁠<label class="sidenote-number" tabindex="0"><sup>1</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">1</span> The Wikipedia article is not that easy to understand, especially from the basic table diagram given in the <em>Example</em> section. (Accessed 2021-12-01)</span> works in a similar principle.</p>
+<p>In the previous article, we discussed the <a href="/article/2021/11/30/memory-allocation-strategies-005/">free list allocator</a> and how it is commonly implemented with a linked list or a red-black tree. In this article, I will discuss the Buddy Algorithm and how it applies to memory allocation strategies.</p>
+<p>In the previous article, the red black tree approach was briefly discussed as a way to improve the time complexity for searching for a free memory block, and get <em>best-fit</em> as a consequence. One of the big problems with free lists is that they are <em>very</em> susceptible to <a href="https://wikipedia.org/wiki/Fragmentation_(computing)">external memory fragmentation</a> due to allocations being of any size. If we still require the properties of free lists but want to reduce external memory fragmentation, the <a href="https://wikipedia.org/wiki/Buddy_memory_allocation">Buddy algorithm</a>⁠<label class="sidenote-number" tabindex="0"><sup>1</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">1</span> The Wikipedia article is not that easy to understand, especially from the basic table diagram given in the <em>Example</em> section. (Accessed 2021-12-01)</span> works on a similar principle.</p>
 <h1 id="heading-1-2">The Algorithm</h1/>
 <p>The <em>Buddy Algorithm</em> assumes that the backing memory block is a power-of-two in bytes. When an allocation is requested, the allocator looks for a block whose size is at least the size of the requested allocation (similar to a free list). If the requested allocation size is less than half of the block, it is split into two (left and right), and the two resulting blocks are called “buddies”.⁠<label class="sidenote-number" tabindex="0"><sup>2</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">2</span> Just like Jackie Chan and Chris Tucker in <a href="https://www.imdb.com/title/tt0120812/">Rush Hour</a>.</span> If this requested allocation size is still less than half the size of the left buddy, the buddy block is recursively split until the resulting buddy is as small as possible to fit the requested allocation size.</p>
-<p>When a block is released, we can try to performance coalescence on buddies (contiguous neighbouring blocks). Similar to <a href="/article/2021/11/30/memory-allocation-strategies-005/#free-and-coalescence">free lists</a>, there are particular conditions that are needed. Coalescence cannot be performed if a block is has no (free) buddy, the block is still in use, or the buddy block is partially used.</p>
+<p>When a block is released, we can try to perform coalescence on buddies (contiguous neighbouring blocks). Similar to <a href="/article/2021/11/30/memory-allocation-strategies-005/">free lists</a>, there are particular conditions that are needed. Coalescence cannot be performed if a block has no (free) buddy, the block is still in use, or the buddy block is partially used.</p>
 <p><img src="/images/memory-allocation-strategies/buddy_allocator.svg#center" alt="Buddy Allocator Splitting Algorithm" /></p>
 <h1 id="heading-1-3">The Implementation</h1/>
 <h2 id="heading-2-4">Buddy Block Data Structure</h2/>
@@ -89,18 +87,18 @@ struct Buddy_Block { // Allocation header (metadata)
     bool   is_free;
 };
 </code></pre>
-<p>We do not need store a pointer to the next buddy block as we can calculate it directly from the stored size.</p>
+<p>We do not need to store a pointer to the next buddy block as we can calculate it directly from the stored size.</p>
 <pre><code class="c">Buddy_Block *buddy_block_next(Buddy_Block *block) {
     return (Buddy_Block *)((char *)block + block-&gt;size);
 }
 </code></pre>
-<p>n.b. Many implementations of a buddy allocator use a doubly linked list here and store explicit pointers, which allows for easier coalescence of neighbouring buddies and forward and backwards traversal. However this does add an extra cost of increasing the size of the allocation header for the memory block.</p>
+<p>n.b. Many implementations of a buddy allocator use a doubly linked list here and store explicit pointers, which allows for easier coalescence of neighbouring buddies and forward and backwards traversal. However, this does add the extra cost of increasing the size of the allocation header for the memory block.</p>
 <h2 id="heading-2-5">Recursive Split</h2/>
-<p>As described above, to get the best fitting block a recursive splitting algorithm is required. We need to continually split a block until it is the optimal size for the allocation of the requested size.</p>
+<p>As described above, to get the best fitting block a recursive splitting algorithm is required. We need to continually split a block while half of it is still large enough for the requested size.</p>
 <pre><code class="c">Buddy_Block *buddy_block_split(Buddy_Block *block, size_t size) {
     if (block != NULL &amp;&amp; size != 0) {
         // Recursive split
-        while (size &lt; block-&gt;size) {
+        while (size &lt;= (block-&gt;size &gt;&gt; 1)) {
             size_t sz = block-&gt;size &gt;&gt; 1;
             block-&gt;size = sz;
             block = buddy_block_next(block);
@@ -118,63 +116,20 @@ struct Buddy_Block { // Allocation header (metadata)
 }
 </code></pre>
 <h2 id="heading-2-6">Finding the Best Block</h2/>
-<p>Searching for a free block that matches the requested allocation size can be achieved by traversing an (implicit) linked list bounded by <code>head</code> and <code>tail</code> pointers.⁠<label class="sidenote-number" tabindex="0"><sup>3</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">3</span> The tail is just <code>(Buddy_Block *)((char *)data + size)</code> of the backing memory buffer, representing a sentinel value of the memory boundary, it is not a true block.</span> If a block for the requested allocation size cannot be found, but there is a larger free block, the above splitting algorithm is used. If there is no free block available, the following procedure with return <code>NULL</code> to represent that the allocator is (possibly) out of memory.⁠<label class="sidenote-number" tabindex="0"><sup>4</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">4</span> The allocator may have enough memory left but none of it is contiguous due to too much internal fragmentation.</span></p>
+<p>Searching for a free block that matches the requested allocation size can be achieved by traversing an (implicit) linked list bounded by <code>head</code> and <code>tail</code> pointers.⁠<label class="sidenote-number" tabindex="0"><sup>3</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">3</span> The tail is just <code>(Buddy_Block *)((char *)data + size)</code> of the backing memory buffer, representing a sentinel value of the memory boundary; it is not a true block.</span> The smallest free block which fits is the best one, and if it is larger than needed, the above splitting algorithm is used. If there is no free block available, the following procedure will return <code>NULL</code> to represent that the allocator is (possibly) out of memory.⁠<label class="sidenote-number" tabindex="0"><sup>4</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">4</span> The allocator may have enough memory left but none of it is contiguous due to too much external fragmentation.</span></p>
 <pre><code class="c">Buddy_Block *buddy_block_find_best(Buddy_Block *head, Buddy_Block *tail, size_t size) {
     // Assumes size != 0
     
     Buddy_Block *best_block = NULL;
-    Buddy_Block *block = head;                    // Left Buddy
-    Buddy_Block *buddy = buddy_block_next(block); // Right Buddy
-     
-    // The entire memory section between head and tail is free, 
-    // just call &#39;buddy_block_split&#39; to get the allocation
-    if (buddy == tail &amp;&amp; block-&gt;is_free) {
-        return buddy_block_split(block, size);
-    }
+    Buddy_Block *block = head;
     
-    // Find the block which is the &#39;best_block&#39; to requested allocation sized
-    while (block &lt; tail &amp;&amp; buddy &lt; tail) { // make sure the buddies are within the range
-        // If both buddies are free, coalesce them together
-        // NOTE: this is an optimization to reduce fragmentation
-        //       this could be completely ignored
-        if (block-&gt;is_free &amp;&amp; buddy-&gt;is_free &amp;&amp; block-&gt;size == buddy-&gt;size) {
-            block-&gt;size &lt;&lt;= 1
-            if (size &lt;= block-&gt;size &amp;&amp; (best_block == NULL || block-&gt;size &lt;= best_block-&gt;size)) {
-                best_block = block;
-            }
-            
-            block = buddy_block_next(buddy);
-            if (block &lt; tail) {
-                // Delay the buddy block for the next iteration
-                buddy = buddy_block_next(block);
-            }
-            continue;
-        }
-        
-                
-        if (block-&gt;is_free &amp;&amp; size &lt;= block-&gt;size &amp;&amp; 
-            (best_block == NULL || block-&gt;size &lt;= best_block-&gt;size)) {
+    // Find the smallest free block which fits the requested allocation size
+    while (block &lt; tail) {
+        if (block-&gt;is_free &amp;&amp; size &lt;= block-&gt;size &amp;&amp;
+            (best_block == NULL || block-&gt;size &lt; best_block-&gt;size)) {
             best_block = block;
         }
-        
-        if (buddy-&gt;is_free &amp;&amp; size &lt;= buddy-&gt;size &amp;&amp;
-            (best_block == NULL || buddy-&gt;size &lt; best_block-&gt;size)) { 
-            // If each buddy are the same size, then it makes more sense 
-            // to pick the buddy as it &#34;bounces around&#34; less
-            best_block = buddy;
-        }
-        
-        if (block-&gt;size &lt;= buddy-&gt;size) {
-            block = buddy_block_next(buddy);
-            if (block &lt; tail) {
-                // Delay the buddy block for the next iteration
-                buddy = buddy_block_next(block);
-            }
-        } else {
-            // Buddy was split into smaller blocks
-            block = buddy;
-            buddy = buddy_block_next(buddy);
-        }
+        block = buddy_block_next(block);
     }
     
     if (best_block != NULL) {
@@ -186,9 +141,9 @@ struct Buddy_Block { // Allocation header (metadata)
     return NULL;
 }
 </code></pre>
-<p>This algorithm can suffer from undue internal fragmentation. As an exercise for the reader, you can coalesce on neighbouring free buddies⁠<label class="sidenote-number" tabindex="0"><sup>5</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">5</span> All becoming a single buddy, trying to be someone else: https://www.imdb.com/title/tt0120601/</span> as you iterate.</p>
+<p>This algorithm can suffer from undue external fragmentation. As an exercise for the reader, you can coalesce neighbouring free buddies⁠<label class="sidenote-number" tabindex="0"><sup>5</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">5</span> All becoming a single buddy, trying to be someone else: https://www.imdb.com/title/tt0120601/</span> as you iterate.</p>
 <h2 id="heading-2-7">Initialization</h2/>
-<p>Initialization of the buddy allocator itself is relatively simple. The allocator itself stores three pieces of information: the <code>head</code> block (same the backing memory data), a sentinel pointer <code>tail</code> which represents the upper memory boundary of the backing memory data (<code>(char *)head + size)</code>, which means it is not a “real” block), and the alignment for each allocation. The procedure <code>buddy_allocator_init</code> below does some minor checks for the data itself with <code>assert</code>ions.</p>
+<p>Initialization of the buddy allocator itself is relatively simple. The allocator itself stores three pieces of information: the <code>head</code> block (the same as the backing memory data), a sentinel pointer <code>tail</code> which represents the upper memory boundary of the backing memory data (<code>(char *)head + size</code>, which means it is not a “real” block), and the alignment for each allocation. The procedure <code>buddy_allocator_init</code> below does some minor checks for the data itself with <code>assert</code>ions.</p>
 <p>n.b. This implementation of a buddy allocator does require that all allocations must have the same alignment in order to simplify the code a lot. Buddy allocators are usually a single strategy as part of a more complicated allocator and thus the assumption of alignment is less of an issue in practice.</p>
 <pre><code class="c">typedef struct Buddy_Allocator Buddy_Allocator;
 struct Buddy_Allocator {
@@ -203,7 +158,7 @@ void buddy_allocator_init(Buddy_Allocator *b, void *data, size_t size, size_t al
     assert(is_power_of_two(alignment) &amp;&amp; &#34;alignment is not a power-of-two&#34;);
     
     // The minimum alignment depends on the size of the `Buddy_Block` header
-    assert(is_power_of_two(sizeof(Buddy_Block)) == 0);
+    assert(is_power_of_two(sizeof(Buddy_Block)));
     if (alignment &lt; sizeof(Buddy_Block)) {
         alignment = sizeof(Buddy_Block);
     }
@@ -220,12 +175,12 @@ void buddy_allocator_init(Buddy_Allocator *b, void *data, size_t size, size_t al
 }
 </code></pre>
 <h2 id="heading-2-8">Allocation</h2/>
-<p>Allocation is relatively straightforward since we have set everything else up already now. We first need increase requested allocation size to a fit the header and align forward before we find a best fitting block. If one is found, we then need to offset from the header to the usable data. If a block cannot be found, we can keep coalescing any free blocks until we cannot coalesce any more and then try to look for a usable block again. If not block is found, we return <code>NULL</code> to signify that we are out of memory with this particular allocator.</p>
+<p>Allocation is relatively straightforward since we have set everything else up already now. We first need to increase the requested allocation size to fit the header and round it up to a power of two before we find a best fitting block. If one is found, we then need to offset from the header to the usable data. The header takes up the first <code>alignment</code> bytes of a block, so that the usable data stays aligned. If a block cannot be found, we can keep coalescing any free blocks until we cannot coalesce any more and then try to look for a usable block again. If no block is found, we return <code>NULL</code> to signify that we are out of memory with this particular allocator.</p>
 <pre><code class="c">size_t buddy_block_size_required(Buddy_Allocator *b, size_t size) {
     size_t actual_size = b-&gt;alignment;
     
-    size += sizeof(Buddy_Block);
-    size = align_forward_size(size, b-&gt;alignment); 
+    // The header takes up the first &#39;alignment&#39; bytes of the block
+    size += b-&gt;alignment;
     
     while (size &gt; actual_size) {
         actual_size &lt;&lt;= 1;
@@ -234,34 +189,28 @@ void buddy_allocator_init(Buddy_Allocator *b, void *data, size_t size, size_t al
     return actual_size;
 }
 
+// A block is the left one of a pair of buddies when its offset is a multiple of twice its size,
+// and its buddy is then the next block if that is the same size
+bool buddy_block_is_left(Buddy_Block *head, Buddy_Block *block) {
+    return ((size_t)((char *)block - (char *)head) &amp; block-&gt;size) == 0;
+}
+
 void buddy_block_coalescence(Buddy_Block *head, Buddy_Block *tail) {
     for (;;) { 
         // Keep looping until there are no more buddies to coalesce
         
-        Buddy_Block *block = head;   
-        Buddy_Block *buddy = buddy_block_next(block);   
+        Buddy_Block *block = head;
         
         bool no_coalescence = true;
-        while (block &lt; tail &amp;&amp; buddy &lt; tail) { // make sure the buddies are within the range
-            if (block-&gt;is_free &amp;&amp; buddy-&gt;is_free &amp;&amp; block-&gt;size == buddy-&gt;size) {
+        while (block &lt; tail) {
+            Buddy_Block *buddy = buddy_block_next(block);
+            if (buddy &lt; tail &amp;&amp; buddy_block_is_left(head, block) &amp;&amp; block-&gt;size == buddy-&gt;size &amp;&amp;
+                block-&gt;is_free &amp;&amp; buddy-&gt;is_free) {
                 // Coalesce buddies into one
                 block-&gt;size &lt;&lt;= 1;
-                block = buddy_block_next(block);
-                if (block &lt; tail) {
-                    buddy = buddy_block_next(block);
-                    no_coalescence = false;
-                }
-            } else if (block-&gt;size &lt; buddy-&gt;size) {
-                // The buddy block is split into smaller blocks
-                block = buddy;
-                buddy = buddy_block_next(buddy);
-            } else {
-                block = buddy_block_next(buddy);
-                if (block &lt; tail) {
-                    // Leave the buddy block for the next iteration
-                    buddy = buddy_block_next(block);
-                }
+                no_coalescence = false;
             }
+            block = buddy_block_next(block);
         }
         
         if (no_coalescence) {
@@ -286,22 +235,22 @@ void *buddy_allocator_alloc(Buddy_Allocator *b, size_t size) {
             return (void *)((char *)found + b-&gt;alignment);
         }
         
-        // Out of memory (possibly due to too much internal fragmentation)
+        // Out of memory (possibly due to too much external fragmentation)
     }
     
     return NULL;
 }
 </code></pre>
 <p>The general time-complexity of this allocation algorithm is <em><strong>O(N)</strong></em> on average but a space complexity of <em><strong>O(log N)</strong></em>.</p>
-<p>n.b. As buddy allocators are still susceptible to internal fragmentation; it is less than a normal free list allocator but because of the power-of-two restriction, it is less severe in practice.</p>
+<p>n.b. Buddy allocators are still susceptible to external fragmentation, though less than a normal free list allocator. The power-of-two restriction does mean that they waste memory inside each block (internal fragmentation): an allocation can take up to twice the memory it needs.</p>
 <h2 id="heading-2-9">Freeing Memory</h2/>
 <p>Freeing memory is very trivial with this algorithm since all we need to do is mark the header (which is stored before the passed pointer) as being free.</p>
 <pre><code class="c">void buddy_allocator_free(Buddy_Allocator *b, void *data) {
     if (data != NULL) {
         Buddy_Block *block;
         
-        assert(b-&gt;head &lt;= data);
-        assert(data &lt; b-&gt;tail);
+        assert((void *)b-&gt;head &lt;= data);
+        assert(data &lt; (void *)b-&gt;tail);
         
         block = (Buddy_Block *)((char *)data - b-&gt;alignment);
         block-&gt;is_free = true;
@@ -311,11 +260,11 @@ void *buddy_allocator_alloc(Buddy_Allocator *b, size_t size) {
     }
 }
 </code></pre>
-<p>The general time-complexity of freeing memory is <em><strong>O(1)</strong></em>. If you wanted to, <code>buddy_block_coalescence</code> could be performed straight after this free to aid in minimizing internal fragmentation.</p>
+<p>The general time-complexity of freeing memory is <em><strong>O(1)</strong></em>. If you wanted to, <code>buddy_block_coalescence</code> could be performed straight after this free to aid in minimizing external fragmentation.</p>
 <h1 id="heading-1-10">Conclusion</h1/>
 <p>The buddy allocator is a powerful allocator and a conceptually simple algorithm but implementing it efficiently is a lot harder than all of the previous allocators that have been discussed in this series.</p>
-<p>In the next set of articles, I will discuss the a lot about virtual memory; how it works, how we can utilize it, and its benefits.</p>
-<nav class="series-nav"><a class="prev" href="/article/2021/11/30/memory-allocation-strategies-005/"><small>Part 5</small>&larr; Memory Allocation Strategies - Part 5</a></nav>
+<p>In the next set of articles, I will discuss virtual memory: how it works, how we can utilize it, and its benefits.</p>
+<nav class="series-nav"><a class="prev" href="/article/2021/11/30/memory-allocation-strategies-005/"><small>Part 5</small>&larr; Free List Allocators</a></nav>
 </article></main>
 <footer>© 2007–2026 Ginger Bill</footer>
 <!-- </div> -->
@@ -495,6 +444,24 @@ void *buddy_allocator_alloc(Buddy_Allocator *b, size_t size) {
 				d.svg.setAttribute('viewBox', d.view);
 			});
 		});
+	})();
+</script>
+<script>
+	// justif.js sets the lines at the width of the text on the screen, which is not that of paper,
+	// so before printing the text is set at the width and size it has on paper (see print-measure
+	// in style.css) and its lines are set again, and after it they are put back
+	(function justifyForPrint(){
+		function setLines(printing) {
+			if (!window.justif) {
+				return;
+			}
+			document.documentElement.classList.toggle('print-measure', printing);
+			window.justif.controllers.forEach(function(controller){
+				controller.refresh();
+			});
+		}
+		window.addEventListener('beforeprint', function(){ setLines(true); });
+		window.addEventListener('afterprint', function(){ setLines(false); });
 	})();
 </script>
 </html>

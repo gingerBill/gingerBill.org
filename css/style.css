@@ -975,6 +975,10 @@ img[src$='#center'] {
   background-color: var(--off-white);
   padding: 4px 8px;
 }
+/* an SVG which sets its own colours for a dark screen goes straight on the page */
+img[src$='.svg#center'] {
+  background-color: transparent;
+}
 
 .sidenote,
 .marginnote {
