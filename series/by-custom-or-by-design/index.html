@@ -16,11 +16,11 @@
 <meta property="og:type" content="article" />
 <meta property="og:title" content="By Custom or By Design" />
 <meta property="og:description" content="A series in 3 parts" />
-<meta name="twitter:image" content="https://www.gingerbill.org/images/by-custom-or-by-design.png" />
-<meta property="og:image" content="https://www.gingerbill.org/images/by-custom-or-by-design.png" />
+<meta name="twitter:image" content="https://www.gingerbill.org/images/by-custom-or-by-design.jpg" />
+<meta property="og:image" content="https://www.gingerbill.org/images/by-custom-or-by-design.jpg" />
  <title>By Custom or By Design - gingerBill</title>
 	<link rel="stylesheet" href="/css/normalize.css" />
-	<link rel="stylesheet" href="/css/style.css?v=25" />
+	<link rel="stylesheet" href="/css/style.css?v=26" />
 	<link rel="stylesheet" href="/highlight/style.css" />
 	<script type="module" blocking="render" src="/js/justif/auto.js" data-justif-selector=":is(p, li, dd, blockquote, figcaption):not(td *)"></script>
 	<script>
@@ -58,14 +58,47 @@
 
 <ul class="series">
 	<li class="preface"><div class="entry"><p class="line"><span class="part">Preface</span><a href="/article/2026/12/06/by-custom-or-by-design-preface/">Why I wrote a series about units</a></p></div></li>
-	<li><div class="entry"><p class="line"><span class="part">Part 1</span><a href="/article/2026/12/06/why-is-a-mile-5280-feet/">Why Is a Mile 5,280 Feet?</a><span class="leader"></span><span class="date">2026-12-06</span></p><p class="description">Walk a mile in my shoes, but whose mile?</p></div><a class="card" href="/article/2026/12/06/why-is-a-mile-5280-feet/"><img src="/images/why-is-a-mile-5280-feet.png" alt="" loading="lazy"></a></li>
-	<li><div class="entry"><p class="line"><span class="part">Part 2</span><a href="/article/2026/12/06/horses-for-courses/">Horses for Courses</a><span class="leader"></span><span class="date">2026-12-06</span></p><p class="description">A stone of wool, a gallon of ale, and one tired horse</p></div><a class="card" href="/article/2026/12/06/horses-for-courses/"><img src="/images/horses-for-courses.png" alt="" loading="lazy"></a></li>
-	<li><div class="entry"><p class="line"><span class="part">Part 3</span><a href="/article/2026/12/08/made-to-measure/">Made to Measure</a><span class="leader"></span><span class="date">2026-12-08</span></p><p class="description">For all time, for all people, from scratch</p></div><a class="card" href="/article/2026/12/08/made-to-measure/"><img src="/images/made-to-measure.png" alt="" loading="lazy"></a></li>
+	<li><div class="entry"><p class="line"><span class="part">Part 1</span><a href="/article/2026/12/06/why-is-a-mile-5280-feet/">Why Is a Mile 5,280 Feet?</a><span class="leader"></span><span class="date">2026-12-06</span></p><p class="description">Walk a mile in my shoes, but whose mile?</p></div><a class="card" href="/article/2026/12/06/why-is-a-mile-5280-feet/"><img src="/images/why-is-a-mile-5280-feet.jpg" alt="" loading="lazy"></a></li>
+	<li><div class="entry"><p class="line"><span class="part">Part 2</span><a href="/article/2026/12/06/horses-for-courses/">Horses for Courses</a><span class="leader"></span><span class="date">2026-12-06</span></p><p class="description">A stone of wool, a gallon of ale, and one tired horse</p></div><a class="card" href="/article/2026/12/06/horses-for-courses/"><img src="/images/horses-for-courses.jpg" alt="" loading="lazy"></a></li>
+	<li><div class="entry"><p class="line"><span class="part">Part 3</span><a href="/article/2026/12/08/made-to-measure/">Made to Measure</a><span class="leader"></span><span class="date">2026-12-08</span></p><p class="description">For all time, for all people, from scratch</p></div><a class="card" href="/article/2026/12/08/made-to-measure/"><img src="/images/made-to-measure.jpg" alt="" loading="lazy"></a></li>
 </ul>
 <footer>© 2007–2026 Ginger Bill</footer>
 <!-- </div> -->
 </body>
-<script async src="//mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+<script>
+	// KaTeX sets the mathematics between $$ and $$, \[ and \], and \( and \). Only a page with some in it fetches KaTeX,
+	// which is kept in /js/katex/: version 0.19.1, with its fonts as .woff2 only
+	(function setMathematics(){
+		let main = document.getElementsByTagName('main')[0];
+		if (!main || !/\$\$|\\\[|\\\(/.test(main.textContent)) {
+			return;
+		}
+		let style = document.createElement('link');
+		style.rel  = 'stylesheet';
+		style.href = '/js/katex/katex.min.css';
+		document.head.appendChild(style);
+
+		// the 2 scripts are run in the order they are added, and the second of them finds the mathematics
+		let katex  = document.createElement('script');
+		let render = document.createElement('script');
+		katex.src    = '/js/katex/katex.min.js';
+		render.src   = '/js/katex/auto-render.min.js';
+		katex.async  = false;
+		render.async = false;
+		render.onload = function(){
+			renderMathInElement(main, {
+				delimiters: [
+					{left: '$$',  right: '$$',  display: true},
+					{left: '\\[', right: '\\]', display: true},
+					{left: '\\(', right: '\\)', display: false},
+				],
+				throwOnError: false,
+			});
+		};
+		document.head.appendChild(katex);
+		document.head.appendChild(render);
+	})();
+</script>
 <script>
 	(function addHeadingLinks(){
 		let article = document.getElementsByClassName('article-meta')[0];

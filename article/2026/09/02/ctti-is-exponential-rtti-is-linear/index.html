@@ -18,7 +18,7 @@
 <meta property="og:description" content="AbstractRuntime Type Information (RTTI) has a cost, but it is a tame cost compared to Compile-Time Type Information (CTTI), which is sold as &#34;zero-cost&#34;, and it is anything but.RTTI&#39;s tables are a linear cost in the number of types (N types -&gt; N entries), single cost.The use of RTTI is a fixed constant cost, one procedure iterating over one table, no matter how many types exist.RTTI is effectively zero additional cost during semantic-checking, because there is nothing to specialize.CTTI does not necessarily need any extra tables, but usual..." />
  <title>CTTI is Exponential, RTTI is Linear - gingerBill</title>
 	<link rel="stylesheet" href="/css/normalize.css" />
-	<link rel="stylesheet" href="/css/style.css?v=25" />
+	<link rel="stylesheet" href="/css/style.css?v=26" />
 	<link rel="stylesheet" href="/highlight/style.css" />
 	<script type="module" blocking="render" src="/js/justif/auto.js" data-justif-selector=":is(p, li, dd, blockquote, figcaption):not(td *)"></script>
 	<script>
@@ -153,7 +153,40 @@ $$</p>
 <footer>© 2007–2026 Ginger Bill</footer>
 <!-- </div> -->
 </body>
-<script async src="//mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+<script>
+	// KaTeX sets the mathematics between $$ and $$, \[ and \], and \( and \). Only a page with some in it fetches KaTeX,
+	// which is kept in /js/katex/: version 0.19.1, with its fonts as .woff2 only
+	(function setMathematics(){
+		let main = document.getElementsByTagName('main')[0];
+		if (!main || !/\$\$|\\\[|\\\(/.test(main.textContent)) {
+			return;
+		}
+		let style = document.createElement('link');
+		style.rel  = 'stylesheet';
+		style.href = '/js/katex/katex.min.css';
+		document.head.appendChild(style);
+
+		// the 2 scripts are run in the order they are added, and the second of them finds the mathematics
+		let katex  = document.createElement('script');
+		let render = document.createElement('script');
+		katex.src    = '/js/katex/katex.min.js';
+		render.src   = '/js/katex/auto-render.min.js';
+		katex.async  = false;
+		render.async = false;
+		render.onload = function(){
+			renderMathInElement(main, {
+				delimiters: [
+					{left: '$$',  right: '$$',  display: true},
+					{left: '\\[', right: '\\]', display: true},
+					{left: '\\(', right: '\\)', display: false},
+				],
+				throwOnError: false,
+			});
+		};
+		document.head.appendChild(katex);
+		document.head.appendChild(render);
+	})();
+</script>
 <script>
 	(function addHeadingLinks(){
 		let article = document.getElementsByClassName('article-meta')[0];

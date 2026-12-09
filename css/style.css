@@ -431,6 +431,13 @@ ul.articles .date {
   }
 }
 
+/* mathematics set by KaTeX on a line of its own: one which is too wide for a narrow screen is scrolled, not cut off */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.2em 0;
+}
+
 /* the part of its series which an article is, under its name in a list of articles */
 ul.articles .part {
   margin: 0;

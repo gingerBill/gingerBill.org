@@ -18,7 +18,7 @@
 <meta property="og:description" content="[Originally from a Twitter Thread]Part 2 of this ExperimentThe IdeaI recently experimented with adding a feature into Odin which allowed for a way to propagate a value by early returning if that value was  or not . It was in a similar vein to Rust&#39;s  which became , or Zig&#39;s , etc.I have now removed it from Odin. But why?The ProblemThe hypothesis was that that this idiom was common:where  may be an enum, a (discriminated) union, or any other kind of value that has .And replace it with⁠11 The concept of try worked by popping off the end value in ..." />
  <title>The Value Propagation Experiment - gingerBill</title>
 	<link rel="stylesheet" href="/css/normalize.css" />
-	<link rel="stylesheet" href="/css/style.css?v=25" />
+	<link rel="stylesheet" href="/css/style.css?v=26" />
 	<link rel="stylesheet" href="/highlight/style.css" />
 	<script type="module" blocking="render" src="/js/justif/auto.js" data-justif-selector=":is(p, li, dd, blockquote, figcaption):not(td *)"></script>
 	<script>
@@ -101,7 +101,40 @@ or_else(x.?, true)
 <footer>© 2007–2026 Ginger Bill</footer>
 <!-- </div> -->
 </body>
-<script async src="//mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+<script>
+	// KaTeX sets the mathematics between $$ and $$, \[ and \], and \( and \). Only a page with some in it fetches KaTeX,
+	// which is kept in /js/katex/: version 0.19.1, with its fonts as .woff2 only
+	(function setMathematics(){
+		let main = document.getElementsByTagName('main')[0];
+		if (!main || !/\$\$|\\\[|\\\(/.test(main.textContent)) {
+			return;
+		}
+		let style = document.createElement('link');
+		style.rel  = 'stylesheet';
+		style.href = '/js/katex/katex.min.css';
+		document.head.appendChild(style);
+
+		// the 2 scripts are run in the order they are added, and the second of them finds the mathematics
+		let katex  = document.createElement('script');
+		let render = document.createElement('script');
+		katex.src    = '/js/katex/katex.min.js';
+		render.src   = '/js/katex/auto-render.min.js';
+		katex.async  = false;
+		render.async = false;
+		render.onload = function(){
+			renderMathInElement(main, {
+				delimiters: [
+					{left: '$$',  right: '$$',  display: true},
+					{left: '\\[', right: '\\]', display: true},
+					{left: '\\(', right: '\\)', display: false},
+				],
+				throwOnError: false,
+			});
+		};
+		document.head.appendChild(katex);
+		document.head.appendChild(render);
+	})();
+</script>
 <script>
 	(function addHeadingLinks(){
 		let article = document.getElementsByClassName('article-meta')[0];

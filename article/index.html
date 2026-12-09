@@ -12,7 +12,7 @@
 	<meta name="msapplication-TileColor" content="#da532c" />
 	<meta name="theme-color" content="#ffffff" /> <title>Articles - gingerBill</title>
 	<link rel="stylesheet" href="/css/normalize.css" />
-	<link rel="stylesheet" href="/css/style.css?v=25" />
+	<link rel="stylesheet" href="/css/style.css?v=26" />
 	<link rel="stylesheet" href="/highlight/style.css" />
 	<script type="module" blocking="render" src="/js/justif/auto.js" data-justif-selector=":is(p, li, dd, blockquote, figcaption):not(td *)"></script>
 	<script>
@@ -48,10 +48,10 @@
 </header><h1>Series</h1>
 
 <div class="series-panels">
-	<a href="/series/by-custom-or-by-design"><img src="/images/by-custom-or-by-design-wide.jpg" alt="" style="object-position: 50% 63%"><b>By Custom <em>or</em> By Design</b><span>A series in 3 parts, 2026</span></a>
-	<a href="/series/syntax-and-how-it-matters"><img src="/images/syntax-and-how-it-matters-wide.jpg" alt="" style="object-position: 50% 20%"><b>Syntax and how it Matters</b><span>A series in 4 parts, 2026</span></a>
-	<a href="/series/the-billion-dollar-mistake"><img src="/images/the-billion-dollar-mistake-wide.jpg" alt="" style="object-position: 50% 60%"><b>The Billion Dollar Mistake</b><span>A series in 2 parts, 2026</span></a>
-	<a href="/series/memory-allocation-strategies"><img src="/images/memory-allocation-strategies-wide.jpg" alt="" style="object-position: 50% 70%"><b>Memory Allocation Strategies</b><span>A series in 6 parts, 2019–2021</span></a>
+	<a href="/series/by-custom-or-by-design"><img src="/images/by-custom-or-by-design-small.jpg" alt="" style="object-position: 50% 63%"><b>By Custom <em>or</em> By Design</b><span>A series in 3 parts, 2026</span></a>
+	<a href="/series/syntax-and-how-it-matters"><img src="/images/syntax-and-how-it-matters-small.jpg" alt="" style="object-position: 50% 20%"><b>Syntax <em>and</em> How it Matters</b><span>A series in 4 parts, 2026</span></a>
+	<a href="/series/the-billion-dollar-mistake"><img src="/images/the-billion-dollar-mistake-small.jpg" alt="" style="object-position: 50% 60%"><b>The <em>Billion</em> Dollar Mistake</b><span>A series in 2 parts, 2026</span></a>
+	<a href="/series/memory-allocation-strategies"><img src="/images/memory-allocation-strategies-small.jpg" alt="" style="object-position: 50% 70%"><b>Memory Allocation Strategies</b><span>A series in 6 parts, 2019–2021</span></a>
 </div>
 
 <h1>Articles</h1>
@@ -238,7 +238,40 @@
 <footer>© 2007–2026 Ginger Bill</footer>
 <!-- </div> -->
 </body>
-<script async src="//mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+<script>
+	// KaTeX sets the mathematics between $$ and $$, \[ and \], and \( and \). Only a page with some in it fetches KaTeX,
+	// which is kept in /js/katex/: version 0.19.1, with its fonts as .woff2 only
+	(function setMathematics(){
+		let main = document.getElementsByTagName('main')[0];
+		if (!main || !/\$\$|\\\[|\\\(/.test(main.textContent)) {
+			return;
+		}
+		let style = document.createElement('link');
+		style.rel  = 'stylesheet';
+		style.href = '/js/katex/katex.min.css';
+		document.head.appendChild(style);
+
+		// the 2 scripts are run in the order they are added, and the second of them finds the mathematics
+		let katex  = document.createElement('script');
+		let render = document.createElement('script');
+		katex.src    = '/js/katex/katex.min.js';
+		render.src   = '/js/katex/auto-render.min.js';
+		katex.async  = false;
+		render.async = false;
+		render.onload = function(){
+			renderMathInElement(main, {
+				delimiters: [
+					{left: '$$',  right: '$$',  display: true},
+					{left: '\\[', right: '\\]', display: true},
+					{left: '\\(', right: '\\)', display: false},
+				],
+				throwOnError: false,
+			});
+		};
+		document.head.appendChild(katex);
+		document.head.appendChild(render);
+	})();
+</script>
 <script>
 	(function addHeadingLinks(){
 		let article = document.getElementsByClassName('article-meta')[0];

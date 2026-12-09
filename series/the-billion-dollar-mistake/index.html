@@ -16,11 +16,11 @@
 <meta property="og:type" content="article" />
 <meta property="og:title" content="The Billion Dollar Mistake" />
 <meta property="og:description" content="A series in 2 parts" />
-<meta name="twitter:image" content="https://www.gingerbill.org/images/the-billion-dollar-mistake.png" />
-<meta property="og:image" content="https://www.gingerbill.org/images/the-billion-dollar-mistake.png" />
+<meta name="twitter:image" content="https://www.gingerbill.org/images/the-billion-dollar-mistake.jpg" />
+<meta property="og:image" content="https://www.gingerbill.org/images/the-billion-dollar-mistake.jpg" />
  <title>The Billion Dollar Mistake - gingerBill</title>
 	<link rel="stylesheet" href="/css/normalize.css" />
-	<link rel="stylesheet" href="/css/style.css?v=25" />
+	<link rel="stylesheet" href="/css/style.css?v=26" />
 	<link rel="stylesheet" href="/highlight/style.css" />
 	<script type="module" blocking="render" src="/js/justif/auto.js" data-justif-selector=":is(p, li, dd, blockquote, figcaption):not(td *)"></script>
 	<script>
@@ -53,7 +53,7 @@
 			<li><a href="/article/index.xml">Subscribe</a></li>
 		</ul>
 	</nav>
-</header><div class="series-hero"><img src="/images/the-billion-dollar-mistake-wide.jpg" alt="" style="object-position: 50% 60%"><div class="title"><h1>The Billion Dollar Mistake</h1>
+</header><div class="series-hero"><img src="/images/the-billion-dollar-mistake-wide.jpg" alt="" style="object-position: 50% 60%"><div class="title"><h1>The <em>Billion</em> Dollar Mistake</h1>
 <p class="series-count">A series in 2 parts</p></div><p class="credit">Claude-Joseph Vernet, <em>A Shipwreck in Stormy Seas</em>, 1773</p></div>
 
 <ul class="series">
@@ -63,7 +63,40 @@
 <footer>© 2007–2026 Ginger Bill</footer>
 <!-- </div> -->
 </body>
-<script async src="//mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+<script>
+	// KaTeX sets the mathematics between $$ and $$, \[ and \], and \( and \). Only a page with some in it fetches KaTeX,
+	// which is kept in /js/katex/: version 0.19.1, with its fonts as .woff2 only
+	(function setMathematics(){
+		let main = document.getElementsByTagName('main')[0];
+		if (!main || !/\$\$|\\\[|\\\(/.test(main.textContent)) {
+			return;
+		}
+		let style = document.createElement('link');
+		style.rel  = 'stylesheet';
+		style.href = '/js/katex/katex.min.css';
+		document.head.appendChild(style);
+
+		// the 2 scripts are run in the order they are added, and the second of them finds the mathematics
+		let katex  = document.createElement('script');
+		let render = document.createElement('script');
+		katex.src    = '/js/katex/katex.min.js';
+		render.src   = '/js/katex/auto-render.min.js';
+		katex.async  = false;
+		render.async = false;
+		render.onload = function(){
+			renderMathInElement(main, {
+				delimiters: [
+					{left: '$$',  right: '$$',  display: true},
+					{left: '\\[', right: '\\]', display: true},
+					{left: '\\(', right: '\\)', display: false},
+				],
+				throwOnError: false,
+			});
+		};
+		document.head.appendChild(katex);
+		document.head.appendChild(render);
+	})();
+</script>
 <script>
 	(function addHeadingLinks(){
 		let article = document.getElementsByClassName('article-meta')[0];
