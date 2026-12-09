@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="820" viewBox="0 0 400 820" role="img" style="stroke-linecap:round;stroke-linejoin:round;"><title>The life of a page</title><desc>A page goes from free to reserved to committed; the first touch gives it a zero-filled frame; it may be evicted to disk and faulted back; decommit and release return it.</desc><style>
+.s{font-family:Arial, Helvetica, sans-serif;}
+.m{font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;}
+.ink{fill:#111;}
+.on{fill:#111;}
+.mu{fill:#555;}
+.inv{fill:#fff;}
+.bx{stroke:#111;stroke-width:2px;}
+.bt{stroke:#111;stroke-width:1px;}
+.ln{stroke:#111;stroke-width:2px;fill:none;}
+.lt{stroke:#111;stroke-width:1.25px;fill:none;}
+.dl{stroke:#111;stroke-width:1.5px;fill:none;stroke-dasharray:5 4;}
+.ah{fill:#111;}
+.pg{fill:#fff;}
+.pg2{fill:#f1f1f1;}
+.ht{stroke:#aaa;stroke-width:1.5px;}
+.glow{fill:none;stroke:#fd8000;stroke-width:4px;}
+.glowf{fill:#fd8000;}
+.dr{stroke-dasharray:1;stroke-dashoffset:0;}
+.so{display:none;}
+@media (prefers-color-scheme: dark) {
+  .ink{fill:#ddd;}
+  .mu{fill:#b8b8b8;}
+  .bx,.bt{stroke:#ddd;}
+  .ln,.lt,.dl{stroke:#ddd;}
+  .ah{fill:#ddd;}
+  .pg{fill:#1d1d1d;}
+  .pg2{fill:#2a2a2a;}
+  .ht{stroke:#555;}
+}
+
+.ao{display:none;}
+.so{display:inline;}
+</style>
+<rect x="62" y="16" width="170" height="84" rx="8" class="bx pg"/>
+<text x="147" y="38" text-anchor="middle" style="font-size:14.5px;font-weight:bold" class="s ink">Free</text>
+<rect x="80" y="47" width="10" height="10" style="fill:none" class="bt"/>
+<text x="96" y="56" text-anchor="start" style="font-size:12px" class="s mu">address range</text>
+<rect x="80" y="62" width="10" height="10" style="fill:none" class="bt"/>
+<text x="96" y="71" text-anchor="start" style="font-size:12px" class="s mu">commit charge</text>
+<rect x="80" y="77" width="10" height="10" style="fill:none" class="bt"/>
+<text x="96" y="86" text-anchor="start" style="font-size:12px" class="s mu">physical frame</text>
+<rect x="62" y="146" width="170" height="84" rx="8" style="fill:#d6d6d6" class="bx"/>
+<text x="147" y="168" text-anchor="middle" style="font-size:14.5px;font-weight:bold" class="s on">Reserved</text>
+<rect x="80" y="177" width="10" height="10" style="stroke:#111;fill:#111" class="bt"/>
+<text x="96" y="186" text-anchor="start" style="font-size:12px" class="s on">address range</text>
+<rect x="80" y="192" width="10" height="10" style="stroke:#111;fill:none" class="bt"/>
+<text x="96" y="201" text-anchor="start" style="font-size:12px" class="s on">commit charge</text>
+<rect x="80" y="207" width="10" height="10" style="stroke:#111;fill:none" class="bt"/>
+<text x="96" y="216" text-anchor="start" style="font-size:12px" class="s on">physical frame</text>
+<rect x="62" y="276" width="170" height="84" rx="8" style="fill:#edba44" class="bx"/>
+<text x="147" y="298" text-anchor="middle" style="font-size:14.5px;font-weight:bold" class="s on">Committed</text>
+<rect x="80" y="307" width="10" height="10" style="stroke:#111;fill:#111" class="bt"/>
+<text x="96" y="316" text-anchor="start" style="font-size:12px" class="s on">address range</text>
+<rect x="80" y="322" width="10" height="10" style="stroke:#111;fill:#111" class="bt"/>
+<text x="96" y="331" text-anchor="start" style="font-size:12px" class="s on">commit charge</text>
+<rect x="80" y="337" width="10" height="10" style="stroke:#111;fill:none" class="bt"/>
+<text x="96" y="346" text-anchor="start" style="font-size:12px" class="s on">physical frame</text>
+<rect x="62" y="406" width="170" height="84" rx="8" style="fill:#44ed44" class="bx"/>
+<text x="147" y="428" text-anchor="middle" style="font-size:14.5px;font-weight:bold" class="s on">Resident</text>
+<rect x="80" y="437" width="10" height="10" style="stroke:#111;fill:#111" class="bt"/>
+<text x="96" y="446" text-anchor="start" style="font-size:12px" class="s on">address range</text>
+<rect x="80" y="452" width="10" height="10" style="stroke:#111;fill:#111" class="bt"/>
+<text x="96" y="461" text-anchor="start" style="font-size:12px" class="s on">commit charge</text>
+<rect x="80" y="467" width="10" height="10" style="stroke:#111;fill:#111" class="bt"/>
+<text x="96" y="476" text-anchor="start" style="font-size:12px" class="s on">physical frame</text>
+<rect x="62" y="536" width="170" height="84" rx="8" style="fill:#44b1ed" class="bx"/>
+<text x="147" y="558" text-anchor="middle" style="font-size:14.5px;font-weight:bold" class="s on">Paged out</text>
+<rect x="80" y="567" width="10" height="10" style="stroke:#111;fill:#111" class="bt"/>
+<text x="96" y="576" text-anchor="start" style="font-size:12px" class="s on">address range</text>
+<rect x="80" y="582" width="10" height="10" style="stroke:#111;fill:#111" class="bt"/>
+<text x="96" y="591" text-anchor="start" style="font-size:12px" class="s on">commit charge</text>
+<rect x="80" y="597" width="10" height="10" style="stroke:#111;fill:#111" class="bt"/>
+<text x="96" y="606" text-anchor="start" style="font-size:12px" class="s on">copy on disk</text>
+<path d="M147,100 L147,137.7" class="ln"/>
+<path d="M147,144 L143.33,135.78 L150.67,135.78 Z" class="ah"/>
+<text x="246" y="120" text-anchor="start" style="font-size:12.5px;font-weight:bold" class="s ink">reserve</text>
+<path d="M147,230 L147,267.7" class="ln"/>
+<path d="M147,274 L143.33,265.78 L150.67,265.78 Z" class="ah"/>
+<text x="246" y="250" text-anchor="start" style="font-size:12.5px;font-weight:bold" class="s ink">commit</text>
+<path d="M147,360 L147,397.7" class="ln"/>
+<path d="M147,404 L143.33,395.78 L150.67,395.78 Z" class="ah"/>
+<text x="246" y="380" text-anchor="start" style="font-size:12.5px;font-weight:bold" class="s ink">first touch</text>
+<text x="246" y="395" text-anchor="start" style="font-size:12px" class="s mu">zero-filled</text>
+<path d="M117,490 L117,527.7" class="ln"/>
+<path d="M117,534 L113.33,525.78 L120.67,525.78 Z" class="ah"/>
+<path d="M177,536 L177,498.3" class="ln"/>
+<path d="M177,492 L180.67,500.22 L173.33,500.22 Z" class="ah"/>
+<text x="246" y="504" text-anchor="start" style="font-size:12.5px;font-weight:bold" class="s ink">evicted</text>
+<text x="246" y="519" text-anchor="start" style="font-size:12px" class="s mu">written out if dirty</text>
+<text x="246" y="538" text-anchor="start" style="font-size:12px" class="s mu">touched again: hard fault</text>
+<path d="M62,318.0 L52,318.0 Q44,318.0 44,310.0 L44,196.0 Q44,188.0 52,188.0 L53,188.0" class="ln"/>
+<path d="M62,448.0 L34,448.0 Q26,448.0 26,440.0 L26,196.0 Q26,188.0 34,188.0 L53,188.0" class="ln"/>
+<path d="M62,188.0 L52,183.0 L52,193.0 Z" class="ah"/>
+<text x="14" y="391" text-anchor="middle" style="font-size:12.5px;font-weight:bold" transform="rotate(-90 14 391)" class="s ink">decommit</text>
+<path d="M62,166 L34,166 Q26,166 26,158 L26,66.0 Q26,58.0 34,58.0 L53,58.0" class="ln"/>
+<path d="M62,58.0 L52,53.0 L52,63.0 Z" class="ah"/>
+<text x="14" y="112" text-anchor="middle" style="font-size:12.5px;font-weight:bold" transform="rotate(-90 14 112)" class="s ink">release</text>
+<text x="246" y="172" text-anchor="start" style="font-size:12px" class="s mu">decommit returns</text>
+<text x="246" y="187" text-anchor="start" style="font-size:12px" class="s mu">the frame and charge;</text>
+<text x="246" y="202" text-anchor="start" style="font-size:12px" class="s mu">release, the range</text>
+<g class="ao a a2">
+<circle cx="0" cy="0" r="9" style="fill:#ed9444" class="bx a a4"/>
+</g>
+<rect x="59" y="13" width="176" height="90" style="rx:10px" class="glow ao a a6"/>
+<rect x="59" y="143" width="176" height="90" style="rx:10px" class="glow ao a a8"/>
+<rect x="59" y="273" width="176" height="90" style="rx:10px" class="glow ao a a10"/>
+<rect x="59" y="403" width="176" height="90" style="rx:10px" class="glow ao a a12"/>
+<rect x="59" y="533" width="176" height="90" style="rx:10px" class="glow ao a a14"/>
+<rect x="59" y="403" width="176" height="90" style="rx:10px" class="glow ao a a16"/>
+<rect x="59" y="143" width="176" height="90" style="rx:10px" class="glow ao a a18"/>
+<rect x="59" y="13" width="176" height="90" style="rx:10px" class="glow ao a a20"/>
+<text x="200" y="656" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a22">Reserve: the address range is yours, but nothing</text>
+<text x="200" y="673" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a24">backs it yet</text>
+<text x="200" y="656" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a26">Commit: the OS promises memory for it; still no</text>
+<text x="200" y="673" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a28">physical frame</text>
+<text x="200" y="656" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a30">First touch: a page fault gives it a zeroed</text>
+<text x="200" y="673" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a32">physical frame</text>
+<text x="200" y="656" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a34">Under memory pressure the frame is reused; the</text>
+<text x="200" y="673" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a36">data waits on disk</text>
+<text x="200" y="656" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a38">Touch it again: a hard fault reads it back into a</text>
+<text x="200" y="673" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a40">frame</text>
+<text x="200" y="656" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a42">Decommit: the frame and the commit charge go back</text>
+<text x="200" y="673" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a44">to the OS</text>
+<text x="200" y="656" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a46">Release: the address range itself goes back</text>
+<text x="200" y="708" text-anchor="middle" style="font-size:12px" class="s mu">Windows charges commit when you commit. Linux charges it</text>
+<text x="200" y="724" text-anchor="middle" style="font-size:12px" class="s mu">when a private mapping becomes writable, but only enforces</text>
+<text x="200" y="740" text-anchor="middle" style="font-size:12px" class="s mu">the limit with vm.overcommit_memory = 2. macOS has no</text>
+<text x="200" y="756" text-anchor="middle" style="font-size:12px" class="s mu">commit limit.</text>
+<text x="200" y="778" text-anchor="middle" style="font-size:12px" class="s mu">On Linux, a first read maps a shared zero page; only the</text>
+<text x="200" y="794" text-anchor="middle" style="font-size:12px" class="s mu">first write gets a frame of its own.</text>
+</svg>

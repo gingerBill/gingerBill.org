@@ -28,7 +28,7 @@
 <meta property="article:published_time" content="2019-02-16" />
  <title>Pool Allocators - gingerBill</title>
 	<link rel="stylesheet" href="/css/normalize.css" />
-	<link rel="stylesheet" href="/css/style.css?v=32" />
+	<link rel="stylesheet" href="/css/style.css?v=33" />
 	<link rel="stylesheet" href="/highlight/style.css" />
 	<script type="module" blocking="render" src="/js/justif/auto.js" data-justif-selector=":is(p, li, dd, blockquote, figcaption):not(td *, nav *)"></script>
 	<script>
@@ -404,8 +404,9 @@ void pool_init(Pool *p, void *backing_buffer, size_t backing_buffer_length,
 				return;
 			}
 			document.documentElement.classList.toggle('print-measure', printing);
+			// a rescan reads the size of the text again, which a refresh does not
 			window.justif.controllers.forEach(function(controller){
-				controller.refresh();
+				controller.rescan();
 			});
 		}
 		window.addEventListener('beforeprint', function(){ setLines(true); });

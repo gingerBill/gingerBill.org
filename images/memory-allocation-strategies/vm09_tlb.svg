@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="400" viewBox="0 0 630 400" role="img" style="stroke-linecap:round;stroke-linejoin:round;"><title>The TLB: a miss walks the page tables, a hit does not</title><desc>A load misses in the TLB, so the hardware walks four levels of page tables and caches the result. A second load to the same page hits in the TLB and needs no walk.</desc><style>
+.s{font-family:Arial, Helvetica, sans-serif;}
+.m{font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;}
+.ink{fill:#111;}
+.on{fill:#111;}
+.mu{fill:#555;}
+.inv{fill:#fff;}
+.bx{stroke:#111;stroke-width:2px;}
+.bt{stroke:#111;stroke-width:1px;}
+.ln{stroke:#111;stroke-width:2px;fill:none;}
+.lt{stroke:#111;stroke-width:1.25px;fill:none;}
+.dl{stroke:#111;stroke-width:1.5px;fill:none;stroke-dasharray:5 4;}
+.ah{fill:#111;}
+.pg{fill:#fff;}
+.pg2{fill:#f1f1f1;}
+.ht{stroke:#aaa;stroke-width:1.5px;}
+.glow{fill:none;stroke:#fd8000;stroke-width:4px;}
+.glowf{fill:#fd8000;}
+.dr{stroke-dasharray:1;stroke-dashoffset:0;}
+.so{display:none;}
+@media (prefers-color-scheme: dark) {
+  .ink{fill:#ddd;}
+  .mu{fill:#b8b8b8;}
+  .bx,.bt{stroke:#ddd;}
+  .ln,.lt,.dl{stroke:#ddd;}
+  .ah{fill:#ddd;}
+  .pg{fill:#1d1d1d;}
+  .pg2{fill:#2a2a2a;}
+  .ht{stroke:#555;}
+}
+@keyframes k1{0.000%{opacity:0}43.529%{opacity:0}45.294%{opacity:1}48.824%{opacity:1}50.588%{opacity:0}100.000%{opacity:0}}
+@keyframes k3{0.000%{opacity:0}43.529%{opacity:0}45.294%{opacity:1}95.882%{opacity:1}97.647%{opacity:0}100.000%{opacity:0}}
+@keyframes k5{0.000%{opacity:0}43.529%{opacity:0}45.294%{opacity:1}95.882%{opacity:1}97.647%{opacity:0}100.000%{opacity:0}}
+@keyframes k7{0.000%{opacity:0}15.294%{opacity:0}16.176%{opacity:1}19.118%{opacity:1}20.000%{opacity:0}100.000%{opacity:0}}
+@keyframes k9{0.000%{opacity:0}15.294%{opacity:0}16.471%{opacity:1}60.000%{opacity:1}61.176%{opacity:0}100.000%{opacity:0}}
+@keyframes k11{0.000%{opacity:0}20.588%{opacity:0}21.471%{opacity:1}24.412%{opacity:1}25.294%{opacity:0}100.000%{opacity:0}}
+@keyframes k13{0.000%{opacity:0}20.588%{opacity:0}21.765%{opacity:1}60.000%{opacity:1}61.176%{opacity:0}100.000%{opacity:0}}
+@keyframes k15{0.000%{opacity:0}25.882%{opacity:0}26.765%{opacity:1}29.706%{opacity:1}30.588%{opacity:0}100.000%{opacity:0}}
+@keyframes k17{0.000%{opacity:0}25.882%{opacity:0}27.059%{opacity:1}60.000%{opacity:1}61.176%{opacity:0}100.000%{opacity:0}}
+@keyframes k19{0.000%{opacity:0}31.176%{opacity:0}32.059%{opacity:1}35.000%{opacity:1}35.882%{opacity:0}100.000%{opacity:0}}
+@keyframes k21{0.000%{opacity:0}31.176%{opacity:0}32.353%{opacity:1}60.000%{opacity:1}61.176%{opacity:0}100.000%{opacity:0}}
+@keyframes k23{0.000%{opacity:0}11.765%{opacity:0}13.529%{opacity:1}60.000%{opacity:1}61.765%{opacity:0}100.000%{opacity:0}}
+@keyframes k25{0.000%{opacity:0}11.765%{opacity:0}13.529%{opacity:1}60.000%{opacity:1}61.765%{opacity:0}100.000%{opacity:0}}
+@keyframes k27{0.000%{opacity:0}40.000%{opacity:0}41.765%{opacity:1}60.000%{opacity:1}61.765%{opacity:0}100.000%{opacity:0}}
+@keyframes k29{0.000%{opacity:0}40.000%{opacity:0}41.765%{opacity:1}60.000%{opacity:1}61.765%{opacity:0}100.000%{opacity:0}}
+@keyframes k31{0.000%{opacity:0}11.765%{opacity:0}13.529%{opacity:1}60.000%{opacity:1}61.765%{opacity:0}100.000%{opacity:0}}
+@keyframes k33{0.000%{opacity:0}40.000%{opacity:0}41.765%{opacity:1}60.000%{opacity:1}61.765%{opacity:0}100.000%{opacity:0}}
+@keyframes k35{0.000%{opacity:0}5.882%{opacity:0}7.353%{opacity:1}59.118%{opacity:1}60.588%{opacity:0}100.000%{opacity:0}}
+@keyframes k37{0.000%{opacity:0}62.353%{opacity:0}63.824%{opacity:1}94.412%{opacity:1}95.882%{opacity:0}100.000%{opacity:0}}
+@keyframes k39{0.000%{opacity:0}8.235%{opacity:0}9.118%{opacity:1}13.235%{opacity:1}14.118%{opacity:0}100.000%{opacity:0}}
+@keyframes k41{0.000%{opacity:0}8.824%{opacity:0}10.000%{opacity:1}42.353%{opacity:1}43.529%{opacity:0}100.000%{opacity:0}}
+@keyframes k43{0.000%{opacity:0}48.235%{opacity:0}49.118%{opacity:1}59.706%{opacity:1}60.588%{opacity:0}100.000%{opacity:0}}
+@keyframes k45{0.000%{opacity:0}65.294%{opacity:0}66.176%{opacity:1}76.176%{opacity:1}77.059%{opacity:0}100.000%{opacity:0}}
+@keyframes k47{0.000%{opacity:0}65.294%{opacity:0}66.471%{opacity:1}94.706%{opacity:1}95.882%{opacity:0}100.000%{opacity:0}}
+@keyframes k49{0.000%{opacity:0}68.235%{opacity:0}69.118%{opacity:1}95.000%{opacity:1}95.882%{opacity:0}100.000%{opacity:0}}
+@keyframes k51{0.000%{opacity:0}5.882%{opacity:0}7.353%{opacity:1}42.059%{opacity:1}43.529%{opacity:0}100.000%{opacity:0}}
+@keyframes k53{0.000%{opacity:0}43.529%{opacity:0}45.000%{opacity:1}60.882%{opacity:1}62.353%{opacity:0}100.000%{opacity:0}}
+@keyframes k55{0.000%{opacity:0}62.353%{opacity:0}63.824%{opacity:1}94.412%{opacity:1}95.882%{opacity:0}100.000%{opacity:0}}
+.a2{animation:k1 17s linear infinite;}
+.a4{animation:k3 17s linear infinite;}
+.a6{animation:k5 17s linear infinite;}
+.a8{animation:k7 17s linear infinite;}
+.a10{animation:k9 17s linear infinite;}
+.a12{animation:k11 17s linear infinite;}
+.a14{animation:k13 17s linear infinite;}
+.a16{animation:k15 17s linear infinite;}
+.a18{animation:k17 17s linear infinite;}
+.a20{animation:k19 17s linear infinite;}
+.a22{animation:k21 17s linear infinite;}
+.a24{animation:k23 17s linear infinite;}
+.a26{animation:k25 17s linear infinite;}
+.a28{animation:k27 17s linear infinite;}
+.a30{animation:k29 17s linear infinite;}
+.a32{animation:k31 17s linear infinite;}
+.a34{animation:k33 17s linear infinite;}
+.a36{animation:k35 17s linear infinite;}
+.a38{animation:k37 17s linear infinite;}
+.a40{animation:k39 17s linear infinite;}
+.a42{animation:k41 17s linear infinite;}
+.a44{animation:k43 17s linear infinite;}
+.a46{animation:k45 17s linear infinite;}
+.a48{animation:k47 17s linear infinite;}
+.a50{animation:k49 17s linear infinite;}
+.a52{animation:k51 17s linear infinite;}
+.a54{animation:k53 17s linear infinite;}
+.a56{animation:k55 17s linear infinite;}
+@media (prefers-reduced-motion: reduce), print {
+  .a{animation:none !important;}
+  .ao{display:none;}
+  .so{display:inline;}
+}
+</style>
+<rect x="12" y="70" width="136" height="92" style="fill:#d6d6d6" class="bx"/>
+<text x="80" y="92" text-anchor="middle" style="font-size:14px;font-weight:bold" class="s on">CPU core</text>
+<text x="80" y="115" text-anchor="middle" style="font-size:11.5px" class="s on">load from</text>
+<text x="315" y="48" text-anchor="middle" style="font-size:15px;font-weight:bold" class="s ink">TLB</text>
+<rect x="190" y="60" width="250" height="150" class="bx pg"/>
+<text x="258" y="78" text-anchor="middle" style="font-size:11px" class="s mu">virtual page</text>
+<text x="380" y="78" text-anchor="middle" style="font-size:11px" class="s mu">frame</text>
+<line x1="190" y1="86" x2="440" y2="86" class="bt"/>
+<line x1="326" y1="86" x2="326" y2="210" class="bt"/>
+<line x1="190" y1="117" x2="440" y2="117" class="bt"/>
+<text x="258" y="106" text-anchor="middle" style="font-size:12.5px" class="m ink">0x7E0972275</text>
+<text x="383" y="106" text-anchor="middle" style="font-size:12.5px" class="m ink">0x1B004</text>
+<line x1="190" y1="148" x2="440" y2="148" class="bt"/>
+<text x="258" y="137" text-anchor="middle" style="font-size:12.5px" class="m ink">0x000000400</text>
+<text x="383" y="137" text-anchor="middle" style="font-size:12.5px" class="m ink">0x3C1A2</text>
+<line x1="190" y1="179" x2="440" y2="179" class="bt"/>
+<text x="258" y="168" text-anchor="middle" style="font-size:12.5px" class="m ink">0x7FFD12340</text>
+<text x="383" y="168" text-anchor="middle" style="font-size:12.5px" class="m ink">0x0A9F1</text>
+<rect x="189" y="178" width="252" height="33" class="glow ao a a2"/>
+<text x="258" y="199" text-anchor="middle" style="font-size:12.5px" class="m ink a a4">0x7E0972276</text>
+<text x="383" y="199" text-anchor="middle" style="font-size:12.5px" class="m ink a a6">0x5D2E8</text>
+<rect x="190" y="290" width="250" height="70" rx="6" class="bx pg2"/>
+<text x="315" y="312" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink">page walk</text>
+<rect x="220" y="324" width="40" height="24" style="fill:#ed4444" class="bt"/>
+<text x="240" y="341" text-anchor="middle" style="font-size:10px" class="s on">PML4</text>
+<rect x="270" y="324" width="40" height="24" style="fill:#edba44" class="bt"/>
+<text x="290" y="341" text-anchor="middle" style="font-size:10px" class="s on">PDPT</text>
+<rect x="320" y="324" width="40" height="24" style="fill:#44ed44" class="bt"/>
+<text x="340" y="341" text-anchor="middle" style="font-size:10px" class="s on">PD</text>
+<rect x="370" y="324" width="40" height="24" style="fill:#44cded" class="bt"/>
+<text x="390" y="341" text-anchor="middle" style="font-size:10px" class="s on">PT</text>
+<rect x="218" y="322" width="44" height="28" class="glow ao a a8"/>
+<text x="240" y="372" text-anchor="middle" style="font-size:10.5px" class="s mu a a10">read 1</text>
+<rect x="268" y="322" width="44" height="28" class="glow ao a a12"/>
+<text x="290" y="372" text-anchor="middle" style="font-size:10.5px" class="s mu a a14">read 2</text>
+<rect x="318" y="322" width="44" height="28" class="glow ao a a16"/>
+<text x="340" y="372" text-anchor="middle" style="font-size:10.5px" class="s mu a a18">read 3</text>
+<rect x="368" y="322" width="44" height="28" class="glow ao a a20"/>
+<text x="390" y="372" text-anchor="middle" style="font-size:10.5px" class="s mu a a22">read 4</text>
+<rect x="482" y="70" width="136" height="92" style="fill:#d6d6d6" class="bx"/>
+<text x="550" y="92" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s on">physical</text>
+<text x="550" y="140" text-anchor="middle" style="font-size:11px" class="s on">to the caches</text>
+<path d="M148,116 L181.7,116" class="ln"/>
+<path d="M188,116 L179.78,119.67 L179.78,112.33 Z" class="ah"/>
+<path d="M440,116 L473.7,116" class="ln"/>
+<path d="M480,116 L471.78,119.67 L471.78,112.33 Z" class="ah"/>
+<path d="M290,210 L290,281.7" class="ln a a24"/>
+<path d="M290,288 L286.33,279.78 L293.67,279.78 Z" class="ah a a26"/>
+<path d="M340,290 L340,218.3" class="ln a a28"/>
+<path d="M340,212 L343.67,220.22 L336.33,220.22 Z" class="ah a a30"/>
+<text x="282" y="266" text-anchor="end" style="font-size:12.5px;font-weight:bold" class="s ink a a32">miss</text>
+<text x="350" y="266" text-anchor="start" style="font-size:12.5px;font-weight:bold" class="s ink a a34">fill</text>
+<text x="80" y="138" text-anchor="middle" style="font-size:11.5px" class="m on ao a a36">0x7E09_7227_6ABC</text>
+<text x="80" y="138" text-anchor="middle" style="font-size:11.5px" class="m on ao a a38">0x7E09_7227_6F00</text>
+<text x="80" y="138" text-anchor="middle" style="font-size:11.5px" class="s on so">virtual address</text>
+<rect x="187" y="57" width="256" height="156" class="glow ao a a40"/>
+<text x="315" y="232" text-anchor="middle" style="font-size:12.5px;font-weight:bold" class="s ink ao a a42">miss: 0x7E0972276 is not in the TLB</text>
+<text x="550" y="118" text-anchor="middle" style="font-size:15px;font-weight:bold" class="m on ao a a44">0x5D2E8ABC</text>
+<rect x="189" y="177" width="252" height="35" class="glow ao a a46"/>
+<text x="315" y="232" text-anchor="middle" style="font-size:12.5px;font-weight:bold" class="s ink ao a a48">hit: same page, so no walk at all</text>
+<text x="550" y="118" text-anchor="middle" style="font-size:15px;font-weight:bold" class="m on ao a a50">0x5D2E8F00</text>
+<text x="550" y="118" text-anchor="middle" style="font-size:12.5px" class="s on so">frame + offset</text>
+<text x="315" y="388" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a52">First access: a miss, so the hardware walks the tables</text>
+<text x="315" y="388" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a54">The translation is cached in the TLB</text>
+<text x="315" y="388" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a56">Later accesses to the same page need no walk</text>
+<text x="315" y="388" text-anchor="middle" style="font-size:12.5px" class="s ink so">TLB reach = entries x page size</text>
+</svg>

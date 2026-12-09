@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="904" height="530" viewBox="0 0 904 530" role="img" style="stroke-linecap:round;stroke-linejoin:round;"><title>The life of a page</title><desc>A page goes from free to reserved to committed; the first touch gives it a zero-filled frame; it may be evicted to disk and faulted back; decommit and release return it.</desc><style>
+.s{font-family:Arial, Helvetica, sans-serif;}
+.m{font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;}
+.ink{fill:#111;}
+.on{fill:#111;}
+.mu{fill:#555;}
+.inv{fill:#fff;}
+.bx{stroke:#111;stroke-width:2px;}
+.bt{stroke:#111;stroke-width:1px;}
+.ln{stroke:#111;stroke-width:2px;fill:none;}
+.lt{stroke:#111;stroke-width:1.25px;fill:none;}
+.dl{stroke:#111;stroke-width:1.5px;fill:none;stroke-dasharray:5 4;}
+.ah{fill:#111;}
+.pg{fill:#fff;}
+.pg2{fill:#f1f1f1;}
+.ht{stroke:#aaa;stroke-width:1.5px;}
+.glow{fill:none;stroke:#fd8000;stroke-width:4px;}
+.glowf{fill:#fd8000;}
+.dr{stroke-dasharray:1;stroke-dashoffset:0;}
+.so{display:none;}
+@media (prefers-color-scheme: dark) {
+  .ink{fill:#ddd;}
+  .mu{fill:#b8b8b8;}
+  .bx,.bt{stroke:#ddd;}
+  .ln,.lt,.dl{stroke:#ddd;}
+  .ah{fill:#ddd;}
+  .pg{fill:#1d1d1d;}
+  .pg2{fill:#2a2a2a;}
+  .ht{stroke:#555;}
+}
+@keyframes k1{0.000%{opacity:0}1.905%{opacity:0}3.333%{opacity:1}95.238%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k3{0.000%{transform:translate(142px,128px);animation-timing-function:ease-in-out}2.857%{transform:translate(142px,128px);animation-timing-function:ease-in-out}8.571%{transform:translate(142px,128px);animation-timing-function:ease-in-out}11.429%{transform:translate(362px,128px);animation-timing-function:ease-in-out}19.048%{transform:translate(362px,128px);animation-timing-function:ease-in-out}21.905%{transform:translate(582px,128px);animation-timing-function:ease-in-out}30.476%{transform:translate(582px,128px);animation-timing-function:ease-in-out}33.333%{transform:translate(802px,128px);animation-timing-function:ease-in-out}42.857%{transform:translate(802px,128px);animation-timing-function:ease-in-out}45.714%{transform:translate(802px,358px);animation-timing-function:ease-in-out}55.238%{transform:translate(802px,358px);animation-timing-function:ease-in-out}58.095%{transform:translate(802px,128px);animation-timing-function:ease-in-out}67.619%{transform:translate(802px,128px);animation-timing-function:ease-in-out}70.476%{transform:translate(362px,128px);animation-timing-function:ease-in-out}79.048%{transform:translate(362px,128px);animation-timing-function:ease-in-out}81.905%{transform:translate(142px,128px);animation-timing-function:ease-in-out}100.000%{transform:translate(142px,128px);animation-timing-function:ease-in-out}}
+@keyframes k5{0.000%{opacity:0}2.857%{opacity:0}3.571%{opacity:1}10.714%{opacity:1}11.429%{opacity:0}100.000%{opacity:0}}
+@keyframes k7{0.000%{opacity:0}11.429%{opacity:0}12.143%{opacity:1}21.190%{opacity:1}21.905%{opacity:0}100.000%{opacity:0}}
+@keyframes k9{0.000%{opacity:0}21.905%{opacity:0}22.619%{opacity:1}32.619%{opacity:1}33.333%{opacity:0}100.000%{opacity:0}}
+@keyframes k11{0.000%{opacity:0}33.333%{opacity:0}34.048%{opacity:1}45.000%{opacity:1}45.714%{opacity:0}100.000%{opacity:0}}
+@keyframes k13{0.000%{opacity:0}45.714%{opacity:0}46.429%{opacity:1}57.381%{opacity:1}58.095%{opacity:0}100.000%{opacity:0}}
+@keyframes k15{0.000%{opacity:0}58.095%{opacity:0}58.810%{opacity:1}69.762%{opacity:1}70.476%{opacity:0}100.000%{opacity:0}}
+@keyframes k17{0.000%{opacity:0}70.476%{opacity:0}71.190%{opacity:1}81.190%{opacity:1}81.905%{opacity:0}100.000%{opacity:0}}
+@keyframes k19{0.000%{opacity:0}81.905%{opacity:0}82.619%{opacity:1}95.952%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k21{0.000%{opacity:0}11.429%{opacity:0}12.619%{opacity:1}20.714%{opacity:1}21.905%{opacity:0}100.000%{opacity:0}}
+@keyframes k23{0.000%{opacity:0}21.905%{opacity:0}23.095%{opacity:1}32.143%{opacity:1}33.333%{opacity:0}100.000%{opacity:0}}
+@keyframes k25{0.000%{opacity:0}33.333%{opacity:0}34.524%{opacity:1}44.524%{opacity:1}45.714%{opacity:0}100.000%{opacity:0}}
+@keyframes k27{0.000%{opacity:0}45.714%{opacity:0}46.905%{opacity:1}56.905%{opacity:1}58.095%{opacity:0}100.000%{opacity:0}}
+@keyframes k29{0.000%{opacity:0}58.095%{opacity:0}59.286%{opacity:1}69.286%{opacity:1}70.476%{opacity:0}100.000%{opacity:0}}
+@keyframes k31{0.000%{opacity:0}70.476%{opacity:0}71.667%{opacity:1}80.714%{opacity:1}81.905%{opacity:0}100.000%{opacity:0}}
+@keyframes k33{0.000%{opacity:0}81.905%{opacity:0}83.095%{opacity:1}95.476%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+.a2{animation:k1 21s linear infinite;}
+.a4{animation:k3 21s linear infinite;}
+.a6{animation:k5 21s linear infinite;}
+.a8{animation:k7 21s linear infinite;}
+.a10{animation:k9 21s linear infinite;}
+.a12{animation:k11 21s linear infinite;}
+.a14{animation:k13 21s linear infinite;}
+.a16{animation:k15 21s linear infinite;}
+.a18{animation:k17 21s linear infinite;}
+.a20{animation:k19 21s linear infinite;}
+.a22{animation:k21 21s linear infinite;}
+.a24{animation:k23 21s linear infinite;}
+.a26{animation:k25 21s linear infinite;}
+.a28{animation:k27 21s linear infinite;}
+.a30{animation:k29 21s linear infinite;}
+.a32{animation:k31 21s linear infinite;}
+.a34{animation:k33 21s linear infinite;}
+@media (prefers-reduced-motion: reduce), print {
+  .a{animation:none !important;}
+  .ao{display:none;}
+  .so{display:inline;}
+}
+</style>
+<g transform="translate(12,0)">
+<rect x="20" y="110" width="140" height="92" rx="8" class="bx pg"/>
+<text x="90" y="134" text-anchor="middle" style="font-size:15px;font-weight:bold" class="s ink">Free</text>
+<rect x="36" y="145" width="10" height="10" style="fill:none" class="bt"/>
+<text x="52" y="154" text-anchor="start" style="font-size:11.5px" class="s mu">address range</text>
+<rect x="36" y="161" width="10" height="10" style="fill:none" class="bt"/>
+<text x="52" y="170" text-anchor="start" style="font-size:11.5px" class="s mu">commit charge</text>
+<rect x="36" y="177" width="10" height="10" style="fill:none" class="bt"/>
+<text x="52" y="186" text-anchor="start" style="font-size:11.5px" class="s mu">physical frame</text>
+<rect x="240" y="110" width="140" height="92" rx="8" style="fill:#d6d6d6" class="bx"/>
+<text x="310" y="134" text-anchor="middle" style="font-size:15px;font-weight:bold" class="s on">Reserved</text>
+<rect x="256" y="145" width="10" height="10" style="stroke:#111;fill:#111" class="bt"/>
+<text x="272" y="154" text-anchor="start" style="font-size:11.5px" class="s on">address range</text>
+<rect x="256" y="161" width="10" height="10" style="stroke:#111;fill:none" class="bt"/>
+<text x="272" y="170" text-anchor="start" style="font-size:11.5px" class="s on">commit charge</text>
+<rect x="256" y="177" width="10" height="10" style="stroke:#111;fill:none" class="bt"/>
+<text x="272" y="186" text-anchor="start" style="font-size:11.5px" class="s on">physical frame</text>
+<rect x="460" y="110" width="140" height="92" rx="8" style="fill:#edba44" class="bx"/>
+<text x="530" y="134" text-anchor="middle" style="font-size:15px;font-weight:bold" class="s on">Committed</text>
+<rect x="476" y="145" width="10" height="10" style="stroke:#111;fill:#111" class="bt"/>
+<text x="492" y="154" text-anchor="start" style="font-size:11.5px" class="s on">address range</text>
+<rect x="476" y="161" width="10" height="10" style="stroke:#111;fill:#111" class="bt"/>
+<text x="492" y="170" text-anchor="start" style="font-size:11.5px" class="s on">commit charge</text>
+<rect x="476" y="177" width="10" height="10" style="stroke:#111;fill:none" class="bt"/>
+<text x="492" y="186" text-anchor="start" style="font-size:11.5px" class="s on">physical frame</text>
+<rect x="680" y="110" width="140" height="92" rx="8" style="fill:#44ed44" class="bx"/>
+<text x="750" y="134" text-anchor="middle" style="font-size:15px;font-weight:bold" class="s on">Resident</text>
+<rect x="696" y="145" width="10" height="10" style="stroke:#111;fill:#111" class="bt"/>
+<text x="712" y="154" text-anchor="start" style="font-size:11.5px" class="s on">address range</text>
+<rect x="696" y="161" width="10" height="10" style="stroke:#111;fill:#111" class="bt"/>
+<text x="712" y="170" text-anchor="start" style="font-size:11.5px" class="s on">commit charge</text>
+<rect x="696" y="177" width="10" height="10" style="stroke:#111;fill:#111" class="bt"/>
+<text x="712" y="186" text-anchor="start" style="font-size:11.5px" class="s on">physical frame</text>
+<rect x="680" y="340" width="140" height="92" rx="8" style="fill:#44b1ed" class="bx"/>
+<text x="750" y="364" text-anchor="middle" style="font-size:15px;font-weight:bold" class="s on">Paged out</text>
+<rect x="696" y="375" width="10" height="10" style="stroke:#111;fill:#111" class="bt"/>
+<text x="712" y="384" text-anchor="start" style="font-size:11.5px" class="s on">address range</text>
+<rect x="696" y="391" width="10" height="10" style="stroke:#111;fill:#111" class="bt"/>
+<text x="712" y="400" text-anchor="start" style="font-size:11.5px" class="s on">commit charge</text>
+<rect x="696" y="407" width="10" height="10" style="stroke:#111;fill:#111" class="bt"/>
+<text x="712" y="416" text-anchor="start" style="font-size:11.5px" class="s on">copy on disk</text>
+<path d="M160,144 L231.7,144" class="ln"/>
+<path d="M238,144 L229.78,147.67 L229.78,140.33 Z" class="ah"/>
+<text x="200" y="132" text-anchor="middle" style="font-size:12.5px;font-weight:bold" class="s ink">reserve</text>
+<path d="M380,144 L451.7,144" class="ln"/>
+<path d="M458,144 L449.78,147.67 L449.78,140.33 Z" class="ah"/>
+<text x="420" y="132" text-anchor="middle" style="font-size:12.5px;font-weight:bold" class="s ink">commit</text>
+<path d="M600,144 L671.7,144" class="ln"/>
+<path d="M678,144 L669.78,147.67 L669.78,140.33 Z" class="ah"/>
+<text x="640" y="118" text-anchor="middle" style="font-size:12.5px;font-weight:bold" class="s ink">first touch</text>
+<text x="640" y="132" text-anchor="middle" style="font-size:11px" class="s mu">zero-filled</text>
+<path d="M725,202 L725,331.7" class="ln"/>
+<path d="M725,338 L721.33,329.78 L728.67,329.78 Z" class="ah"/>
+<path d="M775,340 L775,210.3" class="ln"/>
+<path d="M775,204 L778.67,212.22 L771.33,212.22 Z" class="ah"/>
+<text x="712" y="252" text-anchor="end" style="font-size:12.5px;font-weight:bold" class="s ink">evicted</text>
+<text x="712" y="267" text-anchor="end" style="font-size:11px" class="s mu">written out if dirty</text>
+<text x="788" y="252" text-anchor="start" style="font-size:12.5px;font-weight:bold" class="s ink">touched again</text>
+<text x="788" y="267" text-anchor="start" style="font-size:11px" class="s mu">hard fault</text>
+<path d="M710,110 C710,15 330,15 330,101" class="ln"/>
+<path d="M330,110 L325,100 L335,100 Z" class="ah"/>
+<path d="M500,110 C500,60 350,60 350,101" class="ln"/>
+<path d="M350,110 L345,100 L355,100 Z" class="ah"/>
+<text x="592" y="76" text-anchor="middle" style="font-size:12.5px;font-weight:bold" class="s ink">decommit</text>
+<text x="592" y="91" text-anchor="middle" style="font-size:11px" class="s mu">frame and commit charge returned</text>
+<path d="M280,202 C280,342 90,342 90,211" class="ln"/>
+<path d="M90,202 L85,212 L95,212 Z" class="ah"/>
+<text x="185" y="330" text-anchor="middle" style="font-size:12.5px;font-weight:bold" class="s ink">release</text>
+<text x="185" y="345" text-anchor="middle" style="font-size:11px" class="s mu">address range returned</text>
+<g class="ao a a2">
+<circle cx="0" cy="0" r="9" style="fill:#ed9444" class="bx a a4"/>
+</g>
+<rect x="17" y="107" width="146" height="98" style="rx:10px" class="glow ao a a6"/>
+<rect x="237" y="107" width="146" height="98" style="rx:10px" class="glow ao a a8"/>
+<rect x="457" y="107" width="146" height="98" style="rx:10px" class="glow ao a a10"/>
+<rect x="677" y="107" width="146" height="98" style="rx:10px" class="glow ao a a12"/>
+<rect x="677" y="337" width="146" height="98" style="rx:10px" class="glow ao a a14"/>
+<rect x="677" y="107" width="146" height="98" style="rx:10px" class="glow ao a a16"/>
+<rect x="237" y="107" width="146" height="98" style="rx:10px" class="glow ao a a18"/>
+<rect x="17" y="107" width="146" height="98" style="rx:10px" class="glow ao a a20"/>
+<text x="446" y="460" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a22">Reserve: the address range is yours, but nothing backs it yet</text>
+<text x="446" y="460" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a24">Commit: the OS promises memory for it; still no physical frame</text>
+<text x="446" y="460" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a26">First touch: a page fault gives it a zeroed physical frame</text>
+<text x="446" y="460" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a28">Under memory pressure the frame is reused; the data waits on disk</text>
+<text x="446" y="460" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a30">Touch it again: a hard fault reads it back into a frame</text>
+<text x="446" y="460" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a32">Decommit: the frame and the commit charge go back to the OS</text>
+<text x="446" y="460" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a34">Release: the address range itself goes back</text>
+<text x="446" y="486" text-anchor="middle" style="font-size:12px" class="s mu">Windows charges commit when you commit. Linux charges it when a private mapping becomes writable,</text>
+<text x="446" y="501" text-anchor="middle" style="font-size:12px" class="s mu">but only enforces the limit with vm.overcommit_memory = 2. macOS has no commit limit.</text>
+<text x="446" y="520" text-anchor="middle" style="font-size:12px" class="s mu">On Linux, a first read maps a shared zero page; only the first write gets a frame of its own.</text>
+</g>
+</svg>

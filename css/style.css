@@ -114,6 +114,17 @@ p, dl, ol, ul {
     line-height: 1.5rem;
 }
 
+/* justif.js watches the style of each paragraph it sets with a 1 ms transition, and sets the
+   paragraph again when one ends. Setting it changes the paragraph's text-indent and hyphens for
+   a moment, and justif.js ignores the transitions which that starts for only 34 ms. On a slow
+   machine they end later than that, so it sets the paragraph again, and again, without end, and
+   a one line paragraph which starts with a letter that hangs into the margin jitters. Any other
+   transition turns the watching off, and nothing here changes the style of a paragraph after the
+   page has loaded but printing, where footer.html has justif.js set the lines again itself */
+:is(p, li, dd, blockquote, figcaption) {
+  transition-property: none;
+}
+
 /* header and footer areas */
 /* the logo, which is the link to the home page, and then the other links on its line, or under it where there is no room */
 body > header nav {
@@ -1093,6 +1104,32 @@ figure.full-width svg.full {
   }
 }
 
+/* A full-width figure which is one picture (an <img>, so an animated SVG keeps its
+   own styles to itself) rather than drawings with hanging labels. It fills the
+   text column on a narrow screen. */
+figure.full-width:not(.hang-left) {
+  margin: 1.5em 0;
+}
+figure.full-width:not(.hang-left) img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* below 840px a <picture> swaps in a narrow drawing (400 units wide), which would
+   otherwise grow too large across a tablet's column */
+@media only screen and (max-width: 840px) {
+  figure.full-width:not(.hang-left) img {
+    max-width: 480px;
+    margin: 0 auto;
+  }
+}
+figure.full-width:not(.hang-left) figcaption {
+  margin-top: 0.5em;
+  font-size: 0.85em;
+  font-style: italic;
+  text-align: left;
+}
+
 /* the parts of a series on either side of this one, at the foot of an article */
 .series-nav {
   display: flex;
@@ -1220,6 +1257,15 @@ aside.detail > :last-child {
     width: 64.52%;
     margin-left: 6.45%;
   }
+  /* a full-width picture reaches across the same space */
+  figure.full-width:not(.hang-left) {
+    width: 155%;
+    margin-left: -10%;
+  }
+  figure.full-width:not(.hang-left) figcaption {
+    width: 64.52%;
+    margin-left: 6.45%;
+  }
 }
 
 /* An article with "margins": "both" has its text in the middle of a wide screen
@@ -1282,6 +1328,14 @@ aside.detail > :last-child {
   }
   main.margins-both figure.hang-left.full-width figcaption {
     position: static;
+    width: 44.64%;
+    margin: 0.5em 0 0 27.68%;
+  }
+  main.margins-both figure.full-width:not(.hang-left) {
+    width: 224%;
+    margin-left: -62%;
+  }
+  main.margins-both figure.full-width:not(.hang-left) figcaption {
     width: 44.64%;
     margin: 0.5em 0 0 27.68%;
   }

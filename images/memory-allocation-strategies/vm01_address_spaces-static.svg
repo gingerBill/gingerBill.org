@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="430" viewBox="0 0 630 430" role="img" style="stroke-linecap:round;stroke-linejoin:round;"><title>Two virtual address spaces mapped onto one physical memory</title><desc>Process A and B each see their own pages; page tables map them onto physical frames. One frame is shared, one page is on disk.</desc><style>
+.s{font-family:Arial, Helvetica, sans-serif;}
+.m{font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;}
+.ink{fill:#111;}
+.on{fill:#111;}
+.mu{fill:#555;}
+.inv{fill:#fff;}
+.bx{stroke:#111;stroke-width:2px;}
+.bt{stroke:#111;stroke-width:1px;}
+.ln{stroke:#111;stroke-width:2px;fill:none;}
+.lt{stroke:#111;stroke-width:1.25px;fill:none;}
+.dl{stroke:#111;stroke-width:1.5px;fill:none;stroke-dasharray:5 4;}
+.ah{fill:#111;}
+.pg{fill:#fff;}
+.pg2{fill:#f1f1f1;}
+.ht{stroke:#aaa;stroke-width:1.5px;}
+.glow{fill:none;stroke:#fd8000;stroke-width:4px;}
+.glowf{fill:#fd8000;}
+.dr{stroke-dasharray:1;stroke-dashoffset:0;}
+.so{display:none;}
+@media (prefers-color-scheme: dark) {
+  .ink{fill:#ddd;}
+  .mu{fill:#b8b8b8;}
+  .bx,.bt{stroke:#ddd;}
+  .ln,.lt,.dl{stroke:#ddd;}
+  .ah{fill:#ddd;}
+  .pg{fill:#1d1d1d;}
+  .pg2{fill:#2a2a2a;}
+  .ht{stroke:#555;}
+}
+
+.ao{display:none;}
+.so{display:inline;}
+</style>
+<text x="90" y="28" text-anchor="middle" style="font-size:15px;font-weight:bold" class="s ink">Process A</text>
+<text x="90" y="45" text-anchor="middle" style="font-size:12px" class="s mu">virtual addresses</text>
+<text x="315" y="28" text-anchor="middle" style="font-size:15px;font-weight:bold" class="s ink">Physical memory</text>
+<text x="315" y="45" text-anchor="middle" style="font-size:12px" class="s mu">frames</text>
+<text x="540" y="28" text-anchor="middle" style="font-size:15px;font-weight:bold" class="s ink">Process B</text>
+<text x="540" y="45" text-anchor="middle" style="font-size:12px" class="s mu">virtual addresses</text>
+<rect x="30" y="62" width="120" height="32" style="fill:#edba44" class="bx"/>
+<text x="90" y="82.5" text-anchor="middle" style="font-size:13px" class="s on">code</text>
+<rect x="30" y="94" width="120" height="32" style="fill:#edba44" class="bx"/>
+<text x="90" y="114.5" text-anchor="middle" style="font-size:13px" class="s on">data</text>
+<rect x="30" y="126" width="120" height="32" style="fill:#edba44" class="bx"/>
+<text x="90" y="146.5" text-anchor="middle" style="font-size:13px" class="s on">heap</text>
+<rect x="30" y="158" width="120" height="32" style="fill:none;stroke-dasharray:4 4" class="bt"/>
+<text x="90" y="178.5" text-anchor="middle" style="font-size:12px;font-style:italic" class="s mu">unmapped</text>
+<rect x="30" y="190" width="120" height="32" style="fill:none;stroke-dasharray:4 4" class="bt"/>
+<text x="90" y="210.5" text-anchor="middle" style="font-size:12px;font-style:italic" class="s mu">unmapped</text>
+<rect x="30" y="222" width="120" height="32" style="fill:#edba44" class="bx"/>
+<text x="90" y="242.5" text-anchor="middle" style="font-size:13px" class="s on">libc</text>
+<rect x="30" y="254" width="120" height="32" style="fill:none;stroke-dasharray:4 4" class="bt"/>
+<text x="90" y="274.5" text-anchor="middle" style="font-size:12px;font-style:italic" class="s mu">unmapped</text>
+<rect x="30" y="286" width="120" height="32" style="fill:#edba44" class="bx"/>
+<text x="90" y="306.5" text-anchor="middle" style="font-size:13px" class="s on">stack</text>
+<rect x="480" y="62" width="120" height="32" style="fill:#44cded" class="bx"/>
+<text x="540" y="82.5" text-anchor="middle" style="font-size:13px" class="s on">code</text>
+<rect x="480" y="94" width="120" height="32" style="fill:#44cded" class="bx"/>
+<text x="540" y="114.5" text-anchor="middle" style="font-size:13px" class="s on">data</text>
+<rect x="480" y="126" width="120" height="32" style="fill:#44cded" class="bx"/>
+<text x="540" y="146.5" text-anchor="middle" style="font-size:13px" class="s on">heap</text>
+<rect x="480" y="158" width="120" height="32" style="fill:#44cded" class="bx"/>
+<text x="540" y="178.5" text-anchor="middle" style="font-size:13px" class="s on">heap</text>
+<rect x="480" y="190" width="120" height="32" style="fill:none;stroke-dasharray:4 4" class="bt"/>
+<text x="540" y="210.5" text-anchor="middle" style="font-size:12px;font-style:italic" class="s mu">unmapped</text>
+<rect x="480" y="222" width="120" height="32" style="fill:#44cded" class="bx"/>
+<text x="540" y="242.5" text-anchor="middle" style="font-size:13px" class="s on">libc</text>
+<rect x="480" y="254" width="120" height="32" style="fill:none;stroke-dasharray:4 4" class="bt"/>
+<text x="540" y="274.5" text-anchor="middle" style="font-size:12px;font-style:italic" class="s mu">unmapped</text>
+<rect x="480" y="286" width="120" height="32" style="fill:#44cded" class="bx"/>
+<text x="540" y="306.5" text-anchor="middle" style="font-size:13px" class="s on">stack</text>
+<rect x="255" y="62" width="120" height="26" class="bx pg"/>
+<rect x="255" y="88" width="120" height="26" class="bx pg"/>
+<rect x="255" y="114" width="120" height="26" class="bx pg"/>
+<rect x="255" y="140" width="120" height="26" class="bx pg"/>
+<rect x="255" y="166" width="120" height="26" class="bx pg"/>
+<rect x="255" y="192" width="120" height="26" class="bx pg"/>
+<rect x="255" y="218" width="120" height="26" class="bx pg"/>
+<rect x="255" y="244" width="120" height="26" class="bx pg"/>
+<rect x="255" y="270" width="120" height="26" class="bx pg"/>
+<rect x="255" y="296" width="120" height="26" class="bx pg"/>
+<path d="M150,78 C202.5,78 202.5,231 249.4,231" pathLength="1" class="lt dr a a2"/>
+<path d="M255,231 L247,227.4 L247,234.6 Z" class="ah a a4"/>
+<rect x="255" y="218" width="120" height="26" style="fill:#edba44" class="bx a a6"/>
+<text x="309" y="235.5" text-anchor="middle" style="font-size:12px" class="s on a a8">A code</text>
+<path d="M150,110 C202.5,110 202.5,127 249.4,127" pathLength="1" class="lt dr a a10"/>
+<path d="M255,127 L247,123.4 L247,130.6 Z" class="ah a a12"/>
+<rect x="255" y="114" width="120" height="26" style="fill:#edba44" class="bx a a14"/>
+<text x="309" y="131.5" text-anchor="middle" style="font-size:12px" class="s on a a16">A data</text>
+<path d="M150,142 C202.5,142 202.5,283 249.4,283" pathLength="1" class="lt dr a a18"/>
+<path d="M255,283 L247,279.4 L247,286.6 Z" class="ah a a20"/>
+<rect x="255" y="270" width="120" height="26" style="fill:#edba44" class="bx a a22"/>
+<text x="309" y="287.5" text-anchor="middle" style="font-size:12px" class="s on a a24">A heap</text>
+<path d="M150,302 C202.5,302 202.5,75 249.4,75" pathLength="1" class="lt dr a a26"/>
+<path d="M255,75 L247,71.4 L247,78.6 Z" class="ah a a28"/>
+<rect x="255" y="62" width="120" height="26" style="fill:#edba44" class="bx a a30"/>
+<text x="309" y="79.5" text-anchor="middle" style="font-size:12px" class="s on a a32">A stack</text>
+<path d="M480,78 C427.5,78 427.5,309 380.6,309" pathLength="1" class="lt dr a a34"/>
+<path d="M375,309 L383,305.4 L383,312.6 Z" class="ah a a36"/>
+<rect x="255" y="296" width="120" height="26" style="fill:#44cded" class="bx a a38"/>
+<text x="309" y="313.5" text-anchor="middle" style="font-size:12px" class="s on a a40">B code</text>
+<path d="M480,110 C427.5,110 427.5,101 380.6,101" pathLength="1" class="lt dr a a42"/>
+<path d="M375,101 L383,97.4 L383,104.6 Z" class="ah a a44"/>
+<rect x="255" y="88" width="120" height="26" style="fill:#44cded" class="bx a a46"/>
+<text x="309" y="105.5" text-anchor="middle" style="font-size:12px" class="s on a a48">B data</text>
+<path d="M480,142 C427.5,142 427.5,205 380.6,205" pathLength="1" class="lt dr a a50"/>
+<path d="M375,205 L383,201.4 L383,208.6 Z" class="ah a a52"/>
+<rect x="255" y="192" width="120" height="26" style="fill:#44cded" class="bx a a54"/>
+<text x="309" y="209.5" text-anchor="middle" style="font-size:12px" class="s on a a56">B heap</text>
+<path d="M480,302 C427.5,302 427.5,153 380.6,153" pathLength="1" class="lt dr a a58"/>
+<path d="M375,153 L383,149.4 L383,156.6 Z" class="ah a a60"/>
+<rect x="255" y="140" width="120" height="26" style="fill:#44cded" class="bx a a62"/>
+<text x="309" y="157.5" text-anchor="middle" style="font-size:12px" class="s on a a64">B stack</text>
+<path d="M150,238 C202.5,238 202.5,179 249.4,179" pathLength="1" class="lt dr a a66"/>
+<path d="M255,179 L247,175.4 L247,182.6 Z" class="ah a a68"/>
+<path d="M480,238 C427.5,238 427.5,179 380.6,179" pathLength="1" class="lt dr a a70"/>
+<path d="M375,179 L383,175.4 L383,182.6 Z" class="ah a a72"/>
+<rect x="255" y="166" width="120" height="26" style="fill:#44ed44" class="bx a a74"/>
+<text x="309" y="183.5" text-anchor="middle" style="font-size:12px" class="s on a a76">libc (shared)</text>
+<rect x="252" y="163" width="126" height="32" class="glow ao a a78"/>
+<rect x="255" y="358" width="120" height="44" rx="6" class="bx pg2"/>
+<text x="315" y="376" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink">disk</text>
+<text x="315" y="392" text-anchor="middle" style="font-size:11px" class="s mu">page file / swap</text>
+<path d="M480,174.0 C410,174.0 435,380 381,380" class="dl a a80"/>
+<path d="M375,380 L384,376 L384,384 Z" class="ah a a82"/>
+<text x="395" y="404" text-anchor="start" style="font-size:11.5px;font-style:italic" class="s mu a a84">paged out</text>
+<text x="369" y="79" text-anchor="end" style="font-size:11px" class="m on a a86">0</text>
+<text x="369" y="79" text-anchor="end" style="font-size:11px" class="m mu ao a a88">0</text>
+<text x="369" y="105" text-anchor="end" style="font-size:11px" class="m on a a90">1</text>
+<text x="369" y="105" text-anchor="end" style="font-size:11px" class="m mu ao a a92">1</text>
+<text x="369" y="131" text-anchor="end" style="font-size:11px" class="m on a a94">2</text>
+<text x="369" y="131" text-anchor="end" style="font-size:11px" class="m mu ao a a96">2</text>
+<text x="369" y="157" text-anchor="end" style="font-size:11px" class="m on a a98">3</text>
+<text x="369" y="157" text-anchor="end" style="font-size:11px" class="m mu ao a a100">3</text>
+<text x="369" y="183" text-anchor="end" style="font-size:11px" class="m on a a102">4</text>
+<text x="369" y="183" text-anchor="end" style="font-size:11px" class="m mu ao a a104">4</text>
+<text x="369" y="209" text-anchor="end" style="font-size:11px" class="m on a a106">5</text>
+<text x="369" y="209" text-anchor="end" style="font-size:11px" class="m mu ao a a108">5</text>
+<text x="369" y="235" text-anchor="end" style="font-size:11px" class="m on a a110">6</text>
+<text x="369" y="235" text-anchor="end" style="font-size:11px" class="m mu ao a a112">6</text>
+<text x="369" y="261" text-anchor="end" style="font-size:11px" class="m mu">7</text>
+<text x="369" y="287" text-anchor="end" style="font-size:11px" class="m on a a114">8</text>
+<text x="369" y="287" text-anchor="end" style="font-size:11px" class="m mu ao a a116">8</text>
+<text x="369" y="313" text-anchor="end" style="font-size:11px" class="m on a a118">9</text>
+<text x="369" y="313" text-anchor="end" style="font-size:11px" class="m mu ao a a120">9</text>
+<text x="315" y="420" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a122">A&#x27;s pages are mapped onto physical frames, in any order</text>
+<text x="315" y="420" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a124">B uses the same virtual addresses, but different frames</text>
+<text x="315" y="420" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a126">Two page tables can point at one frame: shared memory</text>
+<text x="315" y="420" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a128">A page need not be in memory at all: it can wait on disk</text>
+<text x="315" y="420" text-anchor="middle" style="font-size:12.5px" class="s ink so">Page tables decide where each virtual page really lives</text>
+</svg>

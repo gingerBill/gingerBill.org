@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="640" viewBox="0 0 780 640" role="img" style="stroke-linecap:round;stroke-linejoin:round;"><title>TLB shootdown: interrupts on AMD64, broadcast invalidation on ARM64</title><desc>When a page mapping changes, every core&#x27;s TLB must forget it. AMD64 traditionally interrupts the other cores, which each invalidate and acknowledge. ARM64 broadcasts a TLBI instruction in hardware.</desc><style>
+.s{font-family:Arial, Helvetica, sans-serif;}
+.m{font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;}
+.ink{fill:#111;}
+.on{fill:#111;}
+.mu{fill:#555;}
+.inv{fill:#fff;}
+.bx{stroke:#111;stroke-width:2px;}
+.bt{stroke:#111;stroke-width:1px;}
+.ln{stroke:#111;stroke-width:2px;fill:none;}
+.lt{stroke:#111;stroke-width:1.25px;fill:none;}
+.dl{stroke:#111;stroke-width:1.5px;fill:none;stroke-dasharray:5 4;}
+.ah{fill:#111;}
+.pg{fill:#fff;}
+.pg2{fill:#f1f1f1;}
+.ht{stroke:#aaa;stroke-width:1.5px;}
+.glow{fill:none;stroke:#fd8000;stroke-width:4px;}
+.glowf{fill:#fd8000;}
+.dr{stroke-dasharray:1;stroke-dashoffset:0;}
+.so{display:none;}
+@media (prefers-color-scheme: dark) {
+  .ink{fill:#ddd;}
+  .mu{fill:#b8b8b8;}
+  .bx,.bt{stroke:#ddd;}
+  .ln,.lt,.dl{stroke:#ddd;}
+  .ah{fill:#ddd;}
+  .pg{fill:#1d1d1d;}
+  .pg2{fill:#2a2a2a;}
+  .ht{stroke:#555;}
+}
+
+.ao{display:none;}
+.so{display:inline;}
+</style>
+<text x="20" y="28" text-anchor="start" style="font-size:15px;font-weight:bold" class="s ink">AMD64: inter-processor interrupts</text>
+<line x1="30" y1="224" x2="750" y2="224" class="ln"/>
+<rect x="310" y="240" width="160" height="34" rx="4" class="bx pg2"/>
+<text x="390" y="262" text-anchor="middle" style="font-size:11.5px" class="s ink">page table in memory</text>
+<line x1="390" y1="224" x2="390" y2="240" class="ln"/>
+<rect x="30" y="50" width="150" height="92" style="fill:#d6d6d6" class="bx"/>
+<text x="42" y="70" text-anchor="start" style="font-size:13px;font-weight:bold" class="s on">core 0</text>
+<rect x="42" y="100" width="126" height="26" class="bt pg"/>
+<text x="105" y="94" text-anchor="middle" style="font-size:10.5px" class="s on">TLB</text>
+<text x="105" y="118" text-anchor="middle" style="font-size:11px" class="m ink">VA -&gt; old frame</text>
+<line x1="105" y1="142" x2="105" y2="224" class="lt"/>
+<rect x="220" y="50" width="150" height="92" style="fill:#d6d6d6" class="bx"/>
+<text x="232" y="70" text-anchor="start" style="font-size:13px;font-weight:bold" class="s on">core 1</text>
+<rect x="232" y="100" width="126" height="26" class="bt pg"/>
+<text x="295" y="94" text-anchor="middle" style="font-size:10.5px" class="s on">TLB</text>
+<text x="295" y="118" text-anchor="middle" style="font-size:11px" class="m ink">VA -&gt; old frame</text>
+<line x1="295" y1="142" x2="295" y2="224" class="lt"/>
+<rect x="410" y="50" width="150" height="92" style="fill:#d6d6d6" class="bx"/>
+<text x="422" y="70" text-anchor="start" style="font-size:13px;font-weight:bold" class="s on">core 2</text>
+<rect x="422" y="100" width="126" height="26" class="bt pg"/>
+<text x="485" y="94" text-anchor="middle" style="font-size:10.5px" class="s on">TLB</text>
+<text x="485" y="118" text-anchor="middle" style="font-size:11px" class="m ink">VA -&gt; old frame</text>
+<line x1="485" y1="142" x2="485" y2="224" class="lt"/>
+<rect x="600" y="50" width="150" height="92" style="fill:#d6d6d6" class="bx"/>
+<text x="612" y="70" text-anchor="start" style="font-size:13px;font-weight:bold" class="s on">core 3</text>
+<rect x="612" y="100" width="126" height="26" class="bt pg"/>
+<text x="675" y="94" text-anchor="middle" style="font-size:10.5px" class="s on">TLB</text>
+<text x="675" y="118" text-anchor="middle" style="font-size:11px" class="m ink">VA -&gt; old frame</text>
+<line x1="675" y1="142" x2="675" y2="224" class="lt"/>
+<rect x="94" y="56" width="82" height="20" rx="3" style="fill:#edba44" class="bt ao a a2"/>
+<text x="135" y="70" text-anchor="middle" style="font-size:10.5px" class="m on ao a a4">write PTE</text>
+<circle cx="105" cy="150" r="5" style="fill:#ed9444" class="bt ao a a7"/>
+<rect x="94" y="56" width="82" height="20" rx="3" style="fill:#edba44" class="bt ao a a9"/>
+<text x="135" y="70" text-anchor="middle" style="font-size:10.5px" class="m on ao a a11">INVLPG</text>
+<line x1="46" y1="113" x2="164" y2="113" pathLength="1" class="ln dr a a13"/>
+<rect x="94" y="56" width="82" height="20" rx="3" style="fill:#edba44" class="bt ao a a15"/>
+<text x="135" y="70" text-anchor="middle" style="font-size:10.5px" class="m on ao a a17">send IPIs</text>
+<rect x="94" y="56" width="82" height="20" rx="3" style="fill:#ed4444" class="bt ao a a19"/>
+<text x="135" y="70" text-anchor="middle" style="font-size:10.5px" class="m on ao a a21">wait...</text>
+<g class="ao a a23">
+<circle cx="0" cy="0" r="6" style="fill:#ed4444" class="bt a a25"/>
+</g>
+<rect x="284" y="56" width="82" height="20" rx="3" style="fill:#44ed44" class="bt ao a a27"/>
+<text x="325" y="70" text-anchor="middle" style="font-size:10.5px" class="m on ao a a29">running</text>
+<rect x="284" y="56" width="82" height="20" rx="3" style="fill:#44ed44" class="bt ao a a31"/>
+<text x="325" y="70" text-anchor="middle" style="font-size:10.5px" class="m on ao a a33">running</text>
+<rect x="284" y="56" width="82" height="20" rx="3" style="fill:#ed4444" class="bt ao a a35"/>
+<text x="325" y="70" text-anchor="middle" style="font-size:10.5px" class="m on ao a a37">interrupted!</text>
+<rect x="284" y="56" width="82" height="20" rx="3" style="fill:#edba44" class="bt ao a a39"/>
+<text x="325" y="70" text-anchor="middle" style="font-size:10.5px" class="m on ao a a41">INVLPG</text>
+<line x1="236" y1="113" x2="354" y2="113" pathLength="1" class="ln dr a a43"/>
+<g class="ao a a45">
+<circle cx="0" cy="0" r="6" style="fill:#44ed44" class="bt a a47"/>
+</g>
+<rect x="218" y="48" width="154" height="96" class="glow ao a a49"/>
+<g class="ao a a51">
+<circle cx="0" cy="0" r="6" style="fill:#ed4444" class="bt a a53"/>
+</g>
+<rect x="474" y="56" width="82" height="20" rx="3" style="fill:#44ed44" class="bt ao a a55"/>
+<text x="515" y="70" text-anchor="middle" style="font-size:10.5px" class="m on ao a a57">running</text>
+<rect x="474" y="56" width="82" height="20" rx="3" style="fill:#44ed44" class="bt ao a a59"/>
+<text x="515" y="70" text-anchor="middle" style="font-size:10.5px" class="m on ao a a61">running</text>
+<rect x="474" y="56" width="82" height="20" rx="3" style="fill:#ed4444" class="bt ao a a63"/>
+<text x="515" y="70" text-anchor="middle" style="font-size:10.5px" class="m on ao a a65">interrupted!</text>
+<rect x="474" y="56" width="82" height="20" rx="3" style="fill:#edba44" class="bt ao a a67"/>
+<text x="515" y="70" text-anchor="middle" style="font-size:10.5px" class="m on ao a a69">INVLPG</text>
+<line x1="426" y1="113" x2="544" y2="113" pathLength="1" class="ln dr a a71"/>
+<g class="ao a a73">
+<circle cx="0" cy="0" r="6" style="fill:#44ed44" class="bt a a75"/>
+</g>
+<rect x="408" y="48" width="154" height="96" class="glow ao a a77"/>
+<g class="ao a a79">
+<circle cx="0" cy="0" r="6" style="fill:#ed4444" class="bt a a81"/>
+</g>
+<rect x="664" y="56" width="82" height="20" rx="3" style="fill:#44ed44" class="bt ao a a83"/>
+<text x="705" y="70" text-anchor="middle" style="font-size:10.5px" class="m on ao a a85">running</text>
+<rect x="664" y="56" width="82" height="20" rx="3" style="fill:#44ed44" class="bt ao a a87"/>
+<text x="705" y="70" text-anchor="middle" style="font-size:10.5px" class="m on ao a a89">running</text>
+<rect x="664" y="56" width="82" height="20" rx="3" style="fill:#ed4444" class="bt ao a a91"/>
+<text x="705" y="70" text-anchor="middle" style="font-size:10.5px" class="m on ao a a93">interrupted!</text>
+<rect x="664" y="56" width="82" height="20" rx="3" style="fill:#edba44" class="bt ao a a95"/>
+<text x="705" y="70" text-anchor="middle" style="font-size:10.5px" class="m on ao a a97">INVLPG</text>
+<line x1="616" y1="113" x2="734" y2="113" pathLength="1" class="ln dr a a99"/>
+<g class="ao a a101">
+<circle cx="0" cy="0" r="6" style="fill:#44ed44" class="bt a a103"/>
+</g>
+<rect x="598" y="48" width="154" height="96" class="glow ao a a105"/>
+<rect x="94" y="56" width="82" height="20" rx="3" style="fill:#44ed44" class="bt ao a a107"/>
+<text x="135" y="70" text-anchor="middle" style="font-size:10.5px" class="m on ao a a109">done</text>
+<text x="30" y="290" text-anchor="start" style="font-size:11px" class="s mu">core 0 busy</text>
+<rect x="30" y="296" width="350" height="12" style="fill:#ed4444;transform-box:fill-box;transform-origin:left" class="bt a a111"/>
+<text x="388" y="307" text-anchor="start" style="font-size:11.5px" class="s ink a a113">every other core is interrupted too</text>
+<text x="20" y="352" text-anchor="start" style="font-size:15px;font-weight:bold" class="s ink">ARM64: broadcast TLBI</text>
+<line x1="30" y1="548" x2="750" y2="548" class="ln"/>
+<rect x="310" y="564" width="160" height="34" rx="4" class="bx pg2"/>
+<text x="390" y="586" text-anchor="middle" style="font-size:11.5px" class="s ink">page table in memory</text>
+<line x1="390" y1="548" x2="390" y2="564" class="ln"/>
+<rect x="30" y="374" width="150" height="92" style="fill:#d6d6d6" class="bx"/>
+<text x="42" y="394" text-anchor="start" style="font-size:13px;font-weight:bold" class="s on">core 0</text>
+<rect x="42" y="424" width="126" height="26" class="bt pg"/>
+<text x="105" y="418" text-anchor="middle" style="font-size:10.5px" class="s on">TLB</text>
+<text x="105" y="442" text-anchor="middle" style="font-size:11px" class="m ink">VA -&gt; old frame</text>
+<line x1="105" y1="466" x2="105" y2="548" class="lt"/>
+<rect x="220" y="374" width="150" height="92" style="fill:#d6d6d6" class="bx"/>
+<text x="232" y="394" text-anchor="start" style="font-size:13px;font-weight:bold" class="s on">core 1</text>
+<rect x="232" y="424" width="126" height="26" class="bt pg"/>
+<text x="295" y="418" text-anchor="middle" style="font-size:10.5px" class="s on">TLB</text>
+<text x="295" y="442" text-anchor="middle" style="font-size:11px" class="m ink">VA -&gt; old frame</text>
+<line x1="295" y1="466" x2="295" y2="548" class="lt"/>
+<rect x="410" y="374" width="150" height="92" style="fill:#d6d6d6" class="bx"/>
+<text x="422" y="394" text-anchor="start" style="font-size:13px;font-weight:bold" class="s on">core 2</text>
+<rect x="422" y="424" width="126" height="26" class="bt pg"/>
+<text x="485" y="418" text-anchor="middle" style="font-size:10.5px" class="s on">TLB</text>
+<text x="485" y="442" text-anchor="middle" style="font-size:11px" class="m ink">VA -&gt; old frame</text>
+<line x1="485" y1="466" x2="485" y2="548" class="lt"/>
+<rect x="600" y="374" width="150" height="92" style="fill:#d6d6d6" class="bx"/>
+<text x="612" y="394" text-anchor="start" style="font-size:13px;font-weight:bold" class="s on">core 3</text>
+<rect x="612" y="424" width="126" height="26" class="bt pg"/>
+<text x="675" y="418" text-anchor="middle" style="font-size:10.5px" class="s on">TLB</text>
+<text x="675" y="442" text-anchor="middle" style="font-size:11px" class="m ink">VA -&gt; old frame</text>
+<line x1="675" y1="466" x2="675" y2="548" class="lt"/>
+<rect x="94" y="380" width="82" height="20" rx="3" style="fill:#edba44" class="bt ao a a115"/>
+<text x="135" y="394" text-anchor="middle" style="font-size:10.5px" class="m on ao a a117">write PTE</text>
+<g class="ao a a119">
+<circle cx="0" cy="0" r="5" style="fill:#ed9444" class="bt a a121"/>
+</g>
+<rect x="94" y="380" width="82" height="20" rx="3" style="fill:#edba44" class="bt ao a a123"/>
+<text x="135" y="394" text-anchor="middle" style="font-size:10.5px" class="m on ao a a125">DSB ISHST</text>
+<rect x="94" y="380" width="82" height="20" rx="3" style="fill:#edba44" class="bt ao a a127"/>
+<text x="135" y="394" text-anchor="middle" style="font-size:10.5px" class="m on ao a a129">TLBI VAE1IS</text>
+<rect x="30" y="544" width="720" height="8" style="fill:#ed9444" class="ao a a131"/>
+<line x1="105" y1="466" x2="105" y2="548" class="ln ao a a133"/>
+<line x1="46" y1="437" x2="164" y2="437" pathLength="1" class="ln dr a a135"/>
+<line x1="295" y1="466" x2="295" y2="548" class="ln ao a a137"/>
+<line x1="236" y1="437" x2="354" y2="437" pathLength="1" class="ln dr a a139"/>
+<line x1="485" y1="466" x2="485" y2="548" class="ln ao a a141"/>
+<line x1="426" y1="437" x2="544" y2="437" pathLength="1" class="ln dr a a143"/>
+<line x1="675" y1="466" x2="675" y2="548" class="ln ao a a145"/>
+<line x1="616" y1="437" x2="734" y2="437" pathLength="1" class="ln dr a a147"/>
+<rect x="94" y="380" width="82" height="20" rx="3" style="fill:#edba44" class="bt ao a a149"/>
+<text x="135" y="394" text-anchor="middle" style="font-size:10.5px" class="m on ao a a151">DSB ISH</text>
+<rect x="94" y="380" width="82" height="20" rx="3" style="fill:#edba44" class="bt ao a a153"/>
+<text x="135" y="394" text-anchor="middle" style="font-size:10.5px" class="m on ao a a155">ISB</text>
+<rect x="94" y="380" width="82" height="20" rx="3" style="fill:#44ed44" class="bt ao a a157"/>
+<text x="135" y="394" text-anchor="middle" style="font-size:10.5px" class="m on ao a a159">done</text>
+<rect x="284" y="380" width="82" height="20" rx="3" style="fill:#44ed44" class="bt ao a a161"/>
+<text x="325" y="394" text-anchor="middle" style="font-size:10.5px" class="m on ao a a163">running</text>
+<rect x="474" y="380" width="82" height="20" rx="3" style="fill:#44ed44" class="bt ao a a165"/>
+<text x="515" y="394" text-anchor="middle" style="font-size:10.5px" class="m on ao a a167">running</text>
+<rect x="664" y="380" width="82" height="20" rx="3" style="fill:#44ed44" class="bt ao a a169"/>
+<text x="705" y="394" text-anchor="middle" style="font-size:10.5px" class="m on ao a a171">running</text>
+<text x="30" y="614" text-anchor="start" style="font-size:11px" class="s mu">core 0 busy</text>
+<rect x="30" y="620" width="217" height="12" style="fill:#44ed44;transform-box:fill-box;transform-origin:left" class="bt a a173"/>
+<text x="255" y="631" text-anchor="start" style="font-size:11.5px" class="s ink a a175">the other cores never stop</text>
+<text x="760" y="632" text-anchor="end" style="font-size:11px;font-style:italic" class="s mu">(schematic timing)</text>
+</svg>

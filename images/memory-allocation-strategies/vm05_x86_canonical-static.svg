@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="430" viewBox="0 0 780 430" role="img" style="stroke-linecap:round;stroke-linejoin:round;"><title>Canonical addresses on AMD64</title><desc>With 48-bit addresses, the lower 128 TiB and upper 128 TiB are usable; everything between is non-canonical. With 57-bit addresses each half is 64 PiB.</desc><style>
+.s{font-family:Arial, Helvetica, sans-serif;}
+.m{font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;}
+.ink{fill:#111;}
+.on{fill:#111;}
+.mu{fill:#555;}
+.inv{fill:#fff;}
+.bx{stroke:#111;stroke-width:2px;}
+.bt{stroke:#111;stroke-width:1px;}
+.ln{stroke:#111;stroke-width:2px;fill:none;}
+.lt{stroke:#111;stroke-width:1.25px;fill:none;}
+.dl{stroke:#111;stroke-width:1.5px;fill:none;stroke-dasharray:5 4;}
+.ah{fill:#111;}
+.pg{fill:#fff;}
+.pg2{fill:#f1f1f1;}
+.ht{stroke:#aaa;stroke-width:1.5px;}
+.glow{fill:none;stroke:#fd8000;stroke-width:4px;}
+.glowf{fill:#fd8000;}
+.dr{stroke-dasharray:1;stroke-dashoffset:0;}
+.so{display:none;}
+@media (prefers-color-scheme: dark) {
+  .ink{fill:#ddd;}
+  .mu{fill:#b8b8b8;}
+  .bx,.bt{stroke:#ddd;}
+  .ln,.lt,.dl{stroke:#ddd;}
+  .ah{fill:#ddd;}
+  .pg{fill:#1d1d1d;}
+  .pg2{fill:#2a2a2a;}
+  .ht{stroke:#555;}
+}
+
+.ao{display:none;}
+.so{display:inline;}
+</style><defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" class="ht"/></pattern></defs>
+<text x="218" y="38" text-anchor="middle" style="font-size:14px;font-weight:bold" class="s ink">48-bit</text>
+<text x="218" y="55" text-anchor="middle" style="font-size:11.5px" class="s mu">(4-level paging)</text>
+<rect x="176" y="70" width="84" height="70" style="fill:#ed4444" class="bx"/>
+<text x="218" y="100" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s on">kernel</text>
+<text x="218" y="117" text-anchor="middle" style="font-size:12px" class="s on">128 TiB</text>
+<rect x="176" y="140" width="84" height="170" style="fill:url(#hatch)" class="bx"/>
+<rect x="182" y="203" width="72" height="44" rx="4" class="pg"/>
+<text x="218" y="221" text-anchor="middle" style="font-size:12px" class="s ink">non-</text>
+<text x="218" y="237" text-anchor="middle" style="font-size:12px" class="s ink">canonical</text>
+<rect x="176" y="310" width="84" height="70" style="fill:#44ed44" class="bx"/>
+<text x="218" y="340" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s on">user</text>
+<text x="218" y="357" text-anchor="middle" style="font-size:12px" class="s on">128 TiB</text>
+<text x="168" y="74" text-anchor="end" style="font-size:11px" class="m ink">0xFFFF_FFFF_FFFF_FFFF</text>
+<text x="168" y="144" text-anchor="end" style="font-size:11px" class="m ink">0xFFFF_8000_0000_0000</text>
+<text x="168" y="314" text-anchor="end" style="font-size:11px" class="m ink">0x0000_7FFF_FFFF_FFFF</text>
+<text x="168" y="384" text-anchor="end" style="font-size:11px" class="m ink">0x0000_0000_0000_0000</text>
+<text x="340" y="38" text-anchor="middle" style="font-size:14px;font-weight:bold" class="s ink">57-bit</text>
+<text x="340" y="55" text-anchor="middle" style="font-size:11.5px" class="s mu">(5-level paging)</text>
+<rect x="298" y="70" width="84" height="70" style="fill:#ed4444" class="bx"/>
+<text x="340" y="100" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s on">kernel</text>
+<text x="340" y="117" text-anchor="middle" style="font-size:12px" class="s on">64 PiB</text>
+<rect x="298" y="140" width="84" height="170" style="fill:url(#hatch)" class="bx"/>
+<rect x="304" y="203" width="72" height="44" rx="4" class="pg"/>
+<text x="340" y="221" text-anchor="middle" style="font-size:12px" class="s ink">non-</text>
+<text x="340" y="237" text-anchor="middle" style="font-size:12px" class="s ink">canonical</text>
+<rect x="298" y="310" width="84" height="70" style="fill:#44ed44" class="bx"/>
+<text x="340" y="340" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s on">user</text>
+<text x="340" y="357" text-anchor="middle" style="font-size:12px" class="s on">64 PiB</text>
+<text x="390" y="74" text-anchor="start" style="font-size:11px" class="m ink">0xFFFF_FFFF_FFFF_FFFF</text>
+<text x="390" y="144" text-anchor="start" style="font-size:11px" class="m ink">0xFF00_0000_0000_0000</text>
+<text x="390" y="314" text-anchor="start" style="font-size:11px" class="m ink">0x00FF_FFFF_FFFF_FFFF</text>
+<text x="390" y="384" text-anchor="start" style="font-size:11px" class="m ink">0x0000_0000_0000_0000</text>
+<text x="218" y="404" text-anchor="middle" style="font-size:11.5px" class="s mu">hole = 99.998% of 2^64</text>
+<text x="340" y="404" text-anchor="middle" style="font-size:11.5px" class="s mu">hole = 99.2% of 2^64</text>
+<text x="237" y="426" text-anchor="middle" style="font-size:11.5px;font-style:italic" class="s mu">(not to scale)</text>
+<text x="640" y="38" text-anchor="middle" style="font-size:14px;font-weight:bold" class="s ink">Is a 48-bit address canonical?</text>
+<text x="640" y="58" text-anchor="middle" style="font-size:12.5px" class="s mu">bits 63:48 must all equal bit 47</text>
+<rect x="520" y="150" width="120" height="40" class="bx pg"/>
+<rect x="640" y="150" width="34" height="40" class="bx pg"/>
+<rect x="674" y="150" width="88" height="40" class="bx pg"/>
+<text x="580" y="142" text-anchor="middle" style="font-size:11px" class="m mu">63:48</text>
+<text x="657" y="142" text-anchor="middle" style="font-size:11px" class="m mu">47</text>
+<text x="718" y="142" text-anchor="middle" style="font-size:11px" class="m mu">46:0</text>
+<path d="M657,194 C657,230 580,230 580,200" class="lt"/>
+<path d="M580,193 L575,202 L585,202 Z" class="ah"/>
+<text x="618" y="242" text-anchor="middle" style="font-size:11.5px;font-style:italic" class="s mu">copied into</text>
+<text x="640" y="110" text-anchor="middle" style="font-size:15px;font-weight:bold" class="m ink ao a a2">0x0000_7F3A_1C2B_5000</text>
+<rect x="520" y="150" width="120" height="40" style="fill:#44ed44" class="bx ao a a4"/>
+<text x="580" y="176" text-anchor="middle" style="font-size:17px;font-weight:bold" class="m on ao a a6">0000</text>
+<rect x="640" y="150" width="34" height="40" style="fill:#44ed44" class="bx ao a a8"/>
+<text x="657" y="176" text-anchor="middle" style="font-size:17px;font-weight:bold" class="m on ao a a10">0</text>
+<text x="718" y="176" text-anchor="middle" style="font-size:15px" class="s ink ao a a12">...</text>
+<text x="640" y="280" text-anchor="middle" style="font-size:15px;font-weight:bold" class="s ink ao a a14">canonical: lower half</text>
+<rect x="173" y="307" width="90" height="76" class="glow ao a a16"/>
+<text x="640" y="110" text-anchor="middle" style="font-size:15px;font-weight:bold" class="m ink ao a a18">0xFFFF_8A00_0000_1000</text>
+<rect x="520" y="150" width="120" height="40" style="fill:#ed4444" class="bx ao a a20"/>
+<text x="580" y="176" text-anchor="middle" style="font-size:17px;font-weight:bold" class="m on ao a a22">FFFF</text>
+<rect x="640" y="150" width="34" height="40" style="fill:#ed4444" class="bx ao a a24"/>
+<text x="657" y="176" text-anchor="middle" style="font-size:17px;font-weight:bold" class="m on ao a a26">1</text>
+<text x="718" y="176" text-anchor="middle" style="font-size:15px" class="s ink ao a a28">...</text>
+<text x="640" y="280" text-anchor="middle" style="font-size:15px;font-weight:bold" class="s ink ao a a30">canonical: upper half</text>
+<rect x="173" y="67" width="90" height="76" class="glow ao a a32"/>
+<text x="640" y="110" text-anchor="middle" style="font-size:15px;font-weight:bold" class="m ink ao a a34">0x0000_8000_0000_0000</text>
+<rect x="520" y="150" width="120" height="40" style="fill:#999999" class="bx ao a a36"/>
+<text x="580" y="176" text-anchor="middle" style="font-size:17px;font-weight:bold" class="m on ao a a38">0000</text>
+<rect x="640" y="150" width="34" height="40" style="fill:#ed4444" class="bx ao a a40"/>
+<text x="657" y="176" text-anchor="middle" style="font-size:17px;font-weight:bold" class="m on ao a a42">1</text>
+<text x="718" y="176" text-anchor="middle" style="font-size:15px" class="s ink ao a a44">...</text>
+<text x="640" y="280" text-anchor="middle" style="font-size:15px;font-weight:bold" class="s ink ao a a46">non-canonical: #GP fault</text>
+<text x="640" y="302" text-anchor="middle" style="font-size:12px" class="s mu ao a a48">bit 47 is 1 but bits 63:48 are 0</text>
+<path d="M550,156 L610,184 M610,156 L550,184" style="stroke:#d00;stroke-width:3px" class="ln ao a a50"/>
+<rect x="173" y="137" width="90" height="176" class="glow ao a a52"/>
+<text x="640" y="110" text-anchor="middle" style="font-size:13px" class="m ink so">e.g. 0x0000_7F3A_1C2B_5000</text>
+<text x="580" y="176" text-anchor="middle" style="font-size:17px;font-weight:bold" class="m ink so">0000</text>
+<text x="657" y="176" text-anchor="middle" style="font-size:17px;font-weight:bold" class="m ink so">0</text>
+<text x="640" y="280" text-anchor="middle" style="font-size:13px" class="s ink so">otherwise: #GP, not a page fault</text>
+<text x="640" y="360" text-anchor="middle" style="font-size:12px" class="s mu">With 57-bit addresses the rule is</text>
+<text x="640" y="377" text-anchor="middle" style="font-size:12px" class="s mu">bits 63:56 must all equal bit 56</text>
+</svg>

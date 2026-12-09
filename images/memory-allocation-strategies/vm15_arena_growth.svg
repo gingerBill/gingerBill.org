@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="390" viewBox="0 0 630 390" role="img" style="stroke-linecap:round;stroke-linejoin:round;"><title>A virtual memory arena grows in place; a reallocated buffer moves</title><desc>Top: an arena reserves a large range and commits more of it as allocations need it, so pointers into it stay valid. Bottom: a malloc&#x27;d buffer that grows by reallocation moves, leaving old pointers dangling.</desc><style>
+.s{font-family:Arial, Helvetica, sans-serif;}
+.m{font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;}
+.ink{fill:#111;}
+.on{fill:#111;}
+.mu{fill:#555;}
+.inv{fill:#fff;}
+.bx{stroke:#111;stroke-width:2px;}
+.bt{stroke:#111;stroke-width:1px;}
+.ln{stroke:#111;stroke-width:2px;fill:none;}
+.lt{stroke:#111;stroke-width:1.25px;fill:none;}
+.dl{stroke:#111;stroke-width:1.5px;fill:none;stroke-dasharray:5 4;}
+.ah{fill:#111;}
+.pg{fill:#fff;}
+.pg2{fill:#f1f1f1;}
+.ht{stroke:#aaa;stroke-width:1.5px;}
+.glow{fill:none;stroke:#fd8000;stroke-width:4px;}
+.glowf{fill:#fd8000;}
+.dr{stroke-dasharray:1;stroke-dashoffset:0;}
+.so{display:none;}
+@media (prefers-color-scheme: dark) {
+  .ink{fill:#ddd;}
+  .mu{fill:#b8b8b8;}
+  .bx,.bt{stroke:#ddd;}
+  .ln,.lt,.dl{stroke:#ddd;}
+  .ah{fill:#ddd;}
+  .pg{fill:#1d1d1d;}
+  .pg2{fill:#2a2a2a;}
+  .ht{stroke:#555;}
+}
+@keyframes k1{0.000%{opacity:0}16.250%{opacity:0}18.125%{opacity:1}95.625%{opacity:1}97.500%{opacity:0}100.000%{opacity:0}}
+@keyframes k3{0.000%{opacity:0}16.250%{opacity:0}17.188%{opacity:1}21.562%{opacity:1}22.500%{opacity:0}100.000%{opacity:0}}
+@keyframes k5{0.000%{opacity:0}16.250%{opacity:0}17.188%{opacity:1}21.562%{opacity:1}22.500%{opacity:0}100.000%{opacity:0}}
+@keyframes k7{0.000%{opacity:0}30.000%{opacity:0}31.875%{opacity:1}95.625%{opacity:1}97.500%{opacity:0}100.000%{opacity:0}}
+@keyframes k9{0.000%{opacity:0}30.000%{opacity:0}30.938%{opacity:1}35.312%{opacity:1}36.250%{opacity:0}100.000%{opacity:0}}
+@keyframes k11{0.000%{opacity:0}30.000%{opacity:0}30.938%{opacity:1}35.312%{opacity:1}36.250%{opacity:0}100.000%{opacity:0}}
+@keyframes k13{0.000%{opacity:0}43.750%{opacity:0}45.625%{opacity:1}95.625%{opacity:1}97.500%{opacity:0}100.000%{opacity:0}}
+@keyframes k15{0.000%{opacity:0}43.750%{opacity:0}44.688%{opacity:1}49.062%{opacity:1}50.000%{opacity:0}100.000%{opacity:0}}
+@keyframes k17{0.000%{opacity:0}43.750%{opacity:0}44.688%{opacity:1}49.062%{opacity:1}50.000%{opacity:0}100.000%{opacity:0}}
+@keyframes k19{0.000%{opacity:0}57.500%{opacity:0}59.375%{opacity:1}95.625%{opacity:1}97.500%{opacity:0}100.000%{opacity:0}}
+@keyframes k21{0.000%{opacity:0}57.500%{opacity:0}58.438%{opacity:1}62.812%{opacity:1}63.750%{opacity:0}100.000%{opacity:0}}
+@keyframes k23{0.000%{opacity:0}57.500%{opacity:0}58.438%{opacity:1}62.812%{opacity:1}63.750%{opacity:0}100.000%{opacity:0}}
+@keyframes k25{0.000%{opacity:0}6.250%{opacity:0}7.812%{opacity:1}95.625%{opacity:1}97.188%{opacity:0}100.000%{opacity:0}}
+@keyframes k27{0.000%{opacity:0}11.250%{opacity:0}12.812%{opacity:1}95.625%{opacity:1}97.188%{opacity:0}100.000%{opacity:0}}
+@keyframes k29{0.000%{opacity:0}20.000%{opacity:0}21.562%{opacity:1}95.625%{opacity:1}97.188%{opacity:0}100.000%{opacity:0}}
+@keyframes k31{0.000%{opacity:0}25.000%{opacity:0}26.562%{opacity:1}95.625%{opacity:1}97.188%{opacity:0}100.000%{opacity:0}}
+@keyframes k33{0.000%{opacity:0}33.750%{opacity:0}35.312%{opacity:1}95.625%{opacity:1}97.188%{opacity:0}100.000%{opacity:0}}
+@keyframes k35{0.000%{opacity:0}38.750%{opacity:0}40.312%{opacity:1}95.625%{opacity:1}97.188%{opacity:0}100.000%{opacity:0}}
+@keyframes k37{0.000%{opacity:0}47.500%{opacity:0}49.062%{opacity:1}95.625%{opacity:1}97.188%{opacity:0}100.000%{opacity:0}}
+@keyframes k39{0.000%{opacity:0}52.500%{opacity:0}54.062%{opacity:1}95.625%{opacity:1}97.188%{opacity:0}100.000%{opacity:0}}
+@keyframes k41{0.000%{opacity:0}61.250%{opacity:0}62.812%{opacity:1}95.625%{opacity:1}97.188%{opacity:0}100.000%{opacity:0}}
+@keyframes k43{0.000%{opacity:0}56.875%{opacity:0}59.375%{opacity:1}95.625%{opacity:1}98.125%{opacity:0}100.000%{opacity:0}}
+@keyframes k45{0.000%{opacity:0}3.750%{opacity:0}5.625%{opacity:1}48.750%{opacity:1}50.625%{opacity:0}100.000%{opacity:0}}
+@keyframes k47{0.000%{opacity:0}3.750%{opacity:0}5.625%{opacity:1}48.750%{opacity:1}50.625%{opacity:0}100.000%{opacity:0}}
+@keyframes k49{0.000%{opacity:0}50.625%{opacity:0}52.500%{opacity:1}95.625%{opacity:1}97.500%{opacity:0}100.000%{opacity:0}}
+@keyframes k51{0.000%{opacity:0}50.625%{opacity:0}52.500%{opacity:1}95.625%{opacity:1}97.500%{opacity:0}100.000%{opacity:0}}
+@keyframes k53{0.000%{opacity:0}40.625%{opacity:0}42.500%{opacity:1}95.625%{opacity:1}97.500%{opacity:0}100.000%{opacity:0}}
+@keyframes k55{0.000%{opacity:0}43.125%{opacity:0}45.000%{opacity:1}95.625%{opacity:1}97.500%{opacity:0}100.000%{opacity:0}}
+@keyframes k57{0.000%{opacity:0}40.625%{opacity:0}41.875%{opacity:1}50.625%{opacity:1}51.875%{opacity:0}100.000%{opacity:0}}
+@keyframes k59{0.000%{opacity:0}40.625%{opacity:0}41.875%{opacity:1}50.625%{opacity:1}51.875%{opacity:0}100.000%{opacity:0}}
+@keyframes k61{0.000%{opacity:0}51.875%{opacity:0}54.375%{opacity:1}95.625%{opacity:1}98.125%{opacity:0}100.000%{opacity:0}}
+@keyframes k63{0.000%{opacity:0}51.875%{opacity:0}53.750%{opacity:1}95.625%{opacity:1}97.500%{opacity:0}100.000%{opacity:0}}
+.a2{animation:k1 16s linear infinite;}
+.a4{animation:k3 16s linear infinite;}
+.a6{animation:k5 16s linear infinite;}
+.a8{animation:k7 16s linear infinite;}
+.a10{animation:k9 16s linear infinite;}
+.a12{animation:k11 16s linear infinite;}
+.a14{animation:k13 16s linear infinite;}
+.a16{animation:k15 16s linear infinite;}
+.a18{animation:k17 16s linear infinite;}
+.a20{animation:k19 16s linear infinite;}
+.a22{animation:k21 16s linear infinite;}
+.a24{animation:k23 16s linear infinite;}
+.a26{animation:k25 16s linear infinite;}
+.a28{animation:k27 16s linear infinite;}
+.a30{animation:k29 16s linear infinite;}
+.a32{animation:k31 16s linear infinite;}
+.a34{animation:k33 16s linear infinite;}
+.a36{animation:k35 16s linear infinite;}
+.a38{animation:k37 16s linear infinite;}
+.a40{animation:k39 16s linear infinite;}
+.a42{animation:k41 16s linear infinite;}
+.a44{animation:k43 16s linear infinite;}
+.a46{animation:k45 16s linear infinite;}
+.a48{animation:k47 16s linear infinite;}
+.a50{animation:k49 16s linear infinite;}
+.a52{animation:k51 16s linear infinite;}
+.a54{animation:k53 16s linear infinite;}
+.a56{animation:k55 16s linear infinite;}
+.a58{animation:k57 16s linear infinite;}
+.a60{animation:k59 16s linear infinite;}
+.a62{animation:k61 16s linear infinite;}
+.a64{animation:k63 16s linear infinite;}
+@media (prefers-reduced-motion: reduce), print {
+  .a{animation:none !important;}
+  .ao{display:none;}
+  .so{display:inline;}
+}
+</style><defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" class="ht"/></pattern></defs>
+<text x="12" y="30" text-anchor="start" style="font-size:14px;font-weight:bold" class="s ink">Virtual memory arena</text>
+<text x="12" y="48" text-anchor="start" style="font-size:12px" class="s mu">reserve 1 GiB of address space; commit 64 KiB at a time</text>
+<rect x="12" y="68" width="606" height="50" style="fill:url(#hatch)" class="bx"/>
+<rect x="526" y="83" width="84" height="20" rx="3" style="stroke:none" class="pg"/>
+<text x="568" y="98" text-anchor="middle" style="font-size:12px;font-style:italic" class="s mu">reserved</text>
+<rect x="12" y="68" width="100" height="50" class="bx pg"/>
+<rect x="112" y="68" width="100" height="50" class="bx pg a a2"/>
+<text x="162" y="62" text-anchor="middle" style="font-size:11.5px;font-weight:bold" class="s ink ao a a4">commit</text>
+<rect x="111" y="67" width="102" height="52" class="glow ao a a6"/>
+<rect x="212" y="68" width="100" height="50" class="bx pg a a8"/>
+<text x="262" y="62" text-anchor="middle" style="font-size:11.5px;font-weight:bold" class="s ink ao a a10">commit</text>
+<rect x="211" y="67" width="102" height="52" class="glow ao a a12"/>
+<rect x="312" y="68" width="100" height="50" class="bx pg a a14"/>
+<text x="362" y="62" text-anchor="middle" style="font-size:11.5px;font-weight:bold" class="s ink ao a a16">commit</text>
+<rect x="311" y="67" width="102" height="52" class="glow ao a a18"/>
+<rect x="412" y="68" width="100" height="50" class="bx pg a a20"/>
+<text x="462" y="62" text-anchor="middle" style="font-size:11.5px;font-weight:bold" class="s ink ao a a22">commit</text>
+<rect x="411" y="67" width="102" height="52" class="glow ao a a24"/>
+<rect x="14" y="74" width="30" height="38" style="fill:#ed4444" class="bt a a26"/>
+<rect x="48" y="74" width="54" height="38" style="fill:#edba44" class="bt a a28"/>
+<rect x="106" y="74" width="22" height="38" style="fill:#44cded" class="bt a a30"/>
+<rect x="132" y="74" width="70" height="38" style="fill:#44ed44" class="bt a a32"/>
+<rect x="206" y="74" width="42" height="38" style="fill:#44b1ed" class="bt a a34"/>
+<rect x="252" y="74" width="46" height="38" style="fill:#b58af0" class="bt a a36"/>
+<rect x="302" y="74" width="54" height="38" style="fill:#ed9444" class="bt a a38"/>
+<rect x="360" y="74" width="22" height="38" style="fill:#ed4444" class="bt a a40"/>
+<rect x="386" y="74" width="36" height="38" style="fill:#edba44" class="bt a a42"/>
+<line x1="512" y1="120" x2="512" y2="128" class="lt"/>
+<text x="512" y="140" text-anchor="end" style="font-size:11.5px" class="s mu">committed so far</text>
+<text x="29" y="168" text-anchor="middle" style="font-size:15px;font-weight:bold" class="m ink">p</text>
+<path d="M29,154 L29,123.6" class="ln"/>
+<path d="M29,118 L32.26,125.3 L25.74,125.3 Z" class="ah"/>
+<text x="42" y="168" text-anchor="start" style="font-size:12px" class="s ink a a44">its address never changes</text>
+<text x="12" y="220" text-anchor="start" style="font-size:14px;font-weight:bold" class="s ink">Growing one malloc&#x27;d buffer by reallocation</text>
+<text x="12" y="238" text-anchor="start" style="font-size:12px" class="s mu">when it is full: allocate a bigger one elsewhere, copy, free the old</text>
+<rect x="12" y="262" width="606" height="50" class="bt pg2"/>
+<rect x="20" y="268" width="110" height="38" style="fill:#edba44" class="bt ao a a46"/>
+<text x="75" y="292" text-anchor="middle" style="font-size:12px" class="s on ao a a48">buffer</text>
+<rect x="20" y="268" width="110" height="38" style="fill:none;stroke-dasharray:4 3" class="bt a a50"/>
+<text x="75" y="292" text-anchor="middle" style="font-size:12px;font-style:italic" class="s mu a a52">freed</text>
+<rect x="192" y="268" width="230" height="38" style="fill:#edba44" class="bt a a54"/>
+<text x="307" y="292" text-anchor="middle" style="font-size:12px" class="s on a a56">bigger buffer (copied)</text>
+<path d="M120,264 L215.7,264" class="dl a a58"/>
+<path d="M222,264 L213.78,267.67 L213.78,260.33 Z" class="ah a a60"/>
+<text x="37" y="362" text-anchor="middle" style="font-size:15px;font-weight:bold" class="m ink">p</text>
+<path d="M37,348 L37,317.6" class="ln"/>
+<path d="M37,312 L40.26,319.3 L33.74,319.3 Z" class="ah"/>
+<text x="50" y="362" text-anchor="start" style="font-size:12px" class="s ink a a62">still points at the old buffer: dangling</text>
+<path d="M27,320 L47,340 M47,320 L27,340" style="stroke:#d00;stroke-width:3px" class="ln a a64"/>
+</svg>

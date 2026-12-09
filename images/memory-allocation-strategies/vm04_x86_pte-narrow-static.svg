@@ -1,0 +1,343 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="560" viewBox="0 0 400 560" role="img" style="stroke-linecap:round;stroke-linejoin:round;"><title>Format of an AMD64 page-table entry</title><desc>The 64-bit page-table entry 0x800000005D2E8067 broken into its fields: permission, caching, status, address and software bits.</desc><style>
+.s{font-family:Arial, Helvetica, sans-serif;}
+.m{font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;}
+.ink{fill:#111;}
+.on{fill:#111;}
+.mu{fill:#555;}
+.inv{fill:#fff;}
+.bx{stroke:#111;stroke-width:2px;}
+.bt{stroke:#111;stroke-width:1px;}
+.ln{stroke:#111;stroke-width:2px;fill:none;}
+.lt{stroke:#111;stroke-width:1.25px;fill:none;}
+.dl{stroke:#111;stroke-width:1.5px;fill:none;stroke-dasharray:5 4;}
+.ah{fill:#111;}
+.pg{fill:#fff;}
+.pg2{fill:#f1f1f1;}
+.ht{stroke:#aaa;stroke-width:1.5px;}
+.glow{fill:none;stroke:#fd8000;stroke-width:4px;}
+.glowf{fill:#fd8000;}
+.dr{stroke-dasharray:1;stroke-dashoffset:0;}
+.so{display:none;}
+@media (prefers-color-scheme: dark) {
+  .ink{fill:#ddd;}
+  .mu{fill:#b8b8b8;}
+  .bx,.bt{stroke:#ddd;}
+  .ln,.lt,.dl{stroke:#ddd;}
+  .ah{fill:#ddd;}
+  .pg{fill:#1d1d1d;}
+  .pg2{fill:#2a2a2a;}
+  .ht{stroke:#555;}
+}
+
+.ao{display:none;}
+.so{display:inline;}
+</style>
+<g class="a a2">
+<text x="200" y="24" text-anchor="middle" style="font-size:14px;font-weight:bold" class="s ink">Page-table entry mapping a 4 KiB page</text>
+<text x="200" y="44" text-anchor="middle" style="font-size:12px" class="m mu">0x8000_0000_5D2E_8067  (PT[118])</text>
+<rect x="16" y="92" width="23" height="52" style="fill:#ed4444" class="bx"/>
+<text x="27.5" y="111" text-anchor="middle" style="font-size:11px" class="s on">XD</text>
+<text x="27.5" y="86" text-anchor="middle" style="font-size:10.5px" class="m mu">63</text>
+<rect x="39" y="92" width="92" height="52" style="fill:#ed4444" class="bx"/>
+<text x="85" y="111" text-anchor="middle" style="font-size:11px" class="s on">PK</text>
+<text x="50.5" y="86" text-anchor="middle" style="font-size:10.5px" class="m mu">62</text>
+<text x="119.5" y="86" text-anchor="middle" style="font-size:10.5px" class="m mu">59</text>
+<rect x="131" y="92" width="161" height="52" style="fill:#d6d6d6" class="bx"/>
+<text x="211.5" y="111" text-anchor="middle" style="font-size:11px" class="s on">ignored</text>
+<text x="142.5" y="86" text-anchor="middle" style="font-size:10.5px" class="m mu">58</text>
+<text x="280.5" y="86" text-anchor="middle" style="font-size:10.5px" class="m mu">52</text>
+<rect x="292" y="92" width="92" height="52" style="fill:#44cded" class="bx"/>
+<text x="338" y="111" text-anchor="middle" style="font-size:11px" class="s on">51:48</text>
+<text x="303.5" y="86" text-anchor="middle" style="font-size:10.5px" class="m mu">51</text>
+<text x="372.5" y="86" text-anchor="middle" style="font-size:10.5px" class="m mu">48</text>
+<text x="27.5" y="137" text-anchor="middle" style="font-size:12px" class="m on">1</text>
+<text x="50.5" y="137" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="73.5" y="137" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="96.5" y="137" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="119.5" y="137" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="142.5" y="137" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="165.5" y="137" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="188.5" y="137" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="211.5" y="137" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="234.5" y="137" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="257.5" y="137" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="280.5" y="137" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="303.5" y="137" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="326.5" y="137" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="349.5" y="137" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="372.5" y="137" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<rect x="16" y="172" width="368" height="52" style="fill:#44cded" class="bx"/>
+<text x="200" y="191" text-anchor="middle" style="font-size:11px" class="s on">physical frame address (47:32)</text>
+<text x="27.5" y="166" text-anchor="middle" style="font-size:10.5px" class="m mu">47</text>
+<text x="372.5" y="166" text-anchor="middle" style="font-size:10.5px" class="m mu">32</text>
+<text x="27.5" y="217" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="50.5" y="217" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="73.5" y="217" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="96.5" y="217" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="119.5" y="217" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="142.5" y="217" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="165.5" y="217" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="188.5" y="217" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="211.5" y="217" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="234.5" y="217" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="257.5" y="217" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="280.5" y="217" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="303.5" y="217" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="326.5" y="217" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="349.5" y="217" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="372.5" y="217" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<rect x="16" y="252" width="368" height="52" style="fill:#44cded" class="bx"/>
+<text x="200" y="271" text-anchor="middle" style="font-size:11px" class="s on">frame address (31:16)</text>
+<text x="27.5" y="246" text-anchor="middle" style="font-size:10.5px" class="m mu">31</text>
+<text x="372.5" y="246" text-anchor="middle" style="font-size:10.5px" class="m mu">16</text>
+<text x="27.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="50.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">1</text>
+<text x="73.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="96.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">1</text>
+<text x="119.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">1</text>
+<text x="142.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">1</text>
+<text x="165.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="188.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">1</text>
+<text x="211.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="234.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="257.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">1</text>
+<text x="280.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="303.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">1</text>
+<text x="326.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">1</text>
+<text x="349.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">1</text>
+<text x="372.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<rect x="16" y="332" width="92" height="52" style="fill:#44cded" class="bx"/>
+<text x="62" y="351" text-anchor="middle" style="font-size:11px" class="s on">15:12</text>
+<text x="27.5" y="326" text-anchor="middle" style="font-size:10.5px" class="m mu">15</text>
+<text x="96.5" y="326" text-anchor="middle" style="font-size:10.5px" class="m mu">12</text>
+<rect x="108" y="332" width="69" height="52" style="fill:#d6d6d6" class="bx"/>
+<text x="142.5" y="351" text-anchor="middle" style="font-size:11px" class="s on">ign.</text>
+<text x="119.5" y="326" text-anchor="middle" style="font-size:10.5px" class="m mu">11</text>
+<text x="165.5" y="326" text-anchor="middle" style="font-size:10.5px" class="m mu">9</text>
+<rect x="177" y="332" width="23" height="52" style="fill:#44b1ed" class="bx"/>
+<text x="188.5" y="351" text-anchor="middle" style="font-size:11px" class="s on">G</text>
+<text x="188.5" y="326" text-anchor="middle" style="font-size:10.5px" class="m mu">8</text>
+<rect x="200" y="332" width="23" height="52" style="fill:#edba44" class="bx"/>
+<text x="215.5" y="350" text-anchor="middle" style="font-size:10.5px" transform="rotate(-90 215.5 350)" class="s on">PAT</text>
+<text x="211.5" y="326" text-anchor="middle" style="font-size:10.5px" class="m mu">7</text>
+<rect x="223" y="332" width="23" height="52" style="fill:#44ed44" class="bx"/>
+<text x="234.5" y="351" text-anchor="middle" style="font-size:11px" class="s on">D</text>
+<text x="234.5" y="326" text-anchor="middle" style="font-size:10.5px" class="m mu">6</text>
+<rect x="246" y="332" width="23" height="52" style="fill:#44ed44" class="bx"/>
+<text x="257.5" y="351" text-anchor="middle" style="font-size:11px" class="s on">A</text>
+<text x="257.5" y="326" text-anchor="middle" style="font-size:10.5px" class="m mu">5</text>
+<rect x="269" y="332" width="23" height="52" style="fill:#edba44" class="bx"/>
+<text x="284.5" y="350" text-anchor="middle" style="font-size:10.5px" transform="rotate(-90 284.5 350)" class="s on">PCD</text>
+<text x="280.5" y="326" text-anchor="middle" style="font-size:10.5px" class="m mu">4</text>
+<rect x="292" y="332" width="23" height="52" style="fill:#edba44" class="bx"/>
+<text x="307.5" y="350" text-anchor="middle" style="font-size:10.5px" transform="rotate(-90 307.5 350)" class="s on">PWT</text>
+<text x="303.5" y="326" text-anchor="middle" style="font-size:10.5px" class="m mu">3</text>
+<rect x="315" y="332" width="23" height="52" style="fill:#ed4444" class="bx"/>
+<text x="330.5" y="350" text-anchor="middle" style="font-size:10.5px" transform="rotate(-90 330.5 350)" class="s on">U/S</text>
+<text x="326.5" y="326" text-anchor="middle" style="font-size:10.5px" class="m mu">2</text>
+<rect x="338" y="332" width="23" height="52" style="fill:#ed4444" class="bx"/>
+<text x="353.5" y="350" text-anchor="middle" style="font-size:10.5px" transform="rotate(-90 353.5 350)" class="s on">R/W</text>
+<text x="349.5" y="326" text-anchor="middle" style="font-size:10.5px" class="m mu">1</text>
+<rect x="361" y="332" width="23" height="52" style="fill:#ed4444" class="bx"/>
+<text x="372.5" y="351" text-anchor="middle" style="font-size:11px" class="s on">P</text>
+<text x="372.5" y="326" text-anchor="middle" style="font-size:10.5px" class="m mu">0</text>
+<text x="27.5" y="377" text-anchor="middle" style="font-size:12px" class="m on">1</text>
+<text x="50.5" y="377" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="73.5" y="377" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="96.5" y="377" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="119.5" y="377" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="142.5" y="377" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="165.5" y="377" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="188.5" y="377" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="211.5" y="377" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="234.5" y="377" text-anchor="middle" style="font-size:12px" class="m on">1</text>
+<text x="257.5" y="377" text-anchor="middle" style="font-size:12px" class="m on">1</text>
+<text x="280.5" y="377" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="303.5" y="377" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="326.5" y="377" text-anchor="middle" style="font-size:12px" class="m on">1</text>
+<text x="349.5" y="377" text-anchor="middle" style="font-size:12px" class="m on">1</text>
+<text x="372.5" y="377" text-anchor="middle" style="font-size:12px" class="m on">1</text>
+</g>
+<g class="ao a a4">
+<text x="200" y="24" text-anchor="middle" style="font-size:14px;font-weight:bold" class="s ink">Page-directory entry, 2 MiB page</text>
+<text x="200" y="44" text-anchor="middle" style="font-size:12px" class="m mu">0x8000_0000_BA60_00E7  (PS = 1)</text>
+<rect x="16" y="92" width="23" height="52" style="fill:#ed4444" class="bx"/>
+<text x="27.5" y="111" text-anchor="middle" style="font-size:11px" class="s on">XD</text>
+<text x="27.5" y="86" text-anchor="middle" style="font-size:10.5px" class="m mu">63</text>
+<rect x="39" y="92" width="92" height="52" style="fill:#ed4444" class="bx"/>
+<text x="85" y="111" text-anchor="middle" style="font-size:11px" class="s on">PK</text>
+<text x="50.5" y="86" text-anchor="middle" style="font-size:10.5px" class="m mu">62</text>
+<text x="119.5" y="86" text-anchor="middle" style="font-size:10.5px" class="m mu">59</text>
+<rect x="131" y="92" width="161" height="52" style="fill:#d6d6d6" class="bx"/>
+<text x="211.5" y="111" text-anchor="middle" style="font-size:11px" class="s on">ignored</text>
+<text x="142.5" y="86" text-anchor="middle" style="font-size:10.5px" class="m mu">58</text>
+<text x="280.5" y="86" text-anchor="middle" style="font-size:10.5px" class="m mu">52</text>
+<rect x="292" y="92" width="92" height="52" style="fill:#44cded" class="bx"/>
+<text x="338" y="111" text-anchor="middle" style="font-size:11px" class="s on">51:48</text>
+<text x="303.5" y="86" text-anchor="middle" style="font-size:10.5px" class="m mu">51</text>
+<text x="372.5" y="86" text-anchor="middle" style="font-size:10.5px" class="m mu">48</text>
+<text x="27.5" y="137" text-anchor="middle" style="font-size:12px" class="m on">1</text>
+<text x="50.5" y="137" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="73.5" y="137" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="96.5" y="137" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="119.5" y="137" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="142.5" y="137" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="165.5" y="137" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="188.5" y="137" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="211.5" y="137" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="234.5" y="137" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="257.5" y="137" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="280.5" y="137" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="303.5" y="137" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="326.5" y="137" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="349.5" y="137" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="372.5" y="137" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<rect x="16" y="172" width="368" height="52" style="fill:#44cded" class="bx"/>
+<text x="200" y="191" text-anchor="middle" style="font-size:11px" class="s on">physical frame address (47:32)</text>
+<text x="27.5" y="166" text-anchor="middle" style="font-size:10.5px" class="m mu">47</text>
+<text x="372.5" y="166" text-anchor="middle" style="font-size:10.5px" class="m mu">32</text>
+<text x="27.5" y="217" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="50.5" y="217" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="73.5" y="217" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="96.5" y="217" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="119.5" y="217" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="142.5" y="217" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="165.5" y="217" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="188.5" y="217" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="211.5" y="217" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="234.5" y="217" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="257.5" y="217" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="280.5" y="217" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="303.5" y="217" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="326.5" y="217" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="349.5" y="217" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="372.5" y="217" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<rect x="16" y="252" width="253" height="52" style="fill:#44cded" class="bx"/>
+<text x="142.5" y="271" text-anchor="middle" style="font-size:11px" class="s on">frame (31:21)</text>
+<text x="27.5" y="246" text-anchor="middle" style="font-size:10.5px" class="m mu">31</text>
+<text x="257.5" y="246" text-anchor="middle" style="font-size:10.5px" class="m mu">21</text>
+<rect x="269" y="252" width="115" height="52" style="fill:#8c8c8c" class="bx"/>
+<text x="326.5" y="271" text-anchor="middle" style="font-size:11px" class="s on">reserved (0)</text>
+<text x="280.5" y="246" text-anchor="middle" style="font-size:10.5px" class="m mu">20</text>
+<text x="372.5" y="246" text-anchor="middle" style="font-size:10.5px" class="m mu">16</text>
+<text x="27.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">1</text>
+<text x="50.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="73.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">1</text>
+<text x="96.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">1</text>
+<text x="119.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">1</text>
+<text x="142.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="165.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">1</text>
+<text x="188.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="211.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="234.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">1</text>
+<text x="257.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">1</text>
+<text x="280.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="303.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="326.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="349.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="372.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<rect x="16" y="332" width="69" height="52" style="fill:#8c8c8c" class="bx"/>
+<text x="50.5" y="351" text-anchor="middle" style="font-size:11px" class="s on">res. (0)</text>
+<text x="27.5" y="326" text-anchor="middle" style="font-size:10.5px" class="m mu">15</text>
+<text x="73.5" y="326" text-anchor="middle" style="font-size:10.5px" class="m mu">13</text>
+<rect x="85" y="332" width="23" height="52" style="fill:#edba44" class="bx"/>
+<text x="100.5" y="350" text-anchor="middle" style="font-size:10.5px" transform="rotate(-90 100.5 350)" class="s on">PAT</text>
+<text x="96.5" y="326" text-anchor="middle" style="font-size:10.5px" class="m mu">12</text>
+<rect x="108" y="332" width="69" height="52" style="fill:#d6d6d6" class="bx"/>
+<text x="142.5" y="351" text-anchor="middle" style="font-size:11px" class="s on">ign.</text>
+<text x="119.5" y="326" text-anchor="middle" style="font-size:10.5px" class="m mu">11</text>
+<text x="165.5" y="326" text-anchor="middle" style="font-size:10.5px" class="m mu">9</text>
+<rect x="177" y="332" width="23" height="52" style="fill:#44b1ed" class="bx"/>
+<text x="188.5" y="351" text-anchor="middle" style="font-size:11px" class="s on">G</text>
+<text x="188.5" y="326" text-anchor="middle" style="font-size:10.5px" class="m mu">8</text>
+<rect x="200" y="332" width="23" height="52" style="fill:#8c8c8c" class="bx"/>
+<text x="211.5" y="351" text-anchor="middle" style="font-size:11px" class="s on">PS</text>
+<text x="211.5" y="326" text-anchor="middle" style="font-size:10.5px" class="m mu">7</text>
+<rect x="223" y="332" width="23" height="52" style="fill:#44ed44" class="bx"/>
+<text x="234.5" y="351" text-anchor="middle" style="font-size:11px" class="s on">D</text>
+<text x="234.5" y="326" text-anchor="middle" style="font-size:10.5px" class="m mu">6</text>
+<rect x="246" y="332" width="23" height="52" style="fill:#44ed44" class="bx"/>
+<text x="257.5" y="351" text-anchor="middle" style="font-size:11px" class="s on">A</text>
+<text x="257.5" y="326" text-anchor="middle" style="font-size:10.5px" class="m mu">5</text>
+<rect x="269" y="332" width="23" height="52" style="fill:#edba44" class="bx"/>
+<text x="284.5" y="350" text-anchor="middle" style="font-size:10.5px" transform="rotate(-90 284.5 350)" class="s on">PCD</text>
+<text x="280.5" y="326" text-anchor="middle" style="font-size:10.5px" class="m mu">4</text>
+<rect x="292" y="332" width="23" height="52" style="fill:#edba44" class="bx"/>
+<text x="307.5" y="350" text-anchor="middle" style="font-size:10.5px" transform="rotate(-90 307.5 350)" class="s on">PWT</text>
+<text x="303.5" y="326" text-anchor="middle" style="font-size:10.5px" class="m mu">3</text>
+<rect x="315" y="332" width="23" height="52" style="fill:#ed4444" class="bx"/>
+<text x="330.5" y="350" text-anchor="middle" style="font-size:10.5px" transform="rotate(-90 330.5 350)" class="s on">U/S</text>
+<text x="326.5" y="326" text-anchor="middle" style="font-size:10.5px" class="m mu">2</text>
+<rect x="338" y="332" width="23" height="52" style="fill:#ed4444" class="bx"/>
+<text x="353.5" y="350" text-anchor="middle" style="font-size:10.5px" transform="rotate(-90 353.5 350)" class="s on">R/W</text>
+<text x="349.5" y="326" text-anchor="middle" style="font-size:10.5px" class="m mu">1</text>
+<rect x="361" y="332" width="23" height="52" style="fill:#ed4444" class="bx"/>
+<text x="372.5" y="351" text-anchor="middle" style="font-size:11px" class="s on">P</text>
+<text x="372.5" y="326" text-anchor="middle" style="font-size:10.5px" class="m mu">0</text>
+<text x="27.5" y="377" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="50.5" y="377" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="73.5" y="377" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="96.5" y="377" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="119.5" y="377" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="142.5" y="377" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="165.5" y="377" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="188.5" y="377" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="211.5" y="377" text-anchor="middle" style="font-size:12px" class="m on">1</text>
+<text x="234.5" y="377" text-anchor="middle" style="font-size:12px" class="m on">1</text>
+<text x="257.5" y="377" text-anchor="middle" style="font-size:12px" class="m on">1</text>
+<text x="280.5" y="377" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="303.5" y="377" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="326.5" y="377" text-anchor="middle" style="font-size:12px" class="m on">1</text>
+<text x="349.5" y="377" text-anchor="middle" style="font-size:12px" class="m on">1</text>
+<text x="372.5" y="377" text-anchor="middle" style="font-size:12px" class="m on">1</text>
+</g>
+<rect x="24" y="410" width="14" height="14" style="fill:#ed4444" class="bt"/>
+<text x="45" y="421.5" text-anchor="start" style="font-size:12px" class="s ink">permissions</text>
+<rect x="204" y="410" width="14" height="14" style="fill:#edba44" class="bt"/>
+<text x="225" y="421.5" text-anchor="start" style="font-size:12px" class="s ink">memory type</text>
+<rect x="24" y="432" width="14" height="14" style="fill:#44ed44" class="bt"/>
+<text x="45" y="443.5" text-anchor="start" style="font-size:12px" class="s ink">set by the CPU</text>
+<rect x="204" y="432" width="14" height="14" style="fill:#44cded" class="bt"/>
+<text x="225" y="443.5" text-anchor="start" style="font-size:12px" class="s ink">address</text>
+<rect x="24" y="454" width="14" height="14" style="fill:#44b1ed" class="bt"/>
+<text x="45" y="465.5" text-anchor="start" style="font-size:12px" class="s ink">TLB</text>
+<rect x="204" y="454" width="14" height="14" style="fill:#d6d6d6" class="bt"/>
+<text x="225" y="465.5" text-anchor="start" style="font-size:12px" class="s ink">free for the OS</text>
+<rect x="359" y="330" width="27" height="56" class="glow ao a a6"/>
+<rect x="336" y="330" width="27" height="56" class="glow ao a a8"/>
+<rect x="313" y="330" width="27" height="56" class="glow ao a a10"/>
+<rect x="290" y="330" width="27" height="56" class="glow ao a a12"/>
+<rect x="267" y="330" width="27" height="56" class="glow ao a a14"/>
+<rect x="198" y="330" width="27" height="56" class="glow ao a a16"/>
+<rect x="244" y="330" width="27" height="56" class="glow ao a a18"/>
+<rect x="221" y="330" width="27" height="56" class="glow ao a a20"/>
+<rect x="175" y="330" width="27" height="56" class="glow ao a a22"/>
+<rect x="290" y="90" width="96" height="56" class="glow ao a a24"/>
+<rect x="14" y="170" width="372" height="56" class="glow ao a a26"/>
+<rect x="14" y="250" width="372" height="56" class="glow ao a a28"/>
+<rect x="14" y="330" width="96" height="56" class="glow ao a a30"/>
+<rect x="129" y="90" width="165" height="56" class="glow ao a a32"/>
+<rect x="106" y="330" width="73" height="56" class="glow ao a a34"/>
+<rect x="37" y="90" width="96" height="56" class="glow ao a a36"/>
+<rect x="14" y="90" width="27" height="56" class="glow ao a a38"/>
+<text x="200" y="494" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a40">P (present): if 0, every access to the page raises</text>
+<text x="200" y="511" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a42">a page fault</text>
+<text x="200" y="494" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a44">R/W: writes allowed. U/S: user mode (ring 3) may</text>
+<text x="200" y="511" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a46">access the page</text>
+<text x="200" y="494" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a48">PWT, PCD, PAT: a 3-bit index into the PAT, which</text>
+<text x="200" y="511" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a50">picks the memory type</text>
+<text x="200" y="494" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a52">A (accessed) and D (dirty): set by the CPU on any</text>
+<text x="200" y="511" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a54">access and on the first write</text>
+<text x="200" y="494" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a56">G (global): the TLB entry survives a write to CR3</text>
+<text x="200" y="494" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a58">Bits 51:12: the frame, here 0x5D2E8000; the low 12</text>
+<text x="200" y="511" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a60">bits are implied zeros</text>
+<text x="200" y="494" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a62">Ignored bits: the CPU never looks at them, so the</text>
+<text x="200" y="511" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a64">OS keeps its own data there</text>
+<text x="200" y="494" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a66">PK: protection key (CR4.PKE). XD: no instruction</text>
+<text x="200" y="511" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a68">fetches (EFER.NXE)</text>
+<text x="200" y="494" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a70">At the PD level, PS = 1 ends the walk early: PAT</text>
+<text x="200" y="511" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a72">moves to bit 12, and the frame starts at bit 21</text>
+<text x="200" y="494" text-anchor="middle" style="font-size:12.5px" class="s ink so">In a 2 MiB page-directory entry, bit 7 is PS = 1, PAT</text>
+<text x="200" y="511" text-anchor="middle" style="font-size:12.5px" class="s ink so">moves to bit 12, and the frame address starts at bit</text>
+<text x="200" y="528" text-anchor="middle" style="font-size:12.5px" class="s ink so">21 (bits 20:13 must be zero).</text>
+</svg>

@@ -1,0 +1,367 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="640" viewBox="0 0 780 640" role="img" style="stroke-linecap:round;stroke-linejoin:round;"><title>TLB shootdown: interrupts on AMD64, broadcast invalidation on ARM64</title><desc>When a page mapping changes, every core&#x27;s TLB must forget it. AMD64 traditionally interrupts the other cores, which each invalidate and acknowledge. ARM64 broadcasts a TLBI instruction in hardware.</desc><style>
+.s{font-family:Arial, Helvetica, sans-serif;}
+.m{font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;}
+.ink{fill:#111;}
+.on{fill:#111;}
+.mu{fill:#555;}
+.inv{fill:#fff;}
+.bx{stroke:#111;stroke-width:2px;}
+.bt{stroke:#111;stroke-width:1px;}
+.ln{stroke:#111;stroke-width:2px;fill:none;}
+.lt{stroke:#111;stroke-width:1.25px;fill:none;}
+.dl{stroke:#111;stroke-width:1.5px;fill:none;stroke-dasharray:5 4;}
+.ah{fill:#111;}
+.pg{fill:#fff;}
+.pg2{fill:#f1f1f1;}
+.ht{stroke:#aaa;stroke-width:1.5px;}
+.glow{fill:none;stroke:#fd8000;stroke-width:4px;}
+.glowf{fill:#fd8000;}
+.dr{stroke-dasharray:1;stroke-dashoffset:0;}
+.so{display:none;}
+@media (prefers-color-scheme: dark) {
+  .ink{fill:#ddd;}
+  .mu{fill:#b8b8b8;}
+  .bx,.bt{stroke:#ddd;}
+  .ln,.lt,.dl{stroke:#ddd;}
+  .ah{fill:#ddd;}
+  .pg{fill:#1d1d1d;}
+  .pg2{fill:#2a2a2a;}
+  .ht{stroke:#555;}
+}
+@keyframes k1{0.000%{opacity:0}5.714%{opacity:0}6.786%{opacity:1}9.643%{opacity:1}10.714%{opacity:0}100.000%{opacity:0}}
+@keyframes k3{0.000%{opacity:0}5.714%{opacity:0}6.786%{opacity:1}9.643%{opacity:1}10.714%{opacity:0}100.000%{opacity:0}}
+@keyframes k5{0.000%{transform:translate(0px,0px);animation-timing-function:ease-in-out}5.714%{transform:translate(0px,0px);animation-timing-function:ease-in-out}10.000%{transform:translate(285px,96px);animation-timing-function:ease-in-out}100.000%{transform:translate(285px,96px);animation-timing-function:ease-in-out}}
+@keyframes k6{0.000%{opacity:0}5.714%{opacity:0}6.429%{opacity:1}10.000%{opacity:1}10.714%{opacity:0}100.000%{opacity:0}}
+@keyframes k8{0.000%{opacity:0}10.714%{opacity:0}11.786%{opacity:1}16.071%{opacity:1}17.143%{opacity:0}100.000%{opacity:0}}
+@keyframes k10{0.000%{opacity:0}10.714%{opacity:0}11.786%{opacity:1}16.071%{opacity:1}17.143%{opacity:0}100.000%{opacity:0}}
+@keyframes k12{0.000%{stroke-dashoffset:1;opacity:0}12.857%{stroke-dashoffset:1;opacity:0}12.929%{stroke-dashoffset:1;opacity:1}15.000%{stroke-dashoffset:0;opacity:1}95.000%{stroke-dashoffset:0;opacity:1}97.143%{stroke-dashoffset:0;opacity:0}100.000%{stroke-dashoffset:1;opacity:0}}
+@keyframes k14{0.000%{opacity:0}17.143%{opacity:0}18.214%{opacity:1}21.786%{opacity:1}22.857%{opacity:0}100.000%{opacity:0}}
+@keyframes k16{0.000%{opacity:0}17.143%{opacity:0}18.214%{opacity:1}21.786%{opacity:1}22.857%{opacity:0}100.000%{opacity:0}}
+@keyframes k18{0.000%{opacity:0}22.857%{opacity:0}23.929%{opacity:1}40.357%{opacity:1}41.429%{opacity:0}100.000%{opacity:0}}
+@keyframes k20{0.000%{opacity:0}22.857%{opacity:0}23.929%{opacity:1}40.357%{opacity:1}41.429%{opacity:0}100.000%{opacity:0}}
+@keyframes k22{0.000%{opacity:0}17.143%{opacity:0}17.857%{opacity:1}24.286%{opacity:1}25.000%{opacity:0}100.000%{opacity:0}}
+@keyframes k24{0.000%{transform:translate(105px,142px);animation-timing-function:ease-in-out}17.143%{transform:translate(105px,142px);animation-timing-function:ease-in-out}20.000%{transform:translate(105px,224px);animation-timing-function:ease-in-out}21.786%{transform:translate(295px,224px);animation-timing-function:ease-in-out}24.643%{transform:translate(295px,142px);animation-timing-function:ease-in-out}100.000%{transform:translate(295px,142px);animation-timing-function:ease-in-out}}
+@keyframes k26{0.000%{opacity:0}2.143%{opacity:0}3.214%{opacity:1}24.286%{opacity:1}25.357%{opacity:0}100.000%{opacity:0}}
+@keyframes k28{0.000%{opacity:0}2.143%{opacity:0}3.214%{opacity:1}24.286%{opacity:1}25.357%{opacity:0}100.000%{opacity:0}}
+@keyframes k30{0.000%{opacity:0}34.643%{opacity:0}35.714%{opacity:1}93.929%{opacity:1}95.000%{opacity:0}100.000%{opacity:0}}
+@keyframes k32{0.000%{opacity:0}34.643%{opacity:0}35.714%{opacity:1}93.929%{opacity:1}95.000%{opacity:0}100.000%{opacity:0}}
+@keyframes k34{0.000%{opacity:0}25.357%{opacity:0}26.429%{opacity:1}29.286%{opacity:1}30.357%{opacity:0}100.000%{opacity:0}}
+@keyframes k36{0.000%{opacity:0}25.357%{opacity:0}26.429%{opacity:1}29.286%{opacity:1}30.357%{opacity:0}100.000%{opacity:0}}
+@keyframes k38{0.000%{opacity:0}30.357%{opacity:0}31.429%{opacity:1}33.571%{opacity:1}34.643%{opacity:0}100.000%{opacity:0}}
+@keyframes k40{0.000%{opacity:0}30.357%{opacity:0}31.429%{opacity:1}33.571%{opacity:1}34.643%{opacity:0}100.000%{opacity:0}}
+@keyframes k42{0.000%{stroke-dashoffset:1;opacity:0}31.786%{stroke-dashoffset:1;opacity:0}31.857%{stroke-dashoffset:1;opacity:1}33.929%{stroke-dashoffset:0;opacity:1}95.000%{stroke-dashoffset:0;opacity:1}97.143%{stroke-dashoffset:0;opacity:0}100.000%{stroke-dashoffset:1;opacity:0}}
+@keyframes k44{0.000%{opacity:0}33.571%{opacity:0}34.286%{opacity:1}40.000%{opacity:1}40.714%{opacity:0}100.000%{opacity:0}}
+@keyframes k46{0.000%{transform:translate(295px,142px);animation-timing-function:ease-in-out}33.571%{transform:translate(295px,142px);animation-timing-function:ease-in-out}35.714%{transform:translate(295px,224px);animation-timing-function:ease-in-out}38.929%{transform:translate(105px,224px);animation-timing-function:ease-in-out}40.714%{transform:translate(105px,142px);animation-timing-function:ease-in-out}100.000%{transform:translate(105px,142px);animation-timing-function:ease-in-out}}
+@keyframes k48{0.000%{opacity:0}25.357%{opacity:0}26.429%{opacity:1}33.571%{opacity:1}34.643%{opacity:0}100.000%{opacity:0}}
+@keyframes k50{0.000%{opacity:0}17.143%{opacity:0}17.857%{opacity:1}26.071%{opacity:1}26.786%{opacity:0}100.000%{opacity:0}}
+@keyframes k52{0.000%{transform:translate(105px,142px);animation-timing-function:ease-in-out}17.143%{transform:translate(105px,142px);animation-timing-function:ease-in-out}20.000%{transform:translate(105px,224px);animation-timing-function:ease-in-out}23.571%{transform:translate(485px,224px);animation-timing-function:ease-in-out}26.429%{transform:translate(485px,142px);animation-timing-function:ease-in-out}100.000%{transform:translate(485px,142px);animation-timing-function:ease-in-out}}
+@keyframes k54{0.000%{opacity:0}2.143%{opacity:0}3.214%{opacity:1}26.071%{opacity:1}27.143%{opacity:0}100.000%{opacity:0}}
+@keyframes k56{0.000%{opacity:0}2.143%{opacity:0}3.214%{opacity:1}26.071%{opacity:1}27.143%{opacity:0}100.000%{opacity:0}}
+@keyframes k58{0.000%{opacity:0}36.429%{opacity:0}37.500%{opacity:1}93.929%{opacity:1}95.000%{opacity:0}100.000%{opacity:0}}
+@keyframes k60{0.000%{opacity:0}36.429%{opacity:0}37.500%{opacity:1}93.929%{opacity:1}95.000%{opacity:0}100.000%{opacity:0}}
+@keyframes k62{0.000%{opacity:0}27.143%{opacity:0}28.214%{opacity:1}31.071%{opacity:1}32.143%{opacity:0}100.000%{opacity:0}}
+@keyframes k64{0.000%{opacity:0}27.143%{opacity:0}28.214%{opacity:1}31.071%{opacity:1}32.143%{opacity:0}100.000%{opacity:0}}
+@keyframes k66{0.000%{opacity:0}32.143%{opacity:0}33.214%{opacity:1}35.357%{opacity:1}36.429%{opacity:0}100.000%{opacity:0}}
+@keyframes k68{0.000%{opacity:0}32.143%{opacity:0}33.214%{opacity:1}35.357%{opacity:1}36.429%{opacity:0}100.000%{opacity:0}}
+@keyframes k70{0.000%{stroke-dashoffset:1;opacity:0}33.571%{stroke-dashoffset:1;opacity:0}33.643%{stroke-dashoffset:1;opacity:1}35.714%{stroke-dashoffset:0;opacity:1}95.000%{stroke-dashoffset:0;opacity:1}97.143%{stroke-dashoffset:0;opacity:0}100.000%{stroke-dashoffset:1;opacity:0}}
+@keyframes k72{0.000%{opacity:0}34.643%{opacity:0}35.357%{opacity:1}41.071%{opacity:1}41.786%{opacity:0}100.000%{opacity:0}}
+@keyframes k74{0.000%{transform:translate(485px,142px);animation-timing-function:ease-in-out}34.643%{transform:translate(485px,142px);animation-timing-function:ease-in-out}36.786%{transform:translate(485px,224px);animation-timing-function:ease-in-out}40.000%{transform:translate(105px,224px);animation-timing-function:ease-in-out}41.786%{transform:translate(105px,142px);animation-timing-function:ease-in-out}100.000%{transform:translate(105px,142px);animation-timing-function:ease-in-out}}
+@keyframes k76{0.000%{opacity:0}27.143%{opacity:0}28.214%{opacity:1}35.357%{opacity:1}36.429%{opacity:0}100.000%{opacity:0}}
+@keyframes k78{0.000%{opacity:0}17.143%{opacity:0}17.857%{opacity:1}27.857%{opacity:1}28.571%{opacity:0}100.000%{opacity:0}}
+@keyframes k80{0.000%{transform:translate(105px,142px);animation-timing-function:ease-in-out}17.143%{transform:translate(105px,142px);animation-timing-function:ease-in-out}20.000%{transform:translate(105px,224px);animation-timing-function:ease-in-out}25.357%{transform:translate(675px,224px);animation-timing-function:ease-in-out}28.214%{transform:translate(675px,142px);animation-timing-function:ease-in-out}100.000%{transform:translate(675px,142px);animation-timing-function:ease-in-out}}
+@keyframes k82{0.000%{opacity:0}2.143%{opacity:0}3.214%{opacity:1}27.857%{opacity:1}28.929%{opacity:0}100.000%{opacity:0}}
+@keyframes k84{0.000%{opacity:0}2.143%{opacity:0}3.214%{opacity:1}27.857%{opacity:1}28.929%{opacity:0}100.000%{opacity:0}}
+@keyframes k86{0.000%{opacity:0}38.214%{opacity:0}39.286%{opacity:1}93.929%{opacity:1}95.000%{opacity:0}100.000%{opacity:0}}
+@keyframes k88{0.000%{opacity:0}38.214%{opacity:0}39.286%{opacity:1}93.929%{opacity:1}95.000%{opacity:0}100.000%{opacity:0}}
+@keyframes k90{0.000%{opacity:0}28.929%{opacity:0}30.000%{opacity:1}32.857%{opacity:1}33.929%{opacity:0}100.000%{opacity:0}}
+@keyframes k92{0.000%{opacity:0}28.929%{opacity:0}30.000%{opacity:1}32.857%{opacity:1}33.929%{opacity:0}100.000%{opacity:0}}
+@keyframes k94{0.000%{opacity:0}33.929%{opacity:0}35.000%{opacity:1}37.143%{opacity:1}38.214%{opacity:0}100.000%{opacity:0}}
+@keyframes k96{0.000%{opacity:0}33.929%{opacity:0}35.000%{opacity:1}37.143%{opacity:1}38.214%{opacity:0}100.000%{opacity:0}}
+@keyframes k98{0.000%{stroke-dashoffset:1;opacity:0}35.357%{stroke-dashoffset:1;opacity:0}35.429%{stroke-dashoffset:1;opacity:1}37.500%{stroke-dashoffset:0;opacity:1}95.000%{stroke-dashoffset:0;opacity:1}97.143%{stroke-dashoffset:0;opacity:0}100.000%{stroke-dashoffset:1;opacity:0}}
+@keyframes k100{0.000%{opacity:0}35.714%{opacity:0}36.429%{opacity:1}42.143%{opacity:1}42.857%{opacity:0}100.000%{opacity:0}}
+@keyframes k102{0.000%{transform:translate(675px,142px);animation-timing-function:ease-in-out}35.714%{transform:translate(675px,142px);animation-timing-function:ease-in-out}37.857%{transform:translate(675px,224px);animation-timing-function:ease-in-out}41.071%{transform:translate(105px,224px);animation-timing-function:ease-in-out}42.857%{transform:translate(105px,142px);animation-timing-function:ease-in-out}100.000%{transform:translate(105px,142px);animation-timing-function:ease-in-out}}
+@keyframes k104{0.000%{opacity:0}28.929%{opacity:0}30.000%{opacity:1}37.143%{opacity:1}38.214%{opacity:0}100.000%{opacity:0}}
+@keyframes k106{0.000%{opacity:0}41.429%{opacity:0}42.500%{opacity:1}93.929%{opacity:1}95.000%{opacity:0}100.000%{opacity:0}}
+@keyframes k108{0.000%{opacity:0}41.429%{opacity:0}42.500%{opacity:1}93.929%{opacity:1}95.000%{opacity:0}100.000%{opacity:0}}
+@keyframes k110{0.000%{transform:scaleX(0)}5.714%{transform:scaleX(0)}41.429%{transform:scaleX(1)}95.000%{transform:scaleX(1)}97.143%{transform:scaleX(0)}100.000%{transform:scaleX(0)}}
+@keyframes k112{0.000%{opacity:0}41.429%{opacity:0}43.571%{opacity:1}95.000%{opacity:1}97.143%{opacity:0}100.000%{opacity:0}}
+@keyframes k114{0.000%{opacity:0}5.714%{opacity:0}6.786%{opacity:1}9.643%{opacity:1}10.714%{opacity:0}100.000%{opacity:0}}
+@keyframes k116{0.000%{opacity:0}5.714%{opacity:0}6.786%{opacity:1}9.643%{opacity:1}10.714%{opacity:0}100.000%{opacity:0}}
+@keyframes k118{0.000%{opacity:0}5.714%{opacity:0}6.429%{opacity:1}10.000%{opacity:1}10.714%{opacity:0}100.000%{opacity:0}}
+@keyframes k120{0.000%{transform:translate(105px,474px);animation-timing-function:ease-in-out}5.714%{transform:translate(105px,474px);animation-timing-function:ease-in-out}10.000%{transform:translate(390px,570px);animation-timing-function:ease-in-out}100.000%{transform:translate(390px,570px);animation-timing-function:ease-in-out}}
+@keyframes k122{0.000%{opacity:0}10.714%{opacity:0}11.786%{opacity:1}13.929%{opacity:1}15.000%{opacity:0}100.000%{opacity:0}}
+@keyframes k124{0.000%{opacity:0}10.714%{opacity:0}11.786%{opacity:1}13.929%{opacity:1}15.000%{opacity:0}100.000%{opacity:0}}
+@keyframes k126{0.000%{opacity:0}15.000%{opacity:0}16.071%{opacity:1}19.643%{opacity:1}20.714%{opacity:0}100.000%{opacity:0}}
+@keyframes k128{0.000%{opacity:0}15.000%{opacity:0}16.071%{opacity:1}19.643%{opacity:1}20.714%{opacity:0}100.000%{opacity:0}}
+@keyframes k130{0.000%{opacity:0}15.714%{opacity:0}16.786%{opacity:1}18.929%{opacity:1}20.000%{opacity:0}100.000%{opacity:0}}
+@keyframes k132{0.000%{opacity:0}16.786%{opacity:0}17.500%{opacity:1}20.000%{opacity:1}20.714%{opacity:0}100.000%{opacity:0}}
+@keyframes k134{0.000%{stroke-dashoffset:1;opacity:0}18.214%{stroke-dashoffset:1;opacity:0}18.286%{stroke-dashoffset:1;opacity:1}20.357%{stroke-dashoffset:0;opacity:1}95.000%{stroke-dashoffset:0;opacity:1}97.143%{stroke-dashoffset:0;opacity:0}100.000%{stroke-dashoffset:1;opacity:0}}
+@keyframes k136{0.000%{opacity:0}16.786%{opacity:0}17.500%{opacity:1}20.000%{opacity:1}20.714%{opacity:0}100.000%{opacity:0}}
+@keyframes k138{0.000%{stroke-dashoffset:1;opacity:0}18.214%{stroke-dashoffset:1;opacity:0}18.286%{stroke-dashoffset:1;opacity:1}20.357%{stroke-dashoffset:0;opacity:1}95.000%{stroke-dashoffset:0;opacity:1}97.143%{stroke-dashoffset:0;opacity:0}100.000%{stroke-dashoffset:1;opacity:0}}
+@keyframes k140{0.000%{opacity:0}16.786%{opacity:0}17.500%{opacity:1}20.000%{opacity:1}20.714%{opacity:0}100.000%{opacity:0}}
+@keyframes k142{0.000%{stroke-dashoffset:1;opacity:0}18.214%{stroke-dashoffset:1;opacity:0}18.286%{stroke-dashoffset:1;opacity:1}20.357%{stroke-dashoffset:0;opacity:1}95.000%{stroke-dashoffset:0;opacity:1}97.143%{stroke-dashoffset:0;opacity:0}100.000%{stroke-dashoffset:1;opacity:0}}
+@keyframes k144{0.000%{opacity:0}16.786%{opacity:0}17.500%{opacity:1}20.000%{opacity:1}20.714%{opacity:0}100.000%{opacity:0}}
+@keyframes k146{0.000%{stroke-dashoffset:1;opacity:0}18.214%{stroke-dashoffset:1;opacity:0}18.286%{stroke-dashoffset:1;opacity:1}20.357%{stroke-dashoffset:0;opacity:1}95.000%{stroke-dashoffset:0;opacity:1}97.143%{stroke-dashoffset:0;opacity:0}100.000%{stroke-dashoffset:1;opacity:0}}
+@keyframes k148{0.000%{opacity:0}20.714%{opacity:0}21.786%{opacity:1}23.214%{opacity:1}24.286%{opacity:0}100.000%{opacity:0}}
+@keyframes k150{0.000%{opacity:0}20.714%{opacity:0}21.786%{opacity:1}23.214%{opacity:1}24.286%{opacity:0}100.000%{opacity:0}}
+@keyframes k152{0.000%{opacity:0}24.286%{opacity:0}25.357%{opacity:1}26.786%{opacity:1}27.857%{opacity:0}100.000%{opacity:0}}
+@keyframes k154{0.000%{opacity:0}24.286%{opacity:0}25.357%{opacity:1}26.786%{opacity:1}27.857%{opacity:0}100.000%{opacity:0}}
+@keyframes k156{0.000%{opacity:0}27.857%{opacity:0}28.929%{opacity:1}93.929%{opacity:1}95.000%{opacity:0}100.000%{opacity:0}}
+@keyframes k158{0.000%{opacity:0}27.857%{opacity:0}28.929%{opacity:1}93.929%{opacity:1}95.000%{opacity:0}100.000%{opacity:0}}
+@keyframes k160{0.000%{opacity:0}2.143%{opacity:0}3.214%{opacity:1}93.929%{opacity:1}95.000%{opacity:0}100.000%{opacity:0}}
+@keyframes k162{0.000%{opacity:0}2.143%{opacity:0}3.214%{opacity:1}93.929%{opacity:1}95.000%{opacity:0}100.000%{opacity:0}}
+@keyframes k164{0.000%{opacity:0}2.143%{opacity:0}3.214%{opacity:1}93.929%{opacity:1}95.000%{opacity:0}100.000%{opacity:0}}
+@keyframes k166{0.000%{opacity:0}2.143%{opacity:0}3.214%{opacity:1}93.929%{opacity:1}95.000%{opacity:0}100.000%{opacity:0}}
+@keyframes k168{0.000%{opacity:0}2.143%{opacity:0}3.214%{opacity:1}93.929%{opacity:1}95.000%{opacity:0}100.000%{opacity:0}}
+@keyframes k170{0.000%{opacity:0}2.143%{opacity:0}3.214%{opacity:1}93.929%{opacity:1}95.000%{opacity:0}100.000%{opacity:0}}
+@keyframes k172{0.000%{transform:scaleX(0)}5.714%{transform:scaleX(0)}27.857%{transform:scaleX(1)}95.000%{transform:scaleX(1)}97.143%{transform:scaleX(0)}100.000%{transform:scaleX(0)}}
+@keyframes k174{0.000%{opacity:0}27.857%{opacity:0}30.000%{opacity:1}95.000%{opacity:1}97.143%{opacity:0}100.000%{opacity:0}}
+.a2{animation:k1 14s linear infinite;}
+.a4{animation:k3 14s linear infinite;}
+.a7{animation:k5 14s linear infinite,k6 14s linear infinite;}
+.a9{animation:k8 14s linear infinite;}
+.a11{animation:k10 14s linear infinite;}
+.a13{animation:k12 14s linear infinite;}
+.a15{animation:k14 14s linear infinite;}
+.a17{animation:k16 14s linear infinite;}
+.a19{animation:k18 14s linear infinite;}
+.a21{animation:k20 14s linear infinite;}
+.a23{animation:k22 14s linear infinite;}
+.a25{animation:k24 14s linear infinite;}
+.a27{animation:k26 14s linear infinite;}
+.a29{animation:k28 14s linear infinite;}
+.a31{animation:k30 14s linear infinite;}
+.a33{animation:k32 14s linear infinite;}
+.a35{animation:k34 14s linear infinite;}
+.a37{animation:k36 14s linear infinite;}
+.a39{animation:k38 14s linear infinite;}
+.a41{animation:k40 14s linear infinite;}
+.a43{animation:k42 14s linear infinite;}
+.a45{animation:k44 14s linear infinite;}
+.a47{animation:k46 14s linear infinite;}
+.a49{animation:k48 14s linear infinite;}
+.a51{animation:k50 14s linear infinite;}
+.a53{animation:k52 14s linear infinite;}
+.a55{animation:k54 14s linear infinite;}
+.a57{animation:k56 14s linear infinite;}
+.a59{animation:k58 14s linear infinite;}
+.a61{animation:k60 14s linear infinite;}
+.a63{animation:k62 14s linear infinite;}
+.a65{animation:k64 14s linear infinite;}
+.a67{animation:k66 14s linear infinite;}
+.a69{animation:k68 14s linear infinite;}
+.a71{animation:k70 14s linear infinite;}
+.a73{animation:k72 14s linear infinite;}
+.a75{animation:k74 14s linear infinite;}
+.a77{animation:k76 14s linear infinite;}
+.a79{animation:k78 14s linear infinite;}
+.a81{animation:k80 14s linear infinite;}
+.a83{animation:k82 14s linear infinite;}
+.a85{animation:k84 14s linear infinite;}
+.a87{animation:k86 14s linear infinite;}
+.a89{animation:k88 14s linear infinite;}
+.a91{animation:k90 14s linear infinite;}
+.a93{animation:k92 14s linear infinite;}
+.a95{animation:k94 14s linear infinite;}
+.a97{animation:k96 14s linear infinite;}
+.a99{animation:k98 14s linear infinite;}
+.a101{animation:k100 14s linear infinite;}
+.a103{animation:k102 14s linear infinite;}
+.a105{animation:k104 14s linear infinite;}
+.a107{animation:k106 14s linear infinite;}
+.a109{animation:k108 14s linear infinite;}
+.a111{animation:k110 14s linear infinite;}
+.a113{animation:k112 14s linear infinite;}
+.a115{animation:k114 14s linear infinite;}
+.a117{animation:k116 14s linear infinite;}
+.a119{animation:k118 14s linear infinite;}
+.a121{animation:k120 14s linear infinite;}
+.a123{animation:k122 14s linear infinite;}
+.a125{animation:k124 14s linear infinite;}
+.a127{animation:k126 14s linear infinite;}
+.a129{animation:k128 14s linear infinite;}
+.a131{animation:k130 14s linear infinite;}
+.a133{animation:k132 14s linear infinite;}
+.a135{animation:k134 14s linear infinite;}
+.a137{animation:k136 14s linear infinite;}
+.a139{animation:k138 14s linear infinite;}
+.a141{animation:k140 14s linear infinite;}
+.a143{animation:k142 14s linear infinite;}
+.a145{animation:k144 14s linear infinite;}
+.a147{animation:k146 14s linear infinite;}
+.a149{animation:k148 14s linear infinite;}
+.a151{animation:k150 14s linear infinite;}
+.a153{animation:k152 14s linear infinite;}
+.a155{animation:k154 14s linear infinite;}
+.a157{animation:k156 14s linear infinite;}
+.a159{animation:k158 14s linear infinite;}
+.a161{animation:k160 14s linear infinite;}
+.a163{animation:k162 14s linear infinite;}
+.a165{animation:k164 14s linear infinite;}
+.a167{animation:k166 14s linear infinite;}
+.a169{animation:k168 14s linear infinite;}
+.a171{animation:k170 14s linear infinite;}
+.a173{animation:k172 14s linear infinite;}
+.a175{animation:k174 14s linear infinite;}
+@media (prefers-reduced-motion: reduce), print {
+  .a{animation:none !important;}
+  .ao{display:none;}
+  .so{display:inline;}
+}
+</style>
+<text x="20" y="28" text-anchor="start" style="font-size:15px;font-weight:bold" class="s ink">AMD64: inter-processor interrupts</text>
+<line x1="30" y1="224" x2="750" y2="224" class="ln"/>
+<rect x="310" y="240" width="160" height="34" rx="4" class="bx pg2"/>
+<text x="390" y="262" text-anchor="middle" style="font-size:11.5px" class="s ink">page table in memory</text>
+<line x1="390" y1="224" x2="390" y2="240" class="ln"/>
+<rect x="30" y="50" width="150" height="92" style="fill:#d6d6d6" class="bx"/>
+<text x="42" y="70" text-anchor="start" style="font-size:13px;font-weight:bold" class="s on">core 0</text>
+<rect x="42" y="100" width="126" height="26" class="bt pg"/>
+<text x="105" y="94" text-anchor="middle" style="font-size:10.5px" class="s on">TLB</text>
+<text x="105" y="118" text-anchor="middle" style="font-size:11px" class="m ink">VA -&gt; old frame</text>
+<line x1="105" y1="142" x2="105" y2="224" class="lt"/>
+<rect x="220" y="50" width="150" height="92" style="fill:#d6d6d6" class="bx"/>
+<text x="232" y="70" text-anchor="start" style="font-size:13px;font-weight:bold" class="s on">core 1</text>
+<rect x="232" y="100" width="126" height="26" class="bt pg"/>
+<text x="295" y="94" text-anchor="middle" style="font-size:10.5px" class="s on">TLB</text>
+<text x="295" y="118" text-anchor="middle" style="font-size:11px" class="m ink">VA -&gt; old frame</text>
+<line x1="295" y1="142" x2="295" y2="224" class="lt"/>
+<rect x="410" y="50" width="150" height="92" style="fill:#d6d6d6" class="bx"/>
+<text x="422" y="70" text-anchor="start" style="font-size:13px;font-weight:bold" class="s on">core 2</text>
+<rect x="422" y="100" width="126" height="26" class="bt pg"/>
+<text x="485" y="94" text-anchor="middle" style="font-size:10.5px" class="s on">TLB</text>
+<text x="485" y="118" text-anchor="middle" style="font-size:11px" class="m ink">VA -&gt; old frame</text>
+<line x1="485" y1="142" x2="485" y2="224" class="lt"/>
+<rect x="600" y="50" width="150" height="92" style="fill:#d6d6d6" class="bx"/>
+<text x="612" y="70" text-anchor="start" style="font-size:13px;font-weight:bold" class="s on">core 3</text>
+<rect x="612" y="100" width="126" height="26" class="bt pg"/>
+<text x="675" y="94" text-anchor="middle" style="font-size:10.5px" class="s on">TLB</text>
+<text x="675" y="118" text-anchor="middle" style="font-size:11px" class="m ink">VA -&gt; old frame</text>
+<line x1="675" y1="142" x2="675" y2="224" class="lt"/>
+<rect x="94" y="56" width="82" height="20" rx="3" style="fill:#edba44" class="bt ao a a2"/>
+<text x="135" y="70" text-anchor="middle" style="font-size:10.5px" class="m on ao a a4">write PTE</text>
+<circle cx="105" cy="150" r="5" style="fill:#ed9444" class="bt ao a a7"/>
+<rect x="94" y="56" width="82" height="20" rx="3" style="fill:#edba44" class="bt ao a a9"/>
+<text x="135" y="70" text-anchor="middle" style="font-size:10.5px" class="m on ao a a11">INVLPG</text>
+<line x1="46" y1="113" x2="164" y2="113" pathLength="1" class="ln dr a a13"/>
+<rect x="94" y="56" width="82" height="20" rx="3" style="fill:#edba44" class="bt ao a a15"/>
+<text x="135" y="70" text-anchor="middle" style="font-size:10.5px" class="m on ao a a17">send IPIs</text>
+<rect x="94" y="56" width="82" height="20" rx="3" style="fill:#ed4444" class="bt ao a a19"/>
+<text x="135" y="70" text-anchor="middle" style="font-size:10.5px" class="m on ao a a21">wait...</text>
+<g class="ao a a23">
+<circle cx="0" cy="0" r="6" style="fill:#ed4444" class="bt a a25"/>
+</g>
+<rect x="284" y="56" width="82" height="20" rx="3" style="fill:#44ed44" class="bt ao a a27"/>
+<text x="325" y="70" text-anchor="middle" style="font-size:10.5px" class="m on ao a a29">running</text>
+<rect x="284" y="56" width="82" height="20" rx="3" style="fill:#44ed44" class="bt ao a a31"/>
+<text x="325" y="70" text-anchor="middle" style="font-size:10.5px" class="m on ao a a33">running</text>
+<rect x="284" y="56" width="82" height="20" rx="3" style="fill:#ed4444" class="bt ao a a35"/>
+<text x="325" y="70" text-anchor="middle" style="font-size:10.5px" class="m on ao a a37">interrupted!</text>
+<rect x="284" y="56" width="82" height="20" rx="3" style="fill:#edba44" class="bt ao a a39"/>
+<text x="325" y="70" text-anchor="middle" style="font-size:10.5px" class="m on ao a a41">INVLPG</text>
+<line x1="236" y1="113" x2="354" y2="113" pathLength="1" class="ln dr a a43"/>
+<g class="ao a a45">
+<circle cx="0" cy="0" r="6" style="fill:#44ed44" class="bt a a47"/>
+</g>
+<rect x="218" y="48" width="154" height="96" class="glow ao a a49"/>
+<g class="ao a a51">
+<circle cx="0" cy="0" r="6" style="fill:#ed4444" class="bt a a53"/>
+</g>
+<rect x="474" y="56" width="82" height="20" rx="3" style="fill:#44ed44" class="bt ao a a55"/>
+<text x="515" y="70" text-anchor="middle" style="font-size:10.5px" class="m on ao a a57">running</text>
+<rect x="474" y="56" width="82" height="20" rx="3" style="fill:#44ed44" class="bt ao a a59"/>
+<text x="515" y="70" text-anchor="middle" style="font-size:10.5px" class="m on ao a a61">running</text>
+<rect x="474" y="56" width="82" height="20" rx="3" style="fill:#ed4444" class="bt ao a a63"/>
+<text x="515" y="70" text-anchor="middle" style="font-size:10.5px" class="m on ao a a65">interrupted!</text>
+<rect x="474" y="56" width="82" height="20" rx="3" style="fill:#edba44" class="bt ao a a67"/>
+<text x="515" y="70" text-anchor="middle" style="font-size:10.5px" class="m on ao a a69">INVLPG</text>
+<line x1="426" y1="113" x2="544" y2="113" pathLength="1" class="ln dr a a71"/>
+<g class="ao a a73">
+<circle cx="0" cy="0" r="6" style="fill:#44ed44" class="bt a a75"/>
+</g>
+<rect x="408" y="48" width="154" height="96" class="glow ao a a77"/>
+<g class="ao a a79">
+<circle cx="0" cy="0" r="6" style="fill:#ed4444" class="bt a a81"/>
+</g>
+<rect x="664" y="56" width="82" height="20" rx="3" style="fill:#44ed44" class="bt ao a a83"/>
+<text x="705" y="70" text-anchor="middle" style="font-size:10.5px" class="m on ao a a85">running</text>
+<rect x="664" y="56" width="82" height="20" rx="3" style="fill:#44ed44" class="bt ao a a87"/>
+<text x="705" y="70" text-anchor="middle" style="font-size:10.5px" class="m on ao a a89">running</text>
+<rect x="664" y="56" width="82" height="20" rx="3" style="fill:#ed4444" class="bt ao a a91"/>
+<text x="705" y="70" text-anchor="middle" style="font-size:10.5px" class="m on ao a a93">interrupted!</text>
+<rect x="664" y="56" width="82" height="20" rx="3" style="fill:#edba44" class="bt ao a a95"/>
+<text x="705" y="70" text-anchor="middle" style="font-size:10.5px" class="m on ao a a97">INVLPG</text>
+<line x1="616" y1="113" x2="734" y2="113" pathLength="1" class="ln dr a a99"/>
+<g class="ao a a101">
+<circle cx="0" cy="0" r="6" style="fill:#44ed44" class="bt a a103"/>
+</g>
+<rect x="598" y="48" width="154" height="96" class="glow ao a a105"/>
+<rect x="94" y="56" width="82" height="20" rx="3" style="fill:#44ed44" class="bt ao a a107"/>
+<text x="135" y="70" text-anchor="middle" style="font-size:10.5px" class="m on ao a a109">done</text>
+<text x="30" y="290" text-anchor="start" style="font-size:11px" class="s mu">core 0 busy</text>
+<rect x="30" y="296" width="350" height="12" style="fill:#ed4444;transform-box:fill-box;transform-origin:left" class="bt a a111"/>
+<text x="388" y="307" text-anchor="start" style="font-size:11.5px" class="s ink a a113">every other core is interrupted too</text>
+<text x="20" y="352" text-anchor="start" style="font-size:15px;font-weight:bold" class="s ink">ARM64: broadcast TLBI</text>
+<line x1="30" y1="548" x2="750" y2="548" class="ln"/>
+<rect x="310" y="564" width="160" height="34" rx="4" class="bx pg2"/>
+<text x="390" y="586" text-anchor="middle" style="font-size:11.5px" class="s ink">page table in memory</text>
+<line x1="390" y1="548" x2="390" y2="564" class="ln"/>
+<rect x="30" y="374" width="150" height="92" style="fill:#d6d6d6" class="bx"/>
+<text x="42" y="394" text-anchor="start" style="font-size:13px;font-weight:bold" class="s on">core 0</text>
+<rect x="42" y="424" width="126" height="26" class="bt pg"/>
+<text x="105" y="418" text-anchor="middle" style="font-size:10.5px" class="s on">TLB</text>
+<text x="105" y="442" text-anchor="middle" style="font-size:11px" class="m ink">VA -&gt; old frame</text>
+<line x1="105" y1="466" x2="105" y2="548" class="lt"/>
+<rect x="220" y="374" width="150" height="92" style="fill:#d6d6d6" class="bx"/>
+<text x="232" y="394" text-anchor="start" style="font-size:13px;font-weight:bold" class="s on">core 1</text>
+<rect x="232" y="424" width="126" height="26" class="bt pg"/>
+<text x="295" y="418" text-anchor="middle" style="font-size:10.5px" class="s on">TLB</text>
+<text x="295" y="442" text-anchor="middle" style="font-size:11px" class="m ink">VA -&gt; old frame</text>
+<line x1="295" y1="466" x2="295" y2="548" class="lt"/>
+<rect x="410" y="374" width="150" height="92" style="fill:#d6d6d6" class="bx"/>
+<text x="422" y="394" text-anchor="start" style="font-size:13px;font-weight:bold" class="s on">core 2</text>
+<rect x="422" y="424" width="126" height="26" class="bt pg"/>
+<text x="485" y="418" text-anchor="middle" style="font-size:10.5px" class="s on">TLB</text>
+<text x="485" y="442" text-anchor="middle" style="font-size:11px" class="m ink">VA -&gt; old frame</text>
+<line x1="485" y1="466" x2="485" y2="548" class="lt"/>
+<rect x="600" y="374" width="150" height="92" style="fill:#d6d6d6" class="bx"/>
+<text x="612" y="394" text-anchor="start" style="font-size:13px;font-weight:bold" class="s on">core 3</text>
+<rect x="612" y="424" width="126" height="26" class="bt pg"/>
+<text x="675" y="418" text-anchor="middle" style="font-size:10.5px" class="s on">TLB</text>
+<text x="675" y="442" text-anchor="middle" style="font-size:11px" class="m ink">VA -&gt; old frame</text>
+<line x1="675" y1="466" x2="675" y2="548" class="lt"/>
+<rect x="94" y="380" width="82" height="20" rx="3" style="fill:#edba44" class="bt ao a a115"/>
+<text x="135" y="394" text-anchor="middle" style="font-size:10.5px" class="m on ao a a117">write PTE</text>
+<g class="ao a a119">
+<circle cx="0" cy="0" r="5" style="fill:#ed9444" class="bt a a121"/>
+</g>
+<rect x="94" y="380" width="82" height="20" rx="3" style="fill:#edba44" class="bt ao a a123"/>
+<text x="135" y="394" text-anchor="middle" style="font-size:10.5px" class="m on ao a a125">DSB ISHST</text>
+<rect x="94" y="380" width="82" height="20" rx="3" style="fill:#edba44" class="bt ao a a127"/>
+<text x="135" y="394" text-anchor="middle" style="font-size:10.5px" class="m on ao a a129">TLBI VAE1IS</text>
+<rect x="30" y="544" width="720" height="8" style="fill:#ed9444" class="ao a a131"/>
+<line x1="105" y1="466" x2="105" y2="548" class="ln ao a a133"/>
+<line x1="46" y1="437" x2="164" y2="437" pathLength="1" class="ln dr a a135"/>
+<line x1="295" y1="466" x2="295" y2="548" class="ln ao a a137"/>
+<line x1="236" y1="437" x2="354" y2="437" pathLength="1" class="ln dr a a139"/>
+<line x1="485" y1="466" x2="485" y2="548" class="ln ao a a141"/>
+<line x1="426" y1="437" x2="544" y2="437" pathLength="1" class="ln dr a a143"/>
+<line x1="675" y1="466" x2="675" y2="548" class="ln ao a a145"/>
+<line x1="616" y1="437" x2="734" y2="437" pathLength="1" class="ln dr a a147"/>
+<rect x="94" y="380" width="82" height="20" rx="3" style="fill:#edba44" class="bt ao a a149"/>
+<text x="135" y="394" text-anchor="middle" style="font-size:10.5px" class="m on ao a a151">DSB ISH</text>
+<rect x="94" y="380" width="82" height="20" rx="3" style="fill:#edba44" class="bt ao a a153"/>
+<text x="135" y="394" text-anchor="middle" style="font-size:10.5px" class="m on ao a a155">ISB</text>
+<rect x="94" y="380" width="82" height="20" rx="3" style="fill:#44ed44" class="bt ao a a157"/>
+<text x="135" y="394" text-anchor="middle" style="font-size:10.5px" class="m on ao a a159">done</text>
+<rect x="284" y="380" width="82" height="20" rx="3" style="fill:#44ed44" class="bt ao a a161"/>
+<text x="325" y="394" text-anchor="middle" style="font-size:10.5px" class="m on ao a a163">running</text>
+<rect x="474" y="380" width="82" height="20" rx="3" style="fill:#44ed44" class="bt ao a a165"/>
+<text x="515" y="394" text-anchor="middle" style="font-size:10.5px" class="m on ao a a167">running</text>
+<rect x="664" y="380" width="82" height="20" rx="3" style="fill:#44ed44" class="bt ao a a169"/>
+<text x="705" y="394" text-anchor="middle" style="font-size:10.5px" class="m on ao a a171">running</text>
+<text x="30" y="614" text-anchor="start" style="font-size:11px" class="s mu">core 0 busy</text>
+<rect x="30" y="620" width="217" height="12" style="fill:#44ed44;transform-box:fill-box;transform-origin:left" class="bt a a173"/>
+<text x="255" y="631" text-anchor="start" style="font-size:11.5px" class="s ink a a175">the other cores never stop</text>
+<text x="760" y="632" text-anchor="end" style="font-size:11px;font-style:italic" class="s mu">(schematic timing)</text>
+</svg>

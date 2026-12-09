@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="360" viewBox="0 0 630 360" role="img" style="stroke-linecap:round;stroke-linejoin:round;"><title>Copy-on-write after fork</title><desc>After fork, parent and child map the same frame read-only. A write by the child faults, the kernel copies the frame and remaps the child&#x27;s page writable. The parent&#x27;s later write just makes its page writable again.</desc><style>
+.s{font-family:Arial, Helvetica, sans-serif;}
+.m{font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;}
+.ink{fill:#111;}
+.on{fill:#111;}
+.mu{fill:#555;}
+.inv{fill:#fff;}
+.bx{stroke:#111;stroke-width:2px;}
+.bt{stroke:#111;stroke-width:1px;}
+.ln{stroke:#111;stroke-width:2px;fill:none;}
+.lt{stroke:#111;stroke-width:1.25px;fill:none;}
+.dl{stroke:#111;stroke-width:1.5px;fill:none;stroke-dasharray:5 4;}
+.ah{fill:#111;}
+.pg{fill:#fff;}
+.pg2{fill:#f1f1f1;}
+.ht{stroke:#aaa;stroke-width:1.5px;}
+.glow{fill:none;stroke:#fd8000;stroke-width:4px;}
+.glowf{fill:#fd8000;}
+.dr{stroke-dasharray:1;stroke-dashoffset:0;}
+.so{display:none;}
+@media (prefers-color-scheme: dark) {
+  .ink{fill:#ddd;}
+  .mu{fill:#b8b8b8;}
+  .bx,.bt{stroke:#ddd;}
+  .ln,.lt,.dl{stroke:#ddd;}
+  .ah{fill:#ddd;}
+  .pg{fill:#1d1d1d;}
+  .pg2{fill:#2a2a2a;}
+  .ht{stroke:#555;}
+}
+@keyframes k1{0.000%{opacity:0}0.882%{opacity:1}12.059%{opacity:1}12.941%{opacity:0}100.000%{opacity:0}}
+@keyframes k3{0.000%{opacity:0}0.882%{opacity:1}12.059%{opacity:1}12.941%{opacity:0}100.000%{opacity:0}}
+@keyframes k5{0.000%{opacity:0}12.941%{opacity:0}13.824%{opacity:1}70.882%{opacity:1}71.765%{opacity:0}100.000%{opacity:0}}
+@keyframes k7{0.000%{opacity:0}12.941%{opacity:0}13.824%{opacity:1}70.882%{opacity:1}71.765%{opacity:0}100.000%{opacity:0}}
+@keyframes k9{0.000%{opacity:0}71.765%{opacity:0}72.647%{opacity:1}95.000%{opacity:1}95.882%{opacity:0}100.000%{opacity:0}}
+@keyframes k11{0.000%{opacity:0}71.765%{opacity:0}72.647%{opacity:1}95.000%{opacity:1}95.882%{opacity:0}100.000%{opacity:0}}
+@keyframes k13{0.000%{opacity:0}9.412%{opacity:0}11.765%{opacity:1}95.882%{opacity:1}98.235%{opacity:0}100.000%{opacity:0}}
+@keyframes k15{0.000%{opacity:0}9.412%{opacity:0}11.765%{opacity:1}95.882%{opacity:1}98.235%{opacity:0}100.000%{opacity:0}}
+@keyframes k17{0.000%{opacity:0}12.941%{opacity:0}13.824%{opacity:1}48.529%{opacity:1}49.412%{opacity:0}100.000%{opacity:0}}
+@keyframes k19{0.000%{opacity:0}12.941%{opacity:0}13.824%{opacity:1}48.529%{opacity:1}49.412%{opacity:0}100.000%{opacity:0}}
+@keyframes k21{0.000%{opacity:0}49.412%{opacity:0}50.294%{opacity:1}95.000%{opacity:1}95.882%{opacity:0}100.000%{opacity:0}}
+@keyframes k23{0.000%{opacity:0}49.412%{opacity:0}50.294%{opacity:1}95.000%{opacity:1}95.882%{opacity:0}100.000%{opacity:0}}
+@keyframes k25{0.000%{opacity:0}0.882%{opacity:1}72.059%{opacity:1}72.941%{opacity:0}100.000%{opacity:0}}
+@keyframes k27{0.000%{opacity:0}72.941%{opacity:0}74.706%{opacity:1}95.882%{opacity:1}97.647%{opacity:0}100.000%{opacity:0}}
+@keyframes k29{0.000%{opacity:0}38.824%{opacity:0}40.588%{opacity:1}95.882%{opacity:1}97.647%{opacity:0}100.000%{opacity:0}}
+@keyframes k31{0.000%{opacity:0}38.824%{opacity:0}40.588%{opacity:1}95.882%{opacity:1}97.647%{opacity:0}100.000%{opacity:0}}
+@keyframes k33{0.000%{opacity:0}42.353%{opacity:0}43.235%{opacity:1}50.882%{opacity:1}51.765%{opacity:0}100.000%{opacity:0}}
+@keyframes k35{0.000%{opacity:0}51.765%{opacity:0}53.529%{opacity:1}95.882%{opacity:1}97.647%{opacity:0}100.000%{opacity:0}}
+@keyframes k37{0.000%{opacity:0}0.882%{opacity:1}12.059%{opacity:1}12.941%{opacity:0}100.000%{opacity:0}}
+@keyframes k39{0.000%{opacity:0}12.941%{opacity:0}13.824%{opacity:1}48.529%{opacity:1}49.412%{opacity:0}100.000%{opacity:0}}
+@keyframes k41{0.000%{opacity:0}49.412%{opacity:0}50.294%{opacity:1}95.000%{opacity:1}95.882%{opacity:0}100.000%{opacity:0}}
+@keyframes k43{0.000%{opacity:0}11.176%{opacity:0}12.059%{opacity:1}48.529%{opacity:1}49.412%{opacity:0}100.000%{opacity:0}}
+@keyframes k45{0.000%{opacity:0}11.176%{opacity:0}12.059%{opacity:1}48.529%{opacity:1}49.412%{opacity:0}100.000%{opacity:0}}
+@keyframes k47{0.000%{opacity:0}49.412%{opacity:0}51.176%{opacity:1}95.882%{opacity:1}97.647%{opacity:0}100.000%{opacity:0}}
+@keyframes k49{0.000%{opacity:0}49.412%{opacity:0}51.176%{opacity:1}95.882%{opacity:1}97.647%{opacity:0}100.000%{opacity:0}}
+@keyframes k51{0.000%{opacity:0}38.824%{opacity:0}40.000%{opacity:1}51.765%{opacity:1}52.941%{opacity:0}100.000%{opacity:0}}
+@keyframes k53{0.000%{opacity:0}38.824%{opacity:0}40.000%{opacity:1}51.765%{opacity:1}52.941%{opacity:0}100.000%{opacity:0}}
+@keyframes k55{0.000%{opacity:0}38.824%{opacity:0}40.000%{opacity:1}51.765%{opacity:1}52.941%{opacity:0}100.000%{opacity:0}}
+@keyframes k57{0.000%{opacity:0}30.588%{opacity:0}31.471%{opacity:1}54.412%{opacity:1}55.294%{opacity:0}100.000%{opacity:0}}
+@keyframes k59{0.000%{opacity:0}32.941%{opacity:0}33.824%{opacity:1}54.412%{opacity:1}55.294%{opacity:0}100.000%{opacity:0}}
+@keyframes k61{0.000%{opacity:0}32.353%{opacity:0}33.235%{opacity:1}48.529%{opacity:1}49.412%{opacity:0}100.000%{opacity:0}}
+@keyframes k63{0.000%{opacity:0}67.059%{opacity:0}67.941%{opacity:1}95.000%{opacity:1}95.882%{opacity:0}100.000%{opacity:0}}
+@keyframes k65{0.000%{opacity:0}69.412%{opacity:0}70.294%{opacity:1}95.000%{opacity:1}95.882%{opacity:0}100.000%{opacity:0}}
+@keyframes k67{0.000%{opacity:0}69.412%{opacity:0}70.294%{opacity:1}95.000%{opacity:1}95.882%{opacity:0}100.000%{opacity:0}}
+@keyframes k69{0.000%{opacity:0}68.824%{opacity:0}69.706%{opacity:1}74.412%{opacity:1}75.294%{opacity:0}100.000%{opacity:0}}
+@keyframes k71{0.000%{opacity:0}2.353%{opacity:0}3.824%{opacity:1}7.941%{opacity:1}9.412%{opacity:0}100.000%{opacity:0}}
+@keyframes k73{0.000%{opacity:0}9.412%{opacity:0}10.882%{opacity:1}29.118%{opacity:1}30.588%{opacity:0}100.000%{opacity:0}}
+@keyframes k75{0.000%{opacity:0}30.588%{opacity:0}32.059%{opacity:1}47.941%{opacity:1}49.412%{opacity:0}100.000%{opacity:0}}
+@keyframes k77{0.000%{opacity:0}49.412%{opacity:0}50.882%{opacity:1}65.588%{opacity:1}67.059%{opacity:0}100.000%{opacity:0}}
+@keyframes k79{0.000%{opacity:0}67.059%{opacity:0}68.529%{opacity:1}94.412%{opacity:1}95.882%{opacity:0}100.000%{opacity:0}}
+.a2{animation:k1 17s linear infinite;}
+.a4{animation:k3 17s linear infinite;}
+.a6{animation:k5 17s linear infinite;}
+.a8{animation:k7 17s linear infinite;}
+.a10{animation:k9 17s linear infinite;}
+.a12{animation:k11 17s linear infinite;}
+.a14{animation:k13 17s linear infinite;}
+.a16{animation:k15 17s linear infinite;}
+.a18{animation:k17 17s linear infinite;}
+.a20{animation:k19 17s linear infinite;}
+.a22{animation:k21 17s linear infinite;}
+.a24{animation:k23 17s linear infinite;}
+.a26{animation:k25 17s linear infinite;}
+.a28{animation:k27 17s linear infinite;}
+.a30{animation:k29 17s linear infinite;}
+.a32{animation:k31 17s linear infinite;}
+.a34{animation:k33 17s linear infinite;}
+.a36{animation:k35 17s linear infinite;}
+.a38{animation:k37 17s linear infinite;}
+.a40{animation:k39 17s linear infinite;}
+.a42{animation:k41 17s linear infinite;}
+.a44{animation:k43 17s linear infinite;}
+.a46{animation:k45 17s linear infinite;}
+.a48{animation:k47 17s linear infinite;}
+.a50{animation:k49 17s linear infinite;}
+.a52{animation:k51 17s linear infinite;}
+.a54{animation:k53 17s linear infinite;}
+.a56{animation:k55 17s linear infinite;}
+.a58{animation:k57 17s linear infinite;}
+.a60{animation:k59 17s linear infinite;}
+.a62{animation:k61 17s linear infinite;}
+.a64{animation:k63 17s linear infinite;}
+.a66{animation:k65 17s linear infinite;}
+.a68{animation:k67 17s linear infinite;}
+.a70{animation:k69 17s linear infinite;}
+.a72{animation:k71 17s linear infinite;}
+.a74{animation:k73 17s linear infinite;}
+.a76{animation:k75 17s linear infinite;}
+.a78{animation:k77 17s linear infinite;}
+.a80{animation:k79 17s linear infinite;}
+@media (prefers-reduced-motion: reduce), print {
+  .a{animation:none !important;}
+  .ao{display:none;}
+  .so{display:inline;}
+}
+</style>
+<text x="84" y="30" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink">parent page table</text>
+<text x="546" y="30" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink">child page table</text>
+<text x="315" y="30" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink">physical memory</text>
+<rect x="14" y="86" width="140" height="40" style="fill:#edba44" class="bx"/>
+<text x="26" y="111" text-anchor="start" style="font-size:12px;font-weight:bold" class="s on">PTE</text>
+<rect x="94" y="95" width="50" height="22" rx="3" class="bt pg ao a a2"/>
+<text x="119" y="111" text-anchor="middle" style="font-size:12px;font-weight:bold" class="m ink ao a a4">RW</text>
+<rect x="94" y="95" width="50" height="22" rx="3" class="bt pg ao a a6"/>
+<text x="119" y="111" text-anchor="middle" style="font-size:12px;font-weight:bold" class="m ink ao a a8">RO</text>
+<rect x="94" y="95" width="50" height="22" rx="3" class="bt pg ao a a10"/>
+<text x="119" y="111" text-anchor="middle" style="font-size:12px;font-weight:bold" class="m ink ao a a12">RW</text>
+<rect x="94" y="95" width="50" height="22" rx="3" class="bt pg so"/>
+<text x="119" y="111" text-anchor="middle" style="font-size:12px;font-weight:bold" class="m ink so">RW</text>
+<rect x="476" y="86" width="140" height="40" style="fill:#44cded" class="bx a a14"/>
+<text x="488" y="111" text-anchor="start" style="font-size:12px;font-weight:bold" class="s on a a16">PTE</text>
+<rect x="556" y="95" width="50" height="22" rx="3" class="bt pg ao a a18"/>
+<text x="581" y="111" text-anchor="middle" style="font-size:12px;font-weight:bold" class="m ink ao a a20">RO</text>
+<rect x="556" y="95" width="50" height="22" rx="3" class="bt pg ao a a22"/>
+<text x="581" y="111" text-anchor="middle" style="font-size:12px;font-weight:bold" class="m ink ao a a24">RW</text>
+<rect x="556" y="95" width="50" height="22" rx="3" class="bt pg so"/>
+<text x="581" y="111" text-anchor="middle" style="font-size:12px;font-weight:bold" class="m ink so">RW</text>
+<rect x="245" y="66" width="140" height="80" class="bx pg"/>
+<text x="315" y="100" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink">frame A</text>
+<text x="315" y="120" text-anchor="middle" style="font-size:12px" class="m ink ao a a26">&quot;hello&quot;</text>
+<text x="315" y="120" text-anchor="middle" style="font-size:12px" class="m ink a a28">&quot;Hello&quot;</text>
+<rect x="245" y="196" width="140" height="80" class="bx pg a a30"/>
+<text x="315" y="230" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink a a32">frame B (copy)</text>
+<text x="315" y="250" text-anchor="middle" style="font-size:12px" class="m ink ao a a34">&quot;hello&quot;</text>
+<text x="315" y="250" text-anchor="middle" style="font-size:12px" class="m ink a a36">&quot;hellO&quot;</text>
+<text x="391" y="80" text-anchor="start" style="font-size:11px" class="s mu ao a a38">users: 1</text>
+<text x="391" y="80" text-anchor="start" style="font-size:11px" class="s mu ao a a40">users: 2</text>
+<text x="391" y="80" text-anchor="start" style="font-size:11px" class="s mu ao a a42">users: 1</text>
+<path d="M154,106 C199.5,106 199.5,106 238.7,106" class="ln"/>
+<path d="M245,106 L236,101.95 L236,110.05 Z" class="ah"/>
+<path d="M476,106 C430.5,106 430.5,106 391.3,106" class="ln a a44"/>
+<path d="M385,106 L394,101.95 L394,110.05 Z" class="ah a a46"/>
+<path d="M476,106 C430.5,106 430.5,236 391.3,236" class="ln a a48"/>
+<path d="M385,236 L394,231.95 L394,240.05 Z" class="ah a a50"/>
+<path d="M315,148 L315,187.7" class="dl a a52"/>
+<path d="M315,194 L311.33,185.78 L318.67,185.78 Z" class="ah a a54"/>
+<text x="323" y="182" text-anchor="start" style="font-size:11.5px" class="s mu ao a a56">copy 4 KiB</text>
+<text x="546" y="152" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a58">child writes</text>
+<text x="546" y="170" text-anchor="middle" style="font-size:12px" class="s mu ao a a60">-&gt; page fault (RO)</text>
+<rect x="473" y="83" width="146" height="46" class="glow ao a a62"/>
+<text x="84" y="152" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a64">parent writes</text>
+<text x="84" y="170" text-anchor="middle" style="font-size:12px" class="s mu ao a a66">-&gt; fault, one user left:</text>
+<text x="84" y="186" text-anchor="middle" style="font-size:12px" class="s mu ao a a68">made writable, no copy</text>
+<rect x="11" y="83" width="146" height="46" class="glow ao a a70"/>
+<text x="315" y="316" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a72">Before fork: the parent&#x27;s page maps frame A, writable</text>
+<text x="315" y="316" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a74">fork copies the page table, not the memory; both go read-only</text>
+<text x="315" y="316" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a76">The child writes: the fault copies frame A into frame B</text>
+<text x="315" y="316" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a78">The child now maps B, writable; A has one user left</text>
+<text x="315" y="316" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a80">The parent writes: A is no longer shared, so it becomes writable</text>
+<text x="315" y="316" text-anchor="middle" style="font-size:12.5px" class="s ink so">fork copies page tables; a frame is copied only when one side writes</text>
+<text x="315" y="342" text-anchor="middle" style="font-size:12px" class="s mu">Only private, writable pages are copy-on-write; shared mappings stay shared</text>
+</svg>
