@@ -187,8 +187,9 @@
 				return;
 			}
 			document.documentElement.classList.toggle('print-measure', printing);
+			// a rescan reads the size of the text again, which a refresh does not
 			window.justif.controllers.forEach(function(controller){
-				controller.refresh();
+				controller.rescan();
 			});
 		}
 		window.addEventListener('beforeprint', function(){ setLines(true); });
