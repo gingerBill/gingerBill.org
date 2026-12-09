@@ -177,4 +177,22 @@
 		});
 	})();
 </script>
+<script>
+	// justif.js sets the lines at the width of the text on the screen, which is not that of paper,
+	// so before printing the text is set at the width and size it has on paper (see print-measure
+	// in style.css) and its lines are set again, and after it they are put back
+	(function justifyForPrint(){
+		function setLines(printing) {
+			if (!window.justif) {
+				return;
+			}
+			document.documentElement.classList.toggle('print-measure', printing);
+			window.justif.controllers.forEach(function(controller){
+				controller.refresh();
+			});
+		}
+		window.addEventListener('beforeprint', function(){ setLines(true); });
+		window.addEventListener('afterprint', function(){ setLines(false); });
+	})();
+</script>
 </html>
