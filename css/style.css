@@ -1437,3 +1437,185 @@ aside.detail > :last-child {
   font-style: italic;
   font-size: 0.95em;
 }
+
+.print-url {
+  display: none;
+}
+
+/* A printed article is set like the books of Edward Tufte: the text in a column of about
+   two thirds of the page, the notes in the wide margin beside it, and figures, wide tables
+   and code across both. The same notes which justif.js and stackSidenotes lay out for the
+   screen are floated instead, so that each starts beside its number and below the note
+   before it, with no script, which a browser does not rerun for paper. */
+@media print {
+  @page {
+    size: A4;
+    margin: 18mm 14mm 18mm 18mm;
+    /* only some browsers print these: Chrome does, Firefox prints its own header and footer */
+    @top-right {
+      content: counter(page);
+      font-family: et-book, Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      font-style: italic;
+      font-size: 9pt;
+      color: #777;
+    }
+  }
+
+  html {
+    font-size: 13px;
+  }
+  html, body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+  body {
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  main {
+    width: 64% !important;
+  }
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* of the header of the site, only its name, and the address of the article under its date */
+  body > header nav {
+    padding: 0 0 0.4em !important;
+  }
+  h1#logo {
+    font-size: 15px !important;
+  }
+  .menu,
+  .series-nav,
+  label.margin-toggle:not(.sidenote-number),
+  input.margin-toggle {
+    display: none !important;
+  }
+  .print-url {
+    display: block;
+    margin: 0 !important;
+    font-size: 0.85em;
+    font-style: italic;
+    color: #666;
+  }
+
+  /* justif.js sets each line of the screen in a span of its own which does not wrap, with the
+     hyphen and break of a word split across two lines in spans between them. Paper is not as wide
+     as the screen, so the spans are let wrap and the hyphens and breaks are left out, which puts the
+     words back together, and the browser justifies and hyphenates the lines itself */
+  .justif-seg {
+    white-space: normal !important;
+    word-spacing: normal !important;
+    letter-spacing: normal !important;
+    margin-inline: 0 !important;
+  }
+  .justif-hyphen, .justif-break {
+    display: none !important;
+  }
+  main p, main li {
+    text-align: justify !important;
+    -webkit-hyphens: auto !important;
+            hyphens: auto !important;
+  }
+
+  a, .sidenote a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+  label.sidenote-number, .sidenote-mark {
+    color: #c46200 !important;
+  }
+  .article-meta h1 {
+    font-size: 2.3em !important;
+  }
+  h2 {
+    font-size: 1.7em !important;
+  }
+  h1, h2, h3 {
+    break-after: avoid;
+  }
+  figure, table, blockquote, aside, .motto, .katex-display {
+    break-inside: avoid;
+  }
+  p {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* the notes in the margin: 48% of the text column wide, 6% clear of it */
+  .sidenote {
+    display: block !important;
+    position: relative !important;
+    left: auto !important;
+    float: right !important;
+    clear: right !important;
+    width: 48% !important;
+    margin: 0.15em -54% 0.6em 0 !important;
+    font-size: 0.85rem !important;
+    line-height: 1.3 !important;
+    text-align: left !important;
+  }
+  .sidenote-repeat {
+    display: none !important;
+  }
+
+  /* figures, tables of 4 columns or more, and code take the text and the margin together
+     (156% of the text column), below any note which still runs down the margin */
+  main figure,
+  main table:has(tr > :nth-child(4)),
+  main pre {
+    width: 156% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    clear: both;
+  }
+  main figure figcaption {
+    max-width: 64%;
+    margin-left: 0 !important;
+  }
+  figure.hang-left svg.wide {
+    display: block !important;
+  }
+  figure.hang-left svg.narrow,
+  figure.full-width svg.full {
+    display: none !important;
+  }
+  main pre, main pre code {
+    white-space: pre-wrap !important;
+    overflow: visible !important;
+  }
+  main img {
+    max-width: 100%;
+  }
+  nav.contents ol {
+    columns: 2 !important;
+  }
+
+  /* a picture which a page is set on is left off paper */
+  .hero img, .hero::before, .hero::after {
+    display: none !important;
+  }
+  .hero {
+    height: auto !important;
+    background: none !important;
+    box-shadow: none !important;
+  }
+  .hero h1, .hero .title p, .hero .credit {
+    color: #111 !important;
+    text-shadow: none !important;
+  }
+}
+
+/* paper is white, whichever colours the screen has */
+@media print and (prefers-color-scheme: dark) {
+  main, main h1, main h2, main h3, main p, main li, main td, main th, main figure, main blockquote {
+    color: #111 !important;
+  }
+  .article-meta h3, figcaption, .print-url {
+    color: #555 !important;
+  }
+}
