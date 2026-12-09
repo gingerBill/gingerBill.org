@@ -259,16 +259,20 @@ sidenote_md_to_html :: proc(text: string, allocator: runtime.Allocator) -> strin
 }
 
 // The sections of an article as a list of links to them, which relies on render_html
-// giving each heading an id.
+// giving each heading an id. The sections are the <h2>s, or the <h1>s in an article which
+// uses # for its sections (as the older articles of a series do).
 write_contents :: proc(w: io.Writer, html: string) {
-	OPEN :: `<h2 id="`
+	OPEN, CLOSE := `<h2 id="`, `</h2`
+	if strings.contains(html, `<h1 id="`) {
+		OPEN, CLOSE = `<h1 id="`, `</h1`
+	}
 
 	io.write_string(w, `<nav class="contents">`+"\n"+`<p>Contents</p>`+"\n"+`<ol>`+"\n")
 	rest := html
 	for start := strings.index(rest, OPEN); start >= 0; start = strings.index(rest, OPEN) {
 		id, _, after := strings.partition(rest[start+len(OPEN):], `">`)
 		title: string
-		title, _, rest = strings.partition(after, `</h2`)
+		title, _, rest = strings.partition(after, CLOSE)
 		fmt.wprintfln(w, `<li><a href="#%s">%s</a></li>`, id, title)
 	}
 	io.write_string(w, `</ol>`+"\n"+`</nav>`+"\n")
