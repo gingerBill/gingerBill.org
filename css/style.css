@@ -1199,6 +1199,23 @@ aside.detail > :last-child {
   figure.hang-left figcaption {
     margin-left: 18%;
   }
+  /* a figure with no labels to hang reaches across the margin on the right instead
+     (to the right edge of the notes, at 145%), and only a little to the left of the
+     text, and its caption goes back under the text */
+  figure.hang-left.full-width {
+    width: 155%;
+    margin-left: -10%;
+  }
+  figure.full-width svg.full {
+    display: block;
+  }
+  figure.full-width svg.wide {
+    display: none;
+  }
+  figure.hang-left.full-width figcaption {
+    width: 64.52%;
+    margin-left: 6.45%;
+  }
 }
 
 /* An article with "margins": "both" has its text in the middle of a wide screen
