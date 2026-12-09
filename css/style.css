@@ -1562,6 +1562,12 @@ aside.detail > :last-child {
   .sidenote-repeat {
     display: none !important;
   }
+  /* a note in a table has no margin beside it, so it goes under the rest of its cell */
+  main td .sidenote, main th .sidenote {
+    float: none !important;
+    width: auto !important;
+    margin: 0.4em 0 0 !important;
+  }
 
   /* figures, tables of 4 columns or more, and code take the text and the margin together
      (156% of the text column), below any note which still runs down the margin */
@@ -1577,6 +1583,7 @@ aside.detail > :last-child {
     max-width: 64%;
     margin-left: 0 !important;
   }
+  /* its labels move to the right of it before printing (see footer.html) */
   figure.hang-left svg.wide {
     display: block !important;
   }

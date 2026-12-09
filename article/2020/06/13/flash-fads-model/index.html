@@ -28,7 +28,7 @@
 <meta property="article:published_time" content="2020-06-13" />
  <title>Flash Fads Model (Audio Article) - gingerBill</title>
 	<link rel="stylesheet" href="/css/normalize.css" />
-	<link rel="stylesheet" href="/css/style.css?v=29" />
+	<link rel="stylesheet" href="/css/style.css?v=30" />
 	<link rel="stylesheet" href="/highlight/style.css" />
 	<script type="module" blocking="render" src="/js/justif/auto.js" data-justif-selector=":is(p, li, dd, blockquote, figcaption):not(td *)"></script>
 	<script>
@@ -206,6 +206,51 @@
 		window.addEventListener('resize', queue);
 		document.fonts.ready.then(queue);
 		queue();
+	})();
+</script>
+<script>
+	// On paper there is a margin on the right only, as in Tufte's books, so the labels which hang
+	// left of a drawing (the 250 units left of it, of its 720) are moved into that margin, right of
+	// the drawing and level with what they label, and the drawing takes the width of the text.
+	// Their place is set when the page is to be printed and put back after.
+	(function moveLabelsForPrint(){
+		const HANG = 250, WIDTH = 720, GAP = 12;
+		let drawings = [];
+		document.querySelectorAll('figure.hang-left svg.wide').forEach(function(svg){
+			let labels = Array.from(svg.querySelectorAll(':scope > text[text-anchor="end"]')).filter(function(text){
+				return parseFloat(text.getAttribute('x')) < HANG;
+			});
+			if (labels.length > 0) {
+				drawings.push({svg: svg, labels: labels, view: svg.getAttribute('viewBox'), x: labels.map(function(text){
+					return text.getAttribute('x');
+				})});
+			}
+		});
+
+		window.addEventListener('beforeprint', function(){
+			drawings.forEach(function(d){
+				// the text is 64% of the width of the paper and the drawing 156% of the text, so
+				// the drawing alone is as wide as the text when this is 156% of it, unless a
+				// label is too long for the margin, and then it is all drawn smaller
+				let width = (WIDTH - HANG)*1.56;
+				d.labels.forEach(function(text){
+					text.setAttribute('text-anchor', 'start');
+					text.setAttribute('x', WIDTH + GAP);
+					width = Math.max(width, WIDTH + GAP - HANG + text.getComputedTextLength());
+				});
+				let view = d.view.split(' ');
+				d.svg.setAttribute('viewBox', [HANG, view[1], width, view[3]].join(' '));
+			});
+		});
+		window.addEventListener('afterprint', function(){
+			drawings.forEach(function(d){
+				d.labels.forEach(function(text, i){
+					text.setAttribute('text-anchor', 'end');
+					text.setAttribute('x', d.x[i]);
+				});
+				d.svg.setAttribute('viewBox', d.view);
+			});
+		});
 	})();
 </script>
 </html>
