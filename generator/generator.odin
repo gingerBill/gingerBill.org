@@ -55,6 +55,14 @@ Series :: struct {
 	articles: [dynamic]Article,
 }
 
+// What a series may say about itself, in content/series/<its name as in its URL>.json
+Series_Info :: struct {
+	title:  string, // its name as set at the top of its page, in Markdown, where that is more than the name
+	image:  string, // the picture for a link to the series, e.g. "/images/name.png" at 1200x630
+	wide:   string, // a wide picture which the title is set on
+	credit: string, // what the wide picture is, in Markdown
+}
+
 Archetype :: struct {
 	title:       string,
 	description: string,
@@ -1045,16 +1053,33 @@ build_series :: proc(website: ^Website, name: string, series: ^Series) -> bool {
 	b := strings.builder_make(website.scratch_allocator)
 	w := strings.to_writer(&b)
 
-	write_header(w, fmt.aprintf("%s - gingerBill", name, allocator=website.scratch_allocator))
-
-	fmt.wprintf(w, "<h1>%s</h1>\n", series.name)
-	
 	prefaces := 0
 	for article in series.articles {
 		prefaces += 1 if article.preface else 0
 	}
 	parts := len(series.articles) - prefaces
-	fmt.wprintf(w, `<p class="series-count">A series in %d part%s</p>`+"\n\n", parts, "" if parts == 1 else "s")
+	count := fmt.aprintf("A series in %d part%s", parts, "" if parts == 1 else "s", allocator=website.scratch_allocator)
+
+	info: Series_Info
+	if data, err := os.read_entire_file(fmt.aprintf("content/series/%s.json", series.url_name, allocator=website.scratch_allocator), website.scratch_allocator); err == nil {
+		json.unmarshal_string(string(data), &info, .JSON5, website.scratch_allocator)
+	}
+
+	write_header(w, Archetype{title = name, description = count, image = info.image})
+
+	title := fmt.aprintf("<h1>%s</h1>\n"+`<p class="series-count">%s</p>`,
+		sidenote_md_to_html(info.title if info.title != "" else series.name, website.scratch_allocator), count,
+		allocator=website.scratch_allocator,
+	)
+	if info.wide != "" {
+		fmt.wprintf(w, `<div class="series-hero"><img src="%s" alt=""><div class="title">%s</div>`, info.wide, title)
+		if info.credit != "" {
+			fmt.wprintf(w, `<p class="credit">%s</p>`, sidenote_md_to_html(info.credit, website.scratch_allocator))
+		}
+		io.write_string(w, "</div>\n\n")
+	} else {
+		fmt.wprintf(w, "%s\n\n", title)
+	}
 
 	slice.sort_by(series.articles[:], proc(a, b: Article) -> bool {
 		if a.preface != b.preface {
