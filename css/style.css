@@ -631,8 +631,9 @@ ul.series .card img {
   }
 }
 
-/* a series with a wide picture of its own: its title is set on the picture, with what the picture is in its corner */
-.series-hero {
+/* a page with a wide picture of its own (a series, or the page which is not found): its title is set on the picture,
+   with what the picture is in its corner */
+.hero {
   position: relative;
   display: flex;
   align-items: flex-end;
@@ -645,7 +646,7 @@ ul.series .card img {
   background: #120f0c;
   box-shadow: 0 6px 18px rgba(0,0,0,0.35);
 }
-.series-hero img {
+.hero img {
   position: absolute;
   top: 0;
   left: 50%;
@@ -656,17 +657,17 @@ ul.series .card img {
   object-fit: cover;
 }
 /* the picture darkens towards the title */
-.series-hero::after {
+.hero::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(to bottom, rgba(15,15,15,0) 55%, rgba(15,15,15,0.85) 100%);
 }
-.series-hero .title, .series-hero .credit {
+.hero .title, .hero .credit {
   position: relative;
   z-index: 1;
 }
-.series-hero h1 {
+.hero h1 {
   font-size: 2.8em;
   font-style: italic;
   color: #fff;
@@ -674,14 +675,14 @@ ul.series .card img {
   text-shadow: 0 2px 14px rgba(0,0,0,0.9);
 }
 /* the part of the title which is given emphasis is in the colour of the site */
-.series-hero h1 em {
+.hero h1 em {
   color: #fd8000;
 }
-.series-hero .series-count {
+.hero .title p {
   color: #ddd;
   margin: 0;
 }
-.series-hero .credit {
+.hero .credit {
   font-size: 0.8em;
   font-style: italic;
   line-height: 1.5rem;
@@ -690,56 +691,61 @@ ul.series .card img {
   margin: 0;
 }
 @media only screen and (max-width: 700px) {
-  .series-hero h1 {
+  .hero h1 {
     font-size: 2em;
   }
   /* too narrow for the title and the credit side by side */
-  .series-hero {
+  .hero {
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-end;
     gap: 0;
     padding-bottom: 0.6em;
   }
-  .series-hero .credit {
+  .hero .credit {
     font-size: 0.7em;
   }
 }
 /* With :has() the picture runs the full width of the window and up behind the header of the site,
-   which is then set in white on it. --series-hero-left is how far the text column is from the left
+   which is then set in white on it. --hero-left is how far the text column is from the left
    of the window, which follows from the width and padding of body */
-html:has(.series-hero) {
+html:has(.hero) {
   overflow-x: clip;
 }
-body:has(> .series-hero) {
-  --series-hero-left: 8vw;
+body:has(> .hero) {
+  --hero-left: 8vw;
 }
 @media only screen and (min-width: 1201px) {
-  body:has(> .series-hero) {
-    --series-hero-left: calc((87.5vw - min(87.5vw, 1200px))/2 + 12.5vw);
+  body:has(> .hero) {
+    --hero-left: calc((87.5vw - min(87.5vw, 1200px))/2 + 12.5vw);
   }
 }
-body:has(> .series-hero) > header {
+body:has(> .hero) > header {
   position: absolute;
   z-index: 2;
 }
-body:has(> .series-hero) > header #logo a,
-body:has(> .series-hero) > header .menu a {
+body:has(> .hero) > header #logo a,
+body:has(> .hero) > header .menu a {
   color: #fff;
 }
-body:has(> .series-hero) > .series-hero {
+body:has(> .hero) > .hero {
   box-sizing: border-box;
   width: 100vw;
   height: clamp(300px, calc(40vw + 5.5em), 540px);
-  margin: 0 0 1.6em calc(-1*var(--series-hero-left));
-  padding-left: var(--series-hero-left);
-  padding-right: var(--series-hero-left);
+  margin: 0 0 1.6em calc(-1*var(--hero-left));
+  padding-left: var(--hero-left);
+  padding-right: var(--hero-left);
 }
-body:has(> .series-hero) > .series-hero img {
+body:has(> .hero) > .hero img {
   width: min(100vw, 1100px);
 }
+/* the picture of a page which has nothing else on it fills the window */
+body:has(> .hero) > .hero.whole {
+  height: max(420px, 100svh);
+  margin-bottom: 0;
+}
 /* and darkens under the header too */
-body:has(> .series-hero) > .series-hero::before {
+body:has(> .hero) > .hero::before {
   content: "";
   position: absolute;
   inset: 0 0 auto 0;
@@ -749,7 +755,7 @@ body:has(> .series-hero) > .series-hero::before {
 }
 /* wider than the picture, its sides fade into the band behind it */
 @media only screen and (min-width: 1100px) {
-  body:has(> .series-hero) > .series-hero img {
+  body:has(> .hero) > .hero img {
     -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16%, #000 84%, transparent 100%);
     mask-image: linear-gradient(to right, transparent 0, #000 16%, #000 84%, transparent 100%);
   }
