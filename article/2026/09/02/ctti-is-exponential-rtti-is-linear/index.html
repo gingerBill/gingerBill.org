@@ -10,12 +10,22 @@
 	<link rel="manifest" href="/site.webmanifest" />
 	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5" />
 	<meta name="msapplication-TileColor" content="#da532c" />
-	<meta name="theme-color" content="#ffffff" /><meta name="twitter:card" content="summary" />
+	<meta name="theme-color" content="#fd8000" /><meta name="description" content="Runtime Type Information (RTTI) has a cost, but it is a tame cost compared to Compile-Time Type Information (CTTI), which is sold as &#34;zero-cost&#34;, and it is anything but." />
+<link rel="canonical" href="https://www.gingerbill.org/article/2026/09/02/ctti-is-exponential-rtti-is-linear/" />
+<meta property="og:url" content="https://www.gingerbill.org/article/2026/09/02/ctti-is-exponential-rtti-is-linear/" />
+<meta property="og:site_name" content="gingerBill" />
+<meta property="og:locale" content="en_GB" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:site" content="@TheGingerBill" />
+<meta name="twitter:creator" content="@TheGingerBill" />
 <meta name="twitter:title" content="CTTI is Exponential, RTTI is Linear" />
-<meta name="twitter:description" content="AbstractRuntime Type Information (RTTI) has a cost, but it is a tame cost compared to Compile-Time Type Information (CTTI), which is sold as &#34;zero-cost&#34;, and it is anything but.RTTI&#39;s tables are a linear cost in the number of types (N types -&gt; N entries), single cost.The use of RTTI is a fixed constant cost, one procedure iterating over one table, no matter how many types exist.RTTI is effectively zero additional cost during semantic-checking, because there is nothing to specialize.CTTI does not necessarily need any extra tables, but usual..." />
-<meta property="og:type" content="article" />
+<meta name="twitter:description" content="Runtime Type Information (RTTI) has a cost, but it is a tame cost compared to Compile-Time Type Information (CTTI), which is sold as &#34;zero-cost&#34;, and it is anything but." />
+<meta name="twitter:image" content="https://www.gingerbill.org/apple-touch-icon.png" />
 <meta property="og:title" content="CTTI is Exponential, RTTI is Linear" />
-<meta property="og:description" content="AbstractRuntime Type Information (RTTI) has a cost, but it is a tame cost compared to Compile-Time Type Information (CTTI), which is sold as &#34;zero-cost&#34;, and it is anything but.RTTI&#39;s tables are a linear cost in the number of types (N types -&gt; N entries), single cost.The use of RTTI is a fixed constant cost, one procedure iterating over one table, no matter how many types exist.RTTI is effectively zero additional cost during semantic-checking, because there is nothing to specialize.CTTI does not necessarily need any extra tables, but usual..." />
+<meta property="og:description" content="Runtime Type Information (RTTI) has a cost, but it is a tame cost compared to Compile-Time Type Information (CTTI), which is sold as &#34;zero-cost&#34;, and it is anything but." />
+<meta property="og:image" content="https://www.gingerbill.org/apple-touch-icon.png" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-09-02" />
  <title>CTTI is Exponential, RTTI is Linear - gingerBill</title>
 	<link rel="stylesheet" href="/css/normalize.css" />
 	<link rel="stylesheet" href="/css/style.css?v=26" />

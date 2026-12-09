@@ -10,12 +10,22 @@
 	<link rel="manifest" href="/site.webmanifest" />
 	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5" />
 	<meta name="msapplication-TileColor" content="#da532c" />
-	<meta name="theme-color" content="#ffffff" /><meta name="twitter:card" content="summary" />
+	<meta name="theme-color" content="#fd8000" /><meta name="description" content="NOTE: This is based on, but completely rewritten, from a Twitter post:https://x.com/TheGingerBill/status/1802645945642799423 TL;DR: It makes Go feel too &#34;functional&#34; rather than being an…" />
+<link rel="canonical" href="https://www.gingerbill.org/article/2024/06/17/go-iterator-design/" />
+<meta property="og:url" content="https://www.gingerbill.org/article/2024/06/17/go-iterator-design/" />
+<meta property="og:site_name" content="gingerBill" />
+<meta property="og:locale" content="en_GB" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:site" content="@TheGingerBill" />
+<meta name="twitter:creator" content="@TheGingerBill" />
 <meta name="twitter:title" content="Why People are Angry over Go 1.23 Iterators" />
-<meta name="twitter:description" content="NOTE: This is based on, but completely rewritten, from a Twitter post:https://x.com/TheGingerBill/status/1802645945642799423TL;DR: It makes Go feel too &#34;functional&#34; rather than being an unabashed imperative language.I recently saw a post on Twitter showing the upcoming Go iterator design for Go 1.23 (August 2024). From what I can gather, many people seem to dislike the design. I wanted to give my thoughts on it as a language designer.The merged PR for the proposal can be found here:https://github.com/golang/go/issues/61897It has a in-depth explan..." />
-<meta property="og:type" content="article" />
+<meta name="twitter:description" content="NOTE: This is based on, but completely rewritten, from a Twitter post:https://x.com/TheGingerBill/status/1802645945642799423 TL;DR: It makes Go feel too &#34;functional&#34; rather than being an…" />
+<meta name="twitter:image" content="https://www.gingerbill.org/apple-touch-icon.png" />
 <meta property="og:title" content="Why People are Angry over Go 1.23 Iterators" />
-<meta property="og:description" content="NOTE: This is based on, but completely rewritten, from a Twitter post:https://x.com/TheGingerBill/status/1802645945642799423TL;DR: It makes Go feel too &#34;functional&#34; rather than being an unabashed imperative language.I recently saw a post on Twitter showing the upcoming Go iterator design for Go 1.23 (August 2024). From what I can gather, many people seem to dislike the design. I wanted to give my thoughts on it as a language designer.The merged PR for the proposal can be found here:https://github.com/golang/go/issues/61897It has a in-depth explan..." />
+<meta property="og:description" content="NOTE: This is based on, but completely rewritten, from a Twitter post:https://x.com/TheGingerBill/status/1802645945642799423 TL;DR: It makes Go feel too &#34;functional&#34; rather than being an…" />
+<meta property="og:image" content="https://www.gingerbill.org/apple-touch-icon.png" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2024-06-17" />
  <title>Why People are Angry over Go 1.23 Iterators - gingerBill</title>
 	<link rel="stylesheet" href="/css/normalize.css" />
 	<link rel="stylesheet" href="/css/style.css?v=26" />

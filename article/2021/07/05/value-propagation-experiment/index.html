@@ -10,12 +10,22 @@
 	<link rel="manifest" href="/site.webmanifest" />
 	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5" />
 	<meta name="msapplication-TileColor" content="#da532c" />
-	<meta name="theme-color" content="#ffffff" /><meta name="twitter:card" content="summary" />
+	<meta name="theme-color" content="#fd8000" /><meta name="description" content="[Originally from a Twitter Thread] Part 2 of this Experiment I recently experimented with adding a feature into Odin which allowed for a way to propagate a value by early returning if that value was…" />
+<link rel="canonical" href="https://www.gingerbill.org/article/2021/07/05/value-propagation-experiment/" />
+<meta property="og:url" content="https://www.gingerbill.org/article/2021/07/05/value-propagation-experiment/" />
+<meta property="og:site_name" content="gingerBill" />
+<meta property="og:locale" content="en_GB" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:site" content="@TheGingerBill" />
+<meta name="twitter:creator" content="@TheGingerBill" />
 <meta name="twitter:title" content="The Value Propagation Experiment" />
-<meta name="twitter:description" content="[Originally from a Twitter Thread]Part 2 of this ExperimentThe IdeaI recently experimented with adding a feature into Odin which allowed for a way to propagate a value by early returning if that value was  or not . It was in a similar vein to Rust&#39;s  which became , or Zig&#39;s , etc.I have now removed it from Odin. But why?The ProblemThe hypothesis was that that this idiom was common:where  may be an enum, a (discriminated) union, or any other kind of value that has .And replace it with⁠11 The concept of try worked by popping off the end value in ..." />
-<meta property="og:type" content="article" />
+<meta name="twitter:description" content="[Originally from a Twitter Thread] Part 2 of this Experiment I recently experimented with adding a feature into Odin which allowed for a way to propagate a value by early returning if that value was…" />
+<meta name="twitter:image" content="https://www.gingerbill.org/apple-touch-icon.png" />
 <meta property="og:title" content="The Value Propagation Experiment" />
-<meta property="og:description" content="[Originally from a Twitter Thread]Part 2 of this ExperimentThe IdeaI recently experimented with adding a feature into Odin which allowed for a way to propagate a value by early returning if that value was  or not . It was in a similar vein to Rust&#39;s  which became , or Zig&#39;s , etc.I have now removed it from Odin. But why?The ProblemThe hypothesis was that that this idiom was common:where  may be an enum, a (discriminated) union, or any other kind of value that has .And replace it with⁠11 The concept of try worked by popping off the end value in ..." />
+<meta property="og:description" content="[Originally from a Twitter Thread] Part 2 of this Experiment I recently experimented with adding a feature into Odin which allowed for a way to propagate a value by early returning if that value was…" />
+<meta property="og:image" content="https://www.gingerbill.org/apple-touch-icon.png" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2021-07-05" />
  <title>The Value Propagation Experiment - gingerBill</title>
 	<link rel="stylesheet" href="/css/normalize.css" />
 	<link rel="stylesheet" href="/css/style.css?v=26" />
