@@ -115,19 +115,40 @@ p, dl, ol, ul {
 }
 
 /* header and footer areas */
+/* the logo, which is the link to the home page, and then the other links on its line, or under it where there is no room */
+body > header nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1em 2.2em;
+  padding: 1.3em 0 0.5em;
+}
 .menu {
-  margin: 1em 0 0 0;
+  margin: 0;
   padding: 0;
+  line-height: 1;
 }
 .menu li {
   list-style-type: none;
   display: inline;
-  color: #ccc;
 }
-.menu li:not(:first-child):before {
-  padding: 0.5em;
-  content: " | ";
-  color: #ccc;
+.menu li + li {
+  margin-left: 1.4em;
+}
+.menu a {
+  font-style: italic;
+  font-size: 1.1em;
+  font-weight: 400;
+  color: #444;
+}
+.menu a:hover {
+  color: #fd8000;
+  text-decoration: none;
+}
+@media (prefers-color-scheme: dark) {
+  .menu a {
+    color: #ccc;
+  }
 }
 
 .article-meta {
@@ -273,6 +294,8 @@ blockquote footer {
 }
 
 h1#logo {
+  margin: 0;
+  line-height: 1;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
 }
 
