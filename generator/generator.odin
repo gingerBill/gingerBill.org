@@ -8,7 +8,6 @@ import "core:slice"
 import "core:strings"
 import "core:strconv"
 import "core:unicode"
-import "core:unicode/utf8"
 import "core:encoding/json"
 import "core:encoding/entity"
 import "core:mem/virtual"
@@ -166,17 +165,16 @@ validate_archetype :: proc(a: ^Archetype, allocator: runtime.Allocator) -> bool 
 	return true
 }
 
-// The start of a description, as much as a link to the page has room for: whole sentences if they fit, else whole words and "…"
+// The start of a description, as much as there is room for: whole sentences if they fit, else whole words and "…".
+// It is cut only at a space, so never in the middle of a character or an entity
 @(require_results)
-short_description :: proc(text: string) -> (short, ellipsis: string) {
-	MAX_DESCRIPTION :: 200
-
+short_description :: proc(text: string, max_len := 200) -> (short, ellipsis: string) {
 	text := strings.trim_space(text)
-	if len(text) <= MAX_DESCRIPTION {
+	if len(text) <= max_len {
 		return text, ""
 	}
 	end := 0
-	for i in 1..<MAX_DESCRIPTION {
+	for i in 1..<max_len {
 		if text[i] == ' ' && strings.index_byte(".?!", text[i-1]) >= 0 {
 			end = i
 		}
@@ -185,7 +183,7 @@ short_description :: proc(text: string) -> (short, ellipsis: string) {
 	if end >= 40 {
 		return text[:end], ""
 	}
-	end = strings.last_index_byte(text[:MAX_DESCRIPTION], ' ')
+	end = strings.last_index_byte(text[:max_len], ' ')
 	return strings.trim_right(text[:max(end, 0)], ",;:"), "…"
 }
 
@@ -960,9 +958,7 @@ build_rss_feed :: proc(website: ^Website) -> bool {
 
 
 			io.write_string(w, "\t\t<title>")
-			title := strings.trim_space(article.title)
-			title, _ = strings.replace_all(title, "&mdash;", "", website.scratch_allocator)
-			title, _ = strings.replace_all(title, "&nbsp;", "", website.scratch_allocator)
+			title, _ := entity.escape_html(strings.trim_space(article.title), website.scratch_allocator)
 			io.write_string(w, title)
 			io.write_string(w, "</title>\n")
 			io.write_string(w, "\t\t<link>")
@@ -1016,63 +1012,14 @@ build_rss_feed :: proc(website: ^Website) -> bool {
 
 
 			io.write_string(w, "\t\t<description>")
-
 			if article.description != "" {
-				io.write_string(w, article.description)
+				description, _ := entity.escape_html(article.description, website.scratch_allocator)
+				io.write_string(w, description)
 			} else {
-				summary := article.summary
-				summary = summary[:min(len(summary), 4*140)]
-
-				new_summary := make([]byte, len(summary))
-				dst := 0
-				for src := 0; src < len(summary); /**/ {
-					r, w := utf8.decode_rune(summary[src:]); src += w
-
-					switch r {
-					case '“': new_summary[dst] = '"';  dst += 1
-					case '”': new_summary[dst] = '"';  dst += 1
-					case '’': new_summary[dst] = '\''; dst += 1
-					case '&':
-						r, w = utf8.decode_rune(summary[src:]); src += w
-						switch {
-						case strings.has_prefix(summary[src:], "mdash"):
-							src += 6
-						case strings.has_prefix(summary[src:], "ndash"):
-							src += 6
-						case:
-							for src+1 < len(summary) {
-								src += 1
-								if summary[src] == ';' {
-									break
-								}
-							}
-						}
-
-					case:
-						if r == 0 {
-							continue
-						}
-						if unicode.is_print(r) {
-							new_summary[dst] = byte(r)
-							dst += 1
-						}
-					}
-				}
-
-				// summary, _ = strings.replace_all(summary, "￿?", "", website.scratch_allocator)
-				// summary, _ = strings.replace_all(summary, "&mdash;", "", website.scratch_allocator)
-				// summary, _ = strings.replace_all(summary, "&mdash;", "", website.scratch_allocator)
-				// summary, _ = strings.replace_all(summary, "&nbsp;", "", website.scratch_allocator)
-				// summary, _ = strings.replace_all(summary, "&#34;", "\"", website.scratch_allocator)
-				// summary, _ = strings.replace_all(summary, "&#39;", "\'", website.scratch_allocator)
-				// summary, _ = strings.replace_all(summary, "“", "\"", website.scratch_allocator)
-				// summary, _ = strings.replace_all(summary, "”", "\"", website.scratch_allocator)
-
-
-				io.write_string(w, string(new_summary[:dst]))
-				if dst != len(article.summary) {
-					io.write_string(w, "...")
-				}
+				// a summary is escaped already, with only the entities which XML has as well
+				summary, ellipsis := short_description(article.summary, 4*140)
+				io.write_string(w, summary)
+				io.write_string(w, ellipsis)
 			}
 			io.write_string(w, "</description>\n")
 		}
