@@ -15,7 +15,7 @@
 	],
 	"margins": "both",
 	"contents": true,
-	"image": "/images/made-to-measure.png",
+	"image": "/images/made-to-measure.jpg",
 }
 ---
 

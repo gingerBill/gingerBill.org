@@ -1,6 +1,8 @@
 {
-	"image":  "/images/the-billion-dollar-mistake.png",
+	"title":  "The *Billion* Dollar Mistake",
+	"image":  "/images/the-billion-dollar-mistake.jpg",
 	"wide":   "/images/the-billion-dollar-mistake-wide.jpg",
+	"small":  "/images/the-billion-dollar-mistake-small.jpg",
 	"focus":  "50% 60%",
 	"credit": "Claude-Joseph Vernet, *A Shipwreck in Stormy Seas*, 1773"
 }

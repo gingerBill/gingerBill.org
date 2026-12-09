@@ -15,7 +15,7 @@
 	],
 	"margins": "both",
 	"contents": true,
-	"image": "/images/horses-for-courses.png",
+	"image": "/images/horses-for-courses.jpg",
 }
 ---
 

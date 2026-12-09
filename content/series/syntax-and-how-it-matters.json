@@ -1,6 +1,8 @@
 {
-	"image":  "/images/syntax-and-how-it-matters.png",
+	"title":  "Syntax *and* How it Matters",
+	"image":  "/images/syntax-and-how-it-matters.jpg",
 	"wide":   "/images/syntax-and-how-it-matters-wide.jpg",
+	"small":  "/images/syntax-and-how-it-matters-small.jpg",
 	"focus":  "50% 20%",
 	"credit": "Pieter Bruegel the Elder, *The Tower of Babel*, 1563"
 }

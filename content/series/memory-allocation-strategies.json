@@ -1,6 +1,7 @@
 {
-	"image":  "/images/memory-allocation-strategies.png",
+	"image":  "/images/memory-allocation-strategies.jpg",
 	"wide":   "/images/memory-allocation-strategies-wide.jpg",
+	"small":  "/images/memory-allocation-strategies-small.jpg",
 	"focus":  "50% 70%",
 	"credit": "Jan Davidsz. de Heem, *Still Life with Books and a Violin*, 1628"
 }

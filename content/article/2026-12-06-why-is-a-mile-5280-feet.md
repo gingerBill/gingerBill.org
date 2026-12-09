@@ -15,7 +15,7 @@
 	],
 	"margins": "both",
 	"contents": true,
-	"image": "/images/why-is-a-mile-5280-feet.png",
+	"image": "/images/why-is-a-mile-5280-feet.jpg",
 }
 ---
 

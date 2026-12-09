@@ -1,7 +1,8 @@
 {
 	"title":  "By Custom *or* By Design",
-	"image":  "/images/by-custom-or-by-design.png",
+	"image":  "/images/by-custom-or-by-design.jpg",
 	"wide":   "/images/by-custom-or-by-design-wide.jpg",
+	"small":  "/images/by-custom-or-by-design-small.jpg",
 	"focus":  "50% 63%",
 	"credit": "Johannes Vermeer, *The Geographer*, 1669"
 }
