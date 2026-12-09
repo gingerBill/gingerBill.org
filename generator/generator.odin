@@ -1155,7 +1155,7 @@ build_series :: proc(website: ^Website, name: string, series: ^Series) -> bool {
 		allocator=website.scratch_allocator,
 	)
 	if series.wide != "" {
-		fmt.wprintf(w, `<div class="series-hero">%s<div class="title">%s</div>`, series_picture(website, series, series.wide), title)
+		fmt.wprintf(w, `<div class="hero">%s<div class="title">%s</div>`, series_picture(website, series, series.wide), title)
 		if series.credit != "" {
 			fmt.wprintf(w, `<p class="credit">%s</p>`, sidenote_md_to_html(series.credit, website.scratch_allocator))
 		}
