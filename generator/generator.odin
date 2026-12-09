@@ -337,6 +337,8 @@ build_article :: proc(website: ^Website, fi: os.File_Info, archetype: Archetype,
 		}
 
 		fmt.wprintfln(w, `<p><span class="date">%s</span></p>`, archetype.date)
+		// where the article is, for a printed copy of it
+		fmt.wprintfln(w, `<p class="print-url">www.gingerbill.org%s</p>`, page_url)
 		if archetype.author != "Ginger Bill" {
 			fmt.wprintfln(w, `<p><span class="series">Author:</span> <span class="author">%s</span></p>`, archetype.author)
 		}
