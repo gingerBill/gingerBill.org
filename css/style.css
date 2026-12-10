@@ -858,10 +858,10 @@ article table td, article table th {
   padding: 0.4em 0.85em;
 }
 
-/* A table in an article with "margins": "both" is ruled as the figures are:
+/* A table in an article with "margins": "both" or "tables": "ruled" is ruled as the figures are:
    a rule above and below and one under the headings, faint rules between the
    columns, and nothing down the outside. */
-main.margins-both table {
+main:is(.margins-both, .tables-ruled) table {
   --table-rule:  #888;
   --table-faint: #ddd;
   border: none;
@@ -870,57 +870,57 @@ main.margins-both table {
   margin: 1.5em auto;
   font-variant-numeric: tabular-nums;
 }
-main.margins-both table tr {
+main:is(.margins-both, .tables-ruled) table tr {
   border: none;
 }
-main.margins-both table td, main.margins-both table th {
+main:is(.margins-both, .tables-ruled) table td, main:is(.margins-both, .tables-ruled) table th {
   border: none;
   padding: 0.25em 0.85em;
   text-align: left;
   vertical-align: top;
 }
-main.margins-both table th {
+main:is(.margins-both, .tables-ruled) table th {
   font-weight: normal;
   font-style: italic;
   border-bottom: 1px solid var(--table-rule);
 }
-main.margins-both table td + td, main.margins-both table th + th {
+main:is(.margins-both, .tables-ruled) table td + td, main:is(.margins-both, .tables-ruled) table th + th {
   border-left: 1px solid var(--table-faint);
 }
-main.margins-both table td:first-child, main.margins-both table th:first-child {
+main:is(.margins-both, .tables-ruled) table td:first-child, main:is(.margins-both, .tables-ruled) table th:first-child {
   padding-left: 0;
 }
 /* the first column names its row, and a name is not broken across lines */
-main.margins-both table td:first-child {
+main:is(.margins-both, .tables-ruled) table td:first-child {
   -webkit-hyphens: manual;
           hyphens: manual;
 }
-main.margins-both table td:last-child, main.margins-both table th:last-child {
+main:is(.margins-both, .tables-ruled) table td:last-child, main:is(.margins-both, .tables-ruled) table th:last-child {
   padding-right: 0;
 }
-main.margins-both table .right {
+main:is(.margins-both, .tables-ruled) table .right {
   text-align: right;
 }
 /* on a narrow screen the tables are set smaller, and no word in them is broken */
 @media (max-width: 700px) {
-  main.margins-both table {
+  main:is(.margins-both, .tables-ruled) table {
     font-size: 0.85em;
   }
-  main.margins-both table td, main.margins-both table th {
+  main:is(.margins-both, .tables-ruled) table td, main:is(.margins-both, .tables-ruled) table th {
     -webkit-hyphens: manual;
             hyphens: manual;
     padding-left:  0.4em;
     padding-right: 0.4em;
   }
-  main.margins-both table td:first-child, main.margins-both table th:first-child {
+  main:is(.margins-both, .tables-ruled) table td:first-child, main:is(.margins-both, .tables-ruled) table th:first-child {
     padding-left: 0;
   }
-  main.margins-both table td:last-child, main.margins-both table th:last-child {
+  main:is(.margins-both, .tables-ruled) table td:last-child, main:is(.margins-both, .tables-ruled) table th:last-child {
     padding-right: 0;
   }
 }
 @media (prefers-color-scheme: dark) {
-  main.margins-both table {
+  main:is(.margins-both, .tables-ruled) table {
     --table-rule:  #bbb;
     --table-faint: #3a3a3a;
   }
@@ -1257,14 +1257,15 @@ aside.detail > :last-child {
     width: 64.52%;
     margin-left: 6.45%;
   }
-  /* a full-width picture reaches across the same space */
+  /* a full-width picture lines up with the left of the text and reaches across the
+     notes on the right (to 145%), and its caption stays under the text (100/145) */
   figure.full-width:not(.hang-left) {
-    width: 155%;
-    margin-left: -10%;
+    width: 145%;
+    margin-left: 0;
   }
   figure.full-width:not(.hang-left) figcaption {
-    width: 64.52%;
-    margin-left: 6.45%;
+    width: 68.97%;
+    margin-left: 0;
   }
 }
 
