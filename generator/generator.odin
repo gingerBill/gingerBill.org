@@ -77,6 +77,7 @@ Archetype :: struct {
 	aliases:     []string,
 	series:      []string,
 	margins:     string, // "right" (the default) or "both"
+	tables:      string, // "boxed" (the default) or "ruled" (the default with "both" margins)
 	image:       string, // the picture for a link to the article, e.g. "/images/name.png" at 1200x630
 	part:        int,    // where it comes in its series, for parts which share a date
 	contents:    bool,   // list its sections under its TL;DR
@@ -160,6 +161,10 @@ validate_archetype :: proc(a: ^Archetype, allocator: runtime.Allocator) -> bool 
 
 	if a.margins == "" {
 		a.margins = "right"
+	}
+
+	if a.tables == "" {
+		a.tables = "ruled" if a.margins == "both" else "boxed"
 	}
 
 	return true
@@ -303,7 +308,7 @@ build_article :: proc(website: ^Website, fi: os.File_Info, archetype: Archetype,
 		// the pre-push hook looks for this, so that a draft cannot be pushed by mistake
 		io.write_string(w, DRAFT_MARKER+"\n")
 	}
-	fmt.wprintfln(w, `<main class="margins-%s"><article class="article-meta">`, archetype.margins)
+	fmt.wprintfln(w, `<main class="margins-%s tables-%s"><article class="article-meta">`, archetype.margins, archetype.tables)
 	{
 		io.write_string(w, `<header>`+"\n")
 		defer io.write_string(w, `</header>`+"\n")
