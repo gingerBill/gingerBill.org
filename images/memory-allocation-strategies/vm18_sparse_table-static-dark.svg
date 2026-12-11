@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="372" viewBox="0 0 630 372" role="img" style="stroke-linecap:round;stroke-linejoin:round;"><title>A sparse table only commits the pages that hold entries</title><desc>Top: twelve IDs handed out in order fill two pages of a table reserved for every possible ID; on Linux, reading a page that was never written maps one shared page of zeros. Bottom: the same twelve entries placed by a hash land in eleven different pages.</desc><style>
+.s{font-family:Arial, Helvetica, sans-serif;}
+.m{font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;}
+.ink{fill:#111;}
+.on{fill:#111;}
+.mu{fill:#555;}
+.inv{fill:#fff;}
+.bx{stroke:#111;stroke-width:2px;}
+.bt{stroke:#111;stroke-width:1px;}
+.ln{stroke:#111;stroke-width:2px;fill:none;}
+.lt{stroke:#111;stroke-width:1.25px;fill:none;}
+.dl{stroke:#111;stroke-width:1.5px;fill:none;stroke-dasharray:5 4;}
+.ah{fill:#111;}
+.pg{fill:#fff;}
+.pg2{fill:#f1f1f1;}
+.ht{stroke:#aaa;stroke-width:1.5px;}
+.glow{fill:none;stroke:#fd8000;stroke-width:4px;}
+.glowf{fill:#fd8000;}
+.dr{stroke-dasharray:1;stroke-dashoffset:0;}
+.so{display:none;}
+
+  .ink{fill:#ddd;}
+  .mu{fill:#b8b8b8;}
+  .bx,.bt{stroke:#ddd;}
+  .ln,.lt,.dl{stroke:#ddd;}
+  .ah{fill:#ddd;}
+  .pg{fill:#1d1d1d;}
+  .pg2{fill:#2a2a2a;}
+  .ht{stroke:#555;}
+
+
+.ao{display:none;}
+.so{display:inline;}
+</style><defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" class="ht"/></pattern></defs>
+<text x="27" y="30" text-anchor="start" style="font-size:14px;font-weight:bold" class="s ink">IDs handed out in order</text>
+<text x="27" y="48" text-anchor="start" style="font-size:12px" class="s mu">12 entries land in 2 pages, and the rest of the table stays reserved</text>
+<rect x="27" y="60" width="576" height="46" style="fill:url(#hatch)" class="bx"/>
+<rect x="27" y="60" width="36" height="46" class="bx pg a a2"/>
+<rect x="26" y="59" width="38" height="48" class="glow ao a a4"/>
+<rect x="63" y="60" width="36" height="46" class="bx pg a a6"/>
+<rect x="62" y="59" width="38" height="48" class="glow ao a a8"/>
+<rect x="243" y="60" width="36" height="46" class="bx pg2 a a10"/>
+<rect x="423" y="60" width="36" height="46" class="bx pg2 a a12"/>
+<line x1="63" y1="60" x2="63" y2="106" class="lt"/>
+<line x1="99" y1="60" x2="99" y2="106" class="lt"/>
+<line x1="135" y1="60" x2="135" y2="106" class="lt"/>
+<line x1="171" y1="60" x2="171" y2="106" class="lt"/>
+<line x1="207" y1="60" x2="207" y2="106" class="lt"/>
+<line x1="243" y1="60" x2="243" y2="106" class="lt"/>
+<line x1="279" y1="60" x2="279" y2="106" class="lt"/>
+<line x1="315" y1="60" x2="315" y2="106" class="lt"/>
+<line x1="351" y1="60" x2="351" y2="106" class="lt"/>
+<line x1="387" y1="60" x2="387" y2="106" class="lt"/>
+<line x1="423" y1="60" x2="423" y2="106" class="lt"/>
+<line x1="459" y1="60" x2="459" y2="106" class="lt"/>
+<line x1="495" y1="60" x2="495" y2="106" class="lt"/>
+<line x1="531" y1="60" x2="531" y2="106" class="lt"/>
+<line x1="567" y1="60" x2="567" y2="106" class="lt"/>
+<rect x="27.75" y="68" width="3" height="30" style="fill:#44ed44" class="a a14"/>
+<rect x="32.25" y="68" width="3" height="30" style="fill:#44ed44" class="a a16"/>
+<rect x="36.75" y="68" width="3" height="30" style="fill:#44ed44" class="a a18"/>
+<rect x="41.25" y="68" width="3" height="30" style="fill:#44ed44" class="a a20"/>
+<rect x="45.75" y="68" width="3" height="30" style="fill:#44ed44" class="a a22"/>
+<rect x="50.25" y="68" width="3" height="30" style="fill:#44ed44" class="a a24"/>
+<rect x="54.75" y="68" width="3" height="30" style="fill:#44ed44" class="a a26"/>
+<rect x="59.25" y="68" width="3" height="30" style="fill:#44ed44" class="a a28"/>
+<rect x="63.75" y="68" width="3" height="30" style="fill:#44ed44" class="a a30"/>
+<rect x="68.25" y="68" width="3" height="30" style="fill:#44ed44" class="a a32"/>
+<rect x="72.75" y="68" width="3" height="30" style="fill:#44ed44" class="a a34"/>
+<rect x="77.25" y="68" width="3" height="30" style="fill:#44ed44" class="a a36"/>
+<text x="261" y="88" text-anchor="middle" style="font-size:13px" class="m mu a a38">0</text>
+<text x="441" y="88" text-anchor="middle" style="font-size:13px" class="m mu a a40">0</text>
+<path d="M261,110 L296.36,133.87" class="dl a a42"/>
+<path d="M301,137 L293.12,135.62 L296.77,130.21 Z" class="ah a a44"/>
+<path d="M441,110 L405.64,133.87" class="dl a a46"/>
+<path d="M401,137 L405.23,130.21 L408.88,135.62 Z" class="ah a a48"/>
+<rect x="279" y="140" width="144" height="30" class="bx pg2 a a50"/>
+<text x="351" y="160" text-anchor="middle" style="font-size:12.5px;font-weight:bold" class="s ink a a52">zero page</text>
+<text x="351" y="188" text-anchor="middle" style="font-size:11.5px" class="s mu a a54">on Linux, pages that are read but never written share it</text>
+<text x="27" y="222" text-anchor="start" style="font-size:14px;font-weight:bold" class="s ink">The same 12 entries placed by a hash</text>
+<text x="27" y="240" text-anchor="start" style="font-size:12px" class="s mu">almost every entry commits a page of its own, 11 in all</text>
+<rect x="27" y="252" width="576" height="46" style="fill:url(#hatch)" class="bx"/>
+<rect x="135" y="252" width="36" height="46" class="bx pg a a56"/>
+<rect x="134" y="251" width="38" height="48" class="glow ao a a58"/>
+<rect x="495" y="252" width="36" height="46" class="bx pg a a60"/>
+<rect x="494" y="251" width="38" height="48" class="glow ao a a62"/>
+<rect x="279" y="252" width="36" height="46" class="bx pg a a64"/>
+<rect x="278" y="251" width="38" height="48" class="glow ao a a66"/>
+<rect x="27" y="252" width="36" height="46" class="bx pg a a68"/>
+<rect x="26" y="251" width="38" height="48" class="glow ao a a70"/>
+<rect x="387" y="252" width="36" height="46" class="bx pg a a72"/>
+<rect x="386" y="251" width="38" height="48" class="glow ao a a74"/>
+<rect x="207" y="252" width="36" height="46" class="bx pg a a76"/>
+<rect x="206" y="251" width="38" height="48" class="glow ao a a78"/>
+<rect x="531" y="252" width="36" height="46" class="bx pg a a80"/>
+<rect x="530" y="251" width="38" height="48" class="glow ao a a82"/>
+<rect x="63" y="252" width="36" height="46" class="bx pg a a84"/>
+<rect x="62" y="251" width="38" height="48" class="glow ao a a86"/>
+<rect x="351" y="252" width="36" height="46" class="bx pg a a88"/>
+<rect x="350" y="251" width="38" height="48" class="glow ao a a90"/>
+<rect x="171" y="252" width="36" height="46" class="bx pg a a92"/>
+<rect x="170" y="251" width="38" height="48" class="glow ao a a94"/>
+<rect x="423" y="252" width="36" height="46" class="bx pg a a96"/>
+<rect x="422" y="251" width="38" height="48" class="glow ao a a98"/>
+<line x1="63" y1="252" x2="63" y2="298" class="lt"/>
+<line x1="99" y1="252" x2="99" y2="298" class="lt"/>
+<line x1="135" y1="252" x2="135" y2="298" class="lt"/>
+<line x1="171" y1="252" x2="171" y2="298" class="lt"/>
+<line x1="207" y1="252" x2="207" y2="298" class="lt"/>
+<line x1="243" y1="252" x2="243" y2="298" class="lt"/>
+<line x1="279" y1="252" x2="279" y2="298" class="lt"/>
+<line x1="315" y1="252" x2="315" y2="298" class="lt"/>
+<line x1="351" y1="252" x2="351" y2="298" class="lt"/>
+<line x1="387" y1="252" x2="387" y2="298" class="lt"/>
+<line x1="423" y1="252" x2="423" y2="298" class="lt"/>
+<line x1="459" y1="252" x2="459" y2="298" class="lt"/>
+<line x1="495" y1="252" x2="495" y2="298" class="lt"/>
+<line x1="531" y1="252" x2="531" y2="298" class="lt"/>
+<line x1="567" y1="252" x2="567" y2="298" class="lt"/>
+<rect x="144.75" y="260" width="3" height="30" style="fill:#44ed44" class="a a100"/>
+<rect x="518.25" y="260" width="3" height="30" style="fill:#44ed44" class="a a102"/>
+<rect x="284.25" y="260" width="3" height="30" style="fill:#44ed44" class="a a104"/>
+<rect x="54.75" y="260" width="3" height="30" style="fill:#44ed44" class="a a106"/>
+<rect x="401.25" y="260" width="3" height="30" style="fill:#44ed44" class="a a108"/>
+<rect x="239.25" y="260" width="3" height="30" style="fill:#44ed44" class="a a110"/>
+<rect x="531.75" y="260" width="3" height="30" style="fill:#44ed44" class="a a112"/>
+<rect x="81.75" y="260" width="3" height="30" style="fill:#44ed44" class="a a114"/>
+<rect x="360.75" y="260" width="3" height="30" style="fill:#44ed44" class="a a116"/>
+<rect x="500.25" y="260" width="3" height="30" style="fill:#44ed44" class="a a118"/>
+<rect x="194.25" y="260" width="3" height="30" style="fill:#44ed44" class="a a120"/>
+<rect x="450.75" y="260" width="3" height="30" style="fill:#44ed44" class="a a122"/>
+<text x="315" y="332" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a124">IDs handed out in order fill one page before the next</text>
+<text x="315" y="332" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a126">Reading a page that was never written costs nothing</text>
+<text x="315" y="332" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a128">Hashed keys scatter, and nearly every entry commits a page</text>
+<text x="315" y="332" text-anchor="middle" style="font-size:12.5px" class="s ink so">Sparse tables pay off when the IDs in use cluster together</text>
+<text x="315" y="356" text-anchor="middle" style="font-size:12px" class="s mu">the whole table is reserved up front, but only pages that hold entries are committed</text>
+</svg>

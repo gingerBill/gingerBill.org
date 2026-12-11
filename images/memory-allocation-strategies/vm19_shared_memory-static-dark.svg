@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="362" viewBox="0 0 630 362" role="img" style="stroke-linecap:round;stroke-linejoin:round;"><title>Two processes sharing memory</title><desc>The page tables of two processes point at the same three physical frames, at different virtual addresses in each process. A write by process A is immediately visible to process B, at the same offset but a different address.</desc><style>
+.s{font-family:Arial, Helvetica, sans-serif;}
+.m{font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;}
+.ink{fill:#111;}
+.on{fill:#111;}
+.mu{fill:#555;}
+.inv{fill:#fff;}
+.bx{stroke:#111;stroke-width:2px;}
+.bt{stroke:#111;stroke-width:1px;}
+.ln{stroke:#111;stroke-width:2px;fill:none;}
+.lt{stroke:#111;stroke-width:1.25px;fill:none;}
+.dl{stroke:#111;stroke-width:1.5px;fill:none;stroke-dasharray:5 4;}
+.ah{fill:#111;}
+.pg{fill:#fff;}
+.pg2{fill:#f1f1f1;}
+.ht{stroke:#aaa;stroke-width:1.5px;}
+.glow{fill:none;stroke:#fd8000;stroke-width:4px;}
+.glowf{fill:#fd8000;}
+.dr{stroke-dasharray:1;stroke-dashoffset:0;}
+.so{display:none;}
+
+  .ink{fill:#ddd;}
+  .mu{fill:#b8b8b8;}
+  .bx,.bt{stroke:#ddd;}
+  .ln,.lt,.dl{stroke:#ddd;}
+  .ah{fill:#ddd;}
+  .pg{fill:#1d1d1d;}
+  .pg2{fill:#2a2a2a;}
+  .ht{stroke:#555;}
+
+
+.ao{display:none;}
+.so{display:inline;}
+</style>
+<text x="89" y="30" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink">process A</text>
+<text x="315" y="30" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink">physical memory</text>
+<text x="541" y="30" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink">process B</text>
+<rect x="14" y="56" width="150" height="40" style="fill:#edba44;fill-opacity:.35" class="bx"/>
+<text x="22" y="81" text-anchor="start" style="font-size:11.5px" class="m ink">0x7F3A_0000</text>
+<rect x="466" y="140" width="150" height="40" style="fill:#edba44;fill-opacity:.35" class="bx"/>
+<text x="474" y="165" text-anchor="start" style="font-size:11.5px" class="m ink">0x5512_3000</text>
+<rect x="240" y="76" width="150" height="40" style="fill:#edba44;fill-opacity:.35" class="bx"/>
+<text x="250" y="101" text-anchor="start" style="font-size:11.5px" class="s mu">frame 0</text>
+<path d="M164,76 C202,76 202,96 234.4,96" style="stroke:#edba44;stroke-width:2.5px" class="ln"/>
+<path d="M240,96 L232,92.4 L232,99.6 Z" style="fill:#edba44"/>
+<path d="M466,160 C428,160 428,96 395.6,96" style="stroke:#edba44;stroke-width:2.5px" class="ln"/>
+<path d="M390,96 L398,92.4 L398,99.6 Z" style="fill:#edba44"/>
+<rect x="14" y="96" width="150" height="40" style="fill:#44cded;fill-opacity:.35" class="bx"/>
+<text x="22" y="121" text-anchor="start" style="font-size:11.5px" class="m ink">0x7F3A_1000</text>
+<rect x="466" y="180" width="150" height="40" style="fill:#44cded;fill-opacity:.35" class="bx"/>
+<text x="474" y="205" text-anchor="start" style="font-size:11.5px" class="m ink">0x5512_4000</text>
+<rect x="240" y="134" width="150" height="40" style="fill:#44cded;fill-opacity:.35" class="bx"/>
+<text x="250" y="159" text-anchor="start" style="font-size:11.5px" class="s mu">frame 1</text>
+<path d="M164,116 C202,116 202,154 234.4,154" style="stroke:#44cded;stroke-width:2.5px" class="ln"/>
+<path d="M240,154 L232,150.4 L232,157.6 Z" style="fill:#44cded"/>
+<path d="M466,200 C428,200 428,154 395.6,154" style="stroke:#44cded;stroke-width:2.5px" class="ln"/>
+<path d="M390,154 L398,150.4 L398,157.6 Z" style="fill:#44cded"/>
+<rect x="14" y="136" width="150" height="40" style="fill:#44ed44;fill-opacity:.35" class="bx"/>
+<text x="22" y="161" text-anchor="start" style="font-size:11.5px" class="m ink">0x7F3A_2000</text>
+<rect x="466" y="220" width="150" height="40" style="fill:#44ed44;fill-opacity:.35" class="bx"/>
+<text x="474" y="245" text-anchor="start" style="font-size:11.5px" class="m ink">0x5512_5000</text>
+<rect x="240" y="192" width="150" height="40" style="fill:#44ed44;fill-opacity:.35" class="bx"/>
+<text x="250" y="217" text-anchor="start" style="font-size:11.5px" class="s mu">frame 2</text>
+<path d="M164,156 C202,156 202,212 234.4,212" style="stroke:#44ed44;stroke-width:2.5px" class="ln"/>
+<path d="M240,212 L232,208.4 L232,215.6 Z" style="fill:#44ed44"/>
+<path d="M466,240 C428,240 428,212 395.6,212" style="stroke:#44ed44;stroke-width:2.5px" class="ln"/>
+<path d="M390,212 L398,208.4 L398,215.6 Z" style="fill:#44ed44"/>
+<rect x="106" y="65" width="52" height="22" style="fill:#fff" class="bt a a2"/>
+<text x="132" y="81" text-anchor="middle" style="font-size:11.5px;font-weight:bold" class="m on a a4">hello</text>
+<rect x="332" y="85" width="52" height="22" style="fill:#fff" class="bt a a6"/>
+<text x="358" y="101" text-anchor="middle" style="font-size:11.5px;font-weight:bold" class="m on a a8">hello</text>
+<rect x="558" y="149" width="52" height="22" style="fill:#fff" class="bt a a10"/>
+<text x="584" y="165" text-anchor="middle" style="font-size:11.5px;font-weight:bold" class="m on a a12">hello</text>
+<rect x="12" y="54" width="154" height="44" class="glow ao a a14"/>
+<rect x="464" y="138" width="154" height="44" class="glow ao a a16"/>
+<text x="89" y="200" text-anchor="middle" style="font-size:12.5px;font-weight:bold" class="s ink ao a a18">A writes</text>
+<text x="541" y="128" text-anchor="middle" style="font-size:12.5px;font-weight:bold" class="s ink ao a a20">B sees it at once</text>
+<text x="89" y="300" text-anchor="middle" style="font-size:11.5px" class="m ink a a22">&quot;hello&quot; at 0x7F3A_0FAC</text>
+<text x="541" y="300" text-anchor="middle" style="font-size:11.5px" class="m ink a a24">&quot;hello&quot; at 0x5512_3FAC</text>
+<text x="315" y="300" text-anchor="middle" style="font-size:12px;font-weight:bold" class="s ink a a26">offset 0xFAC in both</text>
+<text x="315" y="330" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a28">Both page tables point at the same frames</text>
+<text x="315" y="330" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a30">A writes, and B sees it at once, with no copy and no system call</text>
+<text x="315" y="330" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a32">The addresses differ, which is why offsets beat pointers</text>
+<text x="315" y="330" text-anchor="middle" style="font-size:12.5px" class="s ink so">Two page tables, one set of frames, at different addresses</text>
+<text x="315" y="352" text-anchor="middle" style="font-size:12px" class="s mu">Sharing does not synchronize anything, which still needs atomics or locks</text>
+</svg>

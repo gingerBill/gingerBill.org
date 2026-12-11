@@ -6,6 +6,13 @@
 	<link>https://www.gingerbill.org/article/</link>
 	<description>Articles by gingerBill</description>
 	<item>
+		<title>Virtual Memory in Practice</title>
+		<link>https://www.gingerbill.org/article/2026/12/11/memory-allocation-strategies-008/</link>
+		<guid>https://www.gingerbill.org/article/2026/12/11/memory-allocation-strategies-008/</guid>
+		<pubDate>Fri, 11 Dec 2026 09:00:00 +0000</pubDate>
+		<description>In the previous article, we looked at how virtual memory works, including how the hardware translates addresses, and how the operating system exposes reserving and committing memory. Now that we know how virtual memory works, how do we use it? Even if it should be obvious by now, every byte that a program gets from the operating system comes through virtual memory. In fact, every byte a program can address is virtual memory. This means that everything is built on top of these constructs, including something like malloc.</description>
+	</item>
+	<item>
 		<title>Virtual Memory</title>
 		<link>https://www.gingerbill.org/article/2026/12/11/memory-allocation-strategies-007/</link>
 		<guid>https://www.gingerbill.org/article/2026/12/11/memory-allocation-strategies-007/</guid>
