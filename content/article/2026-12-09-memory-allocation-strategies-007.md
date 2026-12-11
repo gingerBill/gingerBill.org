@@ -36,7 +36,7 @@ Every process is given its own *virtual* address space by the operating system. 
 That extra step of mapping every address is what makes virtual memory *extremely* useful, and nearly everything it offers comes from one of three properties.
 
 * **Isolation.** A process cannot touch memory it has no mapping for (including the memory of other processes).
-* **A large, linear address space.** Each process gets 128 TiB or more, regardless of how much RAM there is, meaning you can utilize any address for your specific needs.
+* **A large linear address space.** Each process gets around 128 TiB or more, regardless of how much RAM there is, meaning you can utilize any address for your specific needs.
 * **Indirection.** Because every access goes through a look-up table, the operating system can change what is behind an address without the program needing to know. This lovely property allows for numerous things such as lazy allocation, shared memory, copy-on-write, and paging to disk[^not-even-ram].
 
 [^not-even-ram]: The memory behind an address does not even have to be in RAM.
@@ -74,7 +74,7 @@ However the analogy is just that—an analogy—and each of those maps is an odd
 
 * **The hash is "free".** Each key is just 9 bits of the address, used directly as an index into an array of 512 entries (exactly one page), meaning there are no collisions nor resizing.
 * **The value is usually another map.** Each level holds the address of the next map down, with the last one holding the frame. An outer level can also hold the answer itself in place of a whole inner map, which maps a much larger *huge page* (2 MiB or 1 GiB on AMD64).
-* **Maps only exist where they are needed.** Unused parts of the address space have no inner maps at all, and neighbouring pages share the same inner maps (512 consecutive pages all live in one last-level map). This is why a process using a few megabytes needs only a handful of pages of page table, and why a walk is cheaper in practice than a random read per level.
+* **Maps only exist where they are needed.** Unused parts of the address space have no inner maps at all, and neighbouring pages share the same inner maps (512 consecutive pages all live in one last-level map). This is why a process using a few megabytes needs only a handful of pages of page table, and why a walk is usually cheaper than a random read per level, since the upper levels it keeps reusing tend to stay in the CPU's caches.
 * **Every value carries permissions.** Each entry, at every level, has permission bits, and a page is only writable if every map on the way to it says so.
 
 ![Page tables as nested maps and the TLB as a cache of the flattened look-up](/images/memory-allocation-strategies/vm02b_nested_maps.svg#center)
@@ -94,7 +94,9 @@ frame = tlb[virtual_page_number];
 
 ![The TLB, where a miss walks the page tables and a hit does not](/images/memory-allocation-strategies/vm09_tlb.svg#center)
 
-A hit to the cache is "free", whereas a miss means doing every look-up in turn, which is called *walking* the page tables (which I will explain in a later article). After all of this, the answer is cached for next time, and like every cache, the hard part is invalidation[^hard]. The hardware does not keep the TLB coherent with the page tables, which means that when the operating system changes a page-table entry, it must invalidate the cached copy itself.
+A hit to the cache is "free", whereas a miss means doing every look-up in turn, which is called *walking* the page tables (which I will explain in a later article). After all of this, the answer is cached for next time, and like every cache, the hard part is invalidation[^hard]. The hardware does not keep the TLB coherent with the page tables, which means that when the operating system changes a page-table entry, it must invalidate the cached copy itself. On a machine with several cores, every other core that might hold a copy has to be told to drop it too, which is a big part of why decommitting or unmapping memory is never as cheap as it looks[^shootdown].
+
+[^shootdown]: This is called a *TLB shootdown*, and on x86 it is done by interrupting the other cores (section 4.10.5 of Intel's [SDM](https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html)).
 
 [^hard]: Phil Karlton [famously said](https://martinfowler.com/bliki/TwoHardThings.html) that there are only two hard things in computer science, cache invalidation, and naming things.
 
@@ -140,7 +142,11 @@ All of this coming and going is why asking how much memory a program uses is a s
 
 As every access goes through the page tables, two processes' page tables can point at the same frames without either process knowing, and that is all copy-on-write needs. When a process calls `fork`, the child does not get a copy of the parent's memory, only a copy of its page tables. Both sets of page tables point at the same frames, now marked as read-only.
 
-Only when one of the processes writes to a shared page does a fault happen, and the operating system then makes a copy of that one page for the process. This is very cheap in practice, since a lot of memory is never written to again after a `fork` (and a child that immediately starts another program never copies anything at all).
+Only when one of the processes writes to a shared page does a fault happen, and the operating system then makes a copy of that one page for the process. This is very cheap in practice, since a lot of memory is never written to again after a `fork` (and a child that immediately starts another program copies almost nothing[^fork]).
+
+[^fork]: Only the few pages the child writes to before the new program starts, such as its stack. `fork` still has to copy the page tables themselves, which is what [`vfork`](https://man7.org/linux/man-pages/man2/vfork.2.html) avoids, and shared mappings are never made read-only at all.
+
+Copy-on-write also gives a program its own copy of a file it has mapped privately, such as the writable data of a shared library or DLL ([`MAP_PRIVATE`](https://man7.org/linux/man-pages/man2/mmap.2.html) on Linux and macOS, [`PAGE_WRITECOPY`](https://learn.microsoft.com/en-us/windows/win32/memory/memory-protection-constants) on Windows). That is how copy-on-write shows up on Windows, which has no `fork` at all.
 
 ![Copy-on-write after fork](/images/memory-allocation-strategies/vm13_copy_on_write.svg#center)
 
@@ -174,13 +180,15 @@ VirtualFree(base, 64<<10, MEM_DECOMMIT);
 VirtualFree(base, 0, MEM_RELEASE);
 ```
 
-There are two quirks worth knowing about with Windows (with respect to virtual memory, not all of the madness of Windows). Reservations are made in units of 64 KiB even though pages are 4 KiB (a holdover from the DEC Alpha[^alpha]). And a reservation can only be released all at once, which is why `MEM_RELEASE` takes the original base address and a size of `0`.
+There are two quirks worth knowing about with Windows (with respect to virtual memory, not all of the madness of Windows). A reservation always starts on a 64 KiB boundary even though pages are 4 KiB (a holdover from the DEC Alpha[^alpha]), which means reserving a single page wastes the rest of that 64 KiB of address space. And a reservation can only be released all at once, which is why `MEM_RELEASE` takes the original base address and a size of `0`[^placeholder].
+
+[^placeholder]: Since Windows 10, [`VirtualAlloc2`](https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualalloc2) can reserve a *placeholder* instead, which can be split and released in parts.
 
 [^alpha]: The Alpha AXP built 32-bit constants from two 16-bit halves. With 64 KiB alignment, the bottom half of a relocated address never changed. Raymond Chen [tells the story](https://devblogs.microsoft.com/oldnewthing/20031008-00/?p=42223).
 
 Windows also never overcommits, which means every commit counts against the commit limit, and if there is not enough left, `VirtualAlloc` simply fails. In other words, running out of memory on Windows is just a checkable error[^win-more].
 
-[^win-more]: Each process gets 128 TiB of address space, which Microsoft lists in its [memory limits](https://learn.microsoft.com/en-us/windows/win32/memory/memory-limits-for-windows-releases). [Large 2 MiB pages](https://learn.microsoft.com/en-us/windows/win32/memory/large-page-support) are available too, but only to a process with the "lock pages in memory" privilege.
+[^win-more]: Each process gets 128 TiB of address space, which Microsoft lists in its [memory limits](https://learn.microsoft.com/en-us/windows/win32/memory/memory-limits-for-windows-releases). [Large 2 MiB pages](https://learn.microsoft.com/en-us/windows/win32/memory/large-page-support) are available too, but only to a process with the "lock pages in memory" privilege, and `VirtualAlloc2` can also ask for [huge pages](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-mem_extended_parameter).
 
 ## Linux
 
@@ -212,9 +220,9 @@ Luckily, releasing is the easier aspect since unlike on Windows, `munmap` can re
 
 [^mprotect]: `mprotect_fixup` in [mm/mprotect.c](https://github.com/torvalds/linux/blob/master/mm/mprotect.c) only gives the charge back for anonymous memory that has never been touched, and `accountable_mapping` in [mm/vma.c](https://github.com/torvalds/linux/blob/master/mm/vma.c) only charges private writable mappings. This only matters in strict mode, because otherwise `do_mmap` in [mm/mmap.c](https://github.com/torvalds/linux/blob/master/mm/mmap.c) honours `MAP_NORESERVE` and nothing is counted at all.
 
-Whether committing can fail at all depends on [`vm.overcommit_memory`](https://docs.kernel.org/mm/overcommit-accounting.html). By default, Linux promises more memory than it has, which means `mmap` can succeed and the failure only turns up later at a page fault. When memory and swap really do run out, the OOM killer picks a process to kill, and that process [need not be the one that faulted](https://docs.kernel.org/admin-guide/sysctl/vm.html#oom-kill-allocating-task) either. Only in strict mode do you get `ENOMEM` up front[^linux-more].
+Whether committing can fail at all depends on [`vm.overcommit_memory`](https://docs.kernel.org/mm/overcommit-accounting.html). By default, Linux promises more memory than it has, which means `mmap` can succeed and the failure only turns up later at a page fault. When memory and swap really do run out, the OOM killer picks a process to kill, and that process [need not be the one that faulted](https://docs.kernel.org/admin-guide/sysctl/vm.html#oom-kill-allocating-task) either. The default mode only refuses an allocation that is obviously too big, and only strict mode gives you `ENOMEM` whenever the promises would run past the limit[^linux-more].
 
-[^linux-more]: Pages are 4 KiB on x86-64, but on ARM64 the page size is chosen when the kernel is built, which is why you should ask for it with `sysconf(_SC_PAGESIZE)`. Larger pages are either [huge pages](https://docs.kernel.org/admin-guide/mm/hugetlbpage.html) from a pool set aside in advance, or [transparent huge pages](https://docs.kernel.org/admin-guide/mm/transhuge.html) that the kernel hands out by itself. The [memory map](https://docs.kernel.org/arch/x86/x86_64/mm.html) shows the 128 TiB of address space each process gets on x86-64.
+[^linux-more]: Pages are 4 KiB on x86-64, but on ARM64 the page size is chosen when the kernel is built, which is why you should ask for it with `sysconf(_SC_PAGESIZE)`. Larger pages are either [huge pages](https://docs.kernel.org/admin-guide/mm/hugetlbpage.html) from a pool set aside in advance, or [transparent huge pages](https://docs.kernel.org/admin-guide/mm/transhuge.html) that the kernel hands out by itself. The [memory map](https://docs.kernel.org/arch/x86/x86_64/mm.html) shows the 128 TiB of address space each process gets on x86-64, and on ARM64 with 48-bit addresses it is [256 TiB](https://docs.kernel.org/arch/arm64/memory.html).
 
 ## macOS
 
@@ -253,19 +261,19 @@ The other thing to know is that pages on Apple silicon are 16 KiB, not 4 KiB[^ma
 
 <figure class="full-width"><picture><source media="(max-width: 840px)" srcset="/images/memory-allocation-strategies/vm14_os_calls-narrow.svg"><img src="/images/memory-allocation-strategies/vm14_os_calls.svg" alt="Reserve, commit, decommit, release on Windows, Linux and macOS"></picture><figcaption>One range through reserve, commit, use, decommit, and release, on each operating system.</figcaption></figure>
 
-|                         | Windows                                       | Linux                                           | macOS                                    |
-|-------------------------|-----------------------------------------------|-------------------------------------------------|------------------------------------------|
-| Reserve                 | `VirtualAlloc` with `MEM_RESERVE`             | `mmap` with `PROT_NONE` and `MAP_NORESERVE`     | `mmap` with `PROT_NONE`                  |
-| Commit                  | `VirtualAlloc` with `MEM_COMMIT`              | `mprotect`                                      | None, memory is given out on first touch |
-| Decommit                | `VirtualFree` with `MEM_DECOMMIT`             | `mmap` with `MAP_FIXED` over the range          | `mmap` with `MAP_FIXED` over the range   |
-| Release                 | `VirtualFree` with `MEM_RELEASE`, all at once | `munmap`, any part                              | `munmap`, any part                       |
-| Change access           | `VirtualProtect`                              | `mprotect`                                      | `mprotect`                               |
-| Commit limit            | RAM plus the page files                       | Depends on `vm.overcommit_memory`               | None                                     |
-| Out of memory shows up  | When committing                               | At a page fault, by default                     | At a page fault                          |
-| Page size               | 4 KiB                                         | 4 KiB on x86-64, a kernel build option on ARM64 | 16 KiB on Apple silicon                  |
-| Reservation granularity | 64 KiB                                        | The page size                                   | The page size                            |
-| Larger pages            | 2 MiB, with a privilege                       | Huge pages and transparent huge pages           | Intel Macs only                          |
-| User address space      | 128 TiB                                       | 128 TiB                                         | Just under 128 TiB                       |
+|                         | Windows                                                              | Linux                                           | macOS                                    |
+|-------------------------|----------------------------------------------------------------------|-------------------------------------------------|------------------------------------------|
+| Reserve                 | `VirtualAlloc` with `MEM_RESERVE`                                    | `mmap` with `PROT_NONE` and `MAP_NORESERVE`     | `mmap` with `PROT_NONE`                  |
+| Commit                  | `VirtualAlloc` with `MEM_COMMIT`                                     | `mprotect`                                      | None, memory is given out on first touch |
+| Decommit                | `VirtualFree` with `MEM_DECOMMIT`                                    | `mmap` with `MAP_FIXED` over the range          | `mmap` with `MAP_FIXED` over the range   |
+| Release                 | `VirtualFree` with `MEM_RELEASE`, all at once (unless a placeholder) | `munmap`, any part                              | `munmap`, any part                       |
+| Change access           | `VirtualProtect`                                                     | `mprotect`                                      | `mprotect`                               |
+| Commit limit            | RAM plus the page files                                              | Depends on `vm.overcommit_memory`               | None                                     |
+| Out of memory shows up  | When committing                                                      | At a page fault, by default                     | At a page fault                          |
+| Page size               | 4 KiB                                                                | 4 KiB on x86-64, a kernel build option on ARM64 | 16 KiB on Apple silicon                  |
+| Reservation granularity | 64 KiB                                                               | The page size                                   | The page size                            |
+| Larger pages            | Large and huge pages, with a privilege                               | Huge pages and transparent huge pages           | Intel Macs only                          |
+| User address space      | 128 TiB                                                              | 128 TiB on x86-64, 256 TiB on ARM64             | Just under 128 TiB                       |
 
 # Conclusion
 
