@@ -36,7 +36,7 @@ Every process is given its own *virtual* address space by the operating system. 
 That extra step of mapping every address is what makes virtual memory *extremely* useful, and nearly everything it offers comes from one of three properties.
 
 * **Isolation.** A process cannot touch memory it has no mapping for (including the memory of other processes).
-* **A large linear address space.** Each process gets around 128 TiB or more, regardless of how much RAM there is, meaning you can utilize any address for your specific needs.
+* **A large linear address space.** Each process gets around 128 TiB, sometimes more, regardless of how much RAM there is, meaning you can utilize any address for your specific needs.
 * **Indirection.** Because every access goes through a look-up table, the operating system can change what is behind an address without the program needing to know. This lovely property allows for numerous things such as lazy allocation, shared memory, copy-on-write, and paging to disk[^not-even-ram].
 
 [^not-even-ram]: The memory behind an address does not even have to be in RAM.
@@ -94,7 +94,7 @@ frame = tlb[virtual_page_number];
 
 ![The TLB, where a miss walks the page tables and a hit does not](/images/memory-allocation-strategies/vm09_tlb.svg#center)
 
-A hit to the cache is "free", whereas a miss means doing every look-up in turn, which is called *walking* the page tables (which I will explain in a later article). After all of this, the answer is cached for next time, and like every cache, the hard part is invalidation[^hard]. The hardware does not keep the TLB coherent with the page tables, which means that when the operating system changes a page-table entry, it must invalidate the cached copy itself. On a machine with several cores, every other core that might hold a copy has to be told to drop it too, which is a big part of why decommitting or unmapping memory is never as cheap as it looks[^shootdown].
+A hit to the cache is "free", whereas a miss means doing every look-up in turn, which is called *walking* the page tables (which I will explain in a later article). After all of this, the answer is cached for next time, and like every cache, the hard part is invalidation[^hard]. The hardware does not keep the TLB coherent with the page tables, which means that when the operating system changes a page-table entry, it must invalidate the cached copy itself. On a machine with several cores, every other core that might hold a copy has to be told to drop it too, which is a big part of why decommitting or unmapping memory is rarely as cheap as it looks[^shootdown].
 
 [^shootdown]: This is called a *TLB shootdown*, and on x86 it is done by interrupting the other cores (section 4.10.5 of Intel's [SDM](https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html)).
 
@@ -164,7 +164,9 @@ Everything so far applies to every operating system, but how each one exposes th
 
 ## Windows
 
-Windows is the most direct of the three because the [states from the life of a page](https://learn.microsoft.com/en-us/windows/win32/memory/page-state) are its API. [`VirtualAlloc`](https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualalloc) reserves and commits, and [`VirtualFree`](https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualfree) decommits and releases.
+Windows is the most direct of the three because the [states from the life of a page](https://learn.microsoft.com/en-us/windows/win32/memory/page-state) are its API. [`VirtualAlloc`](https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualalloc) reserves and commits, and [`VirtualFree`](https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualfree) decommits and releases[^win-more].
+
+[^win-more]: Each process gets 128 TiB of address space, which Microsoft lists in its [memory limits](https://learn.microsoft.com/en-us/windows/win32/memory/memory-limits-for-windows-releases). [Large 2 MiB pages](https://learn.microsoft.com/en-us/windows/win32/memory/large-page-support) are available too, but only to a process with the "lock pages in memory" privilege, and `VirtualAlloc2` can also ask for [huge pages](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-mem_extended_parameter).
 
 ```c
 // Reserve 1 GiB
@@ -186,13 +188,13 @@ There are two quirks worth knowing about with Windows (with respect to virtual m
 
 [^alpha]: The Alpha AXP built 32-bit constants from two 16-bit halves. With 64 KiB alignment, the bottom half of a relocated address never changed. Raymond Chen [tells the story](https://devblogs.microsoft.com/oldnewthing/20031008-00/?p=42223).
 
-Windows also never overcommits, which means every commit counts against the commit limit, and if there is not enough left, `VirtualAlloc` simply fails. In other words, running out of memory on Windows is just a checkable error[^win-more].
-
-[^win-more]: Each process gets 128 TiB of address space, which Microsoft lists in its [memory limits](https://learn.microsoft.com/en-us/windows/win32/memory/memory-limits-for-windows-releases). [Large 2 MiB pages](https://learn.microsoft.com/en-us/windows/win32/memory/large-page-support) are available too, but only to a process with the "lock pages in memory" privilege, and `VirtualAlloc2` can also ask for [huge pages](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-mem_extended_parameter).
+Windows also never overcommits, which means every commit counts against the commit limit, and if there is not enough left, `VirtualAlloc` simply fails. In other words, running out of memory on Windows is just a checkable error.
 
 ## Linux
 
-Linux has no reserve or commit calls at all, and everything is done with [`mmap`](https://man7.org/linux/man-pages/man2/mmap.2.html), where reserving is just a mapping that nothing can access, and committing is changing its protection so that it can be.
+Linux has no reserve or commit calls at all, and everything is done with [`mmap`](https://man7.org/linux/man-pages/man2/mmap.2.html), where reserving is just a mapping that nothing can access, and committing is changing its protection so that it can be[^linux-more].
+
+[^linux-more]: Pages are 4 KiB on x86-64, but on ARM64 the page size is chosen when the kernel is built, which is why you should ask for it with `sysconf(_SC_PAGESIZE)`. Larger pages are either [huge pages](https://docs.kernel.org/admin-guide/mm/hugetlbpage.html) from a pool set aside in advance, or [transparent huge pages](https://docs.kernel.org/admin-guide/mm/transhuge.html) that the kernel hands out by itself. The [memory map](https://docs.kernel.org/arch/x86/x86_64/mm.html) shows the 128 TiB of address space each process gets on x86-64, and on ARM64 with 48-bit addresses it is [256 TiB](https://docs.kernel.org/arch/arm64/memory.html).
 
 ```c
 // Reserve 1 GiB
@@ -220,9 +222,7 @@ Luckily, releasing is the easier aspect since unlike on Windows, `munmap` can re
 
 [^mprotect]: `mprotect_fixup` in [mm/mprotect.c](https://github.com/torvalds/linux/blob/master/mm/mprotect.c) only gives the charge back for anonymous memory that has never been touched, and `accountable_mapping` in [mm/vma.c](https://github.com/torvalds/linux/blob/master/mm/vma.c) only charges private writable mappings. This only matters in strict mode, because otherwise `do_mmap` in [mm/mmap.c](https://github.com/torvalds/linux/blob/master/mm/mmap.c) honours `MAP_NORESERVE` and nothing is counted at all.
 
-Whether committing can fail at all depends on [`vm.overcommit_memory`](https://docs.kernel.org/mm/overcommit-accounting.html). By default, Linux promises more memory than it has, which means `mmap` can succeed and the failure only turns up later at a page fault. When memory and swap really do run out, the OOM killer picks a process to kill, and that process [need not be the one that faulted](https://docs.kernel.org/admin-guide/sysctl/vm.html#oom-kill-allocating-task) either. The default mode only refuses an allocation that is obviously too big, and only strict mode gives you `ENOMEM` whenever the promises would run past the limit[^linux-more].
-
-[^linux-more]: Pages are 4 KiB on x86-64, but on ARM64 the page size is chosen when the kernel is built, which is why you should ask for it with `sysconf(_SC_PAGESIZE)`. Larger pages are either [huge pages](https://docs.kernel.org/admin-guide/mm/hugetlbpage.html) from a pool set aside in advance, or [transparent huge pages](https://docs.kernel.org/admin-guide/mm/transhuge.html) that the kernel hands out by itself. The [memory map](https://docs.kernel.org/arch/x86/x86_64/mm.html) shows the 128 TiB of address space each process gets on x86-64, and on ARM64 with 48-bit addresses it is [256 TiB](https://docs.kernel.org/arch/arm64/memory.html).
+Whether committing can fail at all depends on [`vm.overcommit_memory`](https://docs.kernel.org/mm/overcommit-accounting.html). By default, Linux promises more memory than it has, which means `mmap` can succeed and the failure only turns up later at a page fault. When memory and swap really do run out, the OOM killer picks a process to kill, and that process [need not be the one that faulted](https://docs.kernel.org/admin-guide/sysctl/vm.html#oom-kill-allocating-task) either. The default mode only refuses an allocation that is obviously too big, and only strict mode gives you `ENOMEM` whenever the promises would run past the limit.
 
 ## macOS
 
