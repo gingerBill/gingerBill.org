@@ -217,7 +217,7 @@ munmap(base, 1&lt;&lt;30);
 </table>
 <h1 id="heading-1-15">Conclusion</h1/>
 <p>Virtual memory can be conceptualized as nested hash maps from pages to frames, which the hardware looks up for you and caches in the TLB. The real differences a programmer meets are in the operating system and mostly come down to a single policy: what it means to commit memory.</p>
-<p>In the next article, I will put all of this into practice with a simple portable virtual memory layer and some interesting things that can only be done with virtual memory. After that, for anyone who wants the systems-level detail, I will go into how AMD64 and ARM64 actually implement virtual memory and how they differ.</p>
+<p>In the <a href="/article/2026/12/11/memory-allocation-strategies-008/">next article</a>, I will put all of this into practice with a simple portable virtual memory layer and some interesting things that can only be done with virtual memory. After that, for anyone who wants the systems-level detail, I will go into how AMD64 and ARM64 actually implement virtual memory and how they differ.</p>
 <h1 id="heading-1-16">Further Reading</h1/>
 <ul>
 <li>Remzi and Andrea Arpaci-Dusseau’s <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/"><em>Operating Systems: Three Easy Pieces</em></a>, whose chapters on <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf">paging</a>, <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-tlbs.pdf">TLBs</a>, and <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-smalltables.pdf">smaller page tables</a> are a good general introduction.</li>
