@@ -96,7 +96,7 @@ frame = tlb[virtual_page_number];
 
 A hit to the cache is "free", whereas a miss means doing every look-up in turn, which is called *walking* the page tables (which I will explain in a later article). After all of this, the answer is cached for next time, and like every cache, the hard part is invalidation[^hard]. The hardware does not keep the TLB coherent with the page tables, which means that when the operating system changes a page-table entry, it must invalidate the cached copy itself. On a machine with several cores, every other core that might hold a copy has to be told to drop it too, which is a big part of why decommitting or unmapping memory is rarely as cheap as it looks[^shootdown].
 
-[^shootdown]: This is called a *TLB shootdown*, and on x86 it is done by interrupting the other cores (section 4.10.5 of Intel's [SDM](https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html)).
+[^shootdown]: This is called a *TLB shootdown*, and on x86 it is done by interrupting the other cores (section 4.10.5 of Intel's [SDM](https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html)). The cost also depends on how many pages change. Linux on x86 [invalidates](https://docs.kernel.org/arch/x86/tlb.html) them one at a time up to 33 pages and flushes the whole TLB beyond that.
 
 [^hard]: Phil Karlton [famously said](https://martinfowler.com/bliki/TwoHardThings.html) that there are only two hard things in computer science, cache invalidation, and naming things.
 
