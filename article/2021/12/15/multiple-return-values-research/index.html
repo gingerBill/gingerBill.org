@@ -329,8 +329,19 @@ case:      ...
 <script>
 	// justif.js sets the lines at the width of the text on the screen, which is not that of paper,
 	// so before printing the text is set at the width and size it has on paper (see print-measure
-	// in style.css) and its lines are set again, and after it they are put back
+	// in style.css) and its lines are set again, and after it they are put back. Chrome sends
+	// afterprint while the page is still laid out for paper, so the lines of the screen are set
+	// only once a frame is drawn and the paper styles no longer apply
 	(function justifyForPrint(){
+		let paper = window.matchMedia('print');
+		let restoring = false;
+		function restore() {
+			if (!restoring || paper.matches) {
+				return;
+			}
+			restoring = false;
+			setLines(false);
+		}
 		function setLines(printing) {
 			if (!window.justif) {
 				return;
@@ -341,8 +352,17 @@ case:      ...
 				controller.rescan();
 			});
 		}
-		window.addEventListener('beforeprint', function(){ setLines(true); });
-		window.addEventListener('afterprint', function(){ setLines(false); });
+		window.addEventListener('beforeprint', function(){
+			restoring = false;
+			setLines(true);
+		});
+		window.addEventListener('afterprint', function(){
+			restoring = true;
+			requestAnimationFrame(restore);
+		});
+		paper.addEventListener('change', function(){
+			requestAnimationFrame(restore);
+		});
 	})();
 </script>
 </html>
