@@ -800,6 +800,7 @@ handle_article :: proc(website: ^Website, fi: os.File_Info) -> bool {
 
 
 	article_html := render_html(&website.scratch_arena, article)
+	article_html  = add_dark_sources(website, article_html)
 
 	summary := render_summary(&website.scratch_arena, article)
 
@@ -1073,6 +1074,152 @@ handle_articles :: proc(website: ^Website, path: string) -> os.Error {
 	return nil
 }
 
+// An SVG which sets its own colours for a dark screen, with `@media (prefers-color-scheme: dark)` inside it,
+// gets a copy beside it with those colours always on, "name-dark.svg". Safari does not always apply that
+// media query inside an SVG shown with <img>, but it does apply it on the page, which picks the copy
+write_dark_svgs :: proc(website: ^Website, dir: string) {
+	files, err := os.read_all_directory_by_path(dir, website.scratch_allocator)
+	if err != nil {
+		return
+	}
+	for f in files {
+		if f.type == .Directory {
+			write_dark_svgs(website, f.fullpath)
+			continue
+		}
+		if !strings.has_suffix(f.name, ".svg") || strings.has_suffix(f.name, "-dark.svg") {
+			continue
+		}
+		data, rerr := os.read_entire_file(f.fullpath, website.scratch_allocator)
+		if rerr != nil {
+			continue
+		}
+		svg := string(data)
+
+		b := strings.builder_make(website.scratch_allocator)
+		found := false
+		rest := svg
+		for {
+			i := strings.index(rest, "@media")
+			if i < 0 {
+				break
+			}
+			open := strings.index_byte(rest[i:], '{')
+			if open < 0 {
+				break
+			}
+			open += i
+			if !strings.contains(rest[i:open], "prefers-color-scheme: dark") {
+				strings.write_string(&b, rest[:open+1])
+				rest = rest[open+1:]
+				continue
+			}
+			// the rules inside the block are kept, without the block around them
+			depth, close := 1, -1
+			for j in open+1..<len(rest) {
+				switch rest[j] {
+				case '{': depth += 1
+				case '}': depth -= 1
+				}
+				if depth == 0 {
+					close = j
+					break
+				}
+			}
+			if close < 0 {
+				break
+			}
+			strings.write_string(&b, rest[:i])
+			strings.write_string(&b, rest[open+1:close])
+			rest = rest[close+1:]
+			found = true
+		}
+		if !found {
+			continue
+		}
+		strings.write_string(&b, rest)
+
+		path := fmt.aprintf("%s-dark.svg", f.fullpath[:len(f.fullpath)-len(".svg")], allocator=website.scratch_allocator)
+		dark := strings.to_string(b)
+		if old, oerr := os.read_entire_file(path, website.scratch_allocator); oerr == nil && string(old) == dark {
+			continue
+		}
+		_ = os.write_entire_file(path, dark)
+	}
+}
+
+// Every <img> or <source> of an SVG which has a dark copy gets a <source> for a dark screen before it,
+// and an <img> which is not already in a <picture> is put in one
+add_dark_sources :: proc(website: ^Website, html: string) -> string {
+	attribute :: proc(tag, name: string) -> string {
+		i := strings.index(tag, name)
+		if i < 0 {
+			return ""
+		}
+		value := tag[i+len(name):]
+		end := strings.index_byte(value, '"')
+		return value[:end] if end >= 0 else ""
+	}
+
+	dark_of :: proc(website: ^Website, src: string) -> (dark: string, ok: bool) {
+		path := src
+		if i := strings.index_any(path, "#?"); i >= 0 {
+			path = path[:i]
+		}
+		if !strings.has_prefix(path, "/") || !strings.has_suffix(path, ".svg") || strings.has_suffix(path, "-dark.svg") {
+			return
+		}
+		dark = fmt.aprintf("%s-dark.svg", path[:len(path)-len(".svg")], allocator=website.scratch_allocator)
+		ok = os.exists(fmt.aprintf("%s%s", PUBLIC_PREFIX, dark, allocator=website.scratch_allocator))
+		return
+	}
+
+	b := strings.builder_make(website.scratch_allocator)
+	in_picture := false
+	rest := html
+	for len(rest) > 0 {
+		i := strings.index_byte(rest, '<')
+		if i < 0 {
+			strings.write_string(&b, rest)
+			break
+		}
+		strings.write_string(&b, rest[:i])
+		rest = rest[i:]
+
+		is_source := strings.has_prefix(rest, "<source ")
+		is_img    := strings.has_prefix(rest, "<img ")
+		if strings.has_prefix(rest, "<picture") {
+			in_picture = true
+		} else if strings.has_prefix(rest, "</picture") {
+			in_picture = false
+		} else if end := strings.index_byte(rest, '>'); (is_source || is_img) && end >= 0 {
+			tag := rest[:end+1]
+			if dark, ok := dark_of(website, attribute(tag, ` srcset="` if is_source else ` src="`)); ok {
+				switch {
+				case is_source:
+					media := attribute(tag, ` media="`)
+					if media != "" {
+						fmt.sbprintf(&b, `<source media="%s and (prefers-color-scheme: dark)" srcset="%s">`, media, dark)
+					} else {
+						fmt.sbprintf(&b, `<source media="(prefers-color-scheme: dark)" srcset="%s">`, dark)
+					}
+					strings.write_string(&b, tag)
+				case in_picture:
+					fmt.sbprintf(&b, `<source media="(prefers-color-scheme: dark)" srcset="%s">`, dark)
+					strings.write_string(&b, tag)
+				case:
+					fmt.sbprintf(&b, `<picture><source media="(prefers-color-scheme: dark)" srcset="%s">%s</picture>`, dark, tag)
+				}
+				rest = rest[end+1:]
+				continue
+			}
+		}
+		strings.write_byte(&b, '<')
+		rest = rest[1:]
+	}
+	return strings.to_string(b)
+}
+
 build_home :: proc(website: ^Website) -> bool {
 	arena_temp := virtual.arena_temp_begin(&website.scratch_arena)
 	defer virtual.arena_temp_end(arena_temp)
@@ -1287,6 +1434,9 @@ main :: proc() {
 	website.articles.allocator = website.perm_allocator
 	website.aliases.allocator  = website.perm_allocator
 	website.series.allocator   = website.perm_allocator
+
+	write_dark_svgs(&website, PUBLIC_PREFIX+"/images")
+	virtual.arena_free_all(&website.scratch_arena)
 
 	_ = handle_articles(&website, "content/article")
 
