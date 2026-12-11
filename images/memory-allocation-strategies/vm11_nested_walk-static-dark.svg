@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="410" viewBox="0 0 630 410" role="img" style="stroke-linecap:round;stroke-linejoin:round;"><title>A two-dimensional page walk under virtualization</title><desc>Every guest-physical address the guest walk produces must itself be translated by the host&#x27;s 4-level tables. With 4 guest and 4 host levels, a TLB miss can take 24 memory references.</desc><style>
+.s{font-family:Arial, Helvetica, sans-serif;}
+.m{font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;}
+.ink{fill:#111;}
+.on{fill:#111;}
+.mu{fill:#555;}
+.inv{fill:#fff;}
+.bx{stroke:#111;stroke-width:2px;}
+.bt{stroke:#111;stroke-width:1px;}
+.ln{stroke:#111;stroke-width:2px;fill:none;}
+.lt{stroke:#111;stroke-width:1.25px;fill:none;}
+.dl{stroke:#111;stroke-width:1.5px;fill:none;stroke-dasharray:5 4;}
+.ah{fill:#111;}
+.pg{fill:#fff;}
+.pg2{fill:#f1f1f1;}
+.ht{stroke:#aaa;stroke-width:1.5px;}
+.glow{fill:none;stroke:#fd8000;stroke-width:4px;}
+.glowf{fill:#fd8000;}
+.dr{stroke-dasharray:1;stroke-dashoffset:0;}
+.so{display:none;}
+
+  .ink{fill:#ddd;}
+  .mu{fill:#b8b8b8;}
+  .bx,.bt{stroke:#ddd;}
+  .ln,.lt,.dl{stroke:#ddd;}
+  .ah{fill:#ddd;}
+  .pg{fill:#1d1d1d;}
+  .pg2{fill:#2a2a2a;}
+  .ht{stroke:#555;}
+
+
+.ao{display:none;}
+.so{display:inline;}
+</style>
+<text x="184" y="50" text-anchor="middle" style="font-size:12px;font-weight:bold" class="s ink">host L0</text>
+<text x="252" y="50" text-anchor="middle" style="font-size:12px;font-weight:bold" class="s ink">host L1</text>
+<text x="320" y="50" text-anchor="middle" style="font-size:12px;font-weight:bold" class="s ink">host L2</text>
+<text x="388" y="50" text-anchor="middle" style="font-size:12px;font-weight:bold" class="s ink">host L3</text>
+<text x="456" y="50" text-anchor="middle" style="font-size:12px;font-weight:bold" class="s ink">guest</text>
+<text x="138" y="79" text-anchor="end" style="font-size:12.5px;font-weight:bold" class="s ink">guest CR3</text>
+<text x="138" y="95" text-anchor="end" style="font-size:11px" class="s mu">-&gt; L0 table</text>
+<rect x="150" y="60" width="68" height="44" class="bt pg"/>
+<rect x="153" y="63" width="62" height="38" style="fill:#44cded" class="a a2"/>
+<text x="184" y="88" text-anchor="middle" style="font-size:16px;font-weight:bold" class="s on a a4">1</text>
+<rect x="151" y="61" width="66" height="42" class="glow ao a a6"/>
+<text x="516" y="136" text-anchor="start" style="font-size:40px;font-weight:bold" class="m ink ao a a8">1</text>
+<rect x="218" y="60" width="68" height="44" class="bt pg"/>
+<rect x="221" y="63" width="62" height="38" style="fill:#44cded" class="a a10"/>
+<text x="252" y="88" text-anchor="middle" style="font-size:16px;font-weight:bold" class="s on a a12">2</text>
+<rect x="219" y="61" width="66" height="42" class="glow ao a a14"/>
+<text x="516" y="136" text-anchor="start" style="font-size:40px;font-weight:bold" class="m ink ao a a16">2</text>
+<rect x="286" y="60" width="68" height="44" class="bt pg"/>
+<rect x="289" y="63" width="62" height="38" style="fill:#44cded" class="a a18"/>
+<text x="320" y="88" text-anchor="middle" style="font-size:16px;font-weight:bold" class="s on a a20">3</text>
+<rect x="287" y="61" width="66" height="42" class="glow ao a a22"/>
+<text x="516" y="136" text-anchor="start" style="font-size:40px;font-weight:bold" class="m ink ao a a24">3</text>
+<rect x="354" y="60" width="68" height="44" class="bt pg"/>
+<rect x="357" y="63" width="62" height="38" style="fill:#44cded" class="a a26"/>
+<text x="388" y="88" text-anchor="middle" style="font-size:16px;font-weight:bold" class="s on a a28">4</text>
+<rect x="355" y="61" width="66" height="42" class="glow ao a a30"/>
+<text x="516" y="136" text-anchor="start" style="font-size:40px;font-weight:bold" class="m ink ao a a32">4</text>
+<rect x="422" y="60" width="68" height="44" class="bt pg"/>
+<rect x="425" y="63" width="62" height="38" style="fill:#edba44" class="a a34"/>
+<text x="456" y="88" text-anchor="middle" style="font-size:16px;font-weight:bold" class="s on a a36">5</text>
+<rect x="423" y="61" width="66" height="42" class="glow ao a a38"/>
+<text x="516" y="136" text-anchor="start" style="font-size:40px;font-weight:bold" class="m ink ao a a40">5</text>
+<text x="138" y="123" text-anchor="end" style="font-size:12.5px;font-weight:bold" class="s ink">guest L0 entry</text>
+<text x="138" y="139" text-anchor="end" style="font-size:11px" class="s mu">-&gt; L1 table</text>
+<rect x="150" y="104" width="68" height="44" class="bt pg"/>
+<rect x="153" y="107" width="62" height="38" style="fill:#44cded" class="a a42"/>
+<text x="184" y="132" text-anchor="middle" style="font-size:16px;font-weight:bold" class="s on a a44">6</text>
+<rect x="151" y="105" width="66" height="42" class="glow ao a a46"/>
+<text x="516" y="136" text-anchor="start" style="font-size:40px;font-weight:bold" class="m ink ao a a48">6</text>
+<rect x="218" y="104" width="68" height="44" class="bt pg"/>
+<rect x="221" y="107" width="62" height="38" style="fill:#44cded" class="a a50"/>
+<text x="252" y="132" text-anchor="middle" style="font-size:16px;font-weight:bold" class="s on a a52">7</text>
+<rect x="219" y="105" width="66" height="42" class="glow ao a a54"/>
+<text x="516" y="136" text-anchor="start" style="font-size:40px;font-weight:bold" class="m ink ao a a56">7</text>
+<rect x="286" y="104" width="68" height="44" class="bt pg"/>
+<rect x="289" y="107" width="62" height="38" style="fill:#44cded" class="a a58"/>
+<text x="320" y="132" text-anchor="middle" style="font-size:16px;font-weight:bold" class="s on a a60">8</text>
+<rect x="287" y="105" width="66" height="42" class="glow ao a a62"/>
+<text x="516" y="136" text-anchor="start" style="font-size:40px;font-weight:bold" class="m ink ao a a64">8</text>
+<rect x="354" y="104" width="68" height="44" class="bt pg"/>
+<rect x="357" y="107" width="62" height="38" style="fill:#44cded" class="a a66"/>
+<text x="388" y="132" text-anchor="middle" style="font-size:16px;font-weight:bold" class="s on a a68">9</text>
+<rect x="355" y="105" width="66" height="42" class="glow ao a a70"/>
+<text x="516" y="136" text-anchor="start" style="font-size:40px;font-weight:bold" class="m ink ao a a72">9</text>
+<rect x="422" y="104" width="68" height="44" class="bt pg"/>
+<rect x="425" y="107" width="62" height="38" style="fill:#edba44" class="a a74"/>
+<text x="456" y="132" text-anchor="middle" style="font-size:16px;font-weight:bold" class="s on a a76">10</text>
+<rect x="423" y="105" width="66" height="42" class="glow ao a a78"/>
+<text x="516" y="136" text-anchor="start" style="font-size:40px;font-weight:bold" class="m ink ao a a80">10</text>
+<text x="138" y="167" text-anchor="end" style="font-size:12.5px;font-weight:bold" class="s ink">guest L1 entry</text>
+<text x="138" y="183" text-anchor="end" style="font-size:11px" class="s mu">-&gt; L2 table</text>
+<rect x="150" y="148" width="68" height="44" class="bt pg"/>
+<rect x="153" y="151" width="62" height="38" style="fill:#44cded" class="a a82"/>
+<text x="184" y="176" text-anchor="middle" style="font-size:16px;font-weight:bold" class="s on a a84">11</text>
+<rect x="151" y="149" width="66" height="42" class="glow ao a a86"/>
+<text x="516" y="136" text-anchor="start" style="font-size:40px;font-weight:bold" class="m ink ao a a88">11</text>
+<rect x="218" y="148" width="68" height="44" class="bt pg"/>
+<rect x="221" y="151" width="62" height="38" style="fill:#44cded" class="a a90"/>
+<text x="252" y="176" text-anchor="middle" style="font-size:16px;font-weight:bold" class="s on a a92">12</text>
+<rect x="219" y="149" width="66" height="42" class="glow ao a a94"/>
+<text x="516" y="136" text-anchor="start" style="font-size:40px;font-weight:bold" class="m ink ao a a96">12</text>
+<rect x="286" y="148" width="68" height="44" class="bt pg"/>
+<rect x="289" y="151" width="62" height="38" style="fill:#44cded" class="a a98"/>
+<text x="320" y="176" text-anchor="middle" style="font-size:16px;font-weight:bold" class="s on a a100">13</text>
+<rect x="287" y="149" width="66" height="42" class="glow ao a a102"/>
+<text x="516" y="136" text-anchor="start" style="font-size:40px;font-weight:bold" class="m ink ao a a104">13</text>
+<rect x="354" y="148" width="68" height="44" class="bt pg"/>
+<rect x="357" y="151" width="62" height="38" style="fill:#44cded" class="a a106"/>
+<text x="388" y="176" text-anchor="middle" style="font-size:16px;font-weight:bold" class="s on a a108">14</text>
+<rect x="355" y="149" width="66" height="42" class="glow ao a a110"/>
+<text x="516" y="136" text-anchor="start" style="font-size:40px;font-weight:bold" class="m ink ao a a112">14</text>
+<rect x="422" y="148" width="68" height="44" class="bt pg"/>
+<rect x="425" y="151" width="62" height="38" style="fill:#edba44" class="a a114"/>
+<text x="456" y="176" text-anchor="middle" style="font-size:16px;font-weight:bold" class="s on a a116">15</text>
+<rect x="423" y="149" width="66" height="42" class="glow ao a a118"/>
+<text x="516" y="136" text-anchor="start" style="font-size:40px;font-weight:bold" class="m ink ao a a120">15</text>
+<text x="138" y="211" text-anchor="end" style="font-size:12.5px;font-weight:bold" class="s ink">guest L2 entry</text>
+<text x="138" y="227" text-anchor="end" style="font-size:11px" class="s mu">-&gt; L3 table</text>
+<rect x="150" y="192" width="68" height="44" class="bt pg"/>
+<rect x="153" y="195" width="62" height="38" style="fill:#44cded" class="a a122"/>
+<text x="184" y="220" text-anchor="middle" style="font-size:16px;font-weight:bold" class="s on a a124">16</text>
+<rect x="151" y="193" width="66" height="42" class="glow ao a a126"/>
+<text x="516" y="136" text-anchor="start" style="font-size:40px;font-weight:bold" class="m ink ao a a128">16</text>
+<rect x="218" y="192" width="68" height="44" class="bt pg"/>
+<rect x="221" y="195" width="62" height="38" style="fill:#44cded" class="a a130"/>
+<text x="252" y="220" text-anchor="middle" style="font-size:16px;font-weight:bold" class="s on a a132">17</text>
+<rect x="219" y="193" width="66" height="42" class="glow ao a a134"/>
+<text x="516" y="136" text-anchor="start" style="font-size:40px;font-weight:bold" class="m ink ao a a136">17</text>
+<rect x="286" y="192" width="68" height="44" class="bt pg"/>
+<rect x="289" y="195" width="62" height="38" style="fill:#44cded" class="a a138"/>
+<text x="320" y="220" text-anchor="middle" style="font-size:16px;font-weight:bold" class="s on a a140">18</text>
+<rect x="287" y="193" width="66" height="42" class="glow ao a a142"/>
+<text x="516" y="136" text-anchor="start" style="font-size:40px;font-weight:bold" class="m ink ao a a144">18</text>
+<rect x="354" y="192" width="68" height="44" class="bt pg"/>
+<rect x="357" y="195" width="62" height="38" style="fill:#44cded" class="a a146"/>
+<text x="388" y="220" text-anchor="middle" style="font-size:16px;font-weight:bold" class="s on a a148">19</text>
+<rect x="355" y="193" width="66" height="42" class="glow ao a a150"/>
+<text x="516" y="136" text-anchor="start" style="font-size:40px;font-weight:bold" class="m ink ao a a152">19</text>
+<rect x="422" y="192" width="68" height="44" class="bt pg"/>
+<rect x="425" y="195" width="62" height="38" style="fill:#edba44" class="a a154"/>
+<text x="456" y="220" text-anchor="middle" style="font-size:16px;font-weight:bold" class="s on a a156">20</text>
+<rect x="423" y="193" width="66" height="42" class="glow ao a a158"/>
+<text x="516" y="136" text-anchor="start" style="font-size:40px;font-weight:bold" class="m ink ao a a160">20</text>
+<text x="138" y="255" text-anchor="end" style="font-size:12.5px;font-weight:bold" class="s ink">guest L3 entry</text>
+<text x="138" y="271" text-anchor="end" style="font-size:11px" class="s mu">-&gt; data page</text>
+<rect x="150" y="236" width="68" height="44" class="bt pg"/>
+<rect x="153" y="239" width="62" height="38" style="fill:#44cded" class="a a162"/>
+<text x="184" y="264" text-anchor="middle" style="font-size:16px;font-weight:bold" class="s on a a164">21</text>
+<rect x="151" y="237" width="66" height="42" class="glow ao a a166"/>
+<text x="516" y="136" text-anchor="start" style="font-size:40px;font-weight:bold" class="m ink ao a a168">21</text>
+<rect x="218" y="236" width="68" height="44" class="bt pg"/>
+<rect x="221" y="239" width="62" height="38" style="fill:#44cded" class="a a170"/>
+<text x="252" y="264" text-anchor="middle" style="font-size:16px;font-weight:bold" class="s on a a172">22</text>
+<rect x="219" y="237" width="66" height="42" class="glow ao a a174"/>
+<text x="516" y="136" text-anchor="start" style="font-size:40px;font-weight:bold" class="m ink ao a a176">22</text>
+<rect x="286" y="236" width="68" height="44" class="bt pg"/>
+<rect x="289" y="239" width="62" height="38" style="fill:#44cded" class="a a178"/>
+<text x="320" y="264" text-anchor="middle" style="font-size:16px;font-weight:bold" class="s on a a180">23</text>
+<rect x="287" y="237" width="66" height="42" class="glow ao a a182"/>
+<text x="516" y="136" text-anchor="start" style="font-size:40px;font-weight:bold" class="m ink ao a a184">23</text>
+<rect x="354" y="236" width="68" height="44" class="bt pg"/>
+<rect x="357" y="239" width="62" height="38" style="fill:#44cded" class="a a186"/>
+<text x="388" y="264" text-anchor="middle" style="font-size:16px;font-weight:bold" class="s on a a188">24</text>
+<rect x="355" y="237" width="66" height="42" class="glow ao a a190"/>
+<text x="516" y="136" text-anchor="start" style="font-size:40px;font-weight:bold" class="m ink ao a a192">24</text>
+<rect x="422" y="236" width="68" height="44" class="bt pg"/>
+<text x="456" y="263" text-anchor="middle" style="font-size:12px;font-style:italic" class="s mu">data</text>
+<text x="516" y="82" text-anchor="start" style="font-size:12px" class="s mu">memory</text>
+<text x="516" y="98" text-anchor="start" style="font-size:12px" class="s mu">references</text>
+<text x="516" y="136" text-anchor="start" style="font-size:40px;font-weight:bold" class="m ink so">24</text>
+<rect x="150" y="299" width="14" height="14" style="fill:#44cded" class="bt"/>
+<text x="170" y="310" text-anchor="start" style="font-size:12px" class="s ink">host page-table read</text>
+<rect x="325" y="299" width="14" height="14" style="fill:#edba44" class="bt"/>
+<text x="345" y="310" text-anchor="start" style="font-size:12px" class="s ink">guest page-table read</text>
+<text x="315" y="348" text-anchor="middle" style="font-size:14px" class="s ink a a194"><tspan>(4 + 1) x (4 + 1) - 1 = </tspan><tspan style="font-weight:bold">24</tspan><tspan> references, against </tspan><tspan style="font-weight:bold">4</tspan><tspan> natively</tspan></text>
+<text x="315" y="370" text-anchor="middle" style="font-size:12px" class="s mu a a196">with 5-level paging on both sides: (5 + 1) x (5 + 1) - 1 = 35</text>
+<text x="315" y="387" text-anchor="middle" style="font-size:12px" class="s mu a a198">in practice, page-walk caches hide most of this</text>
+</svg>

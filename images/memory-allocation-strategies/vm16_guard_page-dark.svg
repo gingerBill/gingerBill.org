@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="296" viewBox="0 0 630 296" role="img" style="stroke-linecap:round;stroke-linejoin:round;"><title>A guard page catches an overrun at the faulting instruction</title><desc>An allocation is placed flush against the end of a committed page; the next page is inaccessible, so the first byte written past the end faults immediately.</desc><style>
+.s{font-family:Arial, Helvetica, sans-serif;}
+.m{font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;}
+.ink{fill:#111;}
+.on{fill:#111;}
+.mu{fill:#555;}
+.inv{fill:#fff;}
+.bx{stroke:#111;stroke-width:2px;}
+.bt{stroke:#111;stroke-width:1px;}
+.ln{stroke:#111;stroke-width:2px;fill:none;}
+.lt{stroke:#111;stroke-width:1.25px;fill:none;}
+.dl{stroke:#111;stroke-width:1.5px;fill:none;stroke-dasharray:5 4;}
+.ah{fill:#111;}
+.pg{fill:#fff;}
+.pg2{fill:#f1f1f1;}
+.ht{stroke:#aaa;stroke-width:1.5px;}
+.glow{fill:none;stroke:#fd8000;stroke-width:4px;}
+.glowf{fill:#fd8000;}
+.dr{stroke-dasharray:1;stroke-dashoffset:0;}
+.so{display:none;}
+
+  .ink{fill:#ddd;}
+  .mu{fill:#b8b8b8;}
+  .bx,.bt{stroke:#ddd;}
+  .ln,.lt,.dl{stroke:#ddd;}
+  .ah{fill:#ddd;}
+  .pg{fill:#1d1d1d;}
+  .pg2{fill:#2a2a2a;}
+  .ht{stroke:#555;}
+
+@keyframes k1{0.000%{opacity:0}7.692%{opacity:0}8.462%{opacity:1}94.615%{opacity:1}95.385%{opacity:0}100.000%{opacity:0}}
+@keyframes k3{0.000%{opacity:0}11.154%{opacity:0}11.923%{opacity:1}94.615%{opacity:1}95.385%{opacity:0}100.000%{opacity:0}}
+@keyframes k5{0.000%{opacity:0}14.615%{opacity:0}15.385%{opacity:1}94.615%{opacity:1}95.385%{opacity:0}100.000%{opacity:0}}
+@keyframes k7{0.000%{opacity:0}18.077%{opacity:0}18.846%{opacity:1}94.615%{opacity:1}95.385%{opacity:0}100.000%{opacity:0}}
+@keyframes k9{0.000%{opacity:0}21.538%{opacity:0}22.308%{opacity:1}94.615%{opacity:1}95.385%{opacity:0}100.000%{opacity:0}}
+@keyframes k11{0.000%{opacity:0}25.000%{opacity:0}25.769%{opacity:1}94.615%{opacity:1}95.385%{opacity:0}100.000%{opacity:0}}
+@keyframes k13{0.000%{opacity:0}28.462%{opacity:0}29.231%{opacity:1}94.615%{opacity:1}95.385%{opacity:0}100.000%{opacity:0}}
+@keyframes k15{0.000%{opacity:0}31.923%{opacity:0}32.692%{opacity:1}94.615%{opacity:1}95.385%{opacity:0}100.000%{opacity:0}}
+@keyframes k17{0.000%{opacity:0}35.385%{opacity:0}36.154%{opacity:1}94.615%{opacity:1}95.385%{opacity:0}100.000%{opacity:0}}
+@keyframes k19{0.000%{opacity:0}38.846%{opacity:0}39.615%{opacity:1}94.615%{opacity:1}95.385%{opacity:0}100.000%{opacity:0}}
+@keyframes k21{0.000%{opacity:0}42.308%{opacity:0}43.077%{opacity:1}94.615%{opacity:1}95.385%{opacity:0}100.000%{opacity:0}}
+@keyframes k23{0.000%{opacity:0}45.769%{opacity:0}46.538%{opacity:1}94.615%{opacity:1}95.385%{opacity:0}100.000%{opacity:0}}
+@keyframes k25{0.000%{opacity:0}3.846%{opacity:0}5.000%{opacity:1}63.462%{opacity:1}64.615%{opacity:0}100.000%{opacity:0}}
+@keyframes k27{0.000%{transform:translate(265.5px,68px);animation-timing-function:ease-in-out}7.692%{transform:translate(265.5px,68px);animation-timing-function:ease-in-out}7.692%{transform:translate(265.5px,68px);animation-timing-function:ease-in-out}11.154%{transform:translate(278.5px,68px);animation-timing-function:ease-in-out}14.615%{transform:translate(291.5px,68px);animation-timing-function:ease-in-out}18.077%{transform:translate(304.5px,68px);animation-timing-function:ease-in-out}21.538%{transform:translate(317.5px,68px);animation-timing-function:ease-in-out}25.000%{transform:translate(330.5px,68px);animation-timing-function:ease-in-out}28.462%{transform:translate(343.5px,68px);animation-timing-function:ease-in-out}31.923%{transform:translate(356.5px,68px);animation-timing-function:ease-in-out}35.385%{transform:translate(369.5px,68px);animation-timing-function:ease-in-out}38.846%{transform:translate(382.5px,68px);animation-timing-function:ease-in-out}42.308%{transform:translate(395.5px,68px);animation-timing-function:ease-in-out}45.769%{transform:translate(408.5px,68px);animation-timing-function:ease-in-out}49.231%{transform:translate(421.5px,68px);animation-timing-function:ease-in-out}100.000%{transform:translate(421.5px,68px);animation-timing-function:ease-in-out}}
+@keyframes k29{0.000%{opacity:0}49.231%{opacity:0}49.615%{opacity:1}52.692%{opacity:1}53.077%{opacity:0}100.000%{opacity:0}}
+@keyframes k31{0.000%{opacity:0}54.615%{opacity:0}55.000%{opacity:1}58.077%{opacity:1}58.462%{opacity:0}100.000%{opacity:0}}
+@keyframes k33{0.000%{opacity:0}49.231%{opacity:0}50.385%{opacity:1}93.462%{opacity:1}94.615%{opacity:0}100.000%{opacity:0}}
+@keyframes k35{0.000%{opacity:0}49.231%{opacity:0}50.385%{opacity:1}93.462%{opacity:1}94.615%{opacity:0}100.000%{opacity:0}}
+.a2{animation:k1 13s linear infinite;}
+.a4{animation:k3 13s linear infinite;}
+.a6{animation:k5 13s linear infinite;}
+.a8{animation:k7 13s linear infinite;}
+.a10{animation:k9 13s linear infinite;}
+.a12{animation:k11 13s linear infinite;}
+.a14{animation:k13 13s linear infinite;}
+.a16{animation:k15 13s linear infinite;}
+.a18{animation:k17 13s linear infinite;}
+.a20{animation:k19 13s linear infinite;}
+.a22{animation:k21 13s linear infinite;}
+.a24{animation:k23 13s linear infinite;}
+.a26{animation:k25 13s linear infinite;}
+.a28{animation:k27 13s linear infinite;}
+.a30{animation:k29 13s linear infinite;}
+.a32{animation:k31 13s linear infinite;}
+.a34{animation:k33 13s linear infinite;}
+.a36{animation:k35 13s linear infinite;}
+@media (prefers-reduced-motion: reduce), print {
+  .a{animation:none !important;}
+  .ao{display:none;}
+  .so{display:inline;}
+}
+</style><defs><pattern id="hatchr" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" class="ht"/></pattern></defs>
+<rect x="15" y="64" width="200" height="70" class="bx pg"/>
+<text x="115" y="54" text-anchor="middle" style="font-size:12px" class="s mu">page 0</text>
+<rect x="215" y="64" width="200" height="70" class="bx pg"/>
+<text x="315" y="54" text-anchor="middle" style="font-size:12px" class="s mu">page 1</text>
+<rect x="415" y="64" width="200" height="70" style="fill:#ed4444;opacity:.35" class="bx"/>
+<rect x="415" y="64" width="200" height="70" style="fill:url(#hatchr)" class="bx"/>
+<text x="515" y="54" text-anchor="middle" style="font-size:12px;font-weight:bold" class="s ink">guard page: no access</text>
+<rect x="429" y="88" width="172" height="22" rx="3" style="stroke:none" class="pg"/>
+<text x="515" y="103" text-anchor="middle" style="font-size:11px" class="m ink">PAGE_NOACCESS / PROT_NONE</text>
+<rect x="259" y="78" width="156" height="42" class="bt pg"/>
+<path d="M259,144 L259,150 L415,150 L415,144" class="lt"/>
+<text x="337" y="166" text-anchor="middle" style="font-size:12px" class="s mu">the allocation ends at the page boundary</text>
+<rect x="260" y="79" width="11" height="40" style="fill:#44ed44" class="a a2"/>
+<rect x="273" y="79" width="11" height="40" style="fill:#44ed44" class="a a4"/>
+<rect x="286" y="79" width="11" height="40" style="fill:#44ed44" class="a a6"/>
+<rect x="299" y="79" width="11" height="40" style="fill:#44ed44" class="a a8"/>
+<rect x="312" y="79" width="11" height="40" style="fill:#44ed44" class="a a10"/>
+<rect x="325" y="79" width="11" height="40" style="fill:#44ed44" class="a a12"/>
+<rect x="338" y="79" width="11" height="40" style="fill:#44ed44" class="a a14"/>
+<rect x="351" y="79" width="11" height="40" style="fill:#44ed44" class="a a16"/>
+<rect x="364" y="79" width="11" height="40" style="fill:#44ed44" class="a a18"/>
+<rect x="377" y="79" width="11" height="40" style="fill:#44ed44" class="a a20"/>
+<rect x="390" y="79" width="11" height="40" style="fill:#44ed44" class="a a22"/>
+<rect x="403" y="79" width="11" height="40" style="fill:#44ed44" class="a a24"/>
+<g class="ao a a26">
+<path d="M0,0 L-6,-10 L6,-10 Z" class="ah a a28"/>
+</g>
+<rect x="416" y="79" width="11" height="40" style="fill:#d00" class="ao a a30"/>
+<rect x="416" y="79" width="11" height="40" style="fill:#d00" class="ao a a32"/>
+<rect x="413" y="62" width="204" height="74" class="glow ao a a34"/>
+<text x="315" y="212" text-anchor="middle" style="font-size:14px;font-weight:bold" class="s ink ao a a36">byte 12: access violation / SIGSEGV, right at the bug</text>
+<text x="315" y="212" text-anchor="middle" style="font-size:14px;font-weight:bold" class="s ink so">the first write past the end faults at once</text>
+<text x="315" y="242" text-anchor="middle" style="font-size:12px" class="s mu">Costs a page of address space, never any RAM.</text>
+<text x="315" y="260" text-anchor="middle" style="font-size:12px" class="s mu">Writes before the start are not caught, unless the guard goes in front.</text>
+</svg>

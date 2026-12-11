@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="812" height="512" viewBox="0 0 812 512" role="img" style="stroke-linecap:round;stroke-linejoin:round;"><title>An AMD64 4-level page walk</title><desc>CR3 points at the PML4 table; each 9-bit index of the virtual address selects an entry that points at the next table, until the page-table entry gives the physical frame; the offset selects the byte.</desc><style>
+.s{font-family:Arial, Helvetica, sans-serif;}
+.m{font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;}
+.ink{fill:#111;}
+.on{fill:#111;}
+.mu{fill:#555;}
+.inv{fill:#fff;}
+.bx{stroke:#111;stroke-width:2px;}
+.bt{stroke:#111;stroke-width:1px;}
+.ln{stroke:#111;stroke-width:2px;fill:none;}
+.lt{stroke:#111;stroke-width:1.25px;fill:none;}
+.dl{stroke:#111;stroke-width:1.5px;fill:none;stroke-dasharray:5 4;}
+.ah{fill:#111;}
+.pg{fill:#fff;}
+.pg2{fill:#f1f1f1;}
+.ht{stroke:#aaa;stroke-width:1.5px;}
+.glow{fill:none;stroke:#fd8000;stroke-width:4px;}
+.glowf{fill:#fd8000;}
+.dr{stroke-dasharray:1;stroke-dashoffset:0;}
+.so{display:none;}
+
+  .ink{fill:#ddd;}
+  .mu{fill:#b8b8b8;}
+  .bx,.bt{stroke:#ddd;}
+  .ln,.lt,.dl{stroke:#ddd;}
+  .ah{fill:#ddd;}
+  .pg{fill:#1d1d1d;}
+  .pg2{fill:#2a2a2a;}
+  .ht{stroke:#555;}
+
+
+.ao{display:none;}
+.so{display:inline;}
+</style>
+<rect x="8" y="34" width="132" height="44" style="fill:#999999" class="bx"/>
+<text x="74" y="52" text-anchor="middle" style="font-size:11px" class="m on">63:48</text>
+<text x="74" y="69" text-anchor="middle" style="font-size:11.5px" class="s on">sign</text>
+<rect x="140" y="34" width="138" height="44" style="fill:#ed4444" class="bx"/>
+<text x="209" y="51" text-anchor="middle" style="font-size:11.5px" class="s on">PML4 index</text>
+<text x="209" y="70" text-anchor="middle" style="font-size:15px;font-weight:bold" class="m on">252</text>
+<rect x="278" y="34" width="138" height="44" style="fill:#edba44" class="bx"/>
+<text x="347" y="51" text-anchor="middle" style="font-size:11.5px" class="s on">PDPT index</text>
+<text x="347" y="70" text-anchor="middle" style="font-size:15px;font-weight:bold" class="m on">37</text>
+<rect x="416" y="34" width="138" height="44" style="fill:#44ed44" class="bx"/>
+<text x="485" y="51" text-anchor="middle" style="font-size:11.5px" class="s on">PD index</text>
+<text x="485" y="70" text-anchor="middle" style="font-size:15px;font-weight:bold" class="m on">401</text>
+<rect x="554" y="34" width="138" height="44" style="fill:#44cded" class="bx"/>
+<text x="623" y="51" text-anchor="middle" style="font-size:11.5px" class="s on">PT index</text>
+<text x="623" y="70" text-anchor="middle" style="font-size:15px;font-weight:bold" class="m on">118</text>
+<rect x="692" y="34" width="112" height="44" style="fill:#ed9444" class="bx"/>
+<text x="748" y="51" text-anchor="middle" style="font-size:11.5px" class="s on">offset</text>
+<text x="748" y="70" text-anchor="middle" style="font-size:15px;font-weight:bold" class="m on">0xABC</text>
+<text x="406" y="24" text-anchor="middle" style="font-size:12.5px" class="m mu">virtual address 0x0000_7E09_7227_6ABC</text>
+<rect x="16" y="218" width="106" height="50" style="fill:#d6d6d6" class="bx"/>
+<text x="69" y="237" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s on">CR3</text>
+<text x="69" y="257" text-anchor="middle" style="font-size:12px" class="m on">0x1A3C000</text>
+<rect x="13" y="215" width="112" height="56" class="glow ao a a2"/>
+<rect x="154" y="142" width="110" height="236" class="bx pg"/>
+<line x1="154" y1="164" x2="264" y2="164" class="bt"/>
+<line x1="154" y1="186" x2="264" y2="186" class="bt"/>
+<line x1="154" y1="356" x2="264" y2="356" class="bt"/>
+<text x="151" y="157" text-anchor="end" style="font-size:10.5px" class="m mu">0</text>
+<text x="151" y="179" text-anchor="end" style="font-size:10.5px" class="m mu">1</text>
+<text x="151" y="371" text-anchor="end" style="font-size:10.5px" class="m mu">511</text>
+<text x="184" y="226.53" text-anchor="middle" style="font-size:12px" class="s mu">...</text>
+<text x="184" y="322.53" text-anchor="middle" style="font-size:12px" class="s mu">...</text>
+<rect x="154" y="259.07" width="110" height="22" class="bt pg"/>
+<rect x="154" y="259.07" width="110" height="22" style="fill:#ed4444" class="bt a a4"/>
+<text x="151" y="274.07" text-anchor="end" style="font-size:10.5px;font-weight:bold" class="m ink">252</text>
+<text x="259" y="274.57" text-anchor="end" style="font-size:11px;font-weight:bold" class="m on a a6">0x2B71027</text>
+<text x="209" y="398" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink">PML4 table</text>
+<text x="209" y="415" text-anchor="middle" style="font-size:12px" class="m mu">@ 0x1A3C000</text>
+<path d="M250,78 L250,253.47" class="dl a a8"/>
+<path d="M250,259.07 L246.74,251.76 L253.26,251.76 Z" class="ah a a10"/>
+<rect x="141" y="35" width="136" height="42" class="glow ao a a12"/>
+<rect x="292" y="142" width="110" height="236" class="bx pg"/>
+<line x1="292" y1="164" x2="402" y2="164" class="bt"/>
+<line x1="292" y1="186" x2="402" y2="186" class="bt"/>
+<line x1="292" y1="356" x2="402" y2="356" class="bt"/>
+<text x="289" y="157" text-anchor="end" style="font-size:10.5px" class="m mu">0</text>
+<text x="289" y="179" text-anchor="end" style="font-size:10.5px" class="m mu">1</text>
+<text x="289" y="371" text-anchor="end" style="font-size:10.5px" class="m mu">511</text>
+<text x="322" y="293.92" text-anchor="middle" style="font-size:12px" class="s mu">...</text>
+<rect x="292" y="201.85" width="110" height="22" class="bt pg"/>
+<rect x="292" y="201.85" width="110" height="22" style="fill:#edba44" class="bt a a14"/>
+<text x="289" y="216.85" text-anchor="end" style="font-size:10.5px;font-weight:bold" class="m ink">37</text>
+<text x="397" y="217.35" text-anchor="end" style="font-size:11px;font-weight:bold" class="m on a a16">0x3D0E027</text>
+<text x="347" y="398" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink">PDPT table</text>
+<text x="347" y="415" text-anchor="middle" style="font-size:12px" class="m mu">@ 0x2B71000</text>
+<path d="M388,78 L388,196.25" class="dl a a18"/>
+<path d="M388,201.85 L384.74,194.54 L391.26,194.54 Z" class="ah a a20"/>
+<rect x="279" y="35" width="136" height="42" class="glow ao a a22"/>
+<rect x="430" y="142" width="110" height="236" class="bx pg"/>
+<line x1="430" y1="164" x2="540" y2="164" class="bt"/>
+<line x1="430" y1="186" x2="540" y2="186" class="bt"/>
+<line x1="430" y1="356" x2="540" y2="356" class="bt"/>
+<text x="427" y="157" text-anchor="end" style="font-size:10.5px" class="m mu">0</text>
+<text x="427" y="179" text-anchor="end" style="font-size:10.5px" class="m mu">1</text>
+<text x="427" y="371" text-anchor="end" style="font-size:10.5px" class="m mu">511</text>
+<text x="460" y="246.36" text-anchor="middle" style="font-size:12px" class="s mu">...</text>
+<text x="460" y="342.36" text-anchor="middle" style="font-size:12px" class="s mu">...</text>
+<rect x="430" y="298.72" width="110" height="22" class="bt pg"/>
+<rect x="430" y="298.72" width="110" height="22" style="fill:#44ed44" class="bt a a24"/>
+<text x="427" y="313.72" text-anchor="end" style="font-size:10.5px;font-weight:bold" class="m ink">401</text>
+<text x="535" y="314.22" text-anchor="end" style="font-size:11px;font-weight:bold" class="m on a a26">0x11F5027</text>
+<text x="485" y="398" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink">PD table</text>
+<text x="485" y="415" text-anchor="middle" style="font-size:12px" class="m mu">@ 0x3D0E000</text>
+<path d="M526,78 L526,293.12" class="dl a a28"/>
+<path d="M526,298.72 L522.74,291.42 L529.26,291.42 Z" class="ah a a30"/>
+<rect x="417" y="35" width="136" height="42" class="glow ao a a32"/>
+<rect x="568" y="142" width="110" height="236" class="bx pg"/>
+<line x1="568" y1="164" x2="678" y2="164" class="bt"/>
+<line x1="568" y1="186" x2="678" y2="186" class="bt"/>
+<line x1="568" y1="356" x2="678" y2="356" class="bt"/>
+<text x="565" y="157" text-anchor="end" style="font-size:10.5px" class="m mu">0</text>
+<text x="565" y="179" text-anchor="end" style="font-size:10.5px" class="m mu">1</text>
+<text x="565" y="371" text-anchor="end" style="font-size:10.5px" class="m mu">511</text>
+<text x="598" y="208.7" text-anchor="middle" style="font-size:12px" class="s mu">...</text>
+<text x="598" y="304.7" text-anchor="middle" style="font-size:12px" class="s mu">...</text>
+<rect x="568" y="223.41" width="110" height="22" class="bt pg"/>
+<rect x="568" y="223.41" width="110" height="22" style="fill:#44cded" class="bt a a34"/>
+<text x="565" y="238.41" text-anchor="end" style="font-size:10.5px;font-weight:bold" class="m ink">118</text>
+<text x="623" y="238.91" text-anchor="middle" style="font-size:9.6px;font-weight:bold" class="m on a a36">0x800000005D2E8067</text>
+<text x="623" y="398" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink">PT table</text>
+<text x="623" y="415" text-anchor="middle" style="font-size:12px" class="m mu">@ 0x11F5000</text>
+<path d="M664,78 L664,217.81" class="dl a a38"/>
+<path d="M664,223.41 L660.74,216.1 L667.26,216.1 Z" class="ah a a40"/>
+<rect x="555" y="35" width="136" height="42" class="glow ao a a42"/>
+<path d="M122,243 L126,243 L126,132 L166,132 L166,136.1" pathLength="1" class="ln dr a a44"/>
+<path d="M166,141 L163.15,134.61 L168.85,134.61 Z" class="ah a a46"/>
+<path d="M264,270.07 L268,270.07 L268,132 L304,132 L304,136.1" pathLength="1" class="ln dr a a48"/>
+<path d="M304,141 L301.15,134.61 L306.85,134.61 Z" class="ah a a50"/>
+<path d="M402,212.85 L406,212.85 L406,132 L442,132 L442,136.1" pathLength="1" class="ln dr a a52"/>
+<path d="M442,141 L439.15,134.61 L444.85,134.61 Z" class="ah a a54"/>
+<path d="M540,309.72 L544,309.72 L544,132 L580,132 L580,136.1" pathLength="1" class="ln dr a a56"/>
+<path d="M580,141 L577.15,134.61 L582.85,134.61 Z" class="ah a a58"/>
+<rect x="700" y="142" width="100" height="236" class="bx pg"/>
+<text x="750" y="398" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink">4 KiB page</text>
+<text x="750" y="415" text-anchor="middle" style="font-size:12px" class="m mu">@ 0x5D2E8000</text>
+<path d="M678,234.41 L682,234.41 L682,132 L712,132 L712,136.1" pathLength="1" class="ln dr a a60"/>
+<path d="M712,141 L709.15,134.61 L714.85,134.61 Z" class="ah a a62"/>
+<rect x="700" y="294.33" width="100" height="12" style="fill:#ed9444" class="bt a a64"/>
+<text x="750" y="288.33" text-anchor="middle" style="font-size:10.5px" class="m ink a a66">byte 0xABC</text>
+<path d="M786,78 L786,287.73" class="dl a a68"/>
+<path d="M786,293.33 L782.74,286.03 L789.26,286.03 Z" class="ah a a70"/>
+<rect x="693" y="35" width="110" height="42" class="glow ao a a72"/>
+<text x="406" y="452" text-anchor="middle" style="font-size:15px" class="s ink a a74"><tspan>physical address = </tspan><tspan class="m" style="font-weight:bold">0x5D2E8000</tspan><tspan> + </tspan><tspan class="m" style="font-weight:bold">0xABC</tspan><tspan> = </tspan><tspan class="m" style="font-weight:bold">0x5D2E8ABC</tspan></text>
+<text x="406" y="474" text-anchor="middle" style="font-size:12px" class="s mu a a76">four memory reads before the actual access, unless the TLB already knows the answer</text>
+<text x="406" y="496" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a78">1. CR3 holds the physical address of the PML4 table</text>
+<text x="406" y="496" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a80">2. Bits 47:39 pick one of 512 PML4 entries; it points at a PDPT</text>
+<text x="406" y="496" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a82">3. Bits 38:30 pick a PDPT entry; it points at a page directory</text>
+<text x="406" y="496" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a84">4. Bits 29:21 pick a PD entry; it points at a page table</text>
+<text x="406" y="496" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a86">5. Bits 20:12 pick a PT entry; it holds the physical frame of the page</text>
+<text x="406" y="496" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a88">6. Bits 11:0 are the offset of the byte within that 4 KiB frame</text>
+</svg>

@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="420" viewBox="0 0 630 420" role="img" style="stroke-linecap:round;stroke-linejoin:round;"><title>A ring buffer mapped twice in a row</title><desc>The same four physical pages are mapped twice, back to back, in virtual memory. A write that runs past the end of the first view lands in the second view, which is the start of the buffer.</desc><style>
+.s{font-family:Arial, Helvetica, sans-serif;}
+.m{font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;}
+.ink{fill:#111;}
+.on{fill:#111;}
+.mu{fill:#555;}
+.inv{fill:#fff;}
+.bx{stroke:#111;stroke-width:2px;}
+.bt{stroke:#111;stroke-width:1px;}
+.ln{stroke:#111;stroke-width:2px;fill:none;}
+.lt{stroke:#111;stroke-width:1.25px;fill:none;}
+.dl{stroke:#111;stroke-width:1.5px;fill:none;stroke-dasharray:5 4;}
+.ah{fill:#111;}
+.pg{fill:#fff;}
+.pg2{fill:#f1f1f1;}
+.ht{stroke:#aaa;stroke-width:1.5px;}
+.glow{fill:none;stroke:#fd8000;stroke-width:4px;}
+.glowf{fill:#fd8000;}
+.dr{stroke-dasharray:1;stroke-dashoffset:0;}
+.so{display:none;}
+
+  .ink{fill:#ddd;}
+  .mu{fill:#b8b8b8;}
+  .bx,.bt{stroke:#ddd;}
+  .ln,.lt,.dl{stroke:#ddd;}
+  .ah{fill:#ddd;}
+  .pg{fill:#1d1d1d;}
+  .pg2{fill:#2a2a2a;}
+  .ht{stroke:#555;}
+
+
+.ao{display:none;}
+.so{display:inline;}
+</style>
+<text x="171" y="36" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink">first view</text>
+<text x="459" y="36" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink">second view (same pages)</text>
+<path d="M29.0,46 L29.0,52 L313.0,52 L313.0,46" class="lt"/>
+<path d="M317.0,46 L317.0,52 L601.0,52 L601.0,46" class="lt"/>
+<rect x="27" y="66" width="72" height="60" style="fill:#edba44;fill-opacity:.35" class="bx"/>
+<text x="63" y="143" text-anchor="middle" style="font-size:11.5px" class="s mu">page 0</text>
+<rect x="99" y="66" width="72" height="60" style="fill:#44cded;fill-opacity:.35" class="bx"/>
+<text x="135" y="143" text-anchor="middle" style="font-size:11.5px" class="s mu">page 1</text>
+<rect x="171" y="66" width="72" height="60" style="fill:#44ed44;fill-opacity:.35" class="bx"/>
+<text x="207" y="143" text-anchor="middle" style="font-size:11.5px" class="s mu">page 2</text>
+<rect x="243" y="66" width="72" height="60" style="fill:#b58af0;fill-opacity:.35" class="bx"/>
+<text x="279" y="143" text-anchor="middle" style="font-size:11.5px" class="s mu">page 3</text>
+<rect x="315" y="66" width="72" height="60" style="fill:#edba44;fill-opacity:.35" class="bx"/>
+<text x="351" y="143" text-anchor="middle" style="font-size:11.5px" class="s mu">page 0</text>
+<rect x="387" y="66" width="72" height="60" style="fill:#44cded;fill-opacity:.35" class="bx"/>
+<text x="423" y="143" text-anchor="middle" style="font-size:11.5px" class="s mu">page 1</text>
+<rect x="459" y="66" width="72" height="60" style="fill:#44ed44;fill-opacity:.35" class="bx"/>
+<text x="495" y="143" text-anchor="middle" style="font-size:11.5px" class="s mu">page 2</text>
+<rect x="531" y="66" width="72" height="60" style="fill:#b58af0;fill-opacity:.35" class="bx"/>
+<text x="567" y="143" text-anchor="middle" style="font-size:11.5px" class="s mu">page 3</text>
+<rect x="171" y="258" width="72" height="60" style="fill:#edba44;fill-opacity:.35" class="bx"/>
+<text x="207" y="335" text-anchor="middle" style="font-size:11.5px" class="s mu">frame 0</text>
+<rect x="243" y="258" width="72" height="60" style="fill:#44cded;fill-opacity:.35" class="bx"/>
+<text x="279" y="335" text-anchor="middle" style="font-size:11.5px" class="s mu">frame 1</text>
+<rect x="315" y="258" width="72" height="60" style="fill:#44ed44;fill-opacity:.35" class="bx"/>
+<text x="351" y="335" text-anchor="middle" style="font-size:11.5px" class="s mu">frame 2</text>
+<rect x="387" y="258" width="72" height="60" style="fill:#b58af0;fill-opacity:.35" class="bx"/>
+<text x="423" y="335" text-anchor="middle" style="font-size:11.5px" class="s mu">frame 3</text>
+<text x="315" y="358" text-anchor="middle" style="font-size:12.5px;font-weight:bold" class="s ink">physical memory: the buffer&#x27;s only storage</text>
+<path d="M63.0,151 C63.0,201 207.0,203 207.0,254" style="stroke:#edba44;stroke-width:2.5px" class="lt"/>
+<path d="M135.0,151 C135.0,201 279.0,203 279.0,254" style="stroke:#44cded;stroke-width:2.5px" class="lt"/>
+<path d="M207.0,151 C207.0,201 351.0,203 351.0,254" style="stroke:#44ed44;stroke-width:2.5px" class="lt"/>
+<path d="M279.0,151 C279.0,201 423.0,203 423.0,254" style="stroke:#b58af0;stroke-width:2.5px" class="lt"/>
+<path d="M351.0,151 C351.0,201 207.0,203 207.0,254" style="stroke:#edba44;stroke-width:2.5px" class="lt"/>
+<path d="M423.0,151 C423.0,201 279.0,203 279.0,254" style="stroke:#44cded;stroke-width:2.5px" class="lt"/>
+<path d="M495.0,151 C495.0,201 351.0,203 351.0,254" style="stroke:#44ed44;stroke-width:2.5px" class="lt"/>
+<path d="M567.0,151 C567.0,201 423.0,203 423.0,254" style="stroke:#b58af0;stroke-width:2.5px" class="lt"/>
+<line x1="315" y1="58" x2="315" y2="134" class="ln"/>
+<rect x="234" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a2"/>
+<text x="238.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a4">W</text>
+<rect x="522" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a6"/>
+<text x="526.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a8">W</text>
+<rect x="378" y="276" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a10"/>
+<text x="382.5" y="292" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a12">W</text>
+<rect x="243" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a14"/>
+<text x="247.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a16">R</text>
+<rect x="531" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a18"/>
+<text x="535.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a20">R</text>
+<rect x="387" y="276" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a22"/>
+<text x="391.5" y="292" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a24">R</text>
+<rect x="252" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a26"/>
+<text x="256.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a28">I</text>
+<rect x="540" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a30"/>
+<text x="544.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a32">I</text>
+<rect x="396" y="276" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a34"/>
+<text x="400.5" y="292" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a36">I</text>
+<rect x="261" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a38"/>
+<text x="265.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a40">T</text>
+<rect x="549" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a42"/>
+<text x="553.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a44">T</text>
+<rect x="405" y="276" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a46"/>
+<text x="409.5" y="292" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a48">T</text>
+<rect x="270" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a50"/>
+<text x="274.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a52">E</text>
+<rect x="558" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a54"/>
+<text x="562.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a56">E</text>
+<rect x="414" y="276" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a58"/>
+<text x="418.5" y="292" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a60">E</text>
+<rect x="279" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a62"/>
+<text x="283.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a64"> </text>
+<rect x="567" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a66"/>
+<text x="571.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a68"> </text>
+<rect x="423" y="276" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a70"/>
+<text x="427.5" y="292" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a72"> </text>
+<rect x="288" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a74"/>
+<text x="292.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a76">W</text>
+<rect x="576" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a78"/>
+<text x="580.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a80">W</text>
+<rect x="432" y="276" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a82"/>
+<text x="436.5" y="292" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a84">W</text>
+<rect x="297" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a86"/>
+<text x="301.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a88">R</text>
+<rect x="585" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a90"/>
+<text x="589.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a92">R</text>
+<rect x="441" y="276" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a94"/>
+<text x="445.5" y="292" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a96">R</text>
+<rect x="306" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a98"/>
+<text x="310.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a100">A</text>
+<rect x="594" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a102"/>
+<text x="598.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a104">A</text>
+<rect x="450" y="276" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a106"/>
+<text x="454.5" y="292" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a108">A</text>
+<rect x="315" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a110"/>
+<text x="319.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a112">P</text>
+<rect x="27" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a114"/>
+<text x="31.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a116">P</text>
+<rect x="171" y="276" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a118"/>
+<text x="175.5" y="292" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a120">P</text>
+<rect x="324" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a122"/>
+<text x="328.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a124">S</text>
+<rect x="36" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a126"/>
+<text x="40.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a128">S</text>
+<rect x="180" y="276" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a130"/>
+<text x="184.5" y="292" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a132">S</text>
+<rect x="333" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a134"/>
+<text x="337.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a136"> </text>
+<rect x="45" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a138"/>
+<text x="49.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a140"> </text>
+<rect x="189" y="276" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a142"/>
+<text x="193.5" y="292" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a144"> </text>
+<rect x="342" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a146"/>
+<text x="346.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a148">F</text>
+<rect x="54" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a150"/>
+<text x="58.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a152">F</text>
+<rect x="198" y="276" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a154"/>
+<text x="202.5" y="292" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a156">F</text>
+<rect x="351" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a158"/>
+<text x="355.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a160">R</text>
+<rect x="63" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a162"/>
+<text x="67.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a164">R</text>
+<rect x="207" y="276" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a166"/>
+<text x="211.5" y="292" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a168">R</text>
+<rect x="360" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a170"/>
+<text x="364.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a172">E</text>
+<rect x="72" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a174"/>
+<text x="76.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a176">E</text>
+<rect x="216" y="276" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a178"/>
+<text x="220.5" y="292" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a180">E</text>
+<rect x="369" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a182"/>
+<text x="373.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a184">E</text>
+<rect x="81" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a186"/>
+<text x="85.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a188">E</text>
+<rect x="225" y="276" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a190"/>
+<text x="229.5" y="292" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a192">E</text>
+<g class="ao a a194">
+<path d="M0,0 L-6,-9 L6,-9 Z" class="ah a a196"/>
+</g>
+<text x="315" y="384" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a198">Pages 0-3 are mapped twice, back to back</text>
+<text x="315" y="384" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a200">A write near the end of the buffer...</text>
+<text x="315" y="384" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a202">...runs on into the second view: the start</text>
+<text x="315" y="384" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a204">Contiguous in virtual memory, wrapped in physical</text>
+<text x="315" y="384" text-anchor="middle" style="font-size:12.5px" class="s ink so">Reads and writes never split at the end of the buffer</text>
+<text x="315" y="408" text-anchor="middle" style="font-size:12px" class="s mu">the size must be a multiple of the page size (of the 64 KiB allocation granularity on Windows)</text>
+</svg>

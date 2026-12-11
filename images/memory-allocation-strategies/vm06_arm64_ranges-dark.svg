@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="440" viewBox="0 0 780 440" role="img" style="stroke-linecap:round;stroke-linejoin:round;"><title>The two ARM64 address ranges: TTBR0_EL1 and TTBR1_EL1</title><desc>Bit 55 of the virtual address chooses the lower range (TTBR0_EL1, user) or the upper range (TTBR1_EL1, kernel). With T0SZ = T1SZ = 16, each range is 256 TiB.</desc><style>
+.s{font-family:Arial, Helvetica, sans-serif;}
+.m{font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;}
+.ink{fill:#111;}
+.on{fill:#111;}
+.mu{fill:#555;}
+.inv{fill:#fff;}
+.bx{stroke:#111;stroke-width:2px;}
+.bt{stroke:#111;stroke-width:1px;}
+.ln{stroke:#111;stroke-width:2px;fill:none;}
+.lt{stroke:#111;stroke-width:1.25px;fill:none;}
+.dl{stroke:#111;stroke-width:1.5px;fill:none;stroke-dasharray:5 4;}
+.ah{fill:#111;}
+.pg{fill:#fff;}
+.pg2{fill:#f1f1f1;}
+.ht{stroke:#aaa;stroke-width:1.5px;}
+.glow{fill:none;stroke:#fd8000;stroke-width:4px;}
+.glowf{fill:#fd8000;}
+.dr{stroke-dasharray:1;stroke-dashoffset:0;}
+.so{display:none;}
+
+  .ink{fill:#ddd;}
+  .mu{fill:#b8b8b8;}
+  .bx,.bt{stroke:#ddd;}
+  .ln,.lt,.dl{stroke:#ddd;}
+  .ah{fill:#ddd;}
+  .pg{fill:#1d1d1d;}
+  .pg2{fill:#2a2a2a;}
+  .ht{stroke:#555;}
+
+@keyframes k1{0.000%{opacity:0}5.263%{opacity:0}6.579%{opacity:1}26.053%{opacity:1}27.368%{opacity:0}100.000%{opacity:0}}
+@keyframes k3{0.000%{opacity:0}6.842%{opacity:0}8.158%{opacity:1}26.053%{opacity:1}27.368%{opacity:0}100.000%{opacity:0}}
+@keyframes k5{0.000%{opacity:0}6.842%{opacity:0}8.158%{opacity:1}26.053%{opacity:1}27.368%{opacity:0}100.000%{opacity:0}}
+@keyframes k7{0.000%{opacity:0}8.421%{opacity:0}9.737%{opacity:1}26.053%{opacity:1}27.368%{opacity:0}100.000%{opacity:0}}
+@keyframes k9{0.000%{opacity:0}8.421%{opacity:0}9.737%{opacity:1}26.053%{opacity:1}27.368%{opacity:0}100.000%{opacity:0}}
+@keyframes k11{0.000%{opacity:0}8.421%{opacity:0}9.737%{opacity:1}26.053%{opacity:1}27.368%{opacity:0}100.000%{opacity:0}}
+@keyframes k13{0.000%{opacity:0}8.421%{opacity:0}9.737%{opacity:1}26.053%{opacity:1}27.368%{opacity:0}100.000%{opacity:0}}
+@keyframes k15{0.000%{opacity:0}6.842%{opacity:0}8.158%{opacity:1}26.053%{opacity:1}27.368%{opacity:0}100.000%{opacity:0}}
+@keyframes k17{0.000%{opacity:0}11.579%{opacity:0}12.895%{opacity:1}26.053%{opacity:1}27.368%{opacity:0}100.000%{opacity:0}}
+@keyframes k19{0.000%{opacity:0}11.579%{opacity:0}12.895%{opacity:1}26.053%{opacity:1}27.368%{opacity:0}100.000%{opacity:0}}
+@keyframes k21{0.000%{opacity:0}13.158%{opacity:0}14.474%{opacity:1}26.053%{opacity:1}27.368%{opacity:0}100.000%{opacity:0}}
+@keyframes k23{0.000%{opacity:0}27.368%{opacity:0}28.684%{opacity:1}48.158%{opacity:1}49.474%{opacity:0}100.000%{opacity:0}}
+@keyframes k25{0.000%{opacity:0}28.947%{opacity:0}30.263%{opacity:1}48.158%{opacity:1}49.474%{opacity:0}100.000%{opacity:0}}
+@keyframes k27{0.000%{opacity:0}28.947%{opacity:0}30.263%{opacity:1}48.158%{opacity:1}49.474%{opacity:0}100.000%{opacity:0}}
+@keyframes k29{0.000%{opacity:0}30.526%{opacity:0}31.842%{opacity:1}48.158%{opacity:1}49.474%{opacity:0}100.000%{opacity:0}}
+@keyframes k31{0.000%{opacity:0}30.526%{opacity:0}31.842%{opacity:1}48.158%{opacity:1}49.474%{opacity:0}100.000%{opacity:0}}
+@keyframes k33{0.000%{opacity:0}30.526%{opacity:0}31.842%{opacity:1}48.158%{opacity:1}49.474%{opacity:0}100.000%{opacity:0}}
+@keyframes k35{0.000%{opacity:0}30.526%{opacity:0}31.842%{opacity:1}48.158%{opacity:1}49.474%{opacity:0}100.000%{opacity:0}}
+@keyframes k37{0.000%{opacity:0}28.947%{opacity:0}30.263%{opacity:1}48.158%{opacity:1}49.474%{opacity:0}100.000%{opacity:0}}
+@keyframes k39{0.000%{opacity:0}33.684%{opacity:0}35.000%{opacity:1}48.158%{opacity:1}49.474%{opacity:0}100.000%{opacity:0}}
+@keyframes k41{0.000%{opacity:0}33.684%{opacity:0}35.000%{opacity:1}48.158%{opacity:1}49.474%{opacity:0}100.000%{opacity:0}}
+@keyframes k43{0.000%{opacity:0}35.263%{opacity:0}36.579%{opacity:1}48.158%{opacity:1}49.474%{opacity:0}100.000%{opacity:0}}
+@keyframes k45{0.000%{opacity:0}49.474%{opacity:0}50.789%{opacity:1}70.263%{opacity:1}71.579%{opacity:0}100.000%{opacity:0}}
+@keyframes k47{0.000%{opacity:0}51.053%{opacity:0}52.368%{opacity:1}70.263%{opacity:1}71.579%{opacity:0}100.000%{opacity:0}}
+@keyframes k49{0.000%{opacity:0}51.053%{opacity:0}52.368%{opacity:1}70.263%{opacity:1}71.579%{opacity:0}100.000%{opacity:0}}
+@keyframes k51{0.000%{opacity:0}52.632%{opacity:0}53.947%{opacity:1}70.263%{opacity:1}71.579%{opacity:0}100.000%{opacity:0}}
+@keyframes k53{0.000%{opacity:0}52.632%{opacity:0}53.947%{opacity:1}70.263%{opacity:1}71.579%{opacity:0}100.000%{opacity:0}}
+@keyframes k55{0.000%{opacity:0}52.632%{opacity:0}53.947%{opacity:1}70.263%{opacity:1}71.579%{opacity:0}100.000%{opacity:0}}
+@keyframes k57{0.000%{opacity:0}52.632%{opacity:0}53.947%{opacity:1}70.263%{opacity:1}71.579%{opacity:0}100.000%{opacity:0}}
+@keyframes k59{0.000%{opacity:0}52.632%{opacity:0}53.947%{opacity:1}70.263%{opacity:1}71.579%{opacity:0}100.000%{opacity:0}}
+@keyframes k61{0.000%{opacity:0}51.053%{opacity:0}52.368%{opacity:1}70.263%{opacity:1}71.579%{opacity:0}100.000%{opacity:0}}
+@keyframes k63{0.000%{opacity:0}55.789%{opacity:0}57.105%{opacity:1}70.263%{opacity:1}71.579%{opacity:0}100.000%{opacity:0}}
+@keyframes k65{0.000%{opacity:0}55.789%{opacity:0}57.105%{opacity:1}70.263%{opacity:1}71.579%{opacity:0}100.000%{opacity:0}}
+@keyframes k67{0.000%{opacity:0}57.368%{opacity:0}58.684%{opacity:1}70.263%{opacity:1}71.579%{opacity:0}100.000%{opacity:0}}
+@keyframes k69{0.000%{opacity:0}71.579%{opacity:0}72.895%{opacity:1}95.000%{opacity:1}96.316%{opacity:0}100.000%{opacity:0}}
+@keyframes k71{0.000%{opacity:0}73.158%{opacity:0}74.474%{opacity:1}95.000%{opacity:1}96.316%{opacity:0}100.000%{opacity:0}}
+@keyframes k73{0.000%{opacity:0}73.158%{opacity:0}74.474%{opacity:1}95.000%{opacity:1}96.316%{opacity:0}100.000%{opacity:0}}
+@keyframes k75{0.000%{opacity:0}74.737%{opacity:0}76.053%{opacity:1}95.000%{opacity:1}96.316%{opacity:0}100.000%{opacity:0}}
+@keyframes k77{0.000%{opacity:0}74.737%{opacity:0}76.053%{opacity:1}95.000%{opacity:1}96.316%{opacity:0}100.000%{opacity:0}}
+@keyframes k79{0.000%{opacity:0}74.737%{opacity:0}76.053%{opacity:1}95.000%{opacity:1}96.316%{opacity:0}100.000%{opacity:0}}
+@keyframes k81{0.000%{opacity:0}74.737%{opacity:0}76.053%{opacity:1}95.000%{opacity:1}96.316%{opacity:0}100.000%{opacity:0}}
+@keyframes k83{0.000%{opacity:0}73.158%{opacity:0}74.474%{opacity:1}95.000%{opacity:1}96.316%{opacity:0}100.000%{opacity:0}}
+@keyframes k85{0.000%{opacity:0}76.842%{opacity:0}78.158%{opacity:1}95.000%{opacity:1}96.316%{opacity:0}100.000%{opacity:0}}
+@keyframes k87{0.000%{opacity:0}77.895%{opacity:0}79.211%{opacity:1}95.000%{opacity:1}96.316%{opacity:0}100.000%{opacity:0}}
+@keyframes k89{0.000%{opacity:0}77.895%{opacity:0}79.211%{opacity:1}95.000%{opacity:1}96.316%{opacity:0}100.000%{opacity:0}}
+@keyframes k91{0.000%{opacity:0}77.895%{opacity:0}79.211%{opacity:1}95.000%{opacity:1}96.316%{opacity:0}100.000%{opacity:0}}
+.a2{animation:k1 19s linear infinite;}
+.a4{animation:k3 19s linear infinite;}
+.a6{animation:k5 19s linear infinite;}
+.a8{animation:k7 19s linear infinite;}
+.a10{animation:k9 19s linear infinite;}
+.a12{animation:k11 19s linear infinite;}
+.a14{animation:k13 19s linear infinite;}
+.a16{animation:k15 19s linear infinite;}
+.a18{animation:k17 19s linear infinite;}
+.a20{animation:k19 19s linear infinite;}
+.a22{animation:k21 19s linear infinite;}
+.a24{animation:k23 19s linear infinite;}
+.a26{animation:k25 19s linear infinite;}
+.a28{animation:k27 19s linear infinite;}
+.a30{animation:k29 19s linear infinite;}
+.a32{animation:k31 19s linear infinite;}
+.a34{animation:k33 19s linear infinite;}
+.a36{animation:k35 19s linear infinite;}
+.a38{animation:k37 19s linear infinite;}
+.a40{animation:k39 19s linear infinite;}
+.a42{animation:k41 19s linear infinite;}
+.a44{animation:k43 19s linear infinite;}
+.a46{animation:k45 19s linear infinite;}
+.a48{animation:k47 19s linear infinite;}
+.a50{animation:k49 19s linear infinite;}
+.a52{animation:k51 19s linear infinite;}
+.a54{animation:k53 19s linear infinite;}
+.a56{animation:k55 19s linear infinite;}
+.a58{animation:k57 19s linear infinite;}
+.a60{animation:k59 19s linear infinite;}
+.a62{animation:k61 19s linear infinite;}
+.a64{animation:k63 19s linear infinite;}
+.a66{animation:k65 19s linear infinite;}
+.a68{animation:k67 19s linear infinite;}
+.a70{animation:k69 19s linear infinite;}
+.a72{animation:k71 19s linear infinite;}
+.a74{animation:k73 19s linear infinite;}
+.a76{animation:k75 19s linear infinite;}
+.a78{animation:k77 19s linear infinite;}
+.a80{animation:k79 19s linear infinite;}
+.a82{animation:k81 19s linear infinite;}
+.a84{animation:k83 19s linear infinite;}
+.a86{animation:k85 19s linear infinite;}
+.a88{animation:k87 19s linear infinite;}
+.a90{animation:k89 19s linear infinite;}
+.a92{animation:k91 19s linear infinite;}
+@media (prefers-reduced-motion: reduce), print {
+  .a{animation:none !important;}
+  .ao{display:none;}
+  .so{display:inline;}
+}
+</style><defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" class="ht"/></pattern></defs>
+<rect x="170" y="60" width="90" height="80" style="fill:#ed4444" class="bx"/>
+<text x="215" y="94" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s on">kernel</text>
+<text x="215" y="111" text-anchor="middle" style="font-size:12px" class="s on">256 TiB</text>
+<rect x="170" y="140" width="90" height="160" style="fill:url(#hatch)" class="bx"/>
+<rect x="176" y="198" width="78" height="44" rx="4" class="pg"/>
+<text x="215" y="216" text-anchor="middle" style="font-size:11.5px" class="s ink">translation</text>
+<text x="215" y="232" text-anchor="middle" style="font-size:11.5px" class="s ink">fault</text>
+<rect x="170" y="300" width="90" height="80" style="fill:#44ed44" class="bx"/>
+<text x="215" y="334" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s on">user</text>
+<text x="215" y="351" text-anchor="middle" style="font-size:12px" class="s on">256 TiB</text>
+<text x="162" y="64" text-anchor="end" style="font-size:11px" class="m ink">0xFFFF_FFFF_FFFF_FFFF</text>
+<text x="162" y="144" text-anchor="end" style="font-size:11px" class="m ink">0xFFFF_0000_0000_0000</text>
+<text x="162" y="304" text-anchor="end" style="font-size:11px" class="m ink">0x0000_FFFF_FFFF_FFFF</text>
+<text x="162" y="384" text-anchor="end" style="font-size:11px" class="m ink">0x0000_0000_0000_0000</text>
+<text x="215" y="30" text-anchor="middle" style="font-size:14px;font-weight:bold" class="s ink">48-bit ranges</text>
+<text x="215" y="47" text-anchor="middle" style="font-size:11.5px" class="m mu">T0SZ = T1SZ = 16</text>
+<text x="215" y="402" text-anchor="middle" style="font-size:11.5px;font-style:italic" class="s mu">(not to scale)</text>
+<rect x="300" y="78" width="116" height="44" style="fill:#d6d6d6" class="bx"/>
+<text x="358" y="97" text-anchor="middle" style="font-size:13px;font-weight:bold" class="m on">TTBR1_EL1</text>
+<text x="358" y="114" text-anchor="middle" style="font-size:11px" class="s on">kernel tables</text>
+<rect x="300" y="318" width="116" height="44" style="fill:#d6d6d6" class="bx"/>
+<text x="358" y="337" text-anchor="middle" style="font-size:13px;font-weight:bold" class="m on">TTBR0_EL1</text>
+<text x="358" y="354" text-anchor="middle" style="font-size:11px" class="s on">process tables</text>
+<path d="M260,100 L292.4,100" class="lt"/>
+<path d="M298,100 L290.7,103.26 L290.7,96.74 Z" class="ah"/>
+<path d="M260,340 L292.4,340" class="lt"/>
+<path d="M298,340 L290.7,343.26 L290.7,336.74 Z" class="ah"/>
+<text x="358" y="214" text-anchor="middle" style="font-size:12px" class="s mu">two roots,</text>
+<text x="358" y="230" text-anchor="middle" style="font-size:12px" class="s mu">one per range</text>
+<text x="615" y="30" text-anchor="middle" style="font-size:14px;font-weight:bold" class="s ink">Which range does an address use?</text>
+<text x="615" y="49" text-anchor="middle" style="font-size:12px" class="s mu">bit 55 chooses; the bits above it must agree</text>
+<rect x="470" y="130" width="70" height="40" class="bx pg"/>
+<text x="505" y="122" text-anchor="middle" style="font-size:11px" class="m mu">63:56</text>
+<rect x="540" y="130" width="36" height="40" class="bx pg"/>
+<text x="558" y="122" text-anchor="middle" style="font-size:11px" class="m mu">55</text>
+<rect x="576" y="130" width="82" height="40" class="bx pg"/>
+<text x="617" y="122" text-anchor="middle" style="font-size:11px" class="m mu">54:48</text>
+<rect x="658" y="130" width="102" height="40" class="bx pg"/>
+<text x="709" y="122" text-anchor="middle" style="font-size:11px" class="m mu">47:0</text>
+<text x="615" y="104" text-anchor="middle" style="font-size:15px;font-weight:bold" class="m ink ao a a2">0x0000_7F3A_1C2B_5000</text>
+<rect x="540" y="130" width="36" height="40" style="fill:#44ed44" class="bx ao a a4"/>
+<text x="558" y="156" text-anchor="middle" style="font-size:17px;font-weight:bold" class="m on ao a a6">0</text>
+<rect x="470" y="130" width="70" height="40" style="fill:#44ed44" class="bx ao a a8"/>
+<text x="505" y="156" text-anchor="middle" style="font-size:16px;font-weight:bold" class="m on ao a a10">00</text>
+<rect x="576" y="130" width="82" height="40" style="fill:#44ed44" class="bx ao a a12"/>
+<text x="617" y="156" text-anchor="middle" style="font-size:13px" class="m on ao a a14">0000000</text>
+<text x="709" y="156" text-anchor="middle" style="font-size:15px" class="s ink ao a a16">...</text>
+<text x="615" y="226" text-anchor="middle" style="font-size:15px;font-weight:bold" class="s ink ao a a18">lower range: TTBR0_EL1</text>
+<rect x="167" y="297" width="96" height="86" class="glow ao a a20"/>
+<rect x="297" y="315" width="122" height="50" class="glow ao a a22"/>
+<text x="615" y="104" text-anchor="middle" style="font-size:15px;font-weight:bold" class="m ink ao a a24">0xFFFF_8000_1234_5000</text>
+<rect x="540" y="130" width="36" height="40" style="fill:#ed4444" class="bx ao a a26"/>
+<text x="558" y="156" text-anchor="middle" style="font-size:17px;font-weight:bold" class="m on ao a a28">1</text>
+<rect x="470" y="130" width="70" height="40" style="fill:#ed4444" class="bx ao a a30"/>
+<text x="505" y="156" text-anchor="middle" style="font-size:16px;font-weight:bold" class="m on ao a a32">FF</text>
+<rect x="576" y="130" width="82" height="40" style="fill:#ed4444" class="bx ao a a34"/>
+<text x="617" y="156" text-anchor="middle" style="font-size:13px" class="m on ao a a36">1111111</text>
+<text x="709" y="156" text-anchor="middle" style="font-size:15px" class="s ink ao a a38">...</text>
+<text x="615" y="226" text-anchor="middle" style="font-size:15px;font-weight:bold" class="s ink ao a a40">upper range: TTBR1_EL1</text>
+<rect x="167" y="57" width="96" height="86" class="glow ao a a42"/>
+<rect x="297" y="75" width="122" height="50" class="glow ao a a44"/>
+<text x="615" y="104" text-anchor="middle" style="font-size:15px;font-weight:bold" class="m ink ao a a46">0x2A00_7F3A_1C2B_5000</text>
+<rect x="540" y="130" width="36" height="40" style="fill:#44ed44" class="bx ao a a48"/>
+<text x="558" y="156" text-anchor="middle" style="font-size:17px;font-weight:bold" class="m on ao a a50">0</text>
+<rect x="470" y="130" width="70" height="40" style="fill:#d6d6d6" class="bx ao a a52"/>
+<text x="505" y="156" text-anchor="middle" style="font-size:16px;font-weight:bold" class="m on ao a a54">2A</text>
+<text x="505" y="188" text-anchor="middle" style="font-size:11px" class="s mu ao a a56">tag (TBI0 = 1)</text>
+<rect x="576" y="130" width="82" height="40" style="fill:#44ed44" class="bx ao a a58"/>
+<text x="617" y="156" text-anchor="middle" style="font-size:13px" class="m on ao a a60">0000000</text>
+<text x="709" y="156" text-anchor="middle" style="font-size:15px" class="s ink ao a a62">...</text>
+<text x="615" y="226" text-anchor="middle" style="font-size:15px;font-weight:bold" class="s ink ao a a64">TTBR0_EL1: top byte ignored</text>
+<rect x="167" y="297" width="96" height="86" class="glow ao a a66"/>
+<rect x="297" y="315" width="122" height="50" class="glow ao a a68"/>
+<text x="615" y="104" text-anchor="middle" style="font-size:15px;font-weight:bold" class="m ink ao a a70">0x0001_0000_0000_0000</text>
+<rect x="540" y="130" width="36" height="40" style="fill:#44ed44" class="bx ao a a72"/>
+<text x="558" y="156" text-anchor="middle" style="font-size:17px;font-weight:bold" class="m on ao a a74">0</text>
+<rect x="470" y="130" width="70" height="40" style="fill:#44ed44" class="bx ao a a76"/>
+<text x="505" y="156" text-anchor="middle" style="font-size:16px;font-weight:bold" class="m on ao a a78">00</text>
+<rect x="576" y="130" width="82" height="40" style="fill:#999999" class="bx ao a a80"/>
+<text x="617" y="156" text-anchor="middle" style="font-size:13px" class="m on ao a a82">0000001</text>
+<text x="709" y="156" text-anchor="middle" style="font-size:15px" class="s ink ao a a84">...</text>
+<path d="M585,136 L650,164 M650,136 L585,164" style="stroke:#d00;stroke-width:3px" class="ln ao a a86"/>
+<text x="615" y="248" text-anchor="middle" style="font-size:12px" class="s mu ao a a88">bit 48 is 1, but bit 55 is 0</text>
+<text x="615" y="226" text-anchor="middle" style="font-size:15px;font-weight:bold" class="s ink ao a a90">translation fault, level 0</text>
+<rect x="167" y="137" width="96" height="166" class="glow ao a a92"/>
+<text x="615" y="104" text-anchor="middle" style="font-size:13px" class="m ink so">e.g. 0x0000_7F3A_1C2B_5000</text>
+<text x="558" y="156" text-anchor="middle" style="font-size:17px;font-weight:bold" class="m ink so">0</text>
+<text x="615" y="226" text-anchor="middle" style="font-size:12.5px" class="s ink so">bit 55 = 0: TTBR0_EL1;  bit 55 = 1: TTBR1_EL1</text>
+<text x="615" y="246" text-anchor="middle" style="font-size:12px" class="s mu so">bits 63:48 must match bit 55 (63:56 ignored with TBI)</text>
+<text x="615" y="345" text-anchor="middle" style="font-size:12px" class="s mu">Unlike AMD64&#x27;s single CR3, each half</text>
+<text x="615" y="362" text-anchor="middle" style="font-size:12px" class="s mu">has its own root, and each is 2^(64 - TxSZ)</text>
+<text x="615" y="379" text-anchor="middle" style="font-size:12px" class="s mu">bytes: 256 TiB with 48 bits, not 128 TiB</text>
+</svg>

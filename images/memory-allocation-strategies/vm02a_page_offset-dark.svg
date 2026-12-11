@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="372" viewBox="0 0 630 372" role="img" style="stroke-linecap:round;stroke-linejoin:round;"><title>A virtual address is a page number and an offset</title><desc>The virtual address 0x00007E0972276ABC: the page number 0x7E0972276 is looked up in the page tables to find the frame 0x5D2E8, while the offset 0xABC passes through unchanged, giving the physical address 0x5D2E8ABC.</desc><style>
+.s{font-family:Arial, Helvetica, sans-serif;}
+.m{font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;}
+.ink{fill:#111;}
+.on{fill:#111;}
+.mu{fill:#555;}
+.inv{fill:#fff;}
+.bx{stroke:#111;stroke-width:2px;}
+.bt{stroke:#111;stroke-width:1px;}
+.ln{stroke:#111;stroke-width:2px;fill:none;}
+.lt{stroke:#111;stroke-width:1.25px;fill:none;}
+.dl{stroke:#111;stroke-width:1.5px;fill:none;stroke-dasharray:5 4;}
+.ah{fill:#111;}
+.pg{fill:#fff;}
+.pg2{fill:#f1f1f1;}
+.ht{stroke:#aaa;stroke-width:1.5px;}
+.glow{fill:none;stroke:#fd8000;stroke-width:4px;}
+.glowf{fill:#fd8000;}
+.dr{stroke-dasharray:1;stroke-dashoffset:0;}
+.so{display:none;}
+
+  .ink{fill:#ddd;}
+  .mu{fill:#b8b8b8;}
+  .bx,.bt{stroke:#ddd;}
+  .ln,.lt,.dl{stroke:#ddd;}
+  .ah{fill:#ddd;}
+  .pg{fill:#1d1d1d;}
+  .pg2{fill:#2a2a2a;}
+  .ht{stroke:#555;}
+
+
+
+@media (prefers-reduced-motion: reduce), print {
+  .a{animation:none !important;}
+  .ao{display:none;}
+  .so{display:inline;}
+}
+</style>
+<text x="315" y="26" text-anchor="middle" style="font-size:13px" class="s mu">Virtual address</text>
+<text x="315" y="54" text-anchor="middle" style="font-size:24px;font-weight:bold" class="m ink">0x0000_7E09_7227_6ABC</text>
+<rect x="12" y="86" width="151.5" height="40" style="fill:#999999" class="bx"/>
+<text x="87.75" y="147" text-anchor="middle" style="font-size:12.5px;font-weight:bold" class="s ink">sign extension</text>
+<text x="87.75" y="164" text-anchor="middle" style="font-size:11.5px" class="s mu">bits 63:48</text>
+<rect x="163.5" y="86" width="340.88" height="40" style="fill:#44b1ed" class="bx"/>
+<text x="333.94" y="111" text-anchor="middle" style="font-size:15px;font-weight:bold" class="m on">0x7_E097_2276</text>
+<text x="333.94" y="147" text-anchor="middle" style="font-size:12.5px;font-weight:bold" class="s ink">page number</text>
+<text x="333.94" y="164" text-anchor="middle" style="font-size:11.5px" class="s mu">bits 47:12</text>
+<rect x="504.38" y="86" width="113.62" height="40" style="fill:#ed9444" class="bx"/>
+<text x="561.19" y="111" text-anchor="middle" style="font-size:15px;font-weight:bold" class="m on">0xABC</text>
+<text x="561.19" y="147" text-anchor="middle" style="font-size:12.5px;font-weight:bold" class="s ink">offset</text>
+<text x="561.19" y="164" text-anchor="middle" style="font-size:11.5px" class="s mu">bits 11:0</text>
+<path d="M333.94,172 L333.94,189.7" class="ln"/>
+<path d="M333.94,196 L330.27,187.78 L337.61,187.78 Z" class="ah"/>
+<rect x="253.94" y="196" width="160" height="34" class="bx pg"/>
+<text x="333.94" y="218" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink">page tables</text>
+<path d="M333.94,230 L333.94,261.7" class="ln"/>
+<path d="M333.94,268 L330.27,259.78 L337.61,259.78 Z" class="ah"/>
+<path d="M561.19,172 L561.19,261.7" class="ln"/>
+<path d="M561.19,268 L557.52,259.78 L564.86,259.78 Z" class="ah"/>
+<text x="549.19" y="224" text-anchor="end" style="font-size:12px" class="s mu">unchanged</text>
+<rect x="163.5" y="268" width="340.88" height="40" style="fill:#b58af0" class="bx"/>
+<text x="333.94" y="293" text-anchor="middle" style="font-size:15px;font-weight:bold" class="m on">0x5_D2E8</text>
+<rect x="504.38" y="268" width="113.62" height="40" style="fill:#ed9444" class="bx"/>
+<text x="561.19" y="293" text-anchor="middle" style="font-size:15px;font-weight:bold" class="m on">0xABC</text>
+<text x="333.94" y="329" text-anchor="middle" style="font-size:12.5px;font-weight:bold" class="s ink">frame</text>
+<text x="561.19" y="329" text-anchor="middle" style="font-size:12.5px;font-weight:bold" class="s ink">offset</text>
+<text x="315" y="366" text-anchor="middle" style="font-size:14px;font-weight:bold" class="m ink">Physical address  0x5D2E_8ABC</text>
+</svg>

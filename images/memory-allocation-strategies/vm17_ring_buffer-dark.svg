@@ -1,0 +1,384 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="420" viewBox="0 0 630 420" role="img" style="stroke-linecap:round;stroke-linejoin:round;"><title>A ring buffer mapped twice in a row</title><desc>The same four physical pages are mapped twice, back to back, in virtual memory. A write that runs past the end of the first view lands in the second view, which is the start of the buffer.</desc><style>
+.s{font-family:Arial, Helvetica, sans-serif;}
+.m{font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;}
+.ink{fill:#111;}
+.on{fill:#111;}
+.mu{fill:#555;}
+.inv{fill:#fff;}
+.bx{stroke:#111;stroke-width:2px;}
+.bt{stroke:#111;stroke-width:1px;}
+.ln{stroke:#111;stroke-width:2px;fill:none;}
+.lt{stroke:#111;stroke-width:1.25px;fill:none;}
+.dl{stroke:#111;stroke-width:1.5px;fill:none;stroke-dasharray:5 4;}
+.ah{fill:#111;}
+.pg{fill:#fff;}
+.pg2{fill:#f1f1f1;}
+.ht{stroke:#aaa;stroke-width:1.5px;}
+.glow{fill:none;stroke:#fd8000;stroke-width:4px;}
+.glowf{fill:#fd8000;}
+.dr{stroke-dasharray:1;stroke-dashoffset:0;}
+.so{display:none;}
+
+  .ink{fill:#ddd;}
+  .mu{fill:#b8b8b8;}
+  .bx,.bt{stroke:#ddd;}
+  .ln,.lt,.dl{stroke:#ddd;}
+  .ah{fill:#ddd;}
+  .pg{fill:#1d1d1d;}
+  .pg2{fill:#2a2a2a;}
+  .ht{stroke:#555;}
+
+@keyframes k1{0.000%{opacity:0}11.111%{opacity:0}11.667%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k3{0.000%{opacity:0}11.111%{opacity:0}11.667%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k5{0.000%{opacity:0}11.111%{opacity:0}11.667%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k7{0.000%{opacity:0}11.111%{opacity:0}11.667%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k9{0.000%{opacity:0}11.111%{opacity:0}11.667%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k11{0.000%{opacity:0}11.111%{opacity:0}11.667%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k13{0.000%{opacity:0}13.444%{opacity:0}14.000%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k15{0.000%{opacity:0}13.444%{opacity:0}14.000%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k17{0.000%{opacity:0}13.444%{opacity:0}14.000%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k19{0.000%{opacity:0}13.444%{opacity:0}14.000%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k21{0.000%{opacity:0}13.444%{opacity:0}14.000%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k23{0.000%{opacity:0}13.444%{opacity:0}14.000%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k25{0.000%{opacity:0}15.778%{opacity:0}16.333%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k27{0.000%{opacity:0}15.778%{opacity:0}16.333%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k29{0.000%{opacity:0}15.778%{opacity:0}16.333%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k31{0.000%{opacity:0}15.778%{opacity:0}16.333%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k33{0.000%{opacity:0}15.778%{opacity:0}16.333%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k35{0.000%{opacity:0}15.778%{opacity:0}16.333%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k37{0.000%{opacity:0}18.111%{opacity:0}18.667%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k39{0.000%{opacity:0}18.111%{opacity:0}18.667%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k41{0.000%{opacity:0}18.111%{opacity:0}18.667%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k43{0.000%{opacity:0}18.111%{opacity:0}18.667%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k45{0.000%{opacity:0}18.111%{opacity:0}18.667%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k47{0.000%{opacity:0}18.111%{opacity:0}18.667%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k49{0.000%{opacity:0}20.444%{opacity:0}21.000%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k51{0.000%{opacity:0}20.444%{opacity:0}21.000%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k53{0.000%{opacity:0}20.444%{opacity:0}21.000%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k55{0.000%{opacity:0}20.444%{opacity:0}21.000%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k57{0.000%{opacity:0}20.444%{opacity:0}21.000%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k59{0.000%{opacity:0}20.444%{opacity:0}21.000%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k61{0.000%{opacity:0}22.778%{opacity:0}23.333%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k63{0.000%{opacity:0}22.778%{opacity:0}23.333%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k65{0.000%{opacity:0}22.778%{opacity:0}23.333%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k67{0.000%{opacity:0}22.778%{opacity:0}23.333%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k69{0.000%{opacity:0}22.778%{opacity:0}23.333%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k71{0.000%{opacity:0}22.778%{opacity:0}23.333%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k73{0.000%{opacity:0}25.111%{opacity:0}25.667%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k75{0.000%{opacity:0}25.111%{opacity:0}25.667%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k77{0.000%{opacity:0}25.111%{opacity:0}25.667%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k79{0.000%{opacity:0}25.111%{opacity:0}25.667%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k81{0.000%{opacity:0}25.111%{opacity:0}25.667%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k83{0.000%{opacity:0}25.111%{opacity:0}25.667%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k85{0.000%{opacity:0}27.444%{opacity:0}28.000%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k87{0.000%{opacity:0}27.444%{opacity:0}28.000%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k89{0.000%{opacity:0}27.444%{opacity:0}28.000%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k91{0.000%{opacity:0}27.444%{opacity:0}28.000%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k93{0.000%{opacity:0}27.444%{opacity:0}28.000%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k95{0.000%{opacity:0}27.444%{opacity:0}28.000%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k97{0.000%{opacity:0}29.778%{opacity:0}30.333%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k99{0.000%{opacity:0}29.778%{opacity:0}30.333%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k101{0.000%{opacity:0}29.778%{opacity:0}30.333%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k103{0.000%{opacity:0}29.778%{opacity:0}30.333%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k105{0.000%{opacity:0}29.778%{opacity:0}30.333%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k107{0.000%{opacity:0}29.778%{opacity:0}30.333%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k109{0.000%{opacity:0}32.111%{opacity:0}32.667%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k111{0.000%{opacity:0}32.111%{opacity:0}32.667%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k113{0.000%{opacity:0}32.111%{opacity:0}32.667%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k115{0.000%{opacity:0}32.111%{opacity:0}32.667%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k117{0.000%{opacity:0}32.111%{opacity:0}32.667%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k119{0.000%{opacity:0}32.111%{opacity:0}32.667%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k121{0.000%{opacity:0}34.444%{opacity:0}35.000%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k123{0.000%{opacity:0}34.444%{opacity:0}35.000%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k125{0.000%{opacity:0}34.444%{opacity:0}35.000%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k127{0.000%{opacity:0}34.444%{opacity:0}35.000%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k129{0.000%{opacity:0}34.444%{opacity:0}35.000%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k131{0.000%{opacity:0}34.444%{opacity:0}35.000%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k133{0.000%{opacity:0}36.778%{opacity:0}37.333%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k135{0.000%{opacity:0}36.778%{opacity:0}37.333%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k137{0.000%{opacity:0}36.778%{opacity:0}37.333%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k139{0.000%{opacity:0}36.778%{opacity:0}37.333%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k141{0.000%{opacity:0}36.778%{opacity:0}37.333%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k143{0.000%{opacity:0}36.778%{opacity:0}37.333%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k145{0.000%{opacity:0}39.111%{opacity:0}39.667%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k147{0.000%{opacity:0}39.111%{opacity:0}39.667%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k149{0.000%{opacity:0}39.111%{opacity:0}39.667%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k151{0.000%{opacity:0}39.111%{opacity:0}39.667%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k153{0.000%{opacity:0}39.111%{opacity:0}39.667%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k155{0.000%{opacity:0}39.111%{opacity:0}39.667%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k157{0.000%{opacity:0}41.444%{opacity:0}42.000%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k159{0.000%{opacity:0}41.444%{opacity:0}42.000%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k161{0.000%{opacity:0}41.444%{opacity:0}42.000%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k163{0.000%{opacity:0}41.444%{opacity:0}42.000%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k165{0.000%{opacity:0}41.444%{opacity:0}42.000%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k167{0.000%{opacity:0}41.444%{opacity:0}42.000%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k169{0.000%{opacity:0}43.778%{opacity:0}44.333%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k171{0.000%{opacity:0}43.778%{opacity:0}44.333%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k173{0.000%{opacity:0}43.778%{opacity:0}44.333%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k175{0.000%{opacity:0}43.778%{opacity:0}44.333%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k177{0.000%{opacity:0}43.778%{opacity:0}44.333%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k179{0.000%{opacity:0}43.778%{opacity:0}44.333%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k181{0.000%{opacity:0}46.111%{opacity:0}46.667%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k183{0.000%{opacity:0}46.111%{opacity:0}46.667%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k185{0.000%{opacity:0}46.111%{opacity:0}46.667%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k187{0.000%{opacity:0}46.111%{opacity:0}46.667%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k189{0.000%{opacity:0}46.111%{opacity:0}46.667%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k191{0.000%{opacity:0}46.111%{opacity:0}46.667%{opacity:1}96.111%{opacity:1}96.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k193{0.000%{opacity:0}5.556%{opacity:0}6.389%{opacity:1}55.944%{opacity:1}56.778%{opacity:0}100.000%{opacity:0}}
+@keyframes k195{0.000%{transform:translate(234px,62px);animation-timing-function:ease-in-out}11.111%{transform:translate(234px,62px);animation-timing-function:ease-in-out}11.111%{transform:translate(234px,62px);animation-timing-function:ease-in-out}13.444%{transform:translate(243px,62px);animation-timing-function:ease-in-out}15.778%{transform:translate(252px,62px);animation-timing-function:ease-in-out}18.111%{transform:translate(261px,62px);animation-timing-function:ease-in-out}20.444%{transform:translate(270px,62px);animation-timing-function:ease-in-out}22.778%{transform:translate(279px,62px);animation-timing-function:ease-in-out}25.111%{transform:translate(288px,62px);animation-timing-function:ease-in-out}27.444%{transform:translate(297px,62px);animation-timing-function:ease-in-out}29.778%{transform:translate(306px,62px);animation-timing-function:ease-in-out}32.111%{transform:translate(315px,62px);animation-timing-function:ease-in-out}34.444%{transform:translate(324px,62px);animation-timing-function:ease-in-out}36.778%{transform:translate(333px,62px);animation-timing-function:ease-in-out}39.111%{transform:translate(342px,62px);animation-timing-function:ease-in-out}41.444%{transform:translate(351px,62px);animation-timing-function:ease-in-out}43.778%{transform:translate(360px,62px);animation-timing-function:ease-in-out}46.111%{transform:translate(369px,62px);animation-timing-function:ease-in-out}48.444%{transform:translate(378px,62px);animation-timing-function:ease-in-out}100.000%{transform:translate(378px,62px);animation-timing-function:ease-in-out}}
+@keyframes k197{0.000%{opacity:0}3.333%{opacity:0}4.722%{opacity:1}9.722%{opacity:1}11.111%{opacity:0}100.000%{opacity:0}}
+@keyframes k199{0.000%{opacity:0}11.111%{opacity:0}12.500%{opacity:1}30.722%{opacity:1}32.111%{opacity:0}100.000%{opacity:0}}
+@keyframes k201{0.000%{opacity:0}32.111%{opacity:0}33.500%{opacity:1}49.278%{opacity:1}50.667%{opacity:0}100.000%{opacity:0}}
+@keyframes k203{0.000%{opacity:0}50.667%{opacity:0}52.056%{opacity:1}94.722%{opacity:1}96.111%{opacity:0}100.000%{opacity:0}}
+.a2{animation:k1 18s linear infinite;}
+.a4{animation:k3 18s linear infinite;}
+.a6{animation:k5 18s linear infinite;}
+.a8{animation:k7 18s linear infinite;}
+.a10{animation:k9 18s linear infinite;}
+.a12{animation:k11 18s linear infinite;}
+.a14{animation:k13 18s linear infinite;}
+.a16{animation:k15 18s linear infinite;}
+.a18{animation:k17 18s linear infinite;}
+.a20{animation:k19 18s linear infinite;}
+.a22{animation:k21 18s linear infinite;}
+.a24{animation:k23 18s linear infinite;}
+.a26{animation:k25 18s linear infinite;}
+.a28{animation:k27 18s linear infinite;}
+.a30{animation:k29 18s linear infinite;}
+.a32{animation:k31 18s linear infinite;}
+.a34{animation:k33 18s linear infinite;}
+.a36{animation:k35 18s linear infinite;}
+.a38{animation:k37 18s linear infinite;}
+.a40{animation:k39 18s linear infinite;}
+.a42{animation:k41 18s linear infinite;}
+.a44{animation:k43 18s linear infinite;}
+.a46{animation:k45 18s linear infinite;}
+.a48{animation:k47 18s linear infinite;}
+.a50{animation:k49 18s linear infinite;}
+.a52{animation:k51 18s linear infinite;}
+.a54{animation:k53 18s linear infinite;}
+.a56{animation:k55 18s linear infinite;}
+.a58{animation:k57 18s linear infinite;}
+.a60{animation:k59 18s linear infinite;}
+.a62{animation:k61 18s linear infinite;}
+.a64{animation:k63 18s linear infinite;}
+.a66{animation:k65 18s linear infinite;}
+.a68{animation:k67 18s linear infinite;}
+.a70{animation:k69 18s linear infinite;}
+.a72{animation:k71 18s linear infinite;}
+.a74{animation:k73 18s linear infinite;}
+.a76{animation:k75 18s linear infinite;}
+.a78{animation:k77 18s linear infinite;}
+.a80{animation:k79 18s linear infinite;}
+.a82{animation:k81 18s linear infinite;}
+.a84{animation:k83 18s linear infinite;}
+.a86{animation:k85 18s linear infinite;}
+.a88{animation:k87 18s linear infinite;}
+.a90{animation:k89 18s linear infinite;}
+.a92{animation:k91 18s linear infinite;}
+.a94{animation:k93 18s linear infinite;}
+.a96{animation:k95 18s linear infinite;}
+.a98{animation:k97 18s linear infinite;}
+.a100{animation:k99 18s linear infinite;}
+.a102{animation:k101 18s linear infinite;}
+.a104{animation:k103 18s linear infinite;}
+.a106{animation:k105 18s linear infinite;}
+.a108{animation:k107 18s linear infinite;}
+.a110{animation:k109 18s linear infinite;}
+.a112{animation:k111 18s linear infinite;}
+.a114{animation:k113 18s linear infinite;}
+.a116{animation:k115 18s linear infinite;}
+.a118{animation:k117 18s linear infinite;}
+.a120{animation:k119 18s linear infinite;}
+.a122{animation:k121 18s linear infinite;}
+.a124{animation:k123 18s linear infinite;}
+.a126{animation:k125 18s linear infinite;}
+.a128{animation:k127 18s linear infinite;}
+.a130{animation:k129 18s linear infinite;}
+.a132{animation:k131 18s linear infinite;}
+.a134{animation:k133 18s linear infinite;}
+.a136{animation:k135 18s linear infinite;}
+.a138{animation:k137 18s linear infinite;}
+.a140{animation:k139 18s linear infinite;}
+.a142{animation:k141 18s linear infinite;}
+.a144{animation:k143 18s linear infinite;}
+.a146{animation:k145 18s linear infinite;}
+.a148{animation:k147 18s linear infinite;}
+.a150{animation:k149 18s linear infinite;}
+.a152{animation:k151 18s linear infinite;}
+.a154{animation:k153 18s linear infinite;}
+.a156{animation:k155 18s linear infinite;}
+.a158{animation:k157 18s linear infinite;}
+.a160{animation:k159 18s linear infinite;}
+.a162{animation:k161 18s linear infinite;}
+.a164{animation:k163 18s linear infinite;}
+.a166{animation:k165 18s linear infinite;}
+.a168{animation:k167 18s linear infinite;}
+.a170{animation:k169 18s linear infinite;}
+.a172{animation:k171 18s linear infinite;}
+.a174{animation:k173 18s linear infinite;}
+.a176{animation:k175 18s linear infinite;}
+.a178{animation:k177 18s linear infinite;}
+.a180{animation:k179 18s linear infinite;}
+.a182{animation:k181 18s linear infinite;}
+.a184{animation:k183 18s linear infinite;}
+.a186{animation:k185 18s linear infinite;}
+.a188{animation:k187 18s linear infinite;}
+.a190{animation:k189 18s linear infinite;}
+.a192{animation:k191 18s linear infinite;}
+.a194{animation:k193 18s linear infinite;}
+.a196{animation:k195 18s linear infinite;}
+.a198{animation:k197 18s linear infinite;}
+.a200{animation:k199 18s linear infinite;}
+.a202{animation:k201 18s linear infinite;}
+.a204{animation:k203 18s linear infinite;}
+@media (prefers-reduced-motion: reduce), print {
+  .a{animation:none !important;}
+  .ao{display:none;}
+  .so{display:inline;}
+}
+</style>
+<text x="171" y="36" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink">first view</text>
+<text x="459" y="36" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink">second view (same pages)</text>
+<path d="M29.0,46 L29.0,52 L313.0,52 L313.0,46" class="lt"/>
+<path d="M317.0,46 L317.0,52 L601.0,52 L601.0,46" class="lt"/>
+<rect x="27" y="66" width="72" height="60" style="fill:#edba44;fill-opacity:.35" class="bx"/>
+<text x="63" y="143" text-anchor="middle" style="font-size:11.5px" class="s mu">page 0</text>
+<rect x="99" y="66" width="72" height="60" style="fill:#44cded;fill-opacity:.35" class="bx"/>
+<text x="135" y="143" text-anchor="middle" style="font-size:11.5px" class="s mu">page 1</text>
+<rect x="171" y="66" width="72" height="60" style="fill:#44ed44;fill-opacity:.35" class="bx"/>
+<text x="207" y="143" text-anchor="middle" style="font-size:11.5px" class="s mu">page 2</text>
+<rect x="243" y="66" width="72" height="60" style="fill:#b58af0;fill-opacity:.35" class="bx"/>
+<text x="279" y="143" text-anchor="middle" style="font-size:11.5px" class="s mu">page 3</text>
+<rect x="315" y="66" width="72" height="60" style="fill:#edba44;fill-opacity:.35" class="bx"/>
+<text x="351" y="143" text-anchor="middle" style="font-size:11.5px" class="s mu">page 0</text>
+<rect x="387" y="66" width="72" height="60" style="fill:#44cded;fill-opacity:.35" class="bx"/>
+<text x="423" y="143" text-anchor="middle" style="font-size:11.5px" class="s mu">page 1</text>
+<rect x="459" y="66" width="72" height="60" style="fill:#44ed44;fill-opacity:.35" class="bx"/>
+<text x="495" y="143" text-anchor="middle" style="font-size:11.5px" class="s mu">page 2</text>
+<rect x="531" y="66" width="72" height="60" style="fill:#b58af0;fill-opacity:.35" class="bx"/>
+<text x="567" y="143" text-anchor="middle" style="font-size:11.5px" class="s mu">page 3</text>
+<rect x="171" y="258" width="72" height="60" style="fill:#edba44;fill-opacity:.35" class="bx"/>
+<text x="207" y="335" text-anchor="middle" style="font-size:11.5px" class="s mu">frame 0</text>
+<rect x="243" y="258" width="72" height="60" style="fill:#44cded;fill-opacity:.35" class="bx"/>
+<text x="279" y="335" text-anchor="middle" style="font-size:11.5px" class="s mu">frame 1</text>
+<rect x="315" y="258" width="72" height="60" style="fill:#44ed44;fill-opacity:.35" class="bx"/>
+<text x="351" y="335" text-anchor="middle" style="font-size:11.5px" class="s mu">frame 2</text>
+<rect x="387" y="258" width="72" height="60" style="fill:#b58af0;fill-opacity:.35" class="bx"/>
+<text x="423" y="335" text-anchor="middle" style="font-size:11.5px" class="s mu">frame 3</text>
+<text x="315" y="358" text-anchor="middle" style="font-size:12.5px;font-weight:bold" class="s ink">physical memory: the buffer&#x27;s only storage</text>
+<path d="M63.0,151 C63.0,201 207.0,203 207.0,254" style="stroke:#edba44;stroke-width:2.5px" class="lt"/>
+<path d="M135.0,151 C135.0,201 279.0,203 279.0,254" style="stroke:#44cded;stroke-width:2.5px" class="lt"/>
+<path d="M207.0,151 C207.0,201 351.0,203 351.0,254" style="stroke:#44ed44;stroke-width:2.5px" class="lt"/>
+<path d="M279.0,151 C279.0,201 423.0,203 423.0,254" style="stroke:#b58af0;stroke-width:2.5px" class="lt"/>
+<path d="M351.0,151 C351.0,201 207.0,203 207.0,254" style="stroke:#edba44;stroke-width:2.5px" class="lt"/>
+<path d="M423.0,151 C423.0,201 279.0,203 279.0,254" style="stroke:#44cded;stroke-width:2.5px" class="lt"/>
+<path d="M495.0,151 C495.0,201 351.0,203 351.0,254" style="stroke:#44ed44;stroke-width:2.5px" class="lt"/>
+<path d="M567.0,151 C567.0,201 423.0,203 423.0,254" style="stroke:#b58af0;stroke-width:2.5px" class="lt"/>
+<line x1="315" y1="58" x2="315" y2="134" class="ln"/>
+<rect x="234" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a2"/>
+<text x="238.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a4">W</text>
+<rect x="522" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a6"/>
+<text x="526.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a8">W</text>
+<rect x="378" y="276" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a10"/>
+<text x="382.5" y="292" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a12">W</text>
+<rect x="243" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a14"/>
+<text x="247.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a16">R</text>
+<rect x="531" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a18"/>
+<text x="535.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a20">R</text>
+<rect x="387" y="276" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a22"/>
+<text x="391.5" y="292" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a24">R</text>
+<rect x="252" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a26"/>
+<text x="256.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a28">I</text>
+<rect x="540" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a30"/>
+<text x="544.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a32">I</text>
+<rect x="396" y="276" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a34"/>
+<text x="400.5" y="292" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a36">I</text>
+<rect x="261" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a38"/>
+<text x="265.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a40">T</text>
+<rect x="549" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a42"/>
+<text x="553.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a44">T</text>
+<rect x="405" y="276" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a46"/>
+<text x="409.5" y="292" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a48">T</text>
+<rect x="270" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a50"/>
+<text x="274.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a52">E</text>
+<rect x="558" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a54"/>
+<text x="562.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a56">E</text>
+<rect x="414" y="276" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a58"/>
+<text x="418.5" y="292" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a60">E</text>
+<rect x="279" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a62"/>
+<text x="283.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a64"> </text>
+<rect x="567" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a66"/>
+<text x="571.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a68"> </text>
+<rect x="423" y="276" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a70"/>
+<text x="427.5" y="292" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a72"> </text>
+<rect x="288" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a74"/>
+<text x="292.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a76">W</text>
+<rect x="576" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a78"/>
+<text x="580.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a80">W</text>
+<rect x="432" y="276" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a82"/>
+<text x="436.5" y="292" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a84">W</text>
+<rect x="297" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a86"/>
+<text x="301.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a88">R</text>
+<rect x="585" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a90"/>
+<text x="589.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a92">R</text>
+<rect x="441" y="276" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a94"/>
+<text x="445.5" y="292" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a96">R</text>
+<rect x="306" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a98"/>
+<text x="310.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a100">A</text>
+<rect x="594" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a102"/>
+<text x="598.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a104">A</text>
+<rect x="450" y="276" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a106"/>
+<text x="454.5" y="292" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a108">A</text>
+<rect x="315" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a110"/>
+<text x="319.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a112">P</text>
+<rect x="27" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a114"/>
+<text x="31.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a116">P</text>
+<rect x="171" y="276" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a118"/>
+<text x="175.5" y="292" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a120">P</text>
+<rect x="324" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a122"/>
+<text x="328.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a124">S</text>
+<rect x="36" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a126"/>
+<text x="40.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a128">S</text>
+<rect x="180" y="276" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a130"/>
+<text x="184.5" y="292" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a132">S</text>
+<rect x="333" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a134"/>
+<text x="337.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a136"> </text>
+<rect x="45" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a138"/>
+<text x="49.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a140"> </text>
+<rect x="189" y="276" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a142"/>
+<text x="193.5" y="292" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a144"> </text>
+<rect x="342" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a146"/>
+<text x="346.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a148">F</text>
+<rect x="54" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a150"/>
+<text x="58.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a152">F</text>
+<rect x="198" y="276" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a154"/>
+<text x="202.5" y="292" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a156">F</text>
+<rect x="351" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a158"/>
+<text x="355.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a160">R</text>
+<rect x="63" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a162"/>
+<text x="67.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a164">R</text>
+<rect x="207" y="276" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a166"/>
+<text x="211.5" y="292" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a168">R</text>
+<rect x="360" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a170"/>
+<text x="364.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a172">E</text>
+<rect x="72" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a174"/>
+<text x="76.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a176">E</text>
+<rect x="216" y="276" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a178"/>
+<text x="220.5" y="292" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a180">E</text>
+<rect x="369" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a182"/>
+<text x="373.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a184">E</text>
+<rect x="81" y="84" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a186"/>
+<text x="85.5" y="100" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a188">E</text>
+<rect x="225" y="276" width="9" height="24" style="fill:#fff;stroke-width:0.75px" class="bt a a190"/>
+<text x="229.5" y="292" text-anchor="middle" style="font-size:11px;font-weight:bold" class="m on a a192">E</text>
+<g class="ao a a194">
+<path d="M0,0 L-6,-9 L6,-9 Z" class="ah a a196"/>
+</g>
+<text x="315" y="384" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a198">Pages 0-3 are mapped twice, back to back</text>
+<text x="315" y="384" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a200">A write near the end of the buffer...</text>
+<text x="315" y="384" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a202">...runs on into the second view: the start</text>
+<text x="315" y="384" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a204">Contiguous in virtual memory, wrapped in physical</text>
+<text x="315" y="384" text-anchor="middle" style="font-size:12.5px" class="s ink so">Reads and writes never split at the end of the buffer</text>
+<text x="315" y="408" text-anchor="middle" style="font-size:12px" class="s mu">the size must be a multiple of the page size (of the 64 KiB allocation granularity on Windows)</text>
+</svg>

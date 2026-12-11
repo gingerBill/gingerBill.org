@@ -75,9 +75,9 @@
 <p>The first memory allocation strategy that I will cover is also one of the simplest ones: linear allocation. As the name suggests, memory is allocated linearly. Throughout this series, I will be using the concept of an <em>allocator</em> as a means to allocate this memory. A linear allocator is also known by other names such as an Arena or Region-based allocator. In this article, I will refer to this allocator as an <em>Arena</em>.</p>
 <h2 id="heading-2-2">Basic Logic</h2/>
 <p>The arena’s logic only requires an offset (or pointer) to state the end of the last allocation.⁠<label class="sidenote-number" tabindex="0"><sup>1</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">1</span> Other data may be stored such as the offset of the beginning of the previous allocation or allocation count.</span></p>
-<p><img src="/images/memory-allocation-strategies/linear_allocator.svg#center" alt="Linear Allocator Layout" /></p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="/images/memory-allocation-strategies/linear_allocator-dark.svg"><img src="/images/memory-allocation-strategies/linear_allocator.svg#center" alt="Linear Allocator Layout" /></picture></p>
 <p>To allocate some memory from the arena, it is as simple as moving the offset (or pointer) forward. In <a href="https://wikipedia.org/wiki/Big_O_notation">Big-O notation</a>, the allocation has a complexity of <em><strong>O(1)</strong></em> (constant).</p>
-<p><img src="/images/memory-allocation-strategies/linear_allocator_alloc.svg#center" alt="Linear Allocator Alloc" /></p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="/images/memory-allocation-strategies/linear_allocator_alloc-dark.svg"><img src="/images/memory-allocation-strategies/linear_allocator_alloc.svg#center" alt="Linear Allocator Alloc" /></picture></p>
 <p>Due to being the simplest allocator possible, the arena allocator does not allow the user to free certain blocks of memory. The memory is usually freed all at once.</p>
 <h2 id="heading-2-3">Basic Implementation</h2/>
 <p><strong>Note:</strong> The following code examples will be written in C.</p>

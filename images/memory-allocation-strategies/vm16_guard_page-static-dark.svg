@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="296" viewBox="0 0 630 296" role="img" style="stroke-linecap:round;stroke-linejoin:round;"><title>A guard page catches an overrun at the faulting instruction</title><desc>An allocation is placed flush against the end of a committed page; the next page is inaccessible, so the first byte written past the end faults immediately.</desc><style>
+.s{font-family:Arial, Helvetica, sans-serif;}
+.m{font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;}
+.ink{fill:#111;}
+.on{fill:#111;}
+.mu{fill:#555;}
+.inv{fill:#fff;}
+.bx{stroke:#111;stroke-width:2px;}
+.bt{stroke:#111;stroke-width:1px;}
+.ln{stroke:#111;stroke-width:2px;fill:none;}
+.lt{stroke:#111;stroke-width:1.25px;fill:none;}
+.dl{stroke:#111;stroke-width:1.5px;fill:none;stroke-dasharray:5 4;}
+.ah{fill:#111;}
+.pg{fill:#fff;}
+.pg2{fill:#f1f1f1;}
+.ht{stroke:#aaa;stroke-width:1.5px;}
+.glow{fill:none;stroke:#fd8000;stroke-width:4px;}
+.glowf{fill:#fd8000;}
+.dr{stroke-dasharray:1;stroke-dashoffset:0;}
+.so{display:none;}
+
+  .ink{fill:#ddd;}
+  .mu{fill:#b8b8b8;}
+  .bx,.bt{stroke:#ddd;}
+  .ln,.lt,.dl{stroke:#ddd;}
+  .ah{fill:#ddd;}
+  .pg{fill:#1d1d1d;}
+  .pg2{fill:#2a2a2a;}
+  .ht{stroke:#555;}
+
+
+.ao{display:none;}
+.so{display:inline;}
+</style><defs><pattern id="hatchr" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" class="ht"/></pattern></defs>
+<rect x="15" y="64" width="200" height="70" class="bx pg"/>
+<text x="115" y="54" text-anchor="middle" style="font-size:12px" class="s mu">page 0</text>
+<rect x="215" y="64" width="200" height="70" class="bx pg"/>
+<text x="315" y="54" text-anchor="middle" style="font-size:12px" class="s mu">page 1</text>
+<rect x="415" y="64" width="200" height="70" style="fill:#ed4444;opacity:.35" class="bx"/>
+<rect x="415" y="64" width="200" height="70" style="fill:url(#hatchr)" class="bx"/>
+<text x="515" y="54" text-anchor="middle" style="font-size:12px;font-weight:bold" class="s ink">guard page: no access</text>
+<rect x="429" y="88" width="172" height="22" rx="3" style="stroke:none" class="pg"/>
+<text x="515" y="103" text-anchor="middle" style="font-size:11px" class="m ink">PAGE_NOACCESS / PROT_NONE</text>
+<rect x="259" y="78" width="156" height="42" class="bt pg"/>
+<path d="M259,144 L259,150 L415,150 L415,144" class="lt"/>
+<text x="337" y="166" text-anchor="middle" style="font-size:12px" class="s mu">the allocation ends at the page boundary</text>
+<rect x="260" y="79" width="11" height="40" style="fill:#44ed44" class="a a2"/>
+<rect x="273" y="79" width="11" height="40" style="fill:#44ed44" class="a a4"/>
+<rect x="286" y="79" width="11" height="40" style="fill:#44ed44" class="a a6"/>
+<rect x="299" y="79" width="11" height="40" style="fill:#44ed44" class="a a8"/>
+<rect x="312" y="79" width="11" height="40" style="fill:#44ed44" class="a a10"/>
+<rect x="325" y="79" width="11" height="40" style="fill:#44ed44" class="a a12"/>
+<rect x="338" y="79" width="11" height="40" style="fill:#44ed44" class="a a14"/>
+<rect x="351" y="79" width="11" height="40" style="fill:#44ed44" class="a a16"/>
+<rect x="364" y="79" width="11" height="40" style="fill:#44ed44" class="a a18"/>
+<rect x="377" y="79" width="11" height="40" style="fill:#44ed44" class="a a20"/>
+<rect x="390" y="79" width="11" height="40" style="fill:#44ed44" class="a a22"/>
+<rect x="403" y="79" width="11" height="40" style="fill:#44ed44" class="a a24"/>
+<g class="ao a a26">
+<path d="M0,0 L-6,-10 L6,-10 Z" class="ah a a28"/>
+</g>
+<rect x="416" y="79" width="11" height="40" style="fill:#d00" class="ao a a30"/>
+<rect x="416" y="79" width="11" height="40" style="fill:#d00" class="ao a a32"/>
+<rect x="413" y="62" width="204" height="74" class="glow ao a a34"/>
+<text x="315" y="212" text-anchor="middle" style="font-size:14px;font-weight:bold" class="s ink ao a a36">byte 12: access violation / SIGSEGV, right at the bug</text>
+<text x="315" y="212" text-anchor="middle" style="font-size:14px;font-weight:bold" class="s ink so">the first write past the end faults at once</text>
+<text x="315" y="242" text-anchor="middle" style="font-size:12px" class="s mu">Costs a page of address space, never any RAM.</text>
+<text x="315" y="260" text-anchor="middle" style="font-size:12px" class="s mu">Writes before the start are not caught, unless the guard goes in front.</text>
+</svg>

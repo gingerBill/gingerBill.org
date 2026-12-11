@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="790" height="456" viewBox="0 0 790 456" role="img" style="stroke-linecap:round;stroke-linejoin:round;"><title>Reserve, commit, decommit, release on Windows, Linux and macOS</title><desc>One address range goes through reserve, commit, use, decommit and release, with the call for each step on each operating system.</desc><style>
+.s{font-family:Arial, Helvetica, sans-serif;}
+.m{font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;}
+.ink{fill:#111;}
+.on{fill:#111;}
+.mu{fill:#555;}
+.inv{fill:#fff;}
+.bx{stroke:#111;stroke-width:2px;}
+.bt{stroke:#111;stroke-width:1px;}
+.ln{stroke:#111;stroke-width:2px;fill:none;}
+.lt{stroke:#111;stroke-width:1.25px;fill:none;}
+.dl{stroke:#111;stroke-width:1.5px;fill:none;stroke-dasharray:5 4;}
+.ah{fill:#111;}
+.pg{fill:#fff;}
+.pg2{fill:#f1f1f1;}
+.ht{stroke:#aaa;stroke-width:1.5px;}
+.glow{fill:none;stroke:#fd8000;stroke-width:4px;}
+.glowf{fill:#fd8000;}
+.dr{stroke-dasharray:1;stroke-dashoffset:0;}
+.so{display:none;}
+
+  .ink{fill:#ddd;}
+  .mu{fill:#b8b8b8;}
+  .bx,.bt{stroke:#ddd;}
+  .ln,.lt,.dl{stroke:#ddd;}
+  .ah{fill:#ddd;}
+  .pg{fill:#1d1d1d;}
+  .pg2{fill:#2a2a2a;}
+  .ht{stroke:#555;}
+
+
+.ao{display:none;}
+.so{display:inline;}
+</style><defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" class="ht"/></pattern></defs>
+<text x="105" y="58" text-anchor="end" style="font-size:12.5px;font-weight:bold" class="s ink">range</text>
+<rect x="115" y="30" width="80" height="44" style="fill:none;stroke-dasharray:4 4" class="bt"/>
+<rect x="115" y="30" width="80" height="44" style="fill:url(#hatch)" class="bx a a2"/>
+<rect x="115" y="30" width="80" height="44" style="fill:#edba44" class="bx a a4"/>
+<rect x="115" y="30" width="80" height="44" style="fill:#44ed44" class="bx a a6"/>
+<rect x="195" y="30" width="80" height="44" style="fill:none;stroke-dasharray:4 4" class="bt"/>
+<rect x="195" y="30" width="80" height="44" style="fill:url(#hatch)" class="bx a a8"/>
+<rect x="195" y="30" width="80" height="44" style="fill:#edba44" class="bx a a10"/>
+<rect x="195" y="30" width="80" height="44" style="fill:#44ed44" class="bx a a12"/>
+<rect x="275" y="30" width="80" height="44" style="fill:none;stroke-dasharray:4 4" class="bt"/>
+<rect x="275" y="30" width="80" height="44" style="fill:url(#hatch)" class="bx a a14"/>
+<rect x="275" y="30" width="80" height="44" style="fill:#edba44" class="bx a a16"/>
+<rect x="355" y="30" width="80" height="44" style="fill:none;stroke-dasharray:4 4" class="bt"/>
+<rect x="355" y="30" width="80" height="44" style="fill:url(#hatch)" class="bx a a18"/>
+<rect x="435" y="30" width="80" height="44" style="fill:none;stroke-dasharray:4 4" class="bt"/>
+<rect x="435" y="30" width="80" height="44" style="fill:url(#hatch)" class="bx a a20"/>
+<rect x="515" y="30" width="80" height="44" style="fill:none;stroke-dasharray:4 4" class="bt"/>
+<rect x="515" y="30" width="80" height="44" style="fill:url(#hatch)" class="bx a a22"/>
+<rect x="595" y="30" width="80" height="44" style="fill:none;stroke-dasharray:4 4" class="bt"/>
+<rect x="595" y="30" width="80" height="44" style="fill:url(#hatch)" class="bx a a24"/>
+<rect x="675" y="30" width="80" height="44" style="fill:none;stroke-dasharray:4 4" class="bt"/>
+<rect x="675" y="30" width="80" height="44" style="fill:url(#hatch)" class="bx a a26"/>
+<rect x="115" y="89" width="16" height="14" style="fill:url(#hatch)" class="bt"/>
+<text x="137" y="100" text-anchor="start" style="font-size:12px" class="s ink">reserved</text>
+<rect x="217" y="89" width="16" height="14" style="fill:#edba44" class="bt"/>
+<text x="239" y="100" text-anchor="start" style="font-size:12px" class="s ink">committed</text>
+<rect x="325.5" y="89" width="16" height="14" style="fill:#44ed44" class="bt"/>
+<text x="347.5" y="100" text-anchor="start" style="font-size:12px" class="s ink">committed and touched</text>
+<text x="770" y="100" text-anchor="end" style="font-size:13px;font-weight:bold" class="s ink ao a a28">reserve 8 pages</text>
+<text x="770" y="100" text-anchor="end" style="font-size:13px;font-weight:bold" class="s ink ao a a30">commit 3 pages</text>
+<text x="770" y="100" text-anchor="end" style="font-size:13px;font-weight:bold" class="s ink ao a a32">write to 2 pages</text>
+<text x="770" y="100" text-anchor="end" style="font-size:13px;font-weight:bold" class="s ink ao a a34">decommit 3 pages</text>
+<text x="770" y="100" text-anchor="end" style="font-size:13px;font-weight:bold" class="s ink ao a a36">release the range</text>
+<text x="171" y="144" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink">reserve</text>
+<rect x="104" y="126" width="134" height="200" style="fill:#fd8000;fill-opacity:.16;stroke:none" class="ao a a38"/>
+<rect x="103" y="125" width="136" height="202" class="glow ao a a40"/>
+<text x="309" y="144" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink">commit</text>
+<rect x="242" y="126" width="134" height="200" style="fill:#fd8000;fill-opacity:.16;stroke:none" class="ao a a42"/>
+<rect x="241" y="125" width="136" height="202" class="glow ao a a44"/>
+<text x="447" y="144" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink">use</text>
+<rect x="380" y="126" width="134" height="200" style="fill:#fd8000;fill-opacity:.16;stroke:none" class="ao a a46"/>
+<rect x="379" y="125" width="136" height="202" class="glow ao a a48"/>
+<text x="585" y="144" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink">decommit</text>
+<rect x="518" y="126" width="134" height="200" style="fill:#fd8000;fill-opacity:.16;stroke:none" class="ao a a50"/>
+<rect x="517" y="125" width="136" height="202" class="glow ao a a52"/>
+<text x="723" y="144" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink">release</text>
+<rect x="656" y="126" width="134" height="200" style="fill:#fd8000;fill-opacity:.16;stroke:none" class="ao a a54"/>
+<rect x="655" y="125" width="136" height="202" class="glow ao a a56"/>
+<line x1="20" y1="154" x2="792" y2="154" class="lt"/>
+<text x="92" y="188" text-anchor="end" style="font-size:13.5px;font-weight:bold" class="s ink">Windows</text>
+<text x="171" y="180" text-anchor="middle" style="font-size:11.5px" class="m ink">VirtualAlloc(</text>
+<text x="171" y="196" text-anchor="middle" style="font-size:11.5px" class="m ink">MEM_RESERVE)</text>
+<text x="309" y="180" text-anchor="middle" style="font-size:11.5px" class="m ink">VirtualAlloc(</text>
+<text x="309" y="196" text-anchor="middle" style="font-size:11.5px" class="m ink">MEM_COMMIT)</text>
+<text x="585" y="180" text-anchor="middle" style="font-size:11.5px" class="m ink">VirtualFree(</text>
+<text x="585" y="196" text-anchor="middle" style="font-size:11.5px" class="m ink">MEM_DECOMMIT)</text>
+<text x="723" y="180" text-anchor="middle" style="font-size:11.5px" class="m ink">VirtualFree(</text>
+<text x="723" y="196" text-anchor="middle" style="font-size:11.5px" class="m ink">MEM_RELEASE)</text>
+<line x1="20" y1="212" x2="792" y2="212" class="bt"/>
+<text x="92" y="246" text-anchor="end" style="font-size:13.5px;font-weight:bold" class="s ink">Linux</text>
+<text x="171" y="238" text-anchor="middle" style="font-size:11.5px" class="m ink">mmap(PROT_NONE,</text>
+<text x="171" y="254" text-anchor="middle" style="font-size:11.5px" class="m ink">MAP_NORESERVE)</text>
+<text x="309" y="238" text-anchor="middle" style="font-size:11.5px" class="m ink">mprotect(</text>
+<text x="309" y="254" text-anchor="middle" style="font-size:11.5px" class="m ink">READ|WRITE)</text>
+<text x="447" y="237" text-anchor="middle" style="font-size:12px" class="s mu">just read and</text>
+<text x="447" y="253" text-anchor="middle" style="font-size:12px" class="s mu">write it</text>
+<text x="585" y="238" text-anchor="middle" style="font-size:11.5px" class="m ink">mmap(MAP_FIXED,</text>
+<text x="585" y="254" text-anchor="middle" style="font-size:11.5px" class="m ink">PROT_NONE)</text>
+<text x="723" y="246" text-anchor="middle" style="font-size:11.5px" class="m ink">munmap()</text>
+<line x1="20" y1="270" x2="792" y2="270" class="bt"/>
+<text x="92" y="304" text-anchor="end" style="font-size:13.5px;font-weight:bold" class="s ink">macOS</text>
+<text x="171" y="304" text-anchor="middle" style="font-size:11.5px" class="m ink">mmap(PROT_NONE)</text>
+<text x="309" y="296" text-anchor="middle" style="font-size:11.5px" class="m ink">mprotect(</text>
+<text x="309" y="312" text-anchor="middle" style="font-size:11.5px" class="m ink">READ|WRITE)</text>
+<text x="585" y="296" text-anchor="middle" style="font-size:11.5px" class="m ink">mmap(MAP_FIXED,</text>
+<text x="585" y="312" text-anchor="middle" style="font-size:11.5px" class="m ink">PROT_NONE)</text>
+<text x="723" y="304" text-anchor="middle" style="font-size:11.5px" class="m ink">munmap()</text>
+<text x="20" y="358" text-anchor="start" style="font-size:12px" class="s mu">Windows: commit fails at once if it would pass the commit limit (RAM + page files).</text>
+<text x="20" y="376" text-anchor="start" style="font-size:12px" class="s mu">Linux: commit is charged when the pages become writable, but enforced only with overcommit_memory = 2;</text>
+<text x="20" y="394" text-anchor="start" style="font-size:12px" class="s mu">    mprotect(PROT_NONE) does not give the charge back, so decommit by mapping fresh PROT_NONE pages over it.</text>
+<text x="20" y="412" text-anchor="start" style="font-size:12px" class="s mu">macOS: no commit limit at all; mach_vm_allocate and mach_vm_deallocate are the Mach equivalents.</text>
+</svg>

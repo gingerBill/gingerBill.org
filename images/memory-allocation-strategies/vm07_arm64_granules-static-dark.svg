@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="346" viewBox="0 0 630 346" role="img" style="stroke-linecap:round;stroke-linejoin:round;"><title>How the granule changes the split of a 48-bit ARM64 virtual address</title><desc>4 KiB granule: four 9-bit indices and a 12-bit offset. 16 KiB: a 1-bit level 0, three 11-bit indices, and a 14-bit offset. 64 KiB: a 6-bit level 1, two 13-bit indices, and a 16-bit offset.</desc><style>
+.s{font-family:Arial, Helvetica, sans-serif;}
+.m{font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;}
+.ink{fill:#111;}
+.on{fill:#111;}
+.mu{fill:#555;}
+.inv{fill:#fff;}
+.bx{stroke:#111;stroke-width:2px;}
+.bt{stroke:#111;stroke-width:1px;}
+.ln{stroke:#111;stroke-width:2px;fill:none;}
+.lt{stroke:#111;stroke-width:1.25px;fill:none;}
+.dl{stroke:#111;stroke-width:1.5px;fill:none;stroke-dasharray:5 4;}
+.ah{fill:#111;}
+.pg{fill:#fff;}
+.pg2{fill:#f1f1f1;}
+.ht{stroke:#aaa;stroke-width:1.5px;}
+.glow{fill:none;stroke:#fd8000;stroke-width:4px;}
+.glowf{fill:#fd8000;}
+.dr{stroke-dasharray:1;stroke-dashoffset:0;}
+.so{display:none;}
+
+  .ink{fill:#ddd;}
+  .mu{fill:#b8b8b8;}
+  .bx,.bt{stroke:#ddd;}
+  .ln,.lt,.dl{stroke:#ddd;}
+  .ah{fill:#ddd;}
+  .pg{fill:#1d1d1d;}
+  .pg2{fill:#2a2a2a;}
+  .ht{stroke:#555;}
+
+
+.ao{display:none;}
+.so{display:inline;}
+</style>
+<text x="62" y="62" text-anchor="end" style="font-size:14px;font-weight:bold" class="s ink">4 KiB</text>
+<text x="62" y="78" text-anchor="end" style="font-size:11px" class="s mu">granule</text>
+<rect x="72" y="44" width="102.38" height="42" class="bx pg"/>
+<rect x="72" y="44" width="102.38" height="42" style="fill:#ed4444" class="bx a a2"/>
+<text x="123.19" y="62" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s on a a4">L0</text>
+<text x="123.19" y="78" text-anchor="middle" style="font-size:11.5px" class="s on a a6">9 bits</text>
+<text x="74" y="38" text-anchor="start" style="font-size:10px" class="m mu a a8">47</text>
+<text x="172.38" y="38" text-anchor="end" style="font-size:10px" class="m mu a a10">39</text>
+<rect x="174.38" y="44" width="102.38" height="42" class="bx pg"/>
+<rect x="174.38" y="44" width="102.38" height="42" style="fill:#edba44" class="bx a a12"/>
+<text x="225.56" y="62" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s on a a14">L1</text>
+<text x="225.56" y="78" text-anchor="middle" style="font-size:11.5px" class="s on a a16">9 bits</text>
+<text x="176.38" y="38" text-anchor="start" style="font-size:10px" class="m mu a a18">38</text>
+<text x="274.75" y="38" text-anchor="end" style="font-size:10px" class="m mu a a20">30</text>
+<rect x="276.75" y="44" width="102.38" height="42" class="bx pg"/>
+<rect x="276.75" y="44" width="102.38" height="42" style="fill:#44ed44" class="bx a a22"/>
+<text x="327.94" y="62" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s on a a24">L2</text>
+<text x="327.94" y="78" text-anchor="middle" style="font-size:11.5px" class="s on a a26">9 bits</text>
+<text x="278.75" y="38" text-anchor="start" style="font-size:10px" class="m mu a a28">29</text>
+<text x="377.12" y="38" text-anchor="end" style="font-size:10px" class="m mu a a30">21</text>
+<rect x="379.12" y="44" width="102.38" height="42" class="bx pg"/>
+<rect x="379.12" y="44" width="102.38" height="42" style="fill:#44cded" class="bx a a32"/>
+<text x="430.31" y="62" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s on a a34">L3</text>
+<text x="430.31" y="78" text-anchor="middle" style="font-size:11.5px" class="s on a a36">9 bits</text>
+<text x="381.12" y="38" text-anchor="start" style="font-size:10px" class="m mu a a38">20</text>
+<text x="479.5" y="38" text-anchor="end" style="font-size:10px" class="m mu a a40">12</text>
+<rect x="481.5" y="44" width="136.5" height="42" class="bx pg"/>
+<rect x="481.5" y="44" width="136.5" height="42" style="fill:#ed9444" class="bx a a42"/>
+<text x="549.75" y="62" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s on a a44">offset</text>
+<text x="549.75" y="78" text-anchor="middle" style="font-size:11.5px" class="s on a a46">12 bits</text>
+<text x="483.5" y="38" text-anchor="start" style="font-size:10px" class="m mu a a48">11</text>
+<text x="616" y="38" text-anchor="end" style="font-size:10px" class="m mu a a50">0</text>
+<text x="345" y="106" text-anchor="middle" style="font-size:12px" class="s mu a a52">4 levels of 512-entry tables;  2 MiB and 1 GiB blocks</text>
+<rect x="479.5" y="42" width="140.5" height="46" class="glow ao a a54"/>
+<text x="62" y="158" text-anchor="end" style="font-size:14px;font-weight:bold" class="s ink">16 KiB</text>
+<text x="62" y="174" text-anchor="end" style="font-size:11px" class="s mu">granule</text>
+<rect x="72" y="140" width="11.38" height="42" class="bx pg"/>
+<rect x="72" y="140" width="11.38" height="42" style="fill:#ed4444" class="bx a a56"/>
+<text x="81.19" y="161" text-anchor="middle" style="font-size:9.5px;font-weight:bold" transform="rotate(-90 81.19 161)" class="s on a a58">L0</text>
+<text x="77.69" y="122" text-anchor="middle" style="font-size:10px" class="m mu a a60">47</text>
+<line x1="77.69" y1="125" x2="77.69" y2="137" class="lt a a62"/>
+<rect x="83.38" y="140" width="125.12" height="42" class="bx pg"/>
+<rect x="83.38" y="140" width="125.12" height="42" style="fill:#edba44" class="bx a a64"/>
+<text x="145.94" y="158" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s on a a66">L1</text>
+<text x="145.94" y="174" text-anchor="middle" style="font-size:11.5px" class="s on a a68">11 bits</text>
+<text x="85.38" y="134" text-anchor="start" style="font-size:10px" class="m mu a a70">46</text>
+<text x="206.5" y="134" text-anchor="end" style="font-size:10px" class="m mu a a72">36</text>
+<rect x="208.5" y="140" width="125.12" height="42" class="bx pg"/>
+<rect x="208.5" y="140" width="125.12" height="42" style="fill:#44ed44" class="bx a a74"/>
+<text x="271.06" y="158" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s on a a76">L2</text>
+<text x="271.06" y="174" text-anchor="middle" style="font-size:11.5px" class="s on a a78">11 bits</text>
+<text x="210.5" y="134" text-anchor="start" style="font-size:10px" class="m mu a a80">35</text>
+<text x="331.62" y="134" text-anchor="end" style="font-size:10px" class="m mu a a82">25</text>
+<rect x="333.62" y="140" width="125.12" height="42" class="bx pg"/>
+<rect x="333.62" y="140" width="125.12" height="42" style="fill:#44cded" class="bx a a84"/>
+<text x="396.19" y="158" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s on a a86">L3</text>
+<text x="396.19" y="174" text-anchor="middle" style="font-size:11.5px" class="s on a a88">11 bits</text>
+<text x="335.62" y="134" text-anchor="start" style="font-size:10px" class="m mu a a90">24</text>
+<text x="456.75" y="134" text-anchor="end" style="font-size:10px" class="m mu a a92">14</text>
+<rect x="458.75" y="140" width="159.25" height="42" class="bx pg"/>
+<rect x="458.75" y="140" width="159.25" height="42" style="fill:#ed9444" class="bx a a94"/>
+<text x="538.38" y="158" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s on a a96">offset</text>
+<text x="538.38" y="174" text-anchor="middle" style="font-size:11.5px" class="s on a a98">14 bits</text>
+<text x="460.75" y="134" text-anchor="start" style="font-size:10px" class="m mu a a100">13</text>
+<text x="616" y="134" text-anchor="end" style="font-size:10px" class="m mu a a102">0</text>
+<text x="345" y="202" text-anchor="middle" style="font-size:12px" class="s mu a a104">4 levels, but L0 has 2 entries;  2048-entry tables;  32 MiB blocks</text>
+<rect x="456.75" y="138" width="163.25" height="46" class="glow ao a a106"/>
+<text x="62" y="254" text-anchor="end" style="font-size:14px;font-weight:bold" class="s ink">64 KiB</text>
+<text x="62" y="270" text-anchor="end" style="font-size:11px" class="s mu">granule</text>
+<rect x="72" y="236" width="68.25" height="42" class="bx pg"/>
+<rect x="72" y="236" width="68.25" height="42" style="fill:#edba44" class="bx a a108"/>
+<text x="106.12" y="254" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s on a a110">L1</text>
+<text x="106.12" y="270" text-anchor="middle" style="font-size:11.5px" class="s on a a112">6 bits</text>
+<text x="74" y="230" text-anchor="start" style="font-size:10px" class="m mu a a114">47</text>
+<text x="138.25" y="230" text-anchor="end" style="font-size:10px" class="m mu a a116">42</text>
+<rect x="140.25" y="236" width="147.88" height="42" class="bx pg"/>
+<rect x="140.25" y="236" width="147.88" height="42" style="fill:#44ed44" class="bx a a118"/>
+<text x="214.19" y="254" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s on a a120">L2</text>
+<text x="214.19" y="270" text-anchor="middle" style="font-size:11.5px" class="s on a a122">13 bits</text>
+<text x="142.25" y="230" text-anchor="start" style="font-size:10px" class="m mu a a124">41</text>
+<text x="286.12" y="230" text-anchor="end" style="font-size:10px" class="m mu a a126">29</text>
+<rect x="288.12" y="236" width="147.88" height="42" class="bx pg"/>
+<rect x="288.12" y="236" width="147.88" height="42" style="fill:#44cded" class="bx a a128"/>
+<text x="362.06" y="254" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s on a a130">L3</text>
+<text x="362.06" y="270" text-anchor="middle" style="font-size:11.5px" class="s on a a132">13 bits</text>
+<text x="290.12" y="230" text-anchor="start" style="font-size:10px" class="m mu a a134">28</text>
+<text x="434" y="230" text-anchor="end" style="font-size:10px" class="m mu a a136">16</text>
+<rect x="436" y="236" width="182" height="42" class="bx pg"/>
+<rect x="436" y="236" width="182" height="42" style="fill:#ed9444" class="bx a a138"/>
+<text x="527" y="254" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s on a a140">offset</text>
+<text x="527" y="270" text-anchor="middle" style="font-size:11.5px" class="s on a a142">16 bits</text>
+<text x="438" y="230" text-anchor="start" style="font-size:10px" class="m mu a a144">15</text>
+<text x="616" y="230" text-anchor="end" style="font-size:10px" class="m mu a a146">0</text>
+<text x="345" y="298" text-anchor="middle" style="font-size:12px" class="s mu a a148">3 levels, and L1 has 64 entries;  8192-entry tables;  512 MiB blocks</text>
+<rect x="434" y="234" width="186" height="46" class="glow ao a a150"/>
+<text x="315" y="336" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a152">4 KiB: 12 offset bits, 9 index bits per level</text>
+<text x="315" y="336" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a154">16 KiB: 14 offset bits, 11 per level, and a 1-bit L0</text>
+<text x="315" y="336" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a156">64 KiB: 16 offset bits, 13 per level, starting at L1</text>
+<text x="315" y="336" text-anchor="middle" style="font-size:12.5px" class="s ink so">Bigger granules: fewer levels, bigger tables, bigger pages</text>
+</svg>
