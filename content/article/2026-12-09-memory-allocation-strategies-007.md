@@ -184,7 +184,7 @@ VirtualFree(base, 0, MEM_RELEASE);
 
 There are two quirks worth knowing about with Windows (with respect to virtual memory, not all of the madness of Windows). A reservation always starts on a 64 KiB boundary even though pages are 4 KiB (a holdover from the DEC Alpha[^alpha]), which means reserving a single page wastes the rest of that 64 KiB of address space. And a reservation can only be released all at once, which is why `MEM_RELEASE` takes the original base address and a size of `0`[^placeholder].
 
-[^placeholder]: Since Windows 10, [`VirtualAlloc2`](https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualalloc2) can reserve a *placeholder* instead, which can be split and released in parts.
+[^placeholder]: Since Windows 10 version 1803, [`VirtualAlloc2`](https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualalloc2) can reserve a *placeholder* instead, which can be split and released in parts, and [`MapViewOfFile3`](https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-mapviewoffile3) can map into one.
 
 [^alpha]: The Alpha AXP built 32-bit constants from two 16-bit halves. With 64 KiB alignment, the bottom half of a relocated address never changed. Raymond Chen [tells the story](https://devblogs.microsoft.com/oldnewthing/20031008-00/?p=42223).
 
@@ -226,7 +226,9 @@ Whether committing can fail at all depends on [`vm.overcommit_memory`](https://d
 
 ## macOS
 
-macOS has the same POSIX `mmap` as Linux (inherited from BSD), but underneath it uses [the Mach layer](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/mach_vm.defs). The big difference is that there is [no commit step](https://developer.apple.com/library/archive/documentation/Performance/Conceptual/ManagingMemory/Articles/MemoryAlloc.html) at all.
+macOS has the same POSIX `mmap` as Linux (inherited from BSD), but underneath it uses [the Mach layer](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/mach_vm.defs). The big difference is that there is [no commit step](https://developer.apple.com/library/archive/documentation/Performance/Conceptual/ManagingMemory/Articles/MemoryAlloc.html) at all[^mac-more].
+
+[^mac-more]: Each process gets just under 128 TiB of address space, set by `MACH_VM_MAX_ADDRESS` in [`vm_param.h`](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/arm/vm_param.h), and the [linker](https://github.com/apple-oss-distributions/ld64/blob/main/src/ld/Options.cpp) leaves the bottom 4 GiB unmapped to catch null pointers. Larger pages, which macOS calls superpages, are [only available on Intel Macs](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/vm/vm_map.c).
 
 ```c
 // Reserve 1 GiB
@@ -246,7 +248,7 @@ Pages get memory when they are first touched and nothing is ever counted against
 
 [^jetsam]: Before it does, macOS shows its "out of application memory" dialog. [Apple's developer forums](https://developer.apple.com/forums/thread/809830) have the details.
 
-The other thing to know is that pages on Apple silicon are 16 KiB, not 4 KiB[^mac-more]. Apple's [advice](https://developer.apple.com/documentation/apple-silicon/addressing-architectural-differences-in-your-macos-code) is to read `vm_page_size` rather than assume, and code that hard-codes 4096 really does break things. [jemalloc's build-time page size](https://github.com/BurntSushi/ripgrep/issues/2180) is a famous case[^asahi] of this poor assumption.
+The other thing to know is that pages on Apple silicon are 16 KiB, not 4 KiB. Apple's [advice](https://developer.apple.com/documentation/apple-silicon/addressing-architectural-differences-in-your-macos-code) is to read `vm_page_size` rather than assume, and code that hard-codes 4096 really does break things. [jemalloc's build-time page size](https://github.com/BurntSushi/ripgrep/issues/2180) is a famous case[^asahi] of this poor assumption.
 
 [^asahi]: Asahi Linux, which runs on the same hardware with 16 KiB pages, keeps a [list of software that broke](https://asahilinux.org/docs/sw/broken-software/).
 
@@ -254,8 +256,6 @@ The other thing to know is that pages on Apple silicon are 16 KiB, not 4 KiB[^ma
 <br>
 <br>
 <br>
-
-[^mac-more]: Each process gets just under 128 TiB of address space, set by `MACH_VM_MAX_ADDRESS` in [`vm_param.h`](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/arm/vm_param.h), and the [linker](https://github.com/apple-oss-distributions/ld64/blob/main/src/ld/Options.cpp) leaves the bottom 4 GiB unmapped to catch null pointers. Larger pages, which macOS calls superpages, are [only available on Intel Macs](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/vm/vm_map.c).
 
 ## Side-by-Side
 
