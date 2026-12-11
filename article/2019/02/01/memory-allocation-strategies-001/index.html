@@ -15,15 +15,15 @@
 <meta property="og:url" content="https://www.gingerbill.org/article/2019/02/01/memory-allocation-strategies-001/" />
 <meta property="og:site_name" content="gingerBill" />
 <meta property="og:locale" content="en_GB" />
-<meta name="twitter:card" content="summary" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:site" content="@TheGingerBill" />
 <meta name="twitter:creator" content="@TheGingerBill" />
 <meta name="twitter:title" content="Thinking About Memory and Allocation" />
 <meta name="twitter:description" content="Part 1 of Memory Allocation Strategies. Memory allocation seems to be something many people struggle with." />
-<meta name="twitter:image" content="https://www.gingerbill.org/apple-touch-icon.png" />
+<meta name="twitter:image" content="https://www.gingerbill.org/images/memory-allocation-strategies-001.jpg" />
 <meta property="og:title" content="Thinking About Memory and Allocation" />
 <meta property="og:description" content="Part 1 of Memory Allocation Strategies. Memory allocation seems to be something many people struggle with." />
-<meta property="og:image" content="https://www.gingerbill.org/apple-touch-icon.png" />
+<meta property="og:image" content="https://www.gingerbill.org/images/memory-allocation-strategies-001.jpg" />
 <meta property="og:type" content="article" />
 <meta property="article:published_time" content="2019-02-01" />
  <title>Thinking About Memory and Allocation - gingerBill</title>
@@ -182,6 +182,9 @@
 <script>
 	(function addHeadingLinks(){
 		let article = document.getElementsByClassName('article-meta')[0];
+		if (!article) {
+			return; // pages which are not articles, such as the home page
+		}
 		let headings = article.querySelectorAll('h1, h2, h3');
 		headings.forEach(function(heading){
 			if (heading.id) {

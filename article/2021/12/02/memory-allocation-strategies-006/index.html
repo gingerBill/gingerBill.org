@@ -15,15 +15,15 @@
 <meta property="og:url" content="https://www.gingerbill.org/article/2021/12/02/memory-allocation-strategies-006/" />
 <meta property="og:site_name" content="gingerBill" />
 <meta property="og:locale" content="en_GB" />
-<meta name="twitter:card" content="summary" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:site" content="@TheGingerBill" />
 <meta name="twitter:creator" content="@TheGingerBill" />
 <meta name="twitter:title" content="Buddy Allocators" />
 <meta name="twitter:description" content="Part 6 of Memory Allocation Strategies. In the previous article, we discussed the free list allocator and how it is commonly implemented with a linked list or a red-black tree." />
-<meta name="twitter:image" content="https://www.gingerbill.org/apple-touch-icon.png" />
+<meta name="twitter:image" content="https://www.gingerbill.org/images/memory-allocation-strategies-006.jpg" />
 <meta property="og:title" content="Buddy Allocators" />
 <meta property="og:description" content="Part 6 of Memory Allocation Strategies. In the previous article, we discussed the free list allocator and how it is commonly implemented with a linked list or a red-black tree." />
-<meta property="og:image" content="https://www.gingerbill.org/apple-touch-icon.png" />
+<meta property="og:image" content="https://www.gingerbill.org/images/memory-allocation-strategies-006.jpg" />
 <meta property="og:type" content="article" />
 <meta property="article:published_time" content="2021-12-02" />
  <title>Buddy Allocators - gingerBill</title>
@@ -264,7 +264,7 @@ void *buddy_allocator_alloc(Buddy_Allocator *b, size_t size) {
 <h1 id="heading-1-10">Conclusion</h1/>
 <p>The buddy allocator is a powerful allocator and a conceptually simple algorithm but implementing it efficiently is a lot harder than all of the previous allocators that have been discussed in this series.</p>
 <p>In the next set of articles, I will discuss virtual memory: how it works, how we can utilize it, and its benefits.</p>
-<nav class="series-nav"><a class="prev" href="/article/2021/11/30/memory-allocation-strategies-005/"><small>Part 5</small>&larr; Free List Allocators</a></nav>
+<nav class="series-nav"><a class="prev" href="/article/2021/11/30/memory-allocation-strategies-005/"><small>Part 5</small>&larr; Free List Allocators</a><a class="next" href="/article/2026/12/11/memory-allocation-strategies-007/"><small>Part 7</small>Virtual Memory &rarr;</a></nav>
 </article></main>
 <footer>© 2007–2026 Ginger Bill</footer>
 <!-- </div> -->
@@ -306,6 +306,9 @@ void *buddy_allocator_alloc(Buddy_Allocator *b, size_t size) {
 <script>
 	(function addHeadingLinks(){
 		let article = document.getElementsByClassName('article-meta')[0];
+		if (!article) {
+			return; // pages which are not articles, such as the home page
+		}
 		let headings = article.querySelectorAll('h1, h2, h3');
 		headings.forEach(function(heading){
 			if (heading.id) {

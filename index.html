@@ -84,15 +84,19 @@
 </table><h1>Series</h1>
 
 <div class="series-panels">
+	<a href="/series/memory-allocation-strategies"><img src="/images/memory-allocation-strategies-small.jpg" alt="" style="object-position: 50% 70%"><b>Memory Allocation Strategies</b><span>A series in 7 parts, 2019–2026</span></a>
 	<a href="/series/by-custom-or-by-design"><img src="/images/by-custom-or-by-design-small.jpg" alt="" style="object-position: 50% 63%"><b>By Custom <em>or</em> By Design</b><span>A series in 3 parts, 2026</span></a>
 	<a href="/series/syntax-and-how-it-matters"><img src="/images/syntax-and-how-it-matters-small.jpg" alt="" style="object-position: 50% 20%"><b>Syntax <em>and</em> How it Matters</b><span>A series in 4 parts, 2026</span></a>
 	<a href="/series/the-billion-dollar-mistake"><img src="/images/the-billion-dollar-mistake-small.jpg" alt="" style="object-position: 50% 60%"><b>The <em>Billion</em> Dollar Mistake</b><span>A series in 2 parts, 2026</span></a>
-	<a href="/series/memory-allocation-strategies"><img src="/images/memory-allocation-strategies-small.jpg" alt="" style="object-position: 50% 70%"><b>Memory Allocation Strategies</b><span>A series in 6 parts, 2019–2021</span></a>
 </div>
 
 <h1>Articles</h1>
 
 <ul class="articles">
+	<li><a href="/article/2026/12/11/memory-allocation-strategies-007/">Virtual Memory</a>
+<p class="part">Part 7 of <a href="/series/memory-allocation-strategies">Memory Allocation Strategies</a></p>
+<p class="date">2026-12-11</p>
+</li>
 	<li><a href="/article/2026/12/08/made-to-measure/">Made to Measure</a>
 <p class="part">Part 3 of <a href="/series/by-custom-or-by-design">By Custom or By Design</a></p>
 <p class="description">For all time, for all people, from scratch</p>
@@ -305,6 +309,9 @@
 <script>
 	(function addHeadingLinks(){
 		let article = document.getElementsByClassName('article-meta')[0];
+		if (!article) {
+			return; // pages which are not articles, such as the home page
+		}
 		let headings = article.querySelectorAll('h1, h2, h3');
 		headings.forEach(function(heading){
 			if (heading.id) {

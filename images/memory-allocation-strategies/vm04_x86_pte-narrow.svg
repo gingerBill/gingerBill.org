@@ -234,7 +234,7 @@
 </g>
 <g class="ao a a4">
 <text x="200" y="24" text-anchor="middle" style="font-size:14px;font-weight:bold" class="s ink">Page-directory entry, 2 MiB page</text>
-<text x="200" y="44" text-anchor="middle" style="font-size:12px" class="m mu">0x8000_0000_BA60_00E7  (PS = 1)</text>
+<text x="200" y="44" text-anchor="middle" style="font-size:12px" class="m mu">0x8000_0000_5D20_00E7  (PS = 1)</text>
 <rect x="16" y="92" width="23" height="52" style="fill:#ed4444" class="bx"/>
 <text x="27.5" y="111" text-anchor="middle" style="font-size:11px" class="s on">XD</text>
 <text x="27.5" y="86" text-anchor="middle" style="font-size:10.5px" class="m mu">63</text>
@@ -294,16 +294,16 @@
 <text x="326.5" y="271" text-anchor="middle" style="font-size:11px" class="s on">reserved (0)</text>
 <text x="280.5" y="246" text-anchor="middle" style="font-size:10.5px" class="m mu">20</text>
 <text x="372.5" y="246" text-anchor="middle" style="font-size:10.5px" class="m mu">16</text>
-<text x="27.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">1</text>
-<text x="50.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">0</text>
-<text x="73.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">1</text>
+<text x="27.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="50.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">1</text>
+<text x="73.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">0</text>
 <text x="96.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">1</text>
 <text x="119.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">1</text>
-<text x="142.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">0</text>
-<text x="165.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">1</text>
-<text x="188.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="142.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">1</text>
+<text x="165.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">0</text>
+<text x="188.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">1</text>
 <text x="211.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">0</text>
-<text x="234.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">1</text>
+<text x="234.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">0</text>
 <text x="257.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">1</text>
 <text x="280.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">0</text>
 <text x="303.5" y="297" text-anchor="middle" style="font-size:12px" class="m on">0</text>

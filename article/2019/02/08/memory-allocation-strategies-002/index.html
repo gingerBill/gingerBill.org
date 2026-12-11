@@ -15,15 +15,15 @@
 <meta property="og:url" content="https://www.gingerbill.org/article/2019/02/08/memory-allocation-strategies-002/" />
 <meta property="og:site_name" content="gingerBill" />
 <meta property="og:locale" content="en_GB" />
-<meta name="twitter:card" content="summary" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:site" content="@TheGingerBill" />
 <meta name="twitter:creator" content="@TheGingerBill" />
 <meta name="twitter:title" content="Linear/Arena Allocators" />
 <meta name="twitter:description" content="Part 2 of Memory Allocation Strategies. The first memory allocation strategy that I will cover is also one of the simplest ones: linear allocation. As the name suggests, memory is allocated linearly." />
-<meta name="twitter:image" content="https://www.gingerbill.org/apple-touch-icon.png" />
+<meta name="twitter:image" content="https://www.gingerbill.org/images/memory-allocation-strategies-002.jpg" />
 <meta property="og:title" content="Linear/Arena Allocators" />
 <meta property="og:description" content="Part 2 of Memory Allocation Strategies. The first memory allocation strategy that I will cover is also one of the simplest ones: linear allocation. As the name suggests, memory is allocated linearly." />
-<meta property="og:image" content="https://www.gingerbill.org/apple-touch-icon.png" />
+<meta property="og:image" content="https://www.gingerbill.org/images/memory-allocation-strategies-002.jpg" />
 <meta property="og:type" content="article" />
 <meta property="article:published_time" content="2019-02-08" />
  <title>Linear/Arena Allocators - gingerBill</title>
@@ -329,6 +329,9 @@ void temp_arena_memory_end(Temp_Arena_Memory temp) {
 <script>
 	(function addHeadingLinks(){
 		let article = document.getElementsByClassName('article-meta')[0];
+		if (!article) {
+			return; // pages which are not articles, such as the home page
+		}
 		let headings = article.querySelectorAll('h1, h2, h3');
 		headings.forEach(function(heading){
 			if (heading.id) {

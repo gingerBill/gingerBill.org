@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en-gb">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+	<link rel="manifest" href="/site.webmanifest" />
+	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5" />
+	<meta name="msapplication-TileColor" content="#da532c" />
+	<meta name="theme-color" content="#fd8000" /><meta name="description" content="Part 7 of Memory Allocation Strategies. In the previous article, we looked at the buddy allocator, and at the end of it I did say that the next set of articles would discuss virtual memory, covering how it works, how you can utilize it…" />
+<link rel="canonical" href="https://www.gingerbill.org/article/2026/12/11/memory-allocation-strategies-007/" />
+<meta property="og:url" content="https://www.gingerbill.org/article/2026/12/11/memory-allocation-strategies-007/" />
+<meta property="og:site_name" content="gingerBill" />
+<meta property="og:locale" content="en_GB" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@TheGingerBill" />
+<meta name="twitter:creator" content="@TheGingerBill" />
+<meta name="twitter:title" content="Virtual Memory" />
+<meta name="twitter:description" content="Part 7 of Memory Allocation Strategies. In the previous article, we looked at the buddy allocator, and at the end of it I did say that the next set of articles would discuss virtual memory, covering how it works, how you can utilize it…" />
+<meta name="twitter:image" content="https://www.gingerbill.org/images/memory-allocation-strategies-007.jpg" />
+<meta property="og:title" content="Virtual Memory" />
+<meta property="og:description" content="Part 7 of Memory Allocation Strategies. In the previous article, we looked at the buddy allocator, and at the end of it I did say that the next set of articles would discuss virtual memory, covering how it works, how you can utilize it…" />
+<meta property="og:image" content="https://www.gingerbill.org/images/memory-allocation-strategies-007.jpg" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-11" />
+ <title>Virtual Memory - gingerBill</title>
+	<link rel="stylesheet" href="/css/normalize.css" />
+	<link rel="stylesheet" href="/css/style.css?v=33" />
+	<link rel="stylesheet" href="/highlight/style.css" />
+	<script type="module" blocking="render" src="/js/justif/auto.js" data-justif-selector=":is(p, li, dd, blockquote, figcaption):not(td *, nav *)"></script>
+	<script>
+		// justif.js leaves the padding of inline code that ends a line out of the line's width;
+		// Firefox then wraps that line and justif.js stretches it, so leave those to the browser
+		if (/\bGecko\/\d/.test(navigator.userAgent) && CSS.supports('selector(:has(a))')) {
+			let justif = document.querySelector('script[data-justif-selector]');
+			justif.dataset.justifSelector += ':not(:has(code))';
+		}
+	</script>
+	<script src="/highlight/highlight.pack.js"></script>
+	<script>hljs.initHighlightingOnLoad();</script>
+	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-67516878-1"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('js', new Date());
+
+		gtag('config', 'UA-67516878-1');
+	</script>
+</head>
+<body>
+<!-- <div class="wrapper"> -->
+<header>
+	<nav>
+		<h1 id="logo"><a href="/"><span class="ginger">ginger</span>Bill</a></h1>
+		<ul class="menu">
+			<li><a href="/article/">Articles</a></li>
+			<li><a href="https://odin-lang.org">Odin</a></li>
+			<li><a href="/article/index.xml">Subscribe</a></li>
+		</ul>
+	</nav>
+</header><main class="margins-right tables-ruled"><article class="article-meta">
+<header>
+<h1>Virtual Memory</h1>
+
+<div class="info" id="article-info">
+<p><span class="series">Part 7 of</span> <a href="/series/memory-allocation-strategies">Memory Allocation Strategies</a></p>
+<p><span class="date">2026-12-11</span></p>
+<p class="print-url">www.gingerbill.org/article/2026/12/11/memory-allocation-strategies-007/</p>
+</div>
+</header>
+<p>In the previous article, we looked at the <a href="/article/2021/12/02/memory-allocation-strategies-006/">buddy allocator</a>, and at the end of it I did say that the next set of articles would discuss virtual memory, covering how it works, how you can utilize it, and its general benefits. Well, I am only five years late, which I guess is better late than never.</p>
+<p>In the very <a href="/article/2019/02/01/memory-allocation-strategies-001/">first article</a> of the series, I explained that the model of memory which splits things into “the stack” and “the heap” is not a good way of thinking about things any more, and that the better way to think about it is as a unified linear address space that you can split however you like. This is all because modern machines now utilize something called virtual memory.⁠<label class="sidenote-number" tabindex="0"><sup>1</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">1</span> Virtual memory is not new at all, and in fact the first machine to have it was the <a href="https://ethw.org/Milestones:Atlas_Computer_and_the_Invention_of_Virtual_Memory,_1957-1962">Atlas</a> in 1962, whose designers called it a <a href="https://tcm.computerhistory.org/ComputerTimeline/Chap23_atlas_CS1_10CS2.pdf"><em>one-level store</em></a>.</span> In this article, I will explain how that address space actually works, how the hardware translates addresses, how the operating system builds on top of it, and how your operating system of choice exposes it. In the next article on virtual memory, I will use all of this to show you how to build allocation strategies based on virtual memory directly.</p>
+<p>Note that throughout this article, I will be talking about 64-bit systems. The same principles do apply to 32-bit systems too, but it is just the specifics that will differ. For anyone who wants those specifics, in a later article, I will go through how AMD64 (x86-64) and ARM64 (AArch64) actually implement all of this.</p>
+<h1 id="heading-1-1">The Point of Virtual Memory</h1/>
+<p>Every process is given its own <em>virtual</em> address space by the operating system. These addresses are not the hardware addresses directly, rather the hardware maps each of these <em>virtual</em> addresses onto a <em>physical</em> address on every single access. Two processes can have exactly the same virtual address, but that (virtual) address maps to completely different physical memory.</p>
+<p><img src="/images/memory-allocation-strategies/vm01_address_spaces.svg#center" alt="Two virtual address spaces mapped onto one physical memory" /></p>
+<p>That extra step of mapping every address is what makes virtual memory <em>extremely</em> useful, and nearly everything it offers comes from one of three properties.</p>
+<ul>
+<li><strong>Isolation.</strong> A process cannot touch memory it has no mapping for (including the memory of other processes).</li>
+<li><strong>A large, linear address space.</strong> Each process gets 128 TiB or more, regardless of how much RAM there is, meaning you can utilize any address for your specific needs.</li>
+<li><strong>Indirection.</strong> Because every access goes through a look-up table, the operating system can change what is behind an address without the program needing to know. This lovely property allows for numerous things such as lazy allocation, shared memory, copy-on-write, and paging to disk.⁠<label class="sidenote-number" tabindex="0"><sup>2</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">2</span> The memory behind an address does not even have to be in RAM.</span></li>
+</ul>
+<p>Memory is translated in fixed-size chunks, where something called a <em>page</em> of virtual memory is mapped onto a <em>frame</em> of physical memory. These address mappings are stored in <em>page tables</em>, which are then read by the CPU’s <em>memory management unit</em>, and the most recently used translations are cached in the <em>translation lookaside buffer</em> (TLB). If a translation for an address is missing or the access is not allowed, the CPU will raise a <em>page fault</em>, and then the operating system decides what happens.⁠<label class="sidenote-number" tabindex="0"><sup>3</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">3</span> For the hardware details, I have relied on Intel’s <a href="https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html">SDM</a>, AMD’s <a href="https://www.scs.stanford.edu/~zyedidia/docs/x86/amd-manual.pdf">APM</a>, and Arm’s <a href="https://developer.arm.com/documentation/ddi0487/latest/">Architecture Reference Manual</a>.</span></p>
+<h1 id="heading-1-2">Translation by Pages</h1/>
+<p>A virtual address can be read as two parts since memory is mapped a whole page at a time. The low bits say where the byte is <em>within</em> its page (called the <em>offset</em>). The rest of the bits say <em>which</em> page it is (the <em>page number</em>). With 4 KiB pages, the offset is the bottom 12 bits, since 2<sup>12</sup> is 4096, and the page number is everything above it.⁠<label class="sidenote-number" tabindex="0"><sup>4</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">4</span> On AMD64, 4 KiB is the only base page size, but a program can still ask for larger pages for particular allocations (<a href="https://docs.kernel.org/admin-guide/mm/transhuge.html">Linux</a>, <a href="https://learn.microsoft.com/en-us/windows/win32/memory/large-page-support">Windows</a>). On ARM64, the operating system picks the page size itself, and macOS uses 16 KiB.</span></p>
+<p>Only the page number is translated since a byte sits at the same offset in the frame as it did in the page, meaning the offset is just “carried across”.</p>
+<p><img src="/images/memory-allocation-strategies/vm02a_page_offset-static.svg#center" alt="A virtual address split into a page number, which is translated, and an offset, which is not" /></p>
+<p>A good way to conceptualize the structure is that it is effectively a <em>hash map</em> from virtual page numbers to frames. Now a single flat map would be daft, since one entry for every possible page in a 48-bit address space would require 2<sup>36</sup> entries of 8 bytes each, which would mean every process needs 512 GiB just to describe its memory. So instead of a single map, it is a hash map <em>of</em> hash maps <em>of</em> hash maps <em>of</em> hash maps (four levels deep on a typical 64-bit machine).</p>
+<p>The page number is split into pieces (one for each level) and each piece is the key at its level. The diagrams in this article use AMD64 with 4 KiB pages, where there are four levels with 9-bit keys.⁠<label class="sidenote-number" tabindex="0"><sup>5</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">5</span> The number of levels and the size of each key depend on the architecture, the page size, and how much of the address is used. ARM64 with 4 KiB pages has exactly the same shape as AMD64. I will go into how these differ in a later article.</span></p>
+<p><img src="/images/memory-allocation-strategies/vm02_va_split-static.svg#center" alt="Splitting a 48-bit AMD64 virtual address into page-table indices" /></p>
+<p>Conceptually you can then think of translation as four nested look-ups:</p>
+<pre><code class="c">frame = page_tables[pml4_index][pdpt_index][pd_index][pt_index];
+physical_address = frame + offset;
+</code></pre>
+<p>However the analogy is just that—an analogy—and each of those maps is an odd kind of hash map.</p>
+<ul>
+<li><strong>The hash is “free”.</strong> Each key is just 9 bits of the address, used directly as an index into an array of 512 entries (exactly one page), meaning there are no collisions nor resizing.</li>
+<li><strong>The value is usually another map.</strong> Each level holds the address of the next map down, with the last one holding the frame. An outer level can also hold the answer itself in place of a whole inner map, which maps a much larger <em>huge page</em> (2 MiB or 1 GiB on AMD64).</li>
+<li><strong>Maps only exist where they are needed.</strong> Unused parts of the address space have no inner maps at all, and neighbouring pages share the same inner maps (512 consecutive pages all live in one last-level map). This is why a process using a few megabytes needs only a handful of pages of page table, and why a walk is cheaper in practice than a random read per level.</li>
+<li><strong>Every value carries permissions.</strong> Each entry, at every level, has permission bits, and a page is only writable if every map on the way to it says so.</li>
+</ul>
+<p><img src="/images/memory-allocation-strategies/vm02b_nested_maps.svg#center" alt="Page tables as nested maps and the TLB as a cache of the flattened look-up" /></p>
+<p>There will be some computer scientists who will tell me that this is actually a <a href="https://wikipedia.org/wiki/Radix_tree">radix tree</a>,⁠<label class="sidenote-number" tabindex="0"><sup>6</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">6</span> A trie keyed by 9-bit digits, if you want to be “so cool” <a href="https://knowyourmeme.com/memes/i-wish-i-was-at-home-they-dont-know">at parties</a>.</span> and they would be right. But I think the conceptualization as a nested hash map whose hash is just “some of the bits” is the more useful way to think about it because it makes everything else obvious. For example, the TLB is a cache of the look-up, a huge page is a value stored at an outer level, and two processes sharing memory are two maps holding the same value.</p>
+<h1 id="heading-1-3">The TLB</h1/>
+<p>Doing a read from memory for every level of the map, on every single memory access, would be awful. To make things quicker for the CPU, it does what anyone would do with an expensive look-up: it just caches the answer. The TLB is a small cache of the <em>flattened</em> “map” from the whole virtual page number straight to the frame with no extra levels needed at all.</p>
+<pre><code class="c">// Conceptually, what the TLB caches
+frame = tlb[virtual_page_number];
+</code></pre>
+<p><img src="/images/memory-allocation-strategies/vm09_tlb.svg#center" alt="The TLB, where a miss walks the page tables and a hit does not" /></p>
+<p>A hit to the cache is “free”, whereas a miss means doing every look-up in turn, which is called <em>walking</em> the page tables (which I will explain in a later article). After all of this, the answer is cached for next time, and like every cache, the hard part is invalidation.⁠<label class="sidenote-number" tabindex="0"><sup>7</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">7</span> Phil Karlton <a href="https://martinfowler.com/bliki/TwoHardThings.html">famously said</a> that there are only two hard things in computer science, cache invalidation, and naming things.</span> The hardware does not keep the TLB coherent with the page tables, which means that when the operating system changes a page-table entry, it must invalidate the cached copy itself.</p>
+<h2 id="heading-2-4">Page Size and the Caches</h2/>
+<p>The amount of memory that the TLB covers (its <em>reach</em>) is its number of entries times the page size. This is where huge pages can matter because a 2 MiB page covers 512 times as much as a 4 KiB one with the same entry.</p>
+<p>The page size also limits how big a fast <a href="https://www.akkadia.org/drepper/cpumemory.pdf">L1 cache</a> can be. Each <em>way</em> of the cache can be no bigger than a page, which means the only way to grow the cache is to add more ways.⁠<label class="sidenote-number" tabindex="0"><sup>8</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">8</span> This is what keeps a typical L1 cache free of aliasing. Biswabandan Panda’s <a href="https://www.cse.iitk.ac.in/users/biswap/CS422/L19-VC.pdf">lecture on virtually indexed caches</a> shows why.</span></p>
+<h1 id="heading-1-5">What the Operating System Adds</h1/>
+<p>The hardware’s job ends at translating addresses, and everything else is <em>policy</em> that is up to the operating system to decide. Which pages exist? When do they get real memory? What happens when memory runs out?</p>
+<h2 id="heading-2-6">Page Faults</h2/>
+<p>A page fault is simply the look-up failing, either because the page has no entry at all or because its entry does not allow what the program just tried to do, such as writing to a read-only page. When that happens, the CPU stops the program and tells the operating system where it happened and why, for example whether the page was there at all, whether it was a write, and whether it came from user code.</p>
+<p>This is all the information the operating system needs to tell a bug apart from a page it simply had not filled in yet. Most page faults are not bugs at all, and in fact they are just how memory lazily gets handed out.</p>
+<p>They are usually cheap too, because the operating system can deal with most of them without going anywhere near the disk, by handing out a zeroed frame on first touch or by pointing at a page that another process already has in memory (these are called <em>minor</em> faults). The expensive ones are <em>major</em> faults, where the page has to be read in from disk before the program can carry on.⁠<label class="sidenote-number" tabindex="0"><sup>9</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">9</span> Windows calls them <a href="https://learn.microsoft.com/en-us/windows/win32/memory/working-set">soft and hard faults</a>. Linux counts them separately in <a href="https://man7.org/linux/man-pages/man2/getrusage.2.html"><code>getrusage</code></a>.</span></p>
+<p>A major fault has to get the page from somewhere, and where that is depends on what was behind the page to begin with. Most of the memory a program allocates is <em>anonymous</em> (there is no file behind it) and starts out as zeros. When anonymous memory gets pushed out of RAM, there is nowhere else for it to live, which means it has to be written out to the page file (or <em>swap</em>) and read back in later. Memory mapped from a file (like your program’s own code) does not have that problem because the file is already sitting on disk. If a page has not been changed, then the operating system can just throw it away and read it back in from the file the next time you need it.</p>
+<h2 id="heading-2-7">The Life of a Page</h2/>
+<p>Before a page holds any data at all, a program has to go through a couple of steps. It starts by <em>reserving</em> a range, which gets it the addresses themselves and nothing else, and later <em>commits</em> whichever parts of that range it actually wants to use. This committing stage is the operating system promising that there will be memory for those pages once they are used, which does not necessarily mean any physical memory has been handed out yet.</p>
+<p>That only happens on the <em>first touch</em>, when the page faults and the operating system gives it a frame full of zeros. If memory gets tight later on, the operating system can take that frame away again, write its contents to disk, and fault it back in when it is next needed. An operating system that <em>overcommits</em> makes more of these promises than it has memory to keep, with the bet that not every committed page will actually be used.⁠<label class="sidenote-number" tabindex="0"><sup>10</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">10</span> Windows never does this and a commit simply fails once the promises would run past the memory it has.</span></p>
+<figure class="full-width"><picture><source media="(max-width: 840px)" srcset="/images/memory-allocation-strategies/vm12_page_life-narrow.svg"><img src="/images/memory-allocation-strategies/vm12_page_life.svg" alt="The life of a page"></picture><figcaption>The life of a page and what it costs in each state.</figcaption></figure>
+<p>All of this coming and going is why asking how much memory a program uses is a surprisingly slippery question. A program can reserve terabytes and commit gigabytes, but what actually matters to the machine is how many of its pages are sitting in RAM right now (called its <em>working set</em>⁠<label class="sidenote-number" tabindex="0"><sup>11</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">11</span> This is Microsoft’s term, from its page on <a href="https://learn.microsoft.com/en-us/windows/win32/memory/working-set">working sets</a>. Linux calls it the <em>resident set size</em>.</span>).</p>
+<h2 id="heading-2-8">Copy-on-Write</h2/>
+<p>As every access goes through the page tables, two processes’ page tables can point at the same frames without either process knowing, and that is all copy-on-write needs. When a process calls <code>fork</code>, the child does not get a copy of the parent’s memory, only a copy of its page tables. Both sets of page tables point at the same frames, now marked as read-only.</p>
+<p>Only when one of the processes writes to a shared page does a fault happen, and the operating system then makes a copy of that one page for the process. This is very cheap in practice, since a lot of memory is never written to again after a <code>fork</code> (and a child that immediately starts another program never copies anything at all).</p>
+<p><img src="/images/memory-allocation-strategies/vm13_copy_on_write.svg#center" alt="Copy-on-write after fork" /></p>
+<h2 id="heading-2-9">The Meaning of “Commit”</h2/>
+<p>The biggest difference between operating systems is what <em>commit</em> actually means. Windows counts every committed page against a commit limit (RAM plus the page files),⁠<label class="sidenote-number" tabindex="0"><sup>12</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">12</span> Mark Russinovich’s <a href="https://learn.microsoft.com/en-us/archive/blogs/markrussinovich/pushing-the-limits-of-windows-virtual-memory">Pushing the Limits of Windows: Virtual Memory</a> is still the best explanation of the commit limit.</span> Linux overcommits by default, and macOS keeps no commit count at all.</p>
+<div class="fleuron">&#10086;</div>
+<h1 id="heading-1-10">Operating Systems</h1/>
+<p>Everything so far applies to every operating system, but how each one exposes that functionality differs in subtle ways. Below I briefly demonstrate how Windows, Linux, and macOS do virtual memory, with the same example each time, reserving 1 GiB of address space and committing the first 64 KiB of it.</p>
+<h2 id="heading-2-11">Windows</h2/>
+<p>Windows is the most direct of the three because the <a href="https://learn.microsoft.com/en-us/windows/win32/memory/page-state">states from the life of a page</a> are its API. <a href="https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualalloc"><code>VirtualAlloc</code></a> reserves and commits, and <a href="https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualfree"><code>VirtualFree</code></a> decommits and releases.</p>
+<pre><code class="c">// Reserve 1 GiB
+void *base = VirtualAlloc(NULL, 1&lt;&lt;30, MEM_RESERVE, PAGE_NOACCESS);
+
+// Commit the first 64 KiB
+VirtualAlloc(base, 64&lt;&lt;10, MEM_COMMIT, PAGE_READWRITE);
+
+// Give the memory back
+VirtualFree(base, 64&lt;&lt;10, MEM_DECOMMIT);
+
+// Give the addresses back
+VirtualFree(base, 0, MEM_RELEASE);
+</code></pre>
+<p>There are two quirks worth knowing about with Windows (with respect to virtual memory, not all of the madness of Windows). Reservations are made in units of 64 KiB even though pages are 4 KiB (a holdover from the DEC Alpha⁠<label class="sidenote-number" tabindex="0"><sup>13</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">13</span> The Alpha AXP built 32-bit constants from two 16-bit halves. With 64 KiB alignment, the bottom half of a relocated address never changed. Raymond Chen <a href="https://devblogs.microsoft.com/oldnewthing/20031008-00/?p=42223">tells the story</a>.</span>). And a reservation can only be released all at once, which is why <code>MEM_RELEASE</code> takes the original base address and a size of <code>0</code>.</p>
+<p>Windows also never overcommits, which means every commit counts against the commit limit, and if there is not enough left, <code>VirtualAlloc</code> simply fails. In other words, running out of memory on Windows is just a checkable error.⁠<label class="sidenote-number" tabindex="0"><sup>14</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">14</span> Each process gets 128 TiB of address space, which Microsoft lists in its <a href="https://learn.microsoft.com/en-us/windows/win32/memory/memory-limits-for-windows-releases">memory limits</a>. <a href="https://learn.microsoft.com/en-us/windows/win32/memory/large-page-support">Large 2 MiB pages</a> are available too, but only to a process with the “lock pages in memory” privilege.</span></p>
+<h2 id="heading-2-12">Linux</h2/>
+<p>Linux has no reserve or commit calls at all, and everything is done with <a href="https://man7.org/linux/man-pages/man2/mmap.2.html"><code>mmap</code></a>, where reserving is just a mapping that nothing can access, and committing is changing its protection so that it can be.</p>
+<pre><code class="c">// Reserve 1 GiB
+void *base = mmap(NULL, 1&lt;&lt;30,
+                  PROT_NONE,
+                  MAP_PRIVATE|MAP_ANONYMOUS|MAP_NORESERVE,
+                  -1, 0);
+
+// Commit the first 64 KiB
+mprotect(base, 64&lt;&lt;10, PROT_READ|PROT_WRITE);
+
+// Give the memory back
+mmap(base, 64&lt;&lt;10,
+     PROT_NONE,
+     MAP_PRIVATE|MAP_ANONYMOUS|MAP_NORESERVE|MAP_FIXED,
+     -1, 0);
+
+// Give the addresses back
+munmap(base, 1&lt;&lt;30);
+</code></pre>
+<p>Giving memory back on Linux is a little “odd”, because <code>mprotect(PROT_NONE)</code> only takes away access to the pages, and whatever was in them stays in memory. <a href="https://man7.org/linux/man-pages/man2/madvise.2.html"><code>madvise</code></a> with <code>MADV_DONTNEED</code> does hand the pages back, but if strict overcommit accounting is turned on, Linux still counts them as committed.⁠<label class="sidenote-number" tabindex="0"><sup>15</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">15</span> <code>mprotect_fixup</code> in <a href="https://github.com/torvalds/linux/blob/master/mm/mprotect.c">mm/mprotect.c</a> only gives the charge back for anonymous memory that has never been touched, and <code>accountable_mapping</code> in <a href="https://github.com/torvalds/linux/blob/master/mm/vma.c">mm/vma.c</a> only charges private writable mappings. This only matters in strict mode, because otherwise <code>do_mmap</code> in <a href="https://github.com/torvalds/linux/blob/master/mm/mmap.c">mm/mmap.c</a> honours <code>MAP_NORESERVE</code> and nothing is counted at all.</span> Mapping brand new pages over the top of the range does both, which is why the decommit in the example is another <code>mmap</code>.</p>
+<p>Luckily, releasing is the easier aspect since unlike on Windows, <code>munmap</code> can release any part of a range.</p>
+<p>Whether committing can fail at all depends on <a href="https://docs.kernel.org/mm/overcommit-accounting.html"><code>vm.overcommit_memory</code></a>. By default, Linux promises more memory than it has, which means <code>mmap</code> can succeed and the failure only turns up later at a page fault. When memory and swap really do run out, the OOM killer picks a process to kill, and that process <a href="https://docs.kernel.org/admin-guide/sysctl/vm.html#oom-kill-allocating-task">need not be the one that faulted</a> either. Only in strict mode do you get <code>ENOMEM</code> up front.⁠<label class="sidenote-number" tabindex="0"><sup>16</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">16</span> Pages are 4 KiB on x86-64, but on ARM64 the page size is chosen when the kernel is built, which is why you should ask for it with <code>sysconf(_SC_PAGESIZE)</code>. Larger pages are either <a href="https://docs.kernel.org/admin-guide/mm/hugetlbpage.html">huge pages</a> from a pool set aside in advance, or <a href="https://docs.kernel.org/admin-guide/mm/transhuge.html">transparent huge pages</a> that the kernel hands out by itself. The <a href="https://docs.kernel.org/arch/x86/x86_64/mm.html">memory map</a> shows the 128 TiB of address space each process gets on x86-64.</span></p>
+<h2 id="heading-2-13">macOS</h2/>
+<p>macOS has the same POSIX <code>mmap</code> as Linux (inherited from BSD), but underneath it uses <a href="https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/mach_vm.defs">the Mach layer</a>. The big difference is that there is <a href="https://developer.apple.com/library/archive/documentation/Performance/Conceptual/ManagingMemory/Articles/MemoryAlloc.html">no commit step</a> at all.</p>
+<pre><code class="c">// Reserve 1 GiB
+void *base = mmap(NULL, 1&lt;&lt;30, PROT_NONE, MAP_PRIVATE|MAP_ANON, -1, 0);
+
+// Usable, but nothing is charged
+mprotect(base, 64&lt;&lt;10, PROT_READ|PROT_WRITE);
+
+// Give the memory back
+mmap(base, 64&lt;&lt;10, PROT_NONE, MAP_PRIVATE|MAP_ANON|MAP_FIXED, -1, 0);
+
+// Give the addresses back
+munmap(base, 1&lt;&lt;30);
+</code></pre>
+<p>Pages get memory when they are first touched and nothing is ever counted against a limit. When memory runs short, macOS compresses pages then swaps them out. When the swap is full, it starts killing processes.⁠<label class="sidenote-number" tabindex="0"><sup>17</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">17</span> Before it does, macOS shows its “out of application memory” dialog. <a href="https://developer.apple.com/forums/thread/809830">Apple’s developer forums</a> have the details.</span></p>
+<p>The other thing to know is that pages on Apple silicon are 16 KiB, not 4 KiB.⁠<label class="sidenote-number" tabindex="0"><sup>18</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">18</span> Each process gets just under 128 TiB of address space, set by <code>MACH_VM_MAX_ADDRESS</code> in <a href="https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/arm/vm_param.h"><code>vm_param.h</code></a>, and the <a href="https://github.com/apple-oss-distributions/ld64/blob/main/src/ld/Options.cpp">linker</a> leaves the bottom 4 GiB unmapped to catch null pointers. Larger pages, which macOS calls superpages, are <a href="https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/vm/vm_map.c">only available on Intel Macs</a>.</span> Apple’s <a href="https://developer.apple.com/documentation/apple-silicon/addressing-architectural-differences-in-your-macos-code">advice</a> is to read <code>vm_page_size</code> rather than assume, and code that hard-codes 4096 really does break things. <a href="https://github.com/BurntSushi/ripgrep/issues/2180">jemalloc’s build-time page size</a> is a famous case⁠<label class="sidenote-number" tabindex="0"><sup>19</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">19</span> Asahi Linux, which runs on the same hardware with 16 KiB pages, keeps a <a href="https://asahilinux.org/docs/sw/broken-software/">list of software that broke</a>.</span> of this poor assumption.</p>
+<br>
+<br>
+<br>
+<br>
+<h2 id="heading-2-14">Side-by-Side</h2/>
+<figure class="full-width"><picture><source media="(max-width: 840px)" srcset="/images/memory-allocation-strategies/vm14_os_calls-narrow.svg"><img src="/images/memory-allocation-strategies/vm14_os_calls.svg" alt="Reserve, commit, decommit, release on Windows, Linux and macOS"></picture><figcaption>One range through reserve, commit, use, decommit, and release, on each operating system.</figcaption></figure>
+<table>
+<thead>
+<tr><th></th><th>Windows</th><th>Linux</th><th>macOS</th></tr>
+</thead>
+<tbody>
+<tr><td>Reserve</td><td><code>VirtualAlloc</code> with <code>MEM_RESERVE</code></td><td><code>mmap</code> with <code>PROT_NONE</code> and <code>MAP_NORESERVE</code></td><td><code>mmap</code> with <code>PROT_NONE</code></td></tr>
+<tr><td>Commit</td><td><code>VirtualAlloc</code> with <code>MEM_COMMIT</code></td><td><code>mprotect</code></td><td>None, memory is given out on first touch</td></tr>
+<tr><td>Decommit</td><td><code>VirtualFree</code> with <code>MEM_DECOMMIT</code></td><td><code>mmap</code> with <code>MAP_FIXED</code> over the range</td><td><code>mmap</code> with <code>MAP_FIXED</code> over the range</td></tr>
+<tr><td>Release</td><td><code>VirtualFree</code> with <code>MEM_RELEASE</code>, all at once</td><td><code>munmap</code>, any part</td><td><code>munmap</code>, any part</td></tr>
+<tr><td>Change access</td><td><code>VirtualProtect</code></td><td><code>mprotect</code></td><td><code>mprotect</code></td></tr>
+<tr><td>Commit limit</td><td>RAM plus the page files</td><td>Depends on <code>vm.overcommit_memory</code></td><td>None</td></tr>
+<tr><td>Out of memory shows up</td><td>When committing</td><td>At a page fault, by default</td><td>At a page fault</td></tr>
+<tr><td>Page size</td><td>4 KiB</td><td>4 KiB on x86-64, a kernel build option on ARM64</td><td>16 KiB on Apple silicon</td></tr>
+<tr><td>Reservation granularity</td><td>64 KiB</td><td>The page size</td><td>The page size</td></tr>
+<tr><td>Larger pages</td><td>2 MiB, with a privilege</td><td>Huge pages and transparent huge pages</td><td>Intel Macs only</td></tr>
+<tr><td>User address space</td><td>128 TiB</td><td>128 TiB</td><td>Just under 128 TiB</td></tr>
+</tbody>
+</table>
+<h1 id="heading-1-15">Conclusion</h1/>
+<p>Virtual memory can be conceptualized as nested hash maps from pages to frames, which the hardware looks up for you and caches in the TLB. The real differences a programmer meets are in the operating system and mostly come down to a single policy: what it means to commit memory.</p>
+<p>In the next article, I will put all of this into practice with a simple portable virtual memory layer and some interesting things that can only be done with virtual memory. After that, for anyone who wants the systems-level detail, I will go into how AMD64 and ARM64 actually implement virtual memory and how they differ.</p>
+<h1 id="heading-1-16">Further Reading</h1/>
+<ul>
+<li>Remzi and Andrea Arpaci-Dusseau’s <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/"><em>Operating Systems: Three Easy Pieces</em></a>, whose chapters on <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf">paging</a>, <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-tlbs.pdf">TLBs</a>, and <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-smalltables.pdf">smaller page tables</a> are a good general introduction.</li>
+<li>Ulrich Drepper’s <a href="https://www.akkadia.org/drepper/cpumemory.pdf">“What Every Programmer Should Know About Memory”</a>, for much more on caches and the TLB.</li>
+<li>Linux’s documentation on <a href="https://docs.kernel.org/mm/overcommit-accounting.html">overcommit accounting</a>, <a href="https://docs.kernel.org/admin-guide/mm/transhuge.html">transparent huge pages</a>, and <a href="https://docs.kernel.org/admin-guide/mm/hugetlbpage.html">hugetlbpage</a>.</li>
+<li>Microsoft’s <a href="https://learn.microsoft.com/en-us/windows/win32/memory/memory-management">Memory Management</a> documentation and Mark Russinovich’s <a href="https://learn.microsoft.com/en-us/archive/blogs/markrussinovich/pushing-the-limits-of-windows-virtual-memory">Pushing the Limits of Windows: Virtual Memory</a>.</li>
+<li>Apple’s <a href="https://developer.apple.com/documentation/apple-silicon/addressing-architectural-differences-in-your-macos-code">Addressing Architectural Differences in Your macOS Code</a> and the <a href="https://github.com/apple-oss-distributions/xnu">XNU source</a>.</li>
+</ul>
+<nav class="series-nav"><a class="prev" href="/article/2021/12/02/memory-allocation-strategies-006/"><small>Part 6</small>&larr; Buddy Allocators</a></nav>
+</article></main>
+<footer>© 2007–2026 Ginger Bill</footer>
+<!-- </div> -->
+</body>
+<script>
+	// KaTeX sets the mathematics between $$ and $$, \[ and \], and \( and \). Only a page with some in it fetches KaTeX,
+	// which is kept in /js/katex/: version 0.19.1, with its fonts as .woff2 only
+	(function setMathematics(){
+		let main = document.getElementsByTagName('main')[0];
+		if (!main || !/\$\$|\\\[|\\\(/.test(main.textContent)) {
+			return;
+		}
+		let style = document.createElement('link');
+		style.rel  = 'stylesheet';
+		style.href = '/js/katex/katex.min.css';
+		document.head.appendChild(style);
+
+		// the 2 scripts are run in the order they are added, and the second of them finds the mathematics
+		let katex  = document.createElement('script');
+		let render = document.createElement('script');
+		katex.src    = '/js/katex/katex.min.js';
+		render.src   = '/js/katex/auto-render.min.js';
+		katex.async  = false;
+		render.async = false;
+		render.onload = function(){
+			renderMathInElement(main, {
+				delimiters: [
+					{left: '$$',  right: '$$',  display: true},
+					{left: '\\[', right: '\\]', display: true},
+					{left: '\\(', right: '\\)', display: false},
+				],
+				throwOnError: false,
+			});
+		};
+		document.head.appendChild(katex);
+		document.head.appendChild(render);
+	})();
+</script>
+<script>
+	(function addHeadingLinks(){
+		let article = document.getElementsByClassName('article-meta')[0];
+		if (!article) {
+			return; // pages which are not articles, such as the home page
+		}
+		let headings = article.querySelectorAll('h1, h2, h3');
+		headings.forEach(function(heading){
+			if (heading.id) {
+				let a = document.createElement('a');
+				a.innerHTML = heading.innerHTML;
+				a.href = '#'+heading.id;
+				heading.innerHTML = '';
+				heading.appendChild(a);
+			}
+		});
+	})();
+</script>
+<script>
+	(function stackSidenotes(){
+		let main = document.getElementsByTagName('main')[0];
+		if (!main) {
+			return;
+		}
+		let queued = false;
+		function stack() {
+			queued = false;
+			// the stylesheet says whether there is a margin on both sides at this width
+			let both = getComputedStyle(main).getPropertyValue('--sidenote-margins').trim() === 'both';
+			let bottom = {left: -Infinity, right: -Infinity};
+
+			// a figure, or its caption, which reaches into a margin takes that room from the notes
+			let column = main.getBoundingClientRect();
+			let reach = column.width/20;
+			let blocked = {left: [], right: []};
+			main.querySelectorAll('figure').forEach(function(figure){
+				let rect = figure.getBoundingClientRect();
+				if (rect.left < column.left - reach) {
+					blocked.left.push(rect);
+				}
+				if (rect.right > column.right + reach) {
+					blocked.right.push(rect);
+				}
+				let caption = figure.querySelector('figcaption');
+				if (caption && caption.getBoundingClientRect().left > column.right) {
+					blocked.right.push(caption.getBoundingClientRect());
+				}
+			});
+
+			// where a note would start on a side: under the last note there and clear of any figure
+			function place(side, rect, gap) {
+				let top = Math.max(rect.top, bottom[side]);
+				blocked[side].forEach(function(area){
+					if (top < area.bottom + gap && top + rect.height + gap > area.top) {
+						top = area.bottom + gap;
+					}
+				});
+				return top;
+			}
+
+			main.querySelectorAll('.sidenote').forEach(function(box){
+				box.style.marginTop = '';
+				box.classList.remove('left');
+				let rect = box.getBoundingClientRect();
+				if (rect.height === 0) {
+					return; // hidden on narrow screens
+				}
+				let gap = parseFloat(getComputedStyle(box).fontSize)/2;
+
+				// a note goes on the right, and only on the left when it would sit nearer to
+				// the line of its number there
+				let side = 'right';
+				let top = place('right', rect, gap);
+				if (both) {
+					let left = place('left', rect, gap);
+					if (left < top) {
+						side = 'left';
+						top = left;
+						box.classList.add('left');
+					}
+				}
+				if (top > rect.top) {
+					box.style.marginTop = (top - rect.top) + 'px';
+				}
+				bottom[side] = top + rect.height + gap;
+			});
+		}
+		function queue() {
+			if (!queued) {
+				queued = true;
+				requestAnimationFrame(stack);
+			}
+		}
+
+		// justif.js re-renders paragraphs on resize and font loads, and MathJax changes them too
+		new MutationObserver(queue).observe(main, {childList: true, subtree: true});
+		window.addEventListener('resize', queue);
+		document.fonts.ready.then(queue);
+		queue();
+	})();
+</script>
+<script>
+	// On paper there is a margin on the right only, as in Tufte's books, so the labels which hang
+	// left of a drawing (the 250 units left of it, of its 720) are moved into that margin, right of
+	// the drawing and level with what they label, and the drawing takes the width of the text.
+	// Their place is set when the page is to be printed and put back after.
+	(function moveLabelsForPrint(){
+		const HANG = 250, WIDTH = 720, GAP = 12;
+		let drawings = [];
+		document.querySelectorAll('figure.hang-left svg.wide').forEach(function(svg){
+			let labels = Array.from(svg.querySelectorAll(':scope > text[text-anchor="end"]')).filter(function(text){
+				return parseFloat(text.getAttribute('x')) < HANG;
+			});
+			if (labels.length > 0) {
+				drawings.push({svg: svg, labels: labels, view: svg.getAttribute('viewBox'), x: labels.map(function(text){
+					return text.getAttribute('x');
+				})});
+			}
+		});
+
+		window.addEventListener('beforeprint', function(){
+			drawings.forEach(function(d){
+				// the text is 64% of the width of the paper and the drawing 156% of the text, so
+				// the drawing alone is as wide as the text when this is 156% of it, unless a
+				// label is too long for the margin, and then it is all drawn smaller
+				let width = (WIDTH - HANG)*1.56;
+				d.labels.forEach(function(text){
+					text.setAttribute('text-anchor', 'start');
+					text.setAttribute('x', WIDTH + GAP);
+					width = Math.max(width, WIDTH + GAP - HANG + text.getComputedTextLength());
+				});
+				let view = d.view.split(' ');
+				d.svg.setAttribute('viewBox', [HANG, view[1], width, view[3]].join(' '));
+			});
+		});
+		window.addEventListener('afterprint', function(){
+			drawings.forEach(function(d){
+				d.labels.forEach(function(text, i){
+					text.setAttribute('text-anchor', 'end');
+					text.setAttribute('x', d.x[i]);
+				});
+				d.svg.setAttribute('viewBox', d.view);
+			});
+		});
+	})();
+</script>
+<script>
+	// justif.js sets the lines at the width of the text on the screen, which is not that of paper,
+	// so before printing the text is set at the width and size it has on paper (see print-measure
+	// in style.css) and its lines are set again, and after it they are put back
+	(function justifyForPrint(){
+		function setLines(printing) {
+			if (!window.justif) {
+				return;
+			}
+			document.documentElement.classList.toggle('print-measure', printing);
+			// a rescan reads the size of the text again, which a refresh does not
+			window.justif.controllers.forEach(function(controller){
+				controller.rescan();
+			});
+		}
+		window.addEventListener('beforeprint', function(){ setLines(true); });
+		window.addEventListener('afterprint', function(){ setLines(false); });
+	})();
+</script>
+</html>

@@ -291,8 +291,8 @@
 <rect x="14" y="90" width="27" height="56" class="glow ao a a36"/>
 <text x="200" y="516" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a38">Bits 1:0 = 0b11: valid, and a page (a level 1 or 2</text>
 <text x="200" y="533" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a40">block would be 0b01)</text>
-<text x="200" y="516" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a42">AttrIndx picks one of 8 attributes in MAIR_EL1:</text>
-<text x="200" y="533" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a44">the memory type is indirect</text>
+<text x="200" y="516" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a42">AttrIndx picks one of 8 attributes in MAIR_EL1,</text>
+<text x="200" y="533" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a44">like AMD64&#x27;s index into the PAT</text>
 <text x="200" y="516" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a46">AP[2:1] = 01: read/write at EL1 and at EL0 (AP[2]</text>
 <text x="200" y="533" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a48">= 1 would make it read-only)</text>
 <text x="200" y="516" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a50">SH = 11: Inner Shareable, coherent with the other</text>
@@ -313,7 +313,7 @@
 <text x="200" y="533" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a80">Identification</text>
 <text x="200" y="516" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a82">Bits 58:55 are free for software; 62:59 are</text>
 <text x="200" y="533" text-anchor="middle" style="font-size:13px;font-weight:bold" class="s ink ao a a84">hardware hints</text>
-<text x="200" y="516" text-anchor="middle" style="font-size:12.5px" class="s ink so">Compare with AMD64: the memory type comes from</text>
-<text x="200" y="533" text-anchor="middle" style="font-size:12.5px" class="s ink so">MAIR_EL1, and access/dirty tracking is optional in</text>
-<text x="200" y="550" text-anchor="middle" style="font-size:12.5px" class="s ink so">hardware (FEAT_HAFDBS).</text>
+<text x="200" y="516" text-anchor="middle" style="font-size:12.5px" class="s ink so">Compare with AMD64: the memory-type index is one</text>
+<text x="200" y="533" text-anchor="middle" style="font-size:12.5px" class="s ink so">field, not three scattered bits, and access/dirty</text>
+<text x="200" y="550" text-anchor="middle" style="font-size:12.5px" class="s ink so">tracking is optional in hardware (FEAT_HAFDBS).</text>
 </svg>

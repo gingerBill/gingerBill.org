@@ -194,6 +194,9 @@ except SomeError as e:
 <script>
 	(function addHeadingLinks(){
 		let article = document.getElementsByClassName('article-meta')[0];
+		if (!article) {
+			return; // pages which are not articles, such as the home page
+		}
 		let headings = article.querySelectorAll('h1, h2, h3');
 		headings.forEach(function(heading){
 			if (heading.id) {

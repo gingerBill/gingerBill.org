@@ -15,15 +15,15 @@
 <meta property="og:url" content="https://www.gingerbill.org/article/2019/02/15/memory-allocation-strategies-003/" />
 <meta property="og:site_name" content="gingerBill" />
 <meta property="og:locale" content="en_GB" />
-<meta name="twitter:card" content="summary" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:site" content="@TheGingerBill" />
 <meta name="twitter:creator" content="@TheGingerBill" />
 <meta name="twitter:title" content="Stack Allocators" />
 <meta name="twitter:description" content="Part 3 of Memory Allocation Strategies. In the previous article, we looked at the linear/arena allocator, which is the simplest of all memory allocators. In this article, I will cover the fixed-sized stack-like allocator." />
-<meta name="twitter:image" content="https://www.gingerbill.org/apple-touch-icon.png" />
+<meta name="twitter:image" content="https://www.gingerbill.org/images/memory-allocation-strategies-003.jpg" />
 <meta property="og:title" content="Stack Allocators" />
 <meta property="og:description" content="Part 3 of Memory Allocation Strategies. In the previous article, we looked at the linear/arena allocator, which is the simplest of all memory allocators. In this article, I will cover the fixed-sized stack-like allocator." />
-<meta property="og:image" content="https://www.gingerbill.org/apple-touch-icon.png" />
+<meta property="og:image" content="https://www.gingerbill.org/images/memory-allocation-strategies-003.jpg" />
 <meta property="og:type" content="article" />
 <meta property="article:published_time" content="2019-02-15" />
  <title>Stack Allocators - gingerBill</title>
@@ -364,6 +364,9 @@ s-&gt;prev_offset = header-&gt;prev_offset;
 <script>
 	(function addHeadingLinks(){
 		let article = document.getElementsByClassName('article-meta')[0];
+		if (!article) {
+			return; // pages which are not articles, such as the home page
+		}
 		let headings = article.querySelectorAll('h1, h2, h3');
 		headings.forEach(function(heading){
 			if (heading.id) {

@@ -257,7 +257,7 @@
 <rect x="44" y="68" width="92" height="50" class="glow ao a a32"/>
 <rect x="22" y="68" width="26" height="50" class="glow ao a a34"/>
 <text x="380" y="290" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a36">Bits 1:0 = 0b11: valid, and a page (a level 1 or 2 block would be 0b01)</text>
-<text x="380" y="290" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a38">AttrIndx picks one of 8 attributes in MAIR_EL1: the memory type is indirect</text>
+<text x="380" y="290" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a38">AttrIndx picks one of 8 attributes in MAIR_EL1, like AMD64&#x27;s index into the PAT</text>
 <text x="380" y="290" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a40">AP[2:1] = 01: read/write at EL1 and at EL0 (AP[2] = 1 would make it read-only)</text>
 <text x="380" y="290" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a42">SH = 11: Inner Shareable, coherent with the other cores</text>
 <text x="380" y="290" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a44">AF: access flag. If 0, the first access faults unless the hardware sets it</text>
@@ -268,6 +268,6 @@
 <text x="380" y="290" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a54">PXN and UXN: no execution at EL1 or EL0 (EL0-writable is always PXN)</text>
 <text x="380" y="290" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a56">GP: a guarded page for Branch Target Identification</text>
 <text x="380" y="290" text-anchor="middle" style="font-size:13.5px;font-weight:bold" class="s ink ao a a58">Bits 58:55 are free for software; 62:59 are hardware hints</text>
-<text x="380" y="290" text-anchor="middle" style="font-size:12.5px" class="s ink so">Compare with AMD64: the memory type comes from MAIR_EL1, and access/dirty</text>
-<text x="380" y="310" text-anchor="middle" style="font-size:12.5px" class="s ink so">tracking is optional in hardware (FEAT_HAFDBS)</text>
+<text x="380" y="290" text-anchor="middle" style="font-size:12.5px" class="s ink so">Compare with AMD64: the memory-type index is one field, not three scattered bits,</text>
+<text x="380" y="310" text-anchor="middle" style="font-size:12.5px" class="s ink so">and access/dirty tracking is optional in hardware (FEAT_HAFDBS)</text>
 </svg>
