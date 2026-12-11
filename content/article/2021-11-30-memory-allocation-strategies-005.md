@@ -12,7 +12,8 @@
     ],
     "tags": [
         "memory allocation theory odin c"
-    ]
+    ],
+    "image": "/images/memory-allocation-strategies-005.jpg"
 }
 ---
 
