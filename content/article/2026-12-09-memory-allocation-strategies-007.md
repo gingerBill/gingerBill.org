@@ -279,7 +279,7 @@ The other thing to know is that pages on Apple silicon are 16 KiB, not 4 KiB. Ap
 
 Virtual memory can be conceptualized as nested hash maps from pages to frames, which the hardware looks up for you and caches in the TLB. The real differences a programmer meets are in the operating system and mostly come down to a single policy: what it means to commit memory.
 
-In the next article, I will put all of this into practice with a simple portable virtual memory layer and some interesting things that can only be done with virtual memory. After that, for anyone who wants the systems-level detail, I will go into how AMD64 and ARM64 actually implement virtual memory and how they differ.
+In the [next article](/article/2026/12/11/memory-allocation-strategies-008/), I will put all of this into practice with a simple portable virtual memory layer and some interesting things that can only be done with virtual memory. After that, for anyone who wants the systems-level detail, I will go into how AMD64 and ARM64 actually implement virtual memory and how they differ.
 
 # Further Reading
 
