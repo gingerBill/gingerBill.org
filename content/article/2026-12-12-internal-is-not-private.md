@@ -92,7 +92,9 @@ Every declaration in a library belongs in one of the four corners and it is the 
 
 ## Contract Versus Enforcement
 
-I have lost count of the number of times I have wanted to get at the internals of a library and been prevented from doing so, typically in C++. I will argue that making internals inaccessible can be an act of hubris, as it assumes the author knows better than every user of their library what that user will ever need, and I am sorry but nobody can know that[^bloch]. All an author ought to (and can) say is that there is no guarantee that anything internal will keep working in the future.
+I have lost count of the number of times I have wanted to get at the internals of a library and been prevented from doing so, typically in C++[^leaky]. I will argue that making internals inaccessible can be an act of hubris, as it assumes the author knows better than every user of their library what that user will ever need, and I am sorry but nobody can know that[^bloch]. All an author ought to (and can) say is that there is no guarantee that anything internal will keep working in the future.
+
+[^leaky]: Joel Spolsky put the general case in 2002 as [the Law of Leaky Abstractions](https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions/), that "all non-trivial abstractions, to some degree, are leaky".
 
 [^bloch]: The mainstream advice, from Joshua Bloch's [*Effective Java*](https://www.informit.com/store/effective-java-9780134685991) (Item 15), is to make everything as inaccessible as possible because anything public must be supported forever. That treats being accessible and being part of the interface as the same thing.
 
@@ -143,6 +145,7 @@ Fernando Borretti has argued that [languages are not separable from their ecosys
 * My earlier article [The Aesthetic Problem of Namespacing](/article/2026/05/13/aesthetic-namespacing/), whose "Public By Default" section goes further into escape hatches, and [Package Managers are Evil](/article/2025/09/08/package-managers-are-evil/) for the case for vendoring.
 * David Parnas's ["On the Criteria To Be Used in Decomposing Systems into Modules"](https://doi.org/10.1145/361598.361623) (1972), where information hiding comes from.
 * Hyrum Wright's [Hyrum's Law](https://www.hyrumslaw.com/).
+* Joel Spolsky's ["The Law of Leaky Abstractions"](https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions/).
 * Perl's [perlmodlib](https://perldoc.perl.org/perlmodlib#NOTE), on privacy by convention.
 * Guido van Rossum, Barry Warsaw, and Alyssa Coghlan's [PEP 8](https://peps.python.org/pep-0008/#public-and-internal-interfaces), on public and internal interfaces in Python.
 * Peter Bierma's [PEP 842](https://peps.python.org/pep-0842/) (withdrawn) and the [discussion after it was withdrawn](https://discuss.python.org/t/pep-842-postmortem-how-do-we-protect-the-standard-library/108575), for the arguments for and against hiding internals in Python.
