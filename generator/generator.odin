@@ -1215,6 +1215,40 @@ write_dark_svgs :: proc(website: ^Website, dir: string) {
 	}
 }
 
+// The scripts in js/ keep their comments, which are most of their size, and each is written to the
+// same place under public/js/ without them (see strip_js_comments)
+write_scripts :: proc(website: ^Website, src, dst: string) {
+	files, err := os.read_all_directory_by_path(src, website.scratch_allocator)
+	if err != nil {
+		fmt.eprintfln("Could not read %q", src)
+		return
+	}
+	for f in files {
+		from := fmt.aprintf("%s/%s", src, f.name, allocator=website.scratch_allocator)
+		to   := fmt.aprintf("%s/%s", dst, f.name, allocator=website.scratch_allocator)
+		if f.type == .Directory {
+			write_scripts(website, from, to)
+			continue
+		}
+		if !strings.has_suffix(f.name, ".js") {
+			continue
+		}
+		data, rerr := os.read_entire_file(from, website.scratch_allocator)
+		if rerr != nil {
+			fmt.eprintfln("Could not read %q", from)
+			continue
+		}
+		stripped := strip_js_comments(string(data), website.scratch_allocator)
+		if old, oerr := os.read_entire_file(to, website.scratch_allocator); oerr == nil && string(old) == stripped {
+			continue
+		}
+		_ = os.make_directory_all(dst)
+		if os.write_entire_file(to, stripped) != nil {
+			fmt.eprintfln("Could not write %q", to)
+		}
+	}
+}
+
 // Every <img> or <source> of an SVG which has a dark copy gets a <source> for a dark screen before it,
 // and an <img> which is not already in a <picture> is put in one
 add_dark_sources :: proc(website: ^Website, html: string) -> string {
@@ -1503,6 +1537,9 @@ main :: proc() {
 	website.series.allocator   = website.perm_allocator
 
 	write_dark_svgs(&website, PUBLIC_PREFIX+"/images")
+	virtual.arena_free_all(&website.scratch_arena)
+
+	write_scripts(&website, "js", PUBLIC_PREFIX+"/js")
 	virtual.arena_free_all(&website.scratch_arena)
 
 	_ = handle_articles(&website, "content/article")
