@@ -12,6 +12,9 @@ import "core:encoding/json"
 import "core:encoding/entity"
 import "core:mem/virtual"
 import "core:os"
+import "core:image"
+import _ "core:image/jpeg"
+import _ "core:image/png"
 
 import cm "vendor:commonmark"
 
@@ -79,6 +82,7 @@ Archetype :: struct {
 	margins:     string, // "right" (the default) or "both"
 	tables:      string, // "boxed" (the default) or "ruled" (the default with "both" margins)
 	image:       string, // the picture for a link to the article, e.g. "/images/name.png" at 1200x630
+	image_alt:   string, // what that picture shows, for anyone who cannot see it, or else its title is used
 	part:        int,    // where it comes in its series, for parts which share a date
 	contents:    bool,   // list its sections under its TL;DR
 	preface:     bool,   // the preface to its series: no part number, and left out of the list of articles and the feed
@@ -192,6 +196,18 @@ short_description :: proc(text: string, max_len := 200) -> (short, ellipsis: str
 	return strings.trim_right(text[:max(end, 0)], ",;:"), "…"
 }
 
+// the size of a picture in public/, read from its header without decoding the rest of it
+@(require_results)
+image_size :: proc(path: string) -> (width, height: int, ok: bool) {
+	img, err := image.load_from_file(strings.concatenate({PUBLIC_PREFIX, path}, context.temp_allocator), {.info})
+	if err != nil {
+		fmt.eprintln("Could not read the size of", path, err)
+		return
+	}
+	defer image.destroy(img)
+	return img.width, img.height, true
+}
+
 // info is an article or series for a page which is shown with a description when it is linked to, else only the title of the page.
 // url is where the page is, and series what starts its description, if it is part of a series
 write_header :: proc(w: io.Writer, info: union{Archetype, string}, summary := "", url := "", series := "") {
@@ -205,6 +221,11 @@ write_header :: proc(w: io.Writer, info: union{Archetype, string}, summary := ""
 
 		// a page with no picture of its own is shown with the logo, and as a small card rather than a large one
 		image := v.image if v.image != "" else "/apple-touch-icon.png"
+		alt   := v.image_alt
+		if alt == "" {
+			// every picture made for an article or series has its title written on it
+			alt = v.title if v.image != "" else "gingerBill"
+		}
 
 		fmt.wprintfln(w, `<meta name="description" content="%s%s%s" />`, series, desc, ellipsis)
 		if url != "" {
@@ -220,9 +241,16 @@ write_header :: proc(w: io.Writer, info: union{Archetype, string}, summary := ""
 		fmt.wprintfln(w, `<meta name="twitter:title" content="%s" />`, v.title)
 		fmt.wprintfln(w, `<meta name="twitter:description" content="%s%s%s" />`, series, desc, ellipsis)
 		fmt.wprintfln(w, `<meta name="twitter:image" content="%s%s" />`, SITE, image)
+		fmt.wprintfln(w, `<meta name="twitter:image:alt" content="%s" />`, alt)
 		fmt.wprintfln(w, `<meta property="og:title" content="%s" />`, v.title)
 		fmt.wprintfln(w, `<meta property="og:description" content="%s%s%s" />`, series, desc, ellipsis)
 		fmt.wprintfln(w, `<meta property="og:image" content="%s%s" />`, SITE, image)
+		// with its size given, Facebook shows the picture on the first share of a page rather than only after it has fetched it
+		if width, height, ok := image_size(image); ok {
+			fmt.wprintfln(w, `<meta property="og:image:width" content="%d" />`, width)
+			fmt.wprintfln(w, `<meta property="og:image:height" content="%d" />`, height)
+		}
+		fmt.wprintfln(w, `<meta property="og:image:alt" content="%s" />`, alt)
 		// a series is given as a page of its own, with no date
 		if v.slug != "" {
 			fmt.wprintfln(w, `<meta property="og:type" content="article" />`)
