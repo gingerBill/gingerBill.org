@@ -59,7 +59,7 @@ Odin keeps the two aspects apart, with the *convention* of a leading `_` marking
 
 ## Ugly on Purpose
 
-My suggestion of prefixing internals with `_` is commonly objected to as it "looks ugly", and yes, that is the point. The underscore is a [nudge](https://en.wikipedia.org/wiki/Nudge_theory) which tells the reader that this is not part of the interface and that they are on their own if they use it. But if they genuinely need it, it is still there and accessible, and they do not have to resort to unsafe pointer arithmetic or copying the source code to get at it.
+My suggestion of prefixing internals with `_` is commonly objected to as it "looks ugly", and yes, that is the point. The underscore is a [nudge](https://en.wikipedia.org/wiki/Nudge_theory) which tells the reader that this is not part of the interface and that they are on their own if they use it. But if they genuinely need it, it is still there and accessible, and they do not have to resort to unsafe pointer arithmetic or copying the source code to get at it. For anyone who only uses the interface, an internal marked with `_` costs exactly as much as one marked `@(private)` (i.e. nothing). The difference only shows up when the interface is not enough which in my experience is more often than I would like.
 
 The other objection is about autocompletion as some people do not want to see every internal procedure each time they type the name of a package or struct. But that is a problem for the autocompleter to solve and not for the language. Nothing is stopping an autocompleter from hiding everything which starts with `_` until you type the underscore yourself, at which point you clearly do want to see the internals.
 
