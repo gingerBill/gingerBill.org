@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Rivers prototype</title>
+<style>
+	body { font: 14px/1.45 system-ui, sans-serif; margin: 16px; color: #222; }
+	table { border-collapse: collapse; margin: 6px 0 18px; }
+	th, td { padding: 2px 10px; border-bottom: 1px solid #ddd; text-align: right; font-variant-numeric: tabular-nums; }
+	th:first-child, td:first-child { text-align: left; }
+	h2 { font-size: 15px; margin: 22px 0 4px; }
+	.note { color: #666; margin: 2px 0; }
+	.para { position: relative; margin: 4px 0 18px; outline: 1px solid #eee; outline-offset: 4px;
+		font-family: et-book, Palatino, "Palatino Linotype", "Palatino LT STD", "Book Antiqua", Georgia, serif; font-size: 17.5px; }
+	.line { position: relative; height: 24px; white-space: pre; }
+	.line span { position: absolute; top: 0; line-height: 24px; }
+	.line code { font: 15px Consolas, "Liberation Mono", Menlo, Courier, monospace; }
+	.gap { position: absolute; top: 4px; height: 18px; }
+	.r3 { background: rgba(230, 120, 0, .35); }
+	.r4 { background: rgba(220, 20, 20, .55); }
+	pre { font-size: 12px; }
+</style>
+</head>
+<body>
+<p class="note">Plain Knuth-Plass against the river pass on the built articles. URL parameters override the defaults in breaker.js, plus <code>fit</code> (letter-fit stretch, 0.02) and <code>widths</code>. Orange spaces are in a run of three lines, red of four or more.</p>
+<div id="out">Loading...</div>
+<pre id="log"></pre>
+<script type="module">
+import {hyphenateEnGB} from '/js/justif/hyphenate/en-gb.js';
+import * as K from './breaker.js';
+
+const q = new URLSearchParams(location.search);
+const opts = {};
+for (const k of Object.keys(K.defaults)) if (q.has(k)) opts[k] = +q.get(k);
+const O = K.options(opts);
+const FIT = q.has('fit') ? +q.get('fit') : 0.02;
+const WIDTHS = (q.get('widths') || '847,600,340').split(',').map(Number);
+const REPS = +(q.get('reps') || 7);
+
+const STACK = 'et-book, Palatino, "Palatino Linotype", "Palatino LT STD", "Book Antiqua", Georgia, serif';
+const FONTS = {roman: `17.5px ${STACK}`, italic: `italic 17.5px ${STACK}`, bold: `bold 17.5px ${STACK}`,
+	code: '15px Consolas, "Liberation Mono", Menlo, Courier, monospace'};
+
+// protrusion into the margin, as a share of the glyph's width (roughly microtype's defaults)
+const RIGHT = {'.': .7, ',': .5, ':': .5, ';': .5, '!': .2, '?': .2, ')': .2, ']': .2, '-': .5,
+	'–': .3, '—': .2, '’': .5, '”': .4, '"': .4, "'": .5};
+const LEFT = {'(': .2, '[': .2, '‘': .5, '“': .4, '"': .4, "'": .5};
+
+const ctx = document.createElement('canvas').getContext('2d');
+let ctxFont = '';
+const widths = new Map();
+let measureCalls = 0;
+function measure(text, font) {
+	const key = font + '\u0000' + text;
+	let v = widths.get(key);
+	if (v === undefined) {
+		if (ctxFont !== font) { ctx.font = FONTS[font]; ctxFont = font; }
+		v = ctx.measureText(text).width;
+		measureCalls++;
+		widths.set(key, v);
+	}
+	return v;
+}
+
+const SKIP = '.sidenote, .sidenote-number, label, input, script, style, .katex, sup';
+function runs(el) {
+	const out = [];
+	(function walk(node, font) {
+		for (const c of node.childNodes) {
+			if (c.nodeType === 3) {
+				out.push({text: c.data, font, padL: 0, padR: 0});
+			} else if (c.nodeType === 1 && !c.matches(SKIP)) {
+				const tag = c.localName;
+				if (tag === 'code') { out.push({text: c.textContent, font: 'code', padL: 3, padR: 3}); continue; }
+				walk(c, tag === 'em' || tag === 'i' ? 'italic' : tag === 'strong' || tag === 'b' ? 'bold' : font);
+			}
+		}
+	})(el, 'roman');
+	return out;
+}
+
+function tokenize(rs) {
+	const toks = [];
+	let cur = [];
+	for (const r of rs) {
+		const parts = r.text.replace(/[⁠­]/g, '').split(/[ \t\n\r]+/);
+		parts.forEach((t, i) => {
+			if (i > 0 && cur.length) { toks.push(cur); cur = []; }
+			if (t) cur.push({text: t, font: r.font, padL: i === 0 ? r.padL : 0, padR: i === parts.length - 1 ? r.padR : 0});
+		});
+	}
+	if (cur.length) toks.push(cur);
+	return toks;
+}
+
+// where a word may be broken: after an explicit hyphen, or where the en-GB patterns allow
+function cuts(word) {
+	if (!/^[^\w]*[A-Za-z]+(?:-[A-Za-z]+)*[^\w]*$/.test(word)) return [];
+	const out = [];
+	for (let i = 1; i < word.length - 1; i++) {
+		if (word[i] === '-') out.push([i + 1, true]);
+	}
+	const re = /[A-Za-z]+/g;
+	let mm;
+	while ((mm = re.exec(word))) {
+		if (mm[0].length < 5) continue;
+		const parts = hyphenateEnGB(mm[0].toLowerCase());
+		let k = mm.index;
+		for (let j = 0; j < parts.length - 1; j++) { k += parts[j].length; out.push([k, false]); }
+	}
+	return out.sort((a, b) => a[0] - b[0]);
+}
+
+function items(toks) {
+	const it = {type: [], w: [], y: [], z: [], pen: [], flag: [], lp: [], rp: [], segs: []};
+	const push = (type, w, y, z, pen, flag, lp, rp, segs) => {
+		it.type.push(type); it.w.push(w); it.y.push(y); it.z.push(z); it.pen.push(pen);
+		it.flag.push(flag); it.lp.push(lp); it.rp.push(rp); it.segs.push(segs);
+	};
+	const prot = (table, ch, font) => font === 'code' || !(ch in table) ? 0 : table[ch] * measure(ch, font);
+	const space = measure(' ', 'roman');
+	toks.forEach((tok, ti) => {
+		if (ti > 0) push(K.GLUE, space, space / 2, space / 3, 0, 0, 0, 0, null);
+		if (tok.length === 1 && tok[0].font !== 'code') {
+			const {text, font} = tok[0];
+			const cs = cuts(text);
+			let from = 0, fromW = 0;
+			for (let k = 0; k <= cs.length; k++) {
+				const to = k < cs.length ? cs[k][0] : text.length;
+				const toW = measure(text.slice(0, to), font);
+				const piece = text.slice(from, to), w = toW - fromW;
+				push(K.BOX, w, FIT * w, FIT * w, 0, 0, from === 0 ? prot(LEFT, piece[0], font) : 0,
+					prot(RIGHT, piece[piece.length - 1], font), [{text: piece, font, padL: 0, padR: 0}]);
+				if (k < cs.length) {
+					if (cs[k][1]) push(K.PEN, 0, 0, 0, 50, 1, 0, 0, null);
+					else push(K.PEN, measure('-', font), 0, 0, 50, 1, 0, 0, null);
+				}
+				from = to; fromW = toW;
+			}
+		} else {
+			let w = 0;
+			for (const s of tok) w += measure(s.text, s.font) + s.padL + s.padR;
+			const f = tok[0], l = tok[tok.length - 1];
+			push(K.BOX, w, FIT * w, FIT * w, 0, 0, prot(LEFT, f.text[0], f.font), prot(RIGHT, l.text[l.text.length - 1], l.font), tok);
+		}
+	});
+	push(K.PEN, 0, 0, 0, 10000, 0, 0, 0, null);
+	push(K.GLUE, 0, Infinity, 0, 0, 0, 0, 0, null);
+	push(K.PEN, 0, 0, 0, -10000, 0, 0, 0, null);
+	it.hyphenRp = RIGHT['-'] * measure('-', 'roman');
+	return it;
+}
+
+async function corpus() {
+	const parse = html => new DOMParser().parseFromString(html, 'text/html');
+	const index = parse(await (await fetch('/article/index.html')).text());
+	const urls = [...new Set([...index.querySelectorAll('a[href^="/article/20"]')].map(a => a.getAttribute('href')))];
+	const pages = await Promise.all(urls.map(async u => ({u, doc: parse(await (await fetch(u.endsWith('/') ? u + 'index.html' : u)).text())})));
+	const paras = [];
+	for (const {u, doc} of pages) {
+		for (const el of doc.querySelectorAll('main :is(p, li, dd)')) {
+			if (el.closest('header, nav, table, figure, blockquote, pre, .sidenote')) continue;
+			if (el.querySelector('p, ul, ol, dl, pre, table')) continue;
+			if (/\$\$|\\\(|\\\[/.test(el.textContent)) continue;
+			const toks = tokenize(runs(el));
+			if (toks.length < 12) continue;
+			paras.push({u, toks});
+		}
+	}
+	return {articles: urls.length, paras};
+}
+
+// the modes take turns in each round, so a slow stretch of the machine hits them all alike
+function time(fns, list) {
+	const best = fns.map(() => Infinity);
+	for (let k = 0; k < REPS; k++) {
+		fns.forEach((fn, i) => {
+			const t0 = performance.now();
+			for (const P of list) fn(P);
+			best[i] = Math.min(best[i], performance.now() - t0);
+		});
+	}
+	return best;
+}
+
+const fmt = (v, d = 1) => typeof v === 'number' ? v.toFixed(d) : v;
+function table(head, rows) {
+	return `<table><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+}
+
+function draw(P, T, res, label) {
+	const wrap = document.createElement('div');
+	const head = document.createElement('div');
+	head.className = 'note';
+	head.textContent = label;
+	const div = document.createElement('div');
+	div.className = 'para';
+	div.style.width = T + 'px';
+	// the length of the whole run of spaces each column of each line is in, to mark every space of a river
+	const C = O.columns, lines = K.place(P, res.E, res.path), n = lines.length;
+	const on = lines.map(ln => {
+		const mask = new Uint32Array(C >> 5);
+		K.lineMask(P, T, O, ln.a, ln.b, ln.r, mask, 0);
+		return c => (mask[c >> 5] >>> (c & 31)) & 1;
+	});
+	const runs = lines.map(() => new Int32Array(C));
+	for (let c = 0; c < C; c++) {
+		for (let i = 0; i < n; ) {
+			if (!on[i](c)) { i++; continue; }
+			let j = i;
+			while (j < n && on[j](c)) j++;
+			for (let k = i; k < j; k++) runs[k][c] = j - i;
+			i = j;
+		}
+	}
+	lines.forEach((ln, li) => {
+		const run = runs[li];
+		const row = document.createElement('div');
+		row.className = 'line';
+		for (const s of ln.spaces) {
+			let c0 = Math.max(0, Math.floor((s.x - O.slack) * C / T)), c1 = Math.min(C - 1, Math.floor((s.x + s.w + O.slack) * C / T));
+			let k = 0;
+			for (let c = c0; c <= c1; c++) k = Math.max(k, run[c]);
+			if (k < 3) continue;
+			const g = document.createElement('div');
+			g.className = 'gap ' + (k >= 4 ? 'r4' : 'r3');
+			g.style.left = s.x + 'px';
+			g.style.width = s.w + 'px';
+			row.appendChild(g);
+		}
+		for (const b of ln.boxes) {
+			let x = b.x;
+			const chars = b.segs.reduce((n, s) => n + s.text.length, 0);
+			const ls = chars > 0 ? b.extra / chars : 0;
+			for (const s of b.segs) {
+				const sp = document.createElement(s.font === 'code' ? 'code' : 'span');
+				const el = s.font === 'code' ? document.createElement('span') : sp;
+				if (s.font === 'code') el.appendChild(sp);
+				sp.textContent = s.text;
+				if (s.font === 'italic') sp.style.fontStyle = 'italic';
+				if (s.font === 'bold') sp.style.fontWeight = 'bold';
+				el.style.left = (x + s.padL) + 'px';
+				el.style.letterSpacing = ls + 'px';
+				row.appendChild(el);
+				x += measure(s.text, s.font) + s.padL + s.padR + ls * s.text.length;
+			}
+		}
+		if (ln.hyphen) {
+			const h = document.createElement('span');
+			h.textContent = '-';
+			h.style.left = ln.x + 'px';
+			row.appendChild(h);
+		}
+		div.appendChild(row);
+	});
+	wrap.append(head, div);
+	return wrap;
+}
+
+// ?sweep: score a grid of river weights and gates on every paragraph, against the plain breaks.
+// The detection (columns, slack) stays fixed so the scores compare
+function sweep(Ps, out, log) {
+	const grid = (q.get('sweep') || '').split(';').filter(Boolean).map(s => s.split(',').map(Number));
+	const [r3s, r4s, gms] = grid.length === 3 ? grid : [[0, 150, 300, 600], [1000, 2000, 4000, 8000], [1, 2, 4]];
+	const score = (o, T, fn) => {
+		const a = {p4: 0, c3: 0, c4: 0, loose: 0, vloose: 0, hy: 0, ran: 0, evals: 0, masks: 0};
+		for (const P of Ps) {
+			const r = fn(P, T, o), e = K.evaluate(P, T, O, r.E, r.path);
+			a.p4 += e.maxRun >= 4; a.c3 += e.cells3; a.c4 += e.cells4; a.loose += e.loose; a.vloose += e.veryLoose; a.hy += e.hyphens;
+			a.ran += r.ran || 0; a.evals += r.evals || 0; a.masks += r.kept || 0;
+		}
+		return a;
+	};
+	const res = {};
+	let html = '';
+	for (const T of WIDTHS) {
+		const b = score(O, T, K.breakPlain);
+		const rows = [['plain', '', '', b.p4, b.c4, b.c3, b.loose, b.vloose, b.hy, '', '']];
+		res[T] = [{plain: true, ...b}];
+		for (const r3 of r3s) for (const r4 of r4s) for (const gm of gms) {
+			const o = K.options({...opts, river3: r3, river4: r4, gate: gm * r4});
+			const a = score(o, T, K.breakRivers);
+			res[T].push({r3, r4, gm, ...a});
+			rows.push([r3, r4, gm * r4, a.p4, a.c4, a.c3, `+${a.loose - b.loose}`, `+${a.vloose - b.vloose}`, `+${a.hy - b.hy}`, a.ran, a.evals]);
+		}
+		html += `<h2>${T}px</h2>` + table(['river3', 'river4', 'gate', 'paragraphs with a 4+ river', 'cells 4+', 'cells 3+', 'loose', 'very loose', 'hyphens', 'pass ran', 'river tests'], rows);
+	}
+	out.innerHTML = html;
+	log.textContent = JSON.stringify(res);
+}
+
+async function main() {
+	const out = document.getElementById('out'), log = document.getElementById('log');
+	await document.fonts.ready;
+	const t0 = performance.now();
+	const {articles, paras} = await corpus();
+	const t1 = performance.now();
+	const Ps = paras.map(p => K.prepare(items(p.toks)));
+	const t2 = performance.now();
+	if (q.has('sweep')) return sweep(Ps, out, log);
+	let html = `<p class="note">${articles} pages, ${paras.length} paragraphs. Fetching and parsing ${fmt(t1 - t0, 0)} ms; measuring, hyphenating and preparing ${fmt(t2 - t1, 0)} ms (${measureCalls} measureText calls). Times are the best of ${REPS} runs over every paragraph.</p>`;
+	const summary = [];
+	const examples = [];
+
+	for (const T of WIDTHS) {
+		// warm up the JIT before timing
+		for (const P of Ps) { K.breakPlain(P, T, O); K.breakRivers(P, T, O); K.breakRivers(P, T, O, true); }
+		const [tPlain, tRiver, tFull] = time([P => K.breakPlain(P, T, O), P => K.breakRivers(P, T, O), P => K.breakRivers(P, T, O, true)], Ps);
+
+		const a = {lines0: 0, lines1: 0, c30: 0, c31: 0, c40: 0, c41: 0, max0: 0, max1: 0, loose0: 0, loose1: 0, hy0: 0, hy1: 0, r0: 0, r1: 0,
+			ran: 0, changed: 0, edges: 0, kept: 0, evals: 0, evalsFull: 0, worst: 0};
+		Ps.forEach((P, i) => {
+			const base = K.breakPlain(P, T, O), res = K.breakRivers(P, T, O), full = K.breakRivers(P, T, O, true);
+			const e0 = K.evaluate(P, T, opts, base.E, base.path), e1 = K.evaluate(P, T, opts, res.E, res.path);
+			a.lines0 += e0.lines; a.lines1 += e1.lines; a.c30 += e0.cells3; a.c31 += e1.cells3; a.c40 += e0.cells4; a.c41 += e1.cells4;
+			a.max0 = Math.max(a.max0, e0.maxRun); a.max1 = Math.max(a.max1, e1.maxRun);
+			a.loose0 += e0.loose; a.loose1 += e1.loose; a.hy0 += e0.hyphens; a.hy1 += e1.hyphens; a.r0 += e0.sumR; a.r1 += e1.sumR;
+			a.ran += res.ran; a.changed += res.changed; a.edges += res.edges; a.kept += res.kept; a.evals += res.evals; a.evalsFull += full.evals;
+			if (res.changed) examples.push({T, i, P, base, res, e0, e1, gain: (e0.cells4 - e1.cells4) * 4 + (e0.cells3 - e1.cells3)});
+		});
+		// the slowest single paragraph with the river pass
+		for (const P of Ps) {
+			let best = Infinity;
+			for (let k = 0; k < 5; k++) { const s = performance.now(); K.breakRivers(P, T, O); best = Math.min(best, performance.now() - s); }
+			a.worst = Math.max(a.worst, best);
+		}
+		summary.push({T, tPlain, tRiver, tFull, ...a});
+	}
+
+	html += '<h2>Time</h2>' + table(['width', 'plain ms', 'with rivers ms', 'extra', 'no gate or bounds ms', 'slowest paragraph ms', 'river pass ran', 'lines masked / all', 'river tests (no bounds)'],
+		summary.map(s => [s.T + 'px', fmt(s.tPlain, 2), fmt(s.tRiver, 2), fmt(100 * (s.tRiver / s.tPlain - 1), 0) + '%', fmt(s.tFull, 2), fmt(s.worst, 2),
+			`${s.ran} / ${Ps.length}`, `${s.kept} / ${s.edges}`, `${s.evals} (${s.evalsFull})`]));
+	html += '<h2>Result</h2>' + table(['width', 'lines', 'changed', 'cells in runs of 3+', 'of 4+', 'longest run', 'loose lines', 'hyphens', 'mean |r|'],
+		summary.map(s => [s.T + 'px', `${s.lines0} → ${s.lines1}`, s.changed, `${s.c30} → ${s.c31}`, `${s.c40} → ${s.c41}`, `${s.max0} → ${s.max1}`,
+			`${s.loose0} → ${s.loose1}`, `${s.hy0} → ${s.hy1}`, `${fmt(s.r0 / (s.lines0 - Ps.length), 3)} → ${fmt(s.r1 / (s.lines1 - Ps.length), 3)}`]));
+	out.innerHTML = html;
+	log.textContent = JSON.stringify({opts: O, fit: FIT, summary}, (k, v) => typeof v === 'number' ? +v.toFixed(3) : v, 1);
+
+	const showT = WIDTHS[0];
+	const top = examples.filter(x => x.T === showT).sort((x, y) => y.gain - x.gain).slice(0, +(q.get('show') || 4));
+	const h = document.createElement('h2');
+	h.textContent = `Largest changes at ${showT}px`;
+	out.appendChild(h);
+	for (const x of top) {
+		const page = paras[x.i].u;
+		out.appendChild(draw(x.P, showT, {E: x.base.E, path: x.base.path},
+			`Plain: ${page}, runs of 3+ ${x.e0.cells3}, of 4+ ${x.e0.cells4}, loose lines ${x.e0.loose}, hyphens ${x.e0.hyphens}`));
+		out.appendChild(draw(x.P, showT, x.res,
+			`Rivers: runs of 3+ ${x.e1.cells3}, of 4+ ${x.e1.cells4}, loose lines ${x.e1.loose}, hyphens ${x.e1.hyphens}`));
+	}
+}
+
+main().catch(e => { document.getElementById('out').textContent = 'Error: ' + (e && e.stack || e); });
+</script>
+</body>
+</html>

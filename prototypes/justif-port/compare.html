@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>justif port: compare</title>
+<style>
+	body { font: 14px system-ui, sans-serif; margin: 1em; }
+	iframe { width: 1100px; height: 700px; border: 1px solid #ccc; display: block; }
+	table { border-collapse: collapse; margin: 1em 0; }
+	td, th { padding: 2px 8px; border-bottom: 1px solid #ddd; text-align: right; }
+	td:first-child { text-align: left; }
+	pre { white-space: pre-wrap; font-size: 12px; max-width: 1100px; }
+</style>
+<p>Loads each article with two scripts and compares the HTML justif wrote into every paragraph, the rivers
+of spaces as they are drawn, and the time of a refresh. ?a= and ?b= are values of ?justif= ("" is the live
+auto.js, port, port-off with rivers off, out), ?n= articles, ?w= frame width, ?only= one article path,
+?reps= refreshes timed.</p>
+<table id="out"><tr>
+	<th>article</th><th>paragraphs</th><th>differ</th>
+	<th>with a 4+ river</th><th>spaces in 4+ runs</th><th>in 3+ runs</th><th>longest run</th>
+	<th>loose lines</th><th>hyphens</th><th>refresh ms</th>
+</tr></table>
+<pre id="log"></pre>
+<iframe id="frame"></iframe>
+<script type="module">
+const q = new URLSearchParams(location.search);
+const A = q.get("a") ?? "";
+const B = q.get("b") ?? "port";
+const N = +(q.get("n") ?? 6);
+const REPS = +(q.get("reps") ?? 5);
+const frame = document.getElementById("frame");
+frame.style.width = (q.get("w") ?? 1100) + "px";
+const log = (...a) => { document.getElementById("log").textContent += a.join(" ") + "\n"; };
+const SELECTOR = "main :is(p, li, dd, blockquote, figcaption)";
+
+async function articles() {
+	if (q.has("only")) return [q.get("only")];
+	const html = await (await fetch("/article/")).text();
+	const doc = new DOMParser().parseFromString(html, "text/html");
+	const links = [...new Set([...doc.querySelectorAll('a[href^="/article/20"]')].map((a) => a.getAttribute("href")))];
+	return links.slice(0, N);
+}
+
+function load(url) {
+	return new Promise((resolve) => {
+		frame.onload = () => resolve();
+		frame.src = url;
+	});
+}
+
+async function settle() {
+	const win = frame.contentWindow;
+	while (!win.justif) await new Promise((r) => setTimeout(r, 20));
+	await win.justif.booted;
+	await new Promise((r) => setTimeout(r, 300));
+}
+
+// Runs of word spaces down consecutive lines, as drawn: each space's box is marked in one
+// of 256 columns across its paragraph, widened by 1.5px either side as the breaker does
+function rivers(doc) {
+	const C = 256, SLACK = 1.5;
+	const out = { lines: 0, with4: 0, cells4: 0, cells3: 0, maxRun: 0, loose: 0, hyphens: 0 };
+	const range = doc.createRange();
+	for (const p of doc.querySelectorAll(SELECTOR)) {
+		const segs = [...p.querySelectorAll(".justif-seg")].filter((s) => !s.closest(".sidenote"));
+		if (segs.length === 0) continue;
+		const box = p.getBoundingClientRect();
+		const lines = new Map(); // top → { mask, ws, hyphen }
+		const lineAt = (top) => {
+			for (const [t, l] of lines) if (Math.abs(t - top) < 4) return l;
+			const l = { mask: new Uint8Array(C), ws: 0, hyphen: false };
+			lines.set(top, l);
+			return l;
+		};
+		for (const s of segs) {
+			const rects = s.getClientRects();
+			if (rects.length === 0) continue;
+			const l = lineAt(Math.round(rects[0].top));
+			l.ws = Math.max(l.ws, parseFloat(s.style.wordSpacing) || 0);
+		}
+		const walker = doc.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+		for (let t = walker.nextNode(); t !== null; t = walker.nextNode()) {
+			const parent = t.parentElement;
+			if (parent.closest(".sidenote") || !parent.closest(".justif-seg")) continue;
+			for (let i = t.data.indexOf(" "); i >= 0; i = t.data.indexOf(" ", i + 1)) {
+				range.setStart(t, i);
+				range.setEnd(t, i + 1);
+				const r = range.getBoundingClientRect();
+				const x0 = r.left - box.left, x1 = r.right - box.left;
+				if (r.width < 0.5 || x0 <= 1 || x1 >= box.width - 1) continue;
+				const l = lineAt(Math.round(r.top));
+				const c0 = Math.max(0, Math.floor((x0 - SLACK) * C / box.width));
+				const c1 = Math.min(C - 1, Math.floor((x1 + SLACK) * C / box.width));
+				for (let c = c0; c <= c1; c++) l.mask[c] = 1;
+			}
+		}
+		const ordered = [...lines.entries()].sort((a, b) => a[0] - b[0]).map((e) => e[1]);
+		out.lines += ordered.length;
+		out.loose += ordered.filter((l) => l.ws > 1.5).length;
+		out.hyphens += [...p.querySelectorAll(".justif-hyphen")].filter((h) => !h.closest(".sidenote")).length;
+		let any4 = false;
+		for (let c = 0; c < C; c++) {
+			let run = 0;
+			for (let i = 0; i <= ordered.length; i++) {
+				if (i < ordered.length && ordered[i].mask[c]) { run++; continue; }
+				if (run >= 3) out.cells3 += run;
+				if (run >= 4) { out.cells4 += run; any4 = true; }
+				out.maxRun = Math.max(out.maxRun, run);
+				run = 0;
+			}
+		}
+		if (any4) out.with4++;
+	}
+	return out;
+}
+
+function refreshTime() {
+	const win = frame.contentWindow;
+	let best = Infinity;
+	for (let i = 0; i < REPS; i++) {
+		const t0 = win.performance.now();
+		for (const c of win.justif.controllers) c.refresh();
+		best = Math.min(best, win.performance.now() - t0);
+	}
+	return best;
+}
+
+async function run(path, variant) {
+	const url = path + (variant ? (path.includes("?") ? "&" : "?") + "justif=" + variant : "");
+	await load(url);
+	await settle();
+	const paras = [...frame.contentDocument.querySelectorAll(SELECTOR)].map((el) => el.innerHTML);
+	const stats = rivers(frame.contentDocument);
+	stats.ms = refreshTime();
+	return { paras, stats };
+}
+
+const both = (a, b, f = (v) => v) => (f(a) === f(b) ? f(a) : `${f(a)} → ${f(b)}`);
+const total = { paras: 0, differ: 0, a: {}, b: {} };
+for (const path of await articles()) {
+	const a = await run(path, A);
+	const b = await run(path, B);
+	let differ = 0;
+	for (let i = 0; i < Math.max(a.paras.length, b.paras.length); i++) if (a.paras[i] !== b.paras[i]) differ++;
+	total.paras += a.paras.length;
+	total.differ += differ;
+	for (const k of Object.keys(a.stats)) {
+		total.a[k] = (k === "maxRun" ? Math.max : (x, y) => x + y)(total.a[k] ?? 0, a.stats[k]);
+		total.b[k] = (k === "maxRun" ? Math.max : (x, y) => x + y)(total.b[k] ?? 0, b.stats[k]);
+	}
+	row(path, a.paras.length, differ, a.stats, b.stats);
+}
+row("all", total.paras, total.differ, total.a, total.b);
+
+function row(name, paras, differ, sa, sb) {
+	const r = document.getElementById("out").insertRow();
+	const cells = [name, paras, differ, both(sa.with4, sb.with4), both(sa.cells4, sb.cells4), both(sa.cells3, sb.cells3),
+		both(sa.maxRun, sb.maxRun), both(sa.loose, sb.loose), both(sa.hyphens, sb.hyphens), both(sa.ms, sb.ms, (v) => v.toFixed(1))];
+	for (const v of cells) r.insertCell().textContent = v;
+}
+document.title = "done";
+</script>
