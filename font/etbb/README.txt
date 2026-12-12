@@ -4,8 +4,9 @@ ETbb is Michael Sharpe's expansion of Daniel Benjamin Miller's XETBook, which ex
 the font Edward Tufte commissioned for his books. The package's README says that, as ET Book is
 under the MIT licence, so are the font files.
 
-The files here are the package's opentype/ETbb-*.otf wrapped as WOFF 1.0, table for table, with one
-change: in ETbb-Italic-OsF.woff the digits 0-9 are mapped in cmap to the italic's old-style figures,
+The files here are the package's opentype/ETbb-*.otf wrapped as WOFF2, table for table, every table
+compressed as it is (WOFF2 transforms only TrueType outlines, not the CFF outlines these have), with
+one change: in ETbb-Italic-OsF.woff2 the digits 0-9 are mapped in cmap to the italic's old-style figures,
 the glyphs its own onum feature gives them, as ET Book's italic drew them. lnum still gives the
 lining figures.
 

@@ -33,11 +33,10 @@
  <title>The Value Propagation Experiment Part 2 - gingerBill</title>
 	<!-- every page sets text in ET Book's roman and italic, and justif.js sets the lines again
 	     once a font arrives, so fetching these with the stylesheet saves setting them twice -->
-	<link rel="preload" href="/font/etbb/ETbb-Regular.woff" as="font" type="font/woff" crossorigin />
-	<link rel="preload" href="/font/etbb/ETbb-Italic-OsF.woff" as="font" type="font/woff" crossorigin />
+	<link rel="preload" href="/font/etbb/ETbb-Regular.woff2" as="font" type="font/woff2" crossorigin />
+	<link rel="preload" href="/font/etbb/ETbb-Italic-OsF.woff2" as="font" type="font/woff2" crossorigin />
 	<link rel="stylesheet" href="/css/normalize.css" />
-	<link rel="stylesheet" href="/css/style.css?v=35" />
-	<link rel="stylesheet" href="/highlight/style.css" />
+	<link rel="stylesheet" href="/css/style.css?v=36" />
 	<script type="module" blocking="render" src="/js/justif.js" data-justif-selector=":is(p, li, dd, blockquote, figcaption):not(td *, nav *)"></script>
 	<script>
 		// justif.js leaves the padding of inline code that ends a line out of the line's width;
@@ -47,8 +46,6 @@
 			justif.dataset.justifSelector += ':not(:has(code))';
 		}
 	</script>
-	<script src="/highlight/highlight.pack.js"></script>
-	<script>hljs.initHighlightingOnLoad();</script>
 	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-67516878-1"></script>
 	<script>
 		window.dataLayer = window.dataLayer || [];
@@ -157,6 +154,26 @@
 		};
 		document.head.appendChild(katex);
 		document.head.appendChild(render);
+	})();
+</script>
+<script>
+	// highlight.js colours the blocks of code. Only a page with some in it fetches it, and the text is
+	// drawn without waiting for it: a block is grey from the stylesheet and gains its colours once it arrives
+	(function highlightCode(){
+		if (!document.querySelector('pre code')) {
+			return;
+		}
+		let style = document.createElement('link');
+		style.rel  = 'stylesheet';
+		style.href = '/highlight/style.css';
+		document.head.appendChild(style);
+
+		let script = document.createElement('script');
+		script.src = '/highlight/highlight.pack.js';
+		script.onload = function(){
+			hljs.initHighlighting();
+		};
+		document.head.appendChild(script);
 	})();
 </script>
 <script>

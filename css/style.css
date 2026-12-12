@@ -8,7 +8,7 @@
    (see /font/etbb/README.txt) */
 @font-face {
   font-family: "et-book";
-  src: url("/font/etbb/ETbb-Regular.woff") format("woff");
+  src: url("/font/etbb/ETbb-Regular.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -17,7 +17,7 @@
 
 @font-face {
   font-family: "et-book";
-  src: url("/font/etbb/ETbb-Italic-OsF.woff") format("woff");
+  src: url("/font/etbb/ETbb-Italic-OsF.woff2") format("woff2");
   font-weight: normal;
   font-style: italic;
   font-display: swap;
@@ -26,7 +26,7 @@
 
 @font-face {
   font-family: "et-book";
-  src: url("/font/etbb/ETbb-Bold.woff") format("woff");
+  src: url("/font/etbb/ETbb-Bold.woff2") format("woff2");
   font-weight: bold;
   font-style: normal;
   font-display: swap;
@@ -35,7 +35,7 @@
 
 @font-face {
   font-family: "et-book";
-  src: url("/font/etbb/ETbb-BoldItalic.woff") format("woff");
+  src: url("/font/etbb/ETbb-BoldItalic.woff2") format("woff2");
   font-weight: bold;
   font-style: italic;
   font-display: swap;
