@@ -263,6 +263,45 @@ sidenote_md_to_html :: proc(text: string, allocator: runtime.Allocator) -> strin
 	return strings.clone(body, allocator)
 }
 
+// A margin note's HTML goes into its paragraph before the paragraph is turned into HTML,
+// which means the text between its tags is read as Markdown a second time. A note written
+// in Markdown has already been read once, so the characters which would be read again (a `_`
+// in a <code> would open an emphasis, and a `...` would become an ellipsis) are written as
+// references. A note written as an HTML block is passed through as it is, and it still needs
+// that second reading.
+margin_note_to_html :: proc(text: string, allocator: runtime.Allocator) -> string {
+	html := cm.markdown_to_html_from_string(text, CMARK_OPTIONS)
+	defer cm.free_string(html)
+
+	body := strings.trim_space(html)
+	if !strings.has_prefix(body, "<p>") || !strings.has_suffix(body, "</p>") {
+		return strings.clone(body, allocator)
+	}
+	body = body[len("<p>"):len(body)-len("</p>")]
+
+	b := strings.builder_make(allocator)
+	in_tag := false
+	for c, i in transmute([]u8)body {
+		// the first reading has already made the quotes, dashes, and ellipses of the prose
+		// typographic, so any `'`, `--`, or `...` still here is in code
+		in_run := (c == '.' || c == '-') &&
+		          ((i > 0 && body[i-1] == c) || (i+1 < len(body) && body[i+1] == c))
+		switch {
+		case in_tag:
+			strings.write_byte(&b, c)
+			in_tag = c != '>'
+		case c == '<':
+			strings.write_byte(&b, c)
+			in_tag = true
+		case strings.index_byte("\\`*_[]'", c) >= 0, in_run:
+			fmt.sbprintf(&b, "&#%d;", c)
+		case:
+			strings.write_byte(&b, c)
+		}
+	}
+	return strings.to_string(b)
+}
+
 // The sections of an article as a list of links to them, which relies on render_html
 // giving each heading an id. The sections are the <h2>s, or the <h1>s in an article which
 // uses # for its sections (as the older articles of a series do).
@@ -654,7 +693,7 @@ preprocessor_pass_over_article :: proc(website: ^Website, text: string) -> strin
 					}
 				}
 				if !shown {
-					fmt.wprintf(w, `<span class="sidenote%s" tabindex="-1"><span class="sidenote-mark">%d</span> %s</span>`, " sidenote-repeat" if f.repeat else "", f.number, sidenote_md_to_html(f.desc, website.scratch_allocator))
+					fmt.wprintf(w, `<span class="sidenote%s" tabindex="-1"><span class="sidenote-mark">%d</span> %s</span>`, " sidenote-repeat" if f.repeat else "", f.number, margin_note_to_html(f.desc, website.scratch_allocator))
 				}
 				follows_margin_note = precedes
 			}
