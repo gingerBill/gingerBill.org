@@ -35,6 +35,26 @@
 	})();
 </script>
 <script>
+	// highlight.js colours the blocks of code. Only a page with some in it fetches it, and the text is
+	// drawn without waiting for it: a block is grey from the stylesheet and gains its colours once it arrives
+	(function highlightCode(){
+		if (!document.querySelector('pre code')) {
+			return;
+		}
+		let style = document.createElement('link');
+		style.rel  = 'stylesheet';
+		style.href = '/highlight/style.css';
+		document.head.appendChild(style);
+
+		let script = document.createElement('script');
+		script.src = '/highlight/highlight.pack.js';
+		script.onload = function(){
+			hljs.initHighlighting();
+		};
+		document.head.appendChild(script);
+	})();
+</script>
+<script>
 	(function addHeadingLinks(){
 		let article = document.getElementsByClassName('article-meta')[0];
 		if (!article) {
