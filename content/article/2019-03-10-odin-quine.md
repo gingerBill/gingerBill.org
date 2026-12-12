@@ -13,7 +13,7 @@
 }
 ---
 
-A [Quine](https://wikipedia.org/wiki/Quine_(computing)) in [Odin](/odin):
+A [Quine](https://wikipedia.org/wiki/Quine_(computing)) in [Odin](https://odin-lang.org/):
 
 ```odin
 package quine
