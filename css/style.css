@@ -1,39 +1,45 @@
 @charset "UTF-8";
 
+/* ETbb (https://ctan.org/pkg/etbb), Michael Sharpe's expansion of ET Book, which has the kerning,
+   ligatures and small caps ET Book lacks. Every face of it is ET Book's drawing scaled up by 1.0333:
+   size-adjust draws it at ET Book's size again, which keeps every size below as it was. Firefox
+   applies size-adjust after rounding to a quarter pixel (see p), on the canvas and in the page alike.
+   The italic is ETbb's with the digits mapped to its old-style figures, as ET Book's italic drew them
+   (see /font/etbb/README.txt) */
 @font-face {
   font-family: "et-book";
-  src: url("/font/et-book/et-book-roman-line-figures/et-book-roman-line-figures.eot");
-  src: url("/font/et-book/et-book-roman-line-figures/et-book-roman-line-figures.eot?#iefix") format("embedded-opentype"), url("/font/et-book/et-book-roman-line-figures/et-book-roman-line-figures.woff") format("woff"), url("/font/et-book/et-book-roman-line-figures/et-book-roman-line-figures.ttf") format("truetype"), url("/font/et-book/et-book-roman-line-figures/et-book-roman-line-figures.svg#etbookromanosf") format("svg");
+  src: url("/font/etbb/ETbb-Regular.woff") format("woff");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
+  size-adjust: 96.77%;
 }
 
 @font-face {
   font-family: "et-book";
-  src: url("/font/et-book/et-book-display-italic-old-style-figures/et-book-display-italic-old-style-figures.eot");
-  src: url("/font/et-book/et-book-display-italic-old-style-figures/et-book-display-italic-old-style-figures.eot?#iefix") format("embedded-opentype"), url("/font/et-book/et-book-display-italic-old-style-figures/et-book-display-italic-old-style-figures.woff") format("woff"), url("/font/et-book/et-book-display-italic-old-style-figures/et-book-display-italic-old-style-figures.ttf") format("truetype"), url("/font/et-book/et-book-display-italic-old-style-figures/et-book-display-italic-old-style-figures.svg#etbookromanosf") format("svg");
+  src: url("/font/etbb/ETbb-Italic-OsF.woff") format("woff");
   font-weight: normal;
   font-style: italic;
   font-display: swap;
+  size-adjust: 96.77%;
 }
 
 @font-face {
   font-family: "et-book";
-  src: url("/font/et-book/et-book-bold-line-figures/et-book-bold-line-figures.eot");
-  src: url("/font/et-book/et-book-bold-line-figures/et-book-bold-line-figures.eot?#iefix") format("embedded-opentype"), url("/font/et-book/et-book-bold-line-figures/et-book-bold-line-figures.woff") format("woff"), url("/font/et-book/et-book-bold-line-figures/et-book-bold-line-figures.ttf") format("truetype"), url("/font/et-book/et-book-bold-line-figures/et-book-bold-line-figures.svg#etbookromanosf") format("svg");
+  src: url("/font/etbb/ETbb-Bold.woff") format("woff");
   font-weight: bold;
   font-style: normal;
   font-display: swap;
+  size-adjust: 96.77%;
 }
 
 @font-face {
-  font-family: "et-book-roman-old-style";
-  src: url("/font/et-book/et-book-roman-old-style-figures/et-book-roman-old-style-figures.eot");
-  src: url("/font/et-book/et-book-roman-old-style-figures/et-book-roman-old-style-figures.eot?#iefix") format("embedded-opentype"), url("/font/et-book/et-book-roman-old-style-figures/et-book-roman-old-style-figures.woff") format("woff"), url("/font/et-book/et-book-roman-old-style-figures/et-book-roman-old-style-figures.ttf") format("truetype"), url("/font/et-book/et-book-roman-old-style-figures/et-book-roman-old-style-figures.svg#etbookromanosf") format("svg");
-  font-weight: normal;
-  font-style: normal;
+  font-family: "et-book";
+  src: url("/font/etbb/ETbb-BoldItalic.woff") format("woff");
+  font-weight: bold;
+  font-style: italic;
   font-display: swap;
+  size-adjust: 96.77%;
 }
 
 :root {
