@@ -54,7 +54,9 @@ According to Russ Cox, the [original proposal](https://github.com/golang/go/issu
 
 Go's [`internal` packages](https://go.dev/doc/go1.4#internalpackages) were added later to stop people depending on code which was not meant to be used outside its own program, but they do it by restricting access, which is enforced by the compiler toolchain rather than the language.
 
-Odin keeps the two aspects apart, with the *convention* of a leading `_` marking something as internal and `@(private)` making it inaccessible. They are independent of each other, as something can be internal while still being accessible, and that is what I recommend for *internals* by default.
+Odin keeps the two aspects apart, with the *convention* of a leading `_` marking something as internal[^haskell] and `@(private)` making it inaccessible. They are independent of each other, as something can be internal while still being accessible, and that is what I recommend for *internals* by default.
+
+[^haskell]: Haskell's `containers` package does the same at the module level, exposing [`Data.Map.Internal`](https://hackage.haskell.org/package/containers/docs/Data-Map-Internal.html) to anyone with a warning that the Package Versioning Policy does not apply to it.
 
 
 ## Ugly on Purpose
@@ -70,7 +72,9 @@ Odin's own [package documentation](https://pkg.odin-lang.org/) works this way an
 
 ## When Something Really Is Private
 
-Some things genuinely should not be touched and Odin provides [`@(private)`](https://odin-lang.org/docs/attributes/#privatestring) attributes along with `#+private`. Putting `#+private` at the top of a file makes every declaration in it `private` to the package, which again nudges you towards gathering the truly private parts of a package into one place. The private block people ask for effectively already exists: it is a file.
+Some things genuinely should not be touched[^invariants] and Odin provides [`@(private)`](https://odin-lang.org/docs/attributes/#privatestring) attributes along with `#+private`. Putting `#+private` at the top of a file makes every declaration in it `private` to the package, which again nudges you towards gathering the truly private parts of a package into one place. The private block people ask for effectively already exists: it is a file.
+
+[^invariants]: The strongest case for enforcement is protecting invariants, the things which must stay true inside a data structure. In Rust, privacy is what keeps `unsafe` code sound, and the [Rustonomicon](https://doc.rust-lang.org/nomicon/working-with-unsafe.html) calls the module boundary with privacy "the only bullet-proof way to limit the scope of unsafe code".
 
 `@(private)` means private to the package by default because private to the file (`@(private="file")` or `#+private file` for a whole file) is rarely what you want outside of very specific cases such as the platform-specific backends of a package. And in a `#+private file` file, you can still mark individual declarations with `@(private="package")` to make them visible to the rest of the package. In a [previous article](/article/2026/05/13/aesthetic-namespacing/), I have already asked who people are trying to hide code from when they reach for file-private everywhere.
 
@@ -152,6 +156,8 @@ Fernando Borretti has argued that [languages are not separable from their ecosys
 * Pylint's [`protected-access`](https://pylint.readthedocs.io/en/stable/user_guide/messages/warning/protected-access.html) check, which warns about the use of `_` names from outside their class.
 * The [Go FAQ on Unicode identifiers](https://go.dev/doc/faq#unicode_identifiers), the Go proposals to [export uncased identifiers](https://github.com/golang/go/issues/5763) and to [find a way to export them](https://github.com/golang/go/issues/22188), and the Go 1.4 release notes on [internal packages](https://go.dev/doc/go1.4#internalpackages).
 * Predrag Gruevski's ["Checking semver in the presence of doc(hidden) items"](https://predr.ag/blog/checking-semver-for-doc-hidden-items/) and the rustdoc book on [`#[doc(hidden)]`](https://doc.rust-lang.org/rustdoc/write-documentation/the-doc-attribute.html#hidden).
+* The Rustonomicon on [working with unsafe](https://doc.rust-lang.org/nomicon/working-with-unsafe.html), for privacy as what keeps `unsafe` code sound.
+* Haskell's [`Data.Map.Internal`](https://hackage.haskell.org/package/containers/docs/Data-Map-Internal.html), an internal module which anyone can import but which the versioning policy does not cover.
 * Microsoft's documentation for [`EditorBrowsableAttribute`](https://learn.microsoft.com/dotnet/api/system.componentmodel.editorbrowsableattribute).
 * OpenJDK's [JEP 260](https://openjdk.org/jeps/260) and [JEP 471](https://openjdk.org/jeps/471), for the history of `sun.misc.Unsafe`.
 * Joshua Bloch's [*Effective Java*](https://www.informit.com/store/effective-java-9780134685991), Item 15 ("Minimize the accessibility of classes and members"), for the opposing view on enforcement.
