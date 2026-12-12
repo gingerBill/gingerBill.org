@@ -484,4 +484,19 @@ z: My_Int = x; // error, an explicit cast is required
 		});
 	})();
 </script>
+<!-- Chrome and Edge open a page of this site in the background once the pointer has rested on a link to
+     it for 200ms (or a finger touches it), with its lines already set, which shows it at once on a click.
+     The feed and the code files are not pages. Other browsers ignore this. -->
+<script type="speculationrules">
+{
+	"prerender": [{
+		"where": {"and": [
+			{"href_matches": "/*"},
+			{"not": {"href_matches": "/*.xml"}},
+			{"not": {"href_matches": "/code/*"}}
+		]},
+		"eagerness": "moderate"
+	}]
+}
+</script>
 </html>
