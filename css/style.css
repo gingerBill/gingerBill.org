@@ -1,7 +1,7 @@
 @charset "UTF-8";
 
 @font-face {
-  font-family: "/font/et-book";
+  font-family: "et-book";
   src: url("/font/et-book/et-book-roman-line-figures/et-book-roman-line-figures.eot");
   src: url("/font/et-book/et-book-roman-line-figures/et-book-roman-line-figures.eot?#iefix") format("embedded-opentype"), url("/font/et-book/et-book-roman-line-figures/et-book-roman-line-figures.woff") format("woff"), url("/font/et-book/et-book-roman-line-figures/et-book-roman-line-figures.ttf") format("truetype"), url("/font/et-book/et-book-roman-line-figures/et-book-roman-line-figures.svg#etbookromanosf") format("svg");
   font-weight: normal;
@@ -10,7 +10,7 @@
 }
 
 @font-face {
-  font-family: "/font/et-book";
+  font-family: "et-book";
   src: url("/font/et-book/et-book-display-italic-old-style-figures/et-book-display-italic-old-style-figures.eot");
   src: url("/font/et-book/et-book-display-italic-old-style-figures/et-book-display-italic-old-style-figures.eot?#iefix") format("embedded-opentype"), url("/font/et-book/et-book-display-italic-old-style-figures/et-book-display-italic-old-style-figures.woff") format("woff"), url("/font/et-book/et-book-display-italic-old-style-figures/et-book-display-italic-old-style-figures.ttf") format("truetype"), url("/font/et-book/et-book-display-italic-old-style-figures/et-book-display-italic-old-style-figures.svg#etbookromanosf") format("svg");
   font-weight: normal;
@@ -19,7 +19,7 @@
 }
 
 @font-face {
-  font-family: "/font/et-book";
+  font-family: "et-book";
   src: url("/font/et-book/et-book-bold-line-figures/et-book-bold-line-figures.eot");
   src: url("/font/et-book/et-book-bold-line-figures/et-book-bold-line-figures.eot?#iefix") format("embedded-opentype"), url("/font/et-book/et-book-bold-line-figures/et-book-bold-line-figures.woff") format("woff"), url("/font/et-book/et-book-bold-line-figures/et-book-bold-line-figures.ttf") format("truetype"), url("/font/et-book/et-book-bold-line-figures/et-book-bold-line-figures.svg#etbookromanosf") format("svg");
   font-weight: bold;
@@ -28,7 +28,7 @@
 }
 
 @font-face {
-  font-family: "/font/et-book-roman-old-style";
+  font-family: "et-book-roman-old-style";
   src: url("/font/et-book/et-book-roman-old-style-figures/et-book-roman-old-style-figures.eot");
   src: url("/font/et-book/et-book-roman-old-style-figures/et-book-roman-old-style-figures.eot?#iefix") format("embedded-opentype"), url("/font/et-book/et-book-roman-old-style-figures/et-book-roman-old-style-figures.woff") format("woff"), url("/font/et-book/et-book-roman-old-style-figures/et-book-roman-old-style-figures.ttf") format("truetype"), url("/font/et-book/et-book-roman-old-style-figures/et-book-roman-old-style-figures.svg#etbookromanosf") format("svg");
   font-weight: normal;
@@ -72,7 +72,9 @@ html {
 body {
   /*font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";*/
   font-family: et-book, Palatino, "Palatino Linotype", "Palatino LT STD", "Book Antiqua", Georgia, serif;
-  font-size: 15px;
+  /* 16.75px, as big to the eye in ET Book as 15px was in Palatino (see p). Every size which is set
+     in px or rem below and was chosen for Palatino is 1.11 times what it was for the same reason */
+  font-size: 16.75px;
   line-height: 1.5;
   color: #111;
   background-color: var(--off-white);
@@ -107,11 +109,12 @@ main {
 }
 
 p, dl, ol, ul {
-    /* 17.5px rather than 1.1rem (17.6px): justif.js measures text on a canvas, and
-       Firefox rounds canvas font sizes to a quarter pixel, so anything in between
-       makes every justified line overshoot */
-    font-size: 1.09375rem;
-    line-height: 1.5rem;
+    /* 19.5px, at which ET Book's letters are as tall as Palatino's at 17.5px, the size this was
+       set in before. It is a whole quarter pixel: justif.js measures text on a canvas, and
+       Firefox rounds canvas font sizes to a quarter pixel, so anything in between makes every
+       justified line overshoot */
+    font-size: 1.21875rem;
+    line-height: 1.6875rem;
 }
 
 /* justif.js watches the style of each paragraph it sets with a 1 ms transition, and sets the
@@ -275,7 +278,7 @@ blockquote {
   padding: 0.5em 1em 0.5em 0.5em;
   text-align: justify-all;
   border-radius: 4px;
-  font-size: 18px;
+  font-size: 20px;
   /*background-color: #f8f8f0;*/
 }
 
@@ -305,6 +308,7 @@ blockquote footer {
 }
 
 h1#logo {
+  font-size: 30px;
   margin: 0;
   line-height: 1;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
@@ -321,7 +325,7 @@ h1, h2, h3 {
 }
 
 h1 {
-  font-size: 30px;
+  font-size: 33.25px;
   font-weight: 400;
   line-height: 1.2;
   margin-bottom: 8px;
@@ -329,18 +333,18 @@ h1 {
 
 h2 {
   font-style: italic;
-  font-size: 35px;
+  font-size: 39px;
   margin-top: 4px;
   margin-bottom: 4px;
 }
 
 h3 {
-  font-size: 24px;
+  font-size: 26.75px;
   margin-bottom: 4px;
 }
 
 h4 {
-  font-size: 20px;
+  font-size: 22.25px;
   margin-bottom: 4px;
 }
 
@@ -802,6 +806,15 @@ pre, code {
   position: relative;
 }
 
+/* Consolas needs none of the 1.11 that ET Book does (see body): a block of code stays 15px, and
+   code in other text is 0.9 of that text, as it was when that text was 1.11 times smaller */
+pre {
+  font-size: 15px;
+}
+:not(pre) > code {
+  font-size: 0.9em;
+}
+
 pre {
   margin: 1em 0;
   border: 1px solid #ccc;
@@ -819,7 +832,7 @@ p code, li code {
   padding: 1px 3px;
   color: #333;
   background-color: #f7f7f7;
-  font-size: 0.857143em!important; /* 15px in 17.5px text, a whole quarter pixel (see p) */
+  font-size: 0.769231em!important; /* 15px in 19.5px text, a whole quarter pixel (see p) */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -1001,7 +1014,7 @@ img[src$='.svg#center'] {
   margin-bottom: 0.5em;
   vertical-align: baseline;
   position: relative;
-  font-size: 1rem;
+  font-size: 1.109375rem; /* 17.75px (see body) */
   line-height: 1.2;
 }
 
@@ -1312,7 +1325,7 @@ aside.detail > :last-child {
     left: 103.9%;
     width: 35.9%;
     margin: 0;
-    font-size: 1rem;
+    font-size: 1.109375rem; /* as big as a note beside it */
     line-height: 1.2;
   }
   /* a figure with no labels to hang reaches across both margins (56% and a gap of
@@ -1508,10 +1521,10 @@ aside.detail > :last-child {
    before it, with no script, which a browser does not rerun for paper. */
 /* footer.html sets the text at its width and size on paper (see below) for a moment before
    printing, so that justif.js can set the lines of the paper. The paper is A4, 178 mm wide
-   inside its margins, and the text is 64% of that (114 mm). Its size of 14 px is a whole
-   quarter pixel, as on the screen (see p) */
+   inside its margins, and the text is 64% of that (114 mm). Its size of 15.5 px is a whole
+   quarter pixel, as on the screen (see p), and as big to the eye as Palatino was at 14 px */
 html.print-measure {
-  font-size: 12.8px;
+  font-size: calc(15.5px / 1.21875);
 }
 html.print-measure main {
   width: 114mm !important;
@@ -1526,13 +1539,13 @@ html.print-measure main {
       content: counter(page);
       font-family: et-book, Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
       font-style: italic;
-      font-size: 9pt;
+      font-size: 10pt;
       color: #777;
     }
   }
 
   html {
-    font-size: 12.8px;
+    font-size: calc(15.5px / 1.21875);
   }
   html, body {
     background: #fff !important;
@@ -1639,7 +1652,7 @@ html.print-measure main {
     clear: right !important;
     width: 48% !important;
     margin: 0.15em -54% 0.6em 0 !important;
-    font-size: 0.85rem !important;
+    font-size: 0.94375rem !important; /* 12px (see body) */
     line-height: 1.3 !important;
     text-align: left !important;
   }

@@ -31,8 +31,12 @@
 <meta property="og:type" content="article" />
 <meta property="article:published_time" content="2025-04-22" />
  <title>Unstructured Thoughts on the Problems of OSS/FOSS - gingerBill</title>
+	<!-- every page sets text in ET Book's roman and italic, and justif.js sets the lines again
+	     once a font arrives, so fetching these with the stylesheet saves setting them twice -->
+	<link rel="preload" href="/font/et-book/et-book-roman-line-figures/et-book-roman-line-figures.woff" as="font" type="font/woff" crossorigin />
+	<link rel="preload" href="/font/et-book/et-book-display-italic-old-style-figures/et-book-display-italic-old-style-figures.woff" as="font" type="font/woff" crossorigin />
 	<link rel="stylesheet" href="/css/normalize.css" />
-	<link rel="stylesheet" href="/css/style.css?v=33" />
+	<link rel="stylesheet" href="/css/style.css?v=34" />
 	<link rel="stylesheet" href="/highlight/style.css" />
 	<script type="module" blocking="render" src="/js/justif.js" data-justif-selector=":is(p, li, dd, blockquote, figcaption):not(td *, nav *)"></script>
 	<script>
