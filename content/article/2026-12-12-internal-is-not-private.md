@@ -10,7 +10,8 @@
 		"programming languages",
 		"programming language theory"
 	],
-	"image": "/images/internal-is-not-private.jpg"
+	"image": "/images/internal-is-not-private.jpg",
+	"image_alt": "A grid of Interface and Internal against Accessible and Inaccessible, holding foo, type erasure, _foo and @(private), over Vilhelm Hammershøi's painting White Doors"
 }
 ---
 
