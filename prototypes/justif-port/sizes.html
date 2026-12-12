@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en-gb">
+<head>
+<meta charset="utf-8">
+<title>Text sizes, Palatino and ET Book</title>
+<style>
+@font-face { font-family: "et-book"; font-weight: normal; font-style: normal; src: url("/font/et-book/et-book-roman-line-figures/et-book-roman-line-figures.woff") format("woff"); }
+@font-face { font-family: "et-book"; font-weight: normal; font-style: italic; src: url("/font/et-book/et-book-display-italic-old-style-figures/et-book-display-italic-old-style-figures.woff") format("woff"); }
+@font-face { font-family: "et-book"; font-weight: bold; font-style: normal; src: url("/font/et-book/et-book-bold-line-figures/et-book-bold-line-figures.woff") format("woff"); }
+:root { --measure: 602px; }
+body { margin: 1.5rem 2rem; background: #fffff8; color: #111; font-family: et-book, serif; }
+@media (prefers-color-scheme: dark) { body { background: #151515; color: #ddd; } }
+.controls, .label { font: 13px/1.4 -apple-system, "Segoe UI", Roboto, sans-serif; color: #888; }
+.controls { margin-bottom: 1.5rem; }
+.label { margin-bottom: 0.4rem; }
+section { width: var(--measure); margin-bottom: 2.25rem; }
+p { margin: 0 0 0.6em; text-align: justify; hyphens: auto; transition-property: none; }
+</style>
+<script type="module" blocking="render" src="/js/justif.js" data-justif-selector="section p"></script>
+</head>
+<body>
+	<div class="controls">
+		Two paragraphs of Horses for Courses, set by the site's justif.js.
+		Measure: <select id="measure">
+			<option value="602px">602px, a window 1200px or wider</option>
+			<option value="847px">847px, a 1024px window</option>
+			<option value="987px">987px, a 1190px window</option>
+		</select>
+	</div>
+	<section style="font-family: Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, &quot;Book Antiqua&quot;, Georgia, serif; font-size: 17.5px; line-height: 24px">
+		<div class="label">Palatino 17.5px on 24px leading (1.37), the live site, where ET Book never loaded<span class="cpl"></span></div>
+		<p>The first kind is that <em>nobody</em> chose it. The people who used it settled upon it by custom and eventually that custom was written into law. The units I’ve discussed such as the rod, the furlong, the sack, the stone, and the firkin are all examples of this. They were arrived at by a long process of discovery, with each trade finding out over generations what worked for the job at hand and not due to anybody’s design (which later parts of this series will have a lot more to say about).</p>
+		<p>The second kind is that <em>somebody</em> did choose it, with a definition written first and use expected to follow. Nothing in either part of this series so far is fully of that second kind. The nearest example of “chosen” units were Gunter’s chain and Watt’s horse, but both were deliberately sized to fit what people were already using. The imperial gallon sits in between the ale and corn gallons, but just with a new wording and a designed definition, with it’s size taken from the pint already being in common use. This is why the test I keep coming back to is to ask of any unit where its <em>size</em> came from: by use or by plan?</p>
+	</section>
+	<section style="font-size: 17.5px; line-height: 24px">
+		<div class="label">ET Book 17.5px on 24px leading (1.37), your new build<span class="cpl"></span></div>
+		<p>The first kind is that <em>nobody</em> chose it. The people who used it settled upon it by custom and eventually that custom was written into law. The units I’ve discussed such as the rod, the furlong, the sack, the stone, and the firkin are all examples of this. They were arrived at by a long process of discovery, with each trade finding out over generations what worked for the job at hand and not due to anybody’s design (which later parts of this series will have a lot more to say about).</p>
+		<p>The second kind is that <em>somebody</em> did choose it, with a definition written first and use expected to follow. Nothing in either part of this series so far is fully of that second kind. The nearest example of “chosen” units were Gunter’s chain and Watt’s horse, but both were deliberately sized to fit what people were already using. The imperial gallon sits in between the ale and corn gallons, but just with a new wording and a designed definition, with it’s size taken from the pint already being in common use. This is why the test I keep coming back to is to ask of any unit where its <em>size</em> came from: by use or by plan?</p>
+	</section>
+	<section style="font-size: 19px; line-height: 26px">
+		<div class="label">ET Book 19px on 26px leading (1.37)<span class="cpl"></span></div>
+		<p>The first kind is that <em>nobody</em> chose it. The people who used it settled upon it by custom and eventually that custom was written into law. The units I’ve discussed such as the rod, the furlong, the sack, the stone, and the firkin are all examples of this. They were arrived at by a long process of discovery, with each trade finding out over generations what worked for the job at hand and not due to anybody’s design (which later parts of this series will have a lot more to say about).</p>
+		<p>The second kind is that <em>somebody</em> did choose it, with a definition written first and use expected to follow. Nothing in either part of this series so far is fully of that second kind. The nearest example of “chosen” units were Gunter’s chain and Watt’s horse, but both were deliberately sized to fit what people were already using. The imperial gallon sits in between the ale and corn gallons, but just with a new wording and a designed definition, with it’s size taken from the pint already being in common use. This is why the test I keep coming back to is to ask of any unit where its <em>size</em> came from: by use or by plan?</p>
+	</section>
+	<section style="font-size: 19.5px; line-height: 27px">
+		<div class="label">ET Book 19.5px on 27px leading (1.38), letters as big as the live Palatino<span class="cpl"></span></div>
+		<p>The first kind is that <em>nobody</em> chose it. The people who used it settled upon it by custom and eventually that custom was written into law. The units I’ve discussed such as the rod, the furlong, the sack, the stone, and the firkin are all examples of this. They were arrived at by a long process of discovery, with each trade finding out over generations what worked for the job at hand and not due to anybody’s design (which later parts of this series will have a lot more to say about).</p>
+		<p>The second kind is that <em>somebody</em> did choose it, with a definition written first and use expected to follow. Nothing in either part of this series so far is fully of that second kind. The nearest example of “chosen” units were Gunter’s chain and Watt’s horse, but both were deliberately sized to fit what people were already using. The imperial gallon sits in between the ale and corn gallons, but just with a new wording and a designed definition, with it’s size taken from the pint already being in common use. This is why the test I keep coming back to is to ask of any unit where its <em>size</em> came from: by use or by plan?</p>
+	</section>
+	<section style="font-size: 20px; line-height: 28px">
+		<div class="label">ET Book 20px on 28px leading (1.40)<span class="cpl"></span></div>
+		<p>The first kind is that <em>nobody</em> chose it. The people who used it settled upon it by custom and eventually that custom was written into law. The units I’ve discussed such as the rod, the furlong, the sack, the stone, and the firkin are all examples of this. They were arrived at by a long process of discovery, with each trade finding out over generations what worked for the job at hand and not due to anybody’s design (which later parts of this series will have a lot more to say about).</p>
+		<p>The second kind is that <em>somebody</em> did choose it, with a definition written first and use expected to follow. Nothing in either part of this series so far is fully of that second kind. The nearest example of “chosen” units were Gunter’s chain and Watt’s horse, but both were deliberately sized to fit what people were already using. The imperial gallon sits in between the ale and corn gallons, but just with a new wording and a designed definition, with it’s size taken from the pint already being in common use. This is why the test I keep coming back to is to ask of any unit where its <em>size</em> came from: by use or by plan?</p>
+	</section>
+	<section style="font-size: 21px; line-height: 29px">
+		<div class="label">ET Book 21px on 29px leading (1.38), about what Tufte uses<span class="cpl"></span></div>
+		<p>The first kind is that <em>nobody</em> chose it. The people who used it settled upon it by custom and eventually that custom was written into law. The units I’ve discussed such as the rod, the furlong, the sack, the stone, and the firkin are all examples of this. They were arrived at by a long process of discovery, with each trade finding out over generations what worked for the job at hand and not due to anybody’s design (which later parts of this series will have a lot more to say about).</p>
+		<p>The second kind is that <em>somebody</em> did choose it, with a definition written first and use expected to follow. Nothing in either part of this series so far is fully of that second kind. The nearest example of “chosen” units were Gunter’s chain and Watt’s horse, but both were deliberately sized to fit what people were already using. The imperial gallon sits in between the ale and corn gallons, but just with a new wording and a designed definition, with it’s size taken from the pint already being in common use. This is why the test I keep coming back to is to ask of any unit where its <em>size</em> came from: by use or by plan?</p>
+	</section>
+<script type="module">
+// characters on each full line, the last line of each paragraph left out
+function perLine(section) {
+	let chars = 0, lines = 0;
+	for (const p of section.querySelectorAll("p")) {
+		// by which line-height slot the middle of each character falls in, since an italic or
+		// a superscript has a box of its own height
+		const top = p.getBoundingClientRect().top;
+		const leading = parseFloat(getComputedStyle(p).lineHeight);
+		const tops = new Map();
+		const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+		for (let t; (t = walker.nextNode()); ) {
+			if (t.parentElement.closest(".justif-hyphen")) continue;
+			for (let i = 0; i < t.data.length; i++) {
+				const r = document.createRange();
+				r.setStart(t, i);
+				r.setEnd(t, i + 1);
+				const rect = r.getClientRects()[0];
+				if (!rect) continue;
+				const y = Math.floor((rect.top + rect.height / 2 - top) / leading);
+				tops.set(y, (tops.get(y) ?? 0) + 1);
+			}
+		}
+		const counts = [...tops.entries()].sort((a, b) => a[0] - b[0]).map((e) => e[1]);
+		counts.pop();
+		chars += counts.reduce((a, b) => a + b, 0);
+		lines += counts.length;
+	}
+	return chars / lines;
+}
+
+function label() {
+	for (const s of document.querySelectorAll("section")) {
+		s.querySelector(".cpl").textContent = ": " + Math.round(perLine(s)) + " characters a line";
+	}
+}
+
+const select = document.getElementById("measure");
+select.addEventListener("change", () => {
+	document.documentElement.style.setProperty("--measure", select.value);
+	for (const c of window.justif?.controllers ?? []) c.refresh();
+	label();
+});
+await window.justif?.booted;
+label();
+</script>
+</body>
+</html>
