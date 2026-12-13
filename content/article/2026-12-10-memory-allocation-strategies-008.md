@@ -188,19 +188,19 @@ void *vm_arena_alloc(VM_Arena *a, size_t size, size_t align) {
 }
 ```
 
-Committing in chunks, rather than exactly what each allocation needs, keeps the number of system calls down, because every commit is a call into the operating system and an arena is meant to make allocating almost free. Committing the whole reservation at once would go too far the other way. On Windows, every committed byte counts against the commit limit even if it is never touched, and a reservation of many gigabytes might not fit at all. Linux does not charge for it because the reservation was made with `MAP_NORESERVE`, unless strict overcommit mode is on. A chunk of something like 1 MiB is a middle ground, where the system calls are rare and the commit charge never runs far ahead of what the arena has actually used.
+Committing in chunks, rather than exactly what each allocation needs, keeps the number of system calls down, because every commit is a call into the operating system and an arena is meant to make allocating almost free. But if you committed the whole reservation at once, that would be going too far in the other direction. On Windows, every committed byte counts against the commit limit even if it is never touched, and a reservation of many gigabytes might not fit the remaining memory. Linux does not "charge" for it because the reservation was made with `MAP_NORESERVE` (unless strict overcommit mode is on). A chunk of something like 1 MiB is a bit of a middle ground, where the system calls are rare and the commit charge never does too much compared to what the arena has actually used.
 
 On Windows, Linux, and macOS, committing does not use any physical memory by itself either, because pages only get frames when they are first touched[^commit-ram]. On those systems, a larger chunk costs commit charge rather than RAM.
 
 [^commit-ram]: Microsoft says that committed pages ["do not consume any physical storage until they are first accessed"](https://learn.microsoft.com/en-us/windows/win32/memory/reserving-and-committing-memory). [Large pages](https://learn.microsoft.com/en-us/windows/win32/memory/large-page-support) are the exception, because they are always resident in physical memory, and other operating systems may back committed memory straight away.
 
-Unlike a buffer grown with `realloc`, the arena never moves, and its memory stays at the same addresses for the whole life of the reservation. Growing only ever adds pages after the existing ones.
+Unlike a buffer made with `realloc`, the arena never moves since its memory stays at the same addresses for entire lifetime of that reservation. Growing only ever adds committed pages after the preexisting ones.
 
 ## Resetting the Arena
 
-Resetting the [arena](/article/2019/02/08/memory-allocation-strategies-002/) from the earlier article only set its offset back to zero, and this leaves everything that was written to it in committed memory. If the arena was used for one large burst of work, decommitting its pages instead gives that memory back to the operating system and keeps the program's physical memory usage down.
+Resetting the [arena](/article/2019/02/08/memory-allocation-strategies-002/) from the earlier article only set its offset back to zero, and this leaves everything that was written to it in committed memory. If the arena was used for one large burst of work, decommitting the pages gives that memory back to the operating system and thus keeps the program's physical memory usage down.
 
-A nice side effect of doing this is that pages that are committed again come back filled with zeros, without the program ever calling `memset`.
+A nice side effect of doing this is that pages that are committed again come back filled with zeros (because of security reasons), without the program ever need to call `memset`.
 
 ```c
 // Give the memory back but keep the reservation.
@@ -212,7 +212,7 @@ void vm_arena_release_all(VM_Arena *a) {
 }
 ```
 
-The zeros are only guaranteed when the pages really are decommitted, because Windows promises that newly committed memory reads as zero, and on Linux and macOS the portable layer's `vm_decommit` replaces the range with a fresh anonymous mapping that reads as zero too. 
+The zeros are only guaranteed when the pages really are *decommitted*, because Windows promises that newly committed memory reads as zero. On Linux and macOS the portable layer's `vm_decommit` replaces the range with a fresh anonymous mapping that reads as zero too. 
 
 The cheaper calls do not necessarily agree with each other as they only tell the operating system that the contents are no longer needed[^reset]. On Linux, `MADV_DONTNEED` makes private anonymous pages read as zero afterwards, but on macOS the same call is only a hint and the old data may still be there. On Windows, `MEM_RESET` explicitly does not zero anything. These calls are worth knowing about but not for getting zeros.
 
@@ -236,7 +236,7 @@ As this is really a philosophy of how to design data structures rather than a me
 
 # Fixed Addresses in Development Builds
 
-Normally it does not matter where a reservation like the arena's ends up. But in a development build, choosing the address yourself allows for some very useful tricks. If all of a program's state lives in one reserved block at the same address on every run, then every pointer inside that block means the same thing on every run too.
+Normally it does not matter where a reservation like the arena's ends up, nut in a development build, choosing the address yourself allows for some very useful tricks. If all of a program's state lives in one reserved block at the same address for every run, then every pointer inside that block points to the same things each time for each run.
 
 ```c
 // Reserve at exactly this address, or fail
@@ -275,23 +275,24 @@ It should only be used for development builds because a fixed address works agai
 
 # Stable Addresses for Arrays and Pools
 
-A dynamic array built on `realloc` may have to move its elements whenever it outgrows its backing buffer, meaning every pointer referring to it becomes invalid on resize. With virtual memory, the array can instead reserve enough address space for the largest it could ever be and commit on the fly whenever more capacity is required. Since the elements never move, any pointer to an element stays valid for as long as the array exists. Reserving gigabytes for an array that only ever holds a few kilobytes costs nothing other than address space, and a 64-bit machine has plenty of that[^not-recommend-wasting]. In fact, a good way to understand this dynamic array is as the arena from before, but one which only ever holds a single type.
+A dynamic array built on `realloc` may have to move its elements whenever it outgrows its backing buffer, meaning every pointer referring to it becomes invalid on resize. With virtual memory, the array can reserve enough address space for the largest it could ever be and commit on the fly whenever more capacity is required. Since the elements never need to (nor can) move, any pointer to an element stays valid for as long as the array exists. Reserving gigabytes for an array that only ever holds a few kilobytes costs nothing other than address space, and a 64-bit machine has plenty of that[^not-recommend-wasting]. In fact, a good way to understand this dynamic array is as the arena from before, but one which only ever holds a single type.
 
 [^not-recommend-wasting]: Not that I recommend wasting that much. If this approach makes sense for an array, you probably know its upper bound too, and the reservation only needs to be that big.
 
 The same idea works for a [pool](/article/2019/02/16/memory-allocation-strategies-004/), where if every slot lives at a fixed place in one reserved range, then a slot never moves and a *handle* to it can simply be its index. Pairing the index with a generation count (it goes up every time the slot is reused) catches a handle to something that has since been freed (I highly recommend André Weißflog's article [*Handles are the better pointers*](https://floooh.github.io/2018/06/17/handles-vs-pointers.html) on this approach). Handles like these stay valid however large the pool grows, and they are often smaller than a pointer too. If the pool spans many pages, any page whose slots are all free can also be decommitted and given back to the operating system, without giving up the reserved range. 
 
-Virtual memory is not the only way to get stable addresses though. An *exponential array* (XAR) keeps a small fixed array of pointers to chunks, where each chunk is as large as all of the chunks before it put together. Growing only ever allocates a new chunk so nothing moves around in the array. Finding the chunk that holds an element takes a couple of bit operations rather than a search. And since it does not need to reserve anything at all, it is a good fit when there are many arrays or when reserving huge ranges is not an option[^xar].
+Virtual memory is not the only way to get stable addresses though. An *exponential array* (XAR) keeps a small fixed array of pointers to chunks, where each chunk is as large as all of the chunks before it put together. Growing only ever allocates a new chunk so nothing moves around in the array. Finding the chunk of memory that holds an element within a XAR  only require a couple of bit operations rather than a linear search. And since it does not need to reserve anything upfront, it is a good fit for many problems when there are many arrays or when reserving huge ranges is not an option[^xar].
 
 [^xar]: The [survey of dynamic array structures](https://azmr.uk/dyn/) compares the Xar with the alternatives, including an array backed by its own arena. Odin has an implementation in [`core:container/xar`](https://github.com/odin-lang/Odin/tree/master/core/container/xar), and its [`core:container/handle_map`](https://github.com/odin-lang/Odin/tree/master/core/container/handle_map) builds handles with generation counts on top of it.
 
 # Sparse Data Structures
 
-A table indexed directly by an ID (e.g. an integer index of some sort) is about the simplest data structure there is, but normally the table needs to be as big as the largest possible ID. With virtual memory, the table can be reserved for every possible ID and only the pages that hold live entries ever get committed memory. A 32-bit ID with 8-byte entries needs 32 GiB of address space, which costs nothing on a 64-bit machine to reserve and looking up an entry is just `table[id]` with no hashing, probing, or resizing.
+A table indexed directly by an ID (e.g. an integer index of some sort) is about the simplest data structure there is, but normally the table needs to be as big as the largest possible ID. With virtual memory, the table can be reserved for every possible ID and only the pages that hold live entries ever get committed memory. A 32-bit ID with 8-byte entries needs 32 GiB of address space, and on a 64-bit machine that costs *virtually* nothing to reserve, and looking up an entry is just `table[id]` with no need for hashing, probing, nor resizing.
 
-How those pages get their memory depends on the operating system, and on Linux and macOS, the whole table can be committed in one go, and the first write to each page is what gives it memory[^strict]. Reading a page that was never written costs nothing because Linux maps it to a single shared page of zeros[^zero-page]. 
+How those pages get their memory depends on the operating system:
 
-On Windows, committing the whole table would charge all 32 GiB against the commit limit, which means each page has to be committed the first time it is needed. A bitmap with one bit per page (1 MiB for the whole table) keeps track of which pages are committed, and reads have to check it too because reading an uncommitted page faults.
+* On Linux and macOS the whole table can be committed in one go, and the first write to each page is what gives it memory[^strict]. Reading a page that was never written to costs nothing again because Linux maps it to a single shared page of zeros[^zero-page]. 
+* On Windows, committing the whole table would unfortunately require all 32 GiB to be committed the first time it is needed. So you require a "bitmap" with one bit per page (1 MiB for the whole table) keeping track of which pages are committed, and then reads have to check against this too because reading an uncommitted page causes a fault.
 
 ![A sparse table only commits the pages that hold entries](/images/memory-allocation-strategies/vm18_sparse_table.svg#center)
 
@@ -460,7 +461,7 @@ A mapped file can end up at a different address every time it is mapped. Data in
 
 [^offsets]: The [`MapViewOfFile`](https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-mapviewoffile) page says "Do not store pointers in the memory mapped file; store offsets".
 
-The catch with mapping a file is that its errors stop coming back as return values the program can check. A call to `read` reports a disk error with an error code, and a file that another process has truncated with a short read. With a mapped file there is no call to return anything, and the instruction that touched the page faults instead, with a `SIGBUS` on Linux for a page past the end of the file, or an `EXCEPTION_IN_PAGE_ERROR` on Windows for a page that could not be read in[^map-errors].
+There is a catch with mapping a file, in that its errors stop coming back as return values the program can check programmatically. A call to `read` reports a disk error returning an error code, and a file that another process has truncated with a short read. With a mapped file there is unfortunately no call that returns anything of use, and it is the instruction that touched the page that faults instead, with a `SIGBUS` on Linux for a page past the end of the file, or an `EXCEPTION_IN_PAGE_ERROR` on Windows for a page that could not be read in[^map-errors].
 
 [^map-errors]: The [`mmap`](https://man7.org/linux/man-pages/man2/mmap.2.html) man page lists `SIGBUS` for an access beyond the end of the mapped file, and the [`MapViewOfFile`](https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-mapviewoffile) page recommends structured exception handling around any access to a mapped file.
 
@@ -470,7 +471,10 @@ Every process has its own page tables but nothing says that the page tables of t
 
 ![Two processes map the same frames at different addresses](/images/memory-allocation-strategies/vm19_shared_memory.svg#center)
 
-The thing both processes map can be a file, but it does not have to be. On Windows, it is a named section made with `CreateFileMapping` (passing `INVALID_HANDLE_VALUE` instead of a file handle), which the other process then opens by name with `OpenFileMapping`[^win-shm]. On Linux and macOS, it is a POSIX shared memory object from [`shm_open`](https://man7.org/linux/man-pages/man3/shm_open.3.html), which is sized with `ftruncate` and then mapped with `MAP_SHARED` in each process.
+The thing both processes map can be a file, but it does not have to be: 
+
+* On Windows, this is achieved with a named section made with `CreateFileMapping` (passing `INVALID_HANDLE_VALUE` instead of a file handle), which then the other process then opens by name with `OpenFileMapping`[^win-shm]. 
+* On Linux and macOS, a POSIX shared memory object from [`shm_open`](https://man7.org/linux/man-pages/man3/shm_open.3.html) is used, which is sized with `ftruncate` and then mapped with `MAP_SHARED` in each process.
 
 [^win-shm]: Microsoft's [Sharing Files and Memory](https://learn.microsoft.com/en-us/windows/win32/memory/sharing-files-and-memory) has the details, and [Creating Named Shared Memory](https://learn.microsoft.com/en-us/windows/win32/memory/creating-named-shared-memory) has a full example.
 
@@ -552,19 +556,19 @@ memcpy(ring + (write_pos % size), data, n); // n <= size
 
 Linux and macOS have other ways of doing this as well. On Linux, [`memfd_create`](https://man7.org/linux/man-pages/man2/memfd_create.2.html) gives you the same kind of object without having to come up with a name (there is a [good write-up](https://lo.calho.st/posts/black-magic-buffer/) that uses it), and macOS has its own approach with `mach_vm_remap`, which Mike Ash [walks through](https://www.mikeash.com/pyblog/friday-qa-2012-02-03-ring-buffers-and-mirrored-memory-part-i.html) in detail.
 
-And if the ring buffer is built on a *named* shared object instead, it becomes a queue between two processes, as long as they use atomics to agree on where the read and write positions are.
+If the ring buffer is built on a *named* shared object instead, it becomes effectively a queue between two processes, only as long as they use atomics to agree on where the read and write positions are (which you should always be doing in the first place).
 
 [^ring-size]: Microsoft's example checks the size against `dwAllocationGranularity` for this very reason, and because it uses `MapViewOfFile3`, it needs Windows 10 version 1803 or later.
 
 # Growing Without Copying
 
-Reserving the maximum up front (as the arena and the arrays do) is the simplest way to grow, but sometimes you just do not know what the maximum is, and the reservation runs out. Normally that would mean allocating a new and bigger buffer and copying everything across to it. With virtual memory, you can move the pages instead of the bytes. The data stays exactly where it is in physical memory, and the only thing that changes is the page tables.
+Reserving the maximum needed memory up front (as the arena and the arrays do) is the simplest way to resize/grow, but sometimes you just do not know what the maximum needed memory is beforehand and that reservation could just run out. Normally that would mean allocating a new bigger buffer and then copying everything to it. With virtual memory, you can just move the pages instead of the bytes. The data stays exactly where it is in physical memory, and the only thing that changes are the page tables.
 
 ![Growing a mapping by moving its pages rather than copying its bytes](/images/memory-allocation-strategies/vm20_mremap.svg#center)
 
-On Linux, this is done through [`mremap`](https://man7.org/linux/man-pages/man2/mremap.2.html) with `MREMAP_MAYMOVE`. It grows a mapping in place if there is room after it, and if there is not, it moves the whole mapping to a new range without copying anything[^mremap]. Windows and macOS have no direct equivalent, but the same trick as the ring buffer gets you most of the way there. A section on Windows or a shared memory object on Linux and macOS can be mapped into the address space more than once, which means that if the memory lives in one, you can map it again at a new and bigger range and only then unmap the old view[^section-grow]. macOS also has `mach_vm_remap`, which maps the same pages at a new address without copying them.
+On Linux, this is done through [`mremap`](https://man7.org/linux/man-pages/man2/mremap.2.html) with `MREMAP_MAYMOVE`. It grows a mapping in place if there is room after it, and if there is not, it moves the whole mapping to a new range without copying anything[^mremap]. Unfortunately, Windows and macOS have no direct equivalent to `mremap`, but the same trick as the ring buffer allows you to get most of the way there. Since a section on Windows or a shared memory object on Linux and macOS can be mapped into the address space more than once, this allows you to keep where the memory lives in one, mapping it again at a new bigger range and only then unmap the old view[^section-grow]. n.b. macOS also has `mach_vm_remap`, which maps the same pages at a new address without copying them.
 
-Either way, the buffer still moves and every pointer into it becomes invalid. This makes growing cheap. However, unlike the arena, it does not keep addresses stable, and that is a trade-off to keep in mind.
+Either way, the buffer still has to move, so it does makes growing cheap however (unlike the arena), it does not keep addresses stable, and that is a trade-off you have to keep in mind.
 
 [^mremap]: The man page notes that it "can be used to implement a very efficient realloc". But unfortunately this call only exists on Linux.
 
@@ -572,20 +576,20 @@ Either way, the buffer still moves and every pointer into it becomes invalid. Th
 
 # Costs and Pitfalls
 
-None of this is free and the first cost to understand is the page fault itself. Every first touch of a page traps into the operating system, which has to find a frame, zero it, and fill in the page table entry. If you know the memory is going to be used, it can be faulted in ahead of time, either by asking the operating system to do it as part of the mapping or by simply touching every page yourself[^prefault].
+Note that none of these "tricks" are free and the first cost to understand is the page fault itself. Every first touch of a page traps into the operating system, which then has to find a frame, zero it, and fill in the page table entry. If you know the memory is going to be used, it can be faulted in ahead of time, either by asking the operating system to do it as part of the mapping or by simply touching every page yourself[^prefault].
 
 [^prefault]: On Linux, [`MAP_POPULATE`](https://man7.org/linux/man-pages/man2/mmap.2.html) does it as part of the mapping. Windows has no such flag, which leaves touching the pages (or locking them with `VirtualLock`). Its [`PrefetchVirtualMemory`](https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-prefetchvirtualmemory) is meant for memory that has been paged out or comes from a file, not memory that has never been touched.
 
-A large working set spread over 4 KiB pages also means a lot of TLB misses and every miss is a walk over those page tables. Huge pages do help here ([Linux](https://docs.kernel.org/admin-guide/mm/transhuge.html), [Windows](https://learn.microsoft.com/en-us/windows/win32/memory/large-page-support)) because each TLB entry then covers a lot more memory.
+Another cost to consider is a large working set spread over 4 KiB pages also means a lot of TLB misses and every miss is a walk over those page tables. Huge pages do help here ([Linux](https://docs.kernel.org/admin-guide/mm/transhuge.html), [Windows](https://learn.microsoft.com/en-us/windows/win32/memory/large-page-support)) because each TLB entry then covers a lot more memory, but sometimes you do not have the choice of using a huge page.
 
-The real limit is not the address space but the commit charge and the page tables themselves. Reserving terabytes is easy but every page that is actually used needs page tables to describe it and those take physical memory of their own. A single page table on AMD64 covers only 2 MiB of 4 KiB pages, which means touching one byte in every 2 MiB across a huge range costs a whole 4 KiB page table for each of those bytes.
+So considering these points, the real limit is not the address space (on 64-bit systems) but rather the commit charge and the page tables themselves. Reserving terabytes is easy but every page that is actually committed needs page tables to describe it and they require physical memory of their own to express. A single page table on AMD64 covers only 2 MiB of 4 KiB pages, which means touching one byte in every 2 MiB across a huge range costs a whole 4 KiB page table for each of those bytes.
 
-Overcommit also hides failure on Linux, where a [successful `mmap` is not a promise](https://docs.kernel.org/mm/overcommit-accounting.html). When memory really does run out, the failure only turns up later at a page fault and the process the OOM killer picks might not even be the one that faulted.
+Overcommit also hides failures on Linux (as I expressed before), where a [successful `mmap` is not a promise](https://docs.kernel.org/mm/overcommit-accounting.html). When memory really does run out, the failure only turns up later at a page fault and the process the OOM killer picks might not even be the one that faulted.
 
 # Conclusion
 
-Virtual memory lets us separate *where* memory is from *whether* it exists, and nearly every trick in this article comes from treating those two things separately. Once you get used to reserving far more than you need and only committing what you actually use, a lot of problems that seemed to need clever code simply go away. And because a mapping is only an entry in the page tables, the same memory does not even have to live in just one place.
+Virtual memory lets us separate *where* memory is from *whether* it exists, and nearly every trick in this article comes from treating those two things separately. Once you get used to reserving far more than you need and only committing what you actually use, a lot of problems that seemed to be in need "clever code", now simply go away. And because a mapping of virtual memory is only an entry into page tables, the same memory does not even have a singular virtual address.
 
-None of these tricks require anything exotic because they are all built on the same handful of calls that `malloc` has been using underneath. The only difference is that now you can use them directly to build your own custom allocation strategies for your specific problems.
+None of these tricks require anything exotic/complicated/complex because they are all built on the same handful of calls that `malloc` has been using underneath. The only difference is that now you can use them directly to build your own custom allocation strategies for your specific problems, rather than relying on the "magic" of `malloc` et al.
 
 In the next article, I will go into how AMD64 and ARM64 actually implement all of this, for anyone who wants the systems-level detail.
