@@ -147,7 +147,8 @@ In the [arena allocator](/article/2019/02/08/memory-allocation-strategies-002/) 
 ![A virtual memory arena grows in place, whereas a reallocated buffer moves](/images/memory-allocation-strategies/vm15_arena_growth.svg#center)
 
 ```c
-#define COMMIT_CHUNK (1<<20) // 1 MiB, a power of two and a multiple of the page size
+// 1 MiB, a power of two and a multiple of the page size
+#define COMMIT_CHUNK (1<<20) 
 
 typedef struct VM_Arena VM_Arena;
 struct VM_Arena {
@@ -306,7 +307,8 @@ This approach only pays off when the IDs that are in use are situated close toge
 // Commit each page of the table the first time it is written (required on Windows)
 typedef uint64_t Entry;
 
-#define TABLE_SIZE (sizeof(Entry) << 32) // room for every 32-bit ID
+// Room for every 32-bit ID
+#define TABLE_SIZE (sizeof(Entry) << 32) 
 
 static Entry    *table;     // reserved, never committed all at once
 static uint64_t *committed; // one bit per page of the table
