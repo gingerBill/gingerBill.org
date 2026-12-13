@@ -81,6 +81,10 @@ function describeError(error) {
  *   layout can emit (keys = percent values, e.g. 101.5). When present, the
  *   per-line expansion gain uses these measurements instead of linear
  *   interpolation between the endpoints.
+ * @property {boolean} [scaleExpansion]
+ *   Expansion uses the "scale" method: the ratios are exact scale factors,
+ *   and the renderer scales this run's glyphs instead of setting
+ *   font-stretch.
  * @property {boolean} [noHyphens]
  *   Suppress hyphenation inside this run (CSS `hyphens: none`, e.g. inline
  *   code): the hyphenator is never called and soft hyphens are stripped
@@ -329,6 +333,11 @@ const ItemType = {
  *   Max glyph shrink as a fraction (0.02 → down to 98%).
  * @property {number} step
  *   Quantization step as a fraction (0.005 → 0.5% increments).
+ * @property {"font" | "scale"} [method]
+ *   How a line is widened or narrowed. "font" (default) sets font-stretch,
+ *   which only a font with a wdth axis answers. "scale" scales the line's
+ *   glyphs horizontally with a transform, as pdfTeX does, so a static font
+ *   expands too and draws as it always does (see RenderSegment.scale).
  */
 
 /**
@@ -1257,6 +1266,19 @@ function calibrateStretch(spec, maxPct, minPct, samplePcts = [], runText) {
 
   calibrationCache.set(cacheKey, result);
   return result;
+}
+
+/**
+ * The calibration of the "scale" method: a transform widens every glyph, its
+ * space included, by exactly the factor it is given, whatever the font, so
+ * there is nothing to measure.
+ */
+function scaleCalibration(maxPct, minPct, samplePcts) {
+  return {
+    ratioAtMax: maxPct / 100,
+    ratioAtMin: minPct / 100,
+    ratios: new Map(samplePcts.map((pct) => [pct, pct / 100])),
+  };
 }
 
 /** Drop calibrations (call when webfonts finish loading). */
@@ -6313,6 +6335,12 @@ function removeVoidJoints(fragment) {
   for (const joint of fragment.querySelectorAll(".justif-joint-void")) joint.remove();
 }
 
+/** Unwrap scaled glyphs in copied HTML (see RenderSegment.scale): pasted
+ * elsewhere, the transform would scale text that is not justified. */
+function unwrapScaled(fragment) {
+  for (const el of fragment.querySelectorAll(".justif-scale")) el.replaceWith(...el.childNodes);
+}
+
 /** Remove pseudo snapshot metadata from semantic inline clones in copied HTML. */
 function removeGeneratedMetadata(fragment) {
   for (const el of fragment.querySelectorAll(
@@ -6378,6 +6406,7 @@ const onDocumentCopy = (e) => {
     removeCopiedBoundaryJoints(range, frag);
     removeVoidJoints(frag);
     removeGeneratedMetadata(frag);
+    unwrapScaled(frag);
     const walker = document.createTreeWalker(frag, NodeFilter.SHOW_TEXT);
     for (let n = walker.nextNode(); n !== null; n = walker.nextNode()) {
       n.nodeValue = clean(n.nodeValue ?? "");
@@ -6558,6 +6587,19 @@ function joinClipboardCleanup(participant) {
  *   without changing inline layout or adding DOM text.
  * @property {number} fontStretchPct
  *   The line's expansion; 100 = natural (declaration omitted).
+ * @property {SegmentScale} [scale]
+ *   Under the "scale" expansion method, how the line's expansion scales this
+ *   segment's glyphs, written instead of font-stretch. Set on every segment
+ *   of a line whose expansion is not 1, so none of them takes font-stretch.
+ *   The text between the segment's edge spaces goes in an inner
+ *   inline-block (transforms do not apply to inline boxes) scaled by this
+ *   from its inline-start edge, with an end margin that gives the layout the
+ *   scaled width. The edge spaces stay outside it, where they collapse at a
+ *   line edge as they always have; inside an inline-block, a mid-line one
+ *   would collapse too. Spacing written on the segment is divided by this,
+ *   since the transform scales it with the glyphs. The inline-block stops
+ *   decorations of the inlines around it reaching the glyphs: an underlined
+ *   link's text inside it is not underlined unless a rule says so.
  * @property {number} marginStartPx
  *   Negative line-start protrusion on a line's first segment; 0 otherwise.
  *   LOGICAL: emitted as margin-inline-start, which the browser resolves to
@@ -6776,7 +6818,12 @@ const SHEET_TEXT =
   // in those cases; Chromium consults the block container and ignores it.
   ".justif-seg,.justif-hyphen,.justif-break{overflow-wrap:normal;word-break:normal;line-break:auto}" +
   ".justif-seg{white-space:nowrap}" +
+  // A scaled segment's glyphs (see RenderSegment.scale). An inline-block is a
+  // block container, so it would take the paragraph's indent and Safari's
+  // hanging punctuation for its own first line.
+  ".justif-scale{display:inline-block;transform-origin:0 0;text-indent:0;hanging-punctuation:none}" +
   '.justif-generated-weld-start::before{content:"\u2060";letter-spacing:0!important}' +
+  '.justif-scale-weld::before{content:"\u2060";letter-spacing:0!important}' +
   '.justif-generated-weld-end::after{content:"\u2060";letter-spacing:0!important}' +
   '.justif-generated-outer-weld::before{content:"\u2060";letter-spacing:0!important}' +
   "[data-justif]::before,[data-justif]::after{content:none!important}" +
@@ -6821,6 +6868,7 @@ const SHEET_TEXT =
   '.justif-break::after{content:"\u200B" / ""}' +
   '.justif-weld-end::after{content:"\u2060" / ""}' +
   '.justif-generated-weld-start::before{content:"\u2060" / ""}' +
+  '.justif-scale-weld::before{content:"\u2060" / ""}' +
   '.justif-generated-weld-end::after{content:"\u2060" / ""}' +
   '.justif-generated-outer-weld::before{content:"\u2060" / ""}}';
 
@@ -6891,6 +6939,23 @@ function ensureStylesheet(root) {
 }
 
 /**
+ * See RenderSegment.scale.
+ *
+ * @typedef {object} SegmentScale
+ * @property {number} factor
+ * @property {number} glyphPx
+ *   Unscaled advance of the glyphs inside the inline-block, without the
+ *   author's letter- and word-spacing: what its end margin is derived from.
+ * @property {number} graphemes
+ *   Characters inside the inline-block that take letter-spacing. 0 when the
+ *   segment is only edge spaces, and then nothing is wrapped or scaled.
+ * @property {number} separators
+ *   Characters inside the inline-block that take word-spacing.
+ * @property {boolean} rtl
+ *   Scale from the right edge: the paragraph is right-to-left.
+ */
+
+/**
  * @typedef {object} LineEntry
  * @property {HTMLElement} el
  * @property {RenderSegment | null} seg
@@ -6898,6 +6963,9 @@ function ensureStylesheet(root) {
  * @property {HTMLElement} [paintEndEl]
  *   Closing decorated-inline clone, when its border edge is the line's
  *   physical painted end even though it carries no protrusion margin.
+ * @property {HTMLElement} [scaleEl]
+ *   The inline-block holding the segment's scaled glyphs (see
+ *   RenderSegment.scale).
  */
 
 /**
@@ -7046,6 +7114,21 @@ function writeParagraph(
     return depth < 0 ? undefined : (stack[depth]?.clone);
   };
 
+  /** Adds an entry to the current line. An inline-block holding scaled glyphs
+   * (see RenderSegment.scale) is a break opportunity on both sides, where the
+   * text around it would not be: measured, a line set to its measure broke
+   * between two scaled segments. So an entry that meets one mid-line is
+   * welded to what comes before it. A line's first entry is not, which
+   * leaves the joint before it free to break. */
+  const pushEntry = (entry) => {
+    const line = lineElements[lineElements.length - 1];
+    const prev = line[line.length - 1];
+    if (prev !== undefined && (entry.scaleEl !== undefined || prev.scaleEl !== undefined)) {
+      entry.el.classList.add("justif-scale-weld");
+    }
+    line.push(entry);
+  };
+
   let prevContainer = fragment;
   let floatSource = null;
   const segments = contents.filter(
@@ -7093,7 +7176,7 @@ function writeParagraph(
         hyphen.style.letterSpacing = px(prevEntry.seg.hyphenLetterSpacingPx);
       }
       prevContainer.append(hyphen);
-      entries.push({ el: hyphen, seg: null, marginEndEl: hyphen });
+      pushEntry({ el: hyphen, seg: null, marginEndEl: hyphen });
     }
     if (segment.joint !== "none") {
       lineElements.push([]);
@@ -7192,7 +7275,7 @@ function writeParagraph(
       if (segment.marginEndPx !== 0) marginEndEl.style.marginInlineEnd = px(segment.marginEndPx);
       container.append(el);
       prevContainer = container;
-      lineElements[lineElements.length - 1].push({
+      pushEntry({
         el,
         seg: segment,
         marginEndEl,
@@ -7215,17 +7298,24 @@ function writeParagraph(
       segment.generatedWeldEnd === true ? "justif-generated-weld-end" : "",
     ].filter(Boolean).join(" ");
     disableTextAutosizing(el);
+    // A scaled segment's spacing is written divided by its factor, which the
+    // transform multiplies it by again (see RenderSegment.scale).
+    const scale =
+      segment.scale !== undefined && segment.scale.graphemes > 0 ? segment.scale : undefined;
+    const k = scale?.factor ?? 1;
     // Always written (even "0px"): an inherited word-spacing from ancestor
     // CSS must not leak into a segment whose computed adjustment is zero.
-    el.style.wordSpacing = px(segment.wordSpacingPx);
+    el.style.wordSpacing = px(segment.wordSpacingPx / k);
     if (segment.letterSpacingPx !== null) {
-      el.style.letterSpacing = px(segment.letterSpacingPx);
+      el.style.letterSpacing = px(segment.letterSpacingPx / k);
       if (segment.fontFeatureSettings !== undefined) {
         el.style.fontFeatureSettings = segment.fontFeatureSettings;
       }
+    } else if (k !== 1 && segment.resolvedLetterSpacingPx !== 0) {
+      el.style.letterSpacing = px(segment.resolvedLetterSpacingPx / k);
     }
     if (segment.isolateShaping === true) el.style.unicodeBidi = "isolate";
-    if (segment.fontStretchPct !== 100) {
+    if (segment.scale === undefined && segment.fontStretchPct !== 100) {
       el.style.fontStretch = `${Math.round(segment.fontStretchPct * 100) / 100}%`;
     }
     const marginStartEl = cloneFor(segment.marginStartOwner, segment.ancestors) ?? el;
@@ -7244,32 +7334,64 @@ function writeParagraph(
       // space-all disables the trim. A no-op in other engines.
       el.style.setProperty("text-spacing-trim", "space-all");
     }
+    // What holds the text: the segment, or for a scaled one the inline-block
+    // between its edge spaces.
+    let host = el;
+    let text = segment.text;
+    let scaleEl;
+    if (scale !== undefined) {
+      const { lead, trail } = segment.edgeTrim;
+      scaleEl = doc.createElement("span");
+      scaleEl.className = "justif-scale";
+      scaleEl.style.transform = `scaleX(${k})`;
+      if (scale.rtl) scaleEl.style.transformOrigin = "100% 0";
+      if (lead > 0) el.append(text.slice(0, lead));
+      el.append(scaleEl);
+      if (trail > 0) el.append(text.slice(text.length - trail));
+      host = scaleEl;
+      text = text.slice(lead, text.length - trail);
+    }
     const shedPx = hangCarrierShed(segment);
+    let terminalKernPx = 0;
     if (shedPx > 0) {
-      const { before, terminal, after } = terminalSplit(segment.text);
-      if (terminal === undefined) el.textContent = segment.text;
+      const { before, terminal, after } = terminalSplit(text);
+      if (terminal === undefined) host.textContent = text;
       else {
-        el.append(before);
+        host.append(before);
         const span = doc.createElement("span");
         span.className = "justif-hanging-end";
-        span.style.letterSpacing = px(segment.resolvedLetterSpacingPx - shedPx);
+        span.style.letterSpacing = px((segment.resolvedLetterSpacingPx - shedPx) / k);
         // Take the pair kern this boundary costs out of the engine's hands
         // and put it back as layout (see RenderSegment.terminalKernPx).
         if (segment.terminalKernPx !== undefined) {
           span.style.fontKerning = "none";
-          span.style.marginInlineStart = px(segment.terminalKernPx);
+          span.style.marginInlineStart = px(segment.terminalKernPx / k);
+          terminalKernPx = segment.terminalKernPx;
         }
         span.textContent = terminal;
-        el.append(span, after);
+        host.append(span, after);
       }
-    } else el.textContent = segment.text;
+    } else host.textContent = text;
+    if (scaleEl !== undefined) {
+      // The transform leaves layout alone, so the inline-block still takes its
+      // unscaled advance: this margin makes up the difference. Modeled, since
+      // nothing can be measured yet; it errs by the factor's distance from 1
+      // times the model's own error.
+      const spacingPx =
+        scale.separators * segment.wordSpacingPx +
+        scale.graphemes * segment.resolvedLetterSpacingPx -
+        shedPx +
+        terminalKernPx;
+      scaleEl.style.marginInlineEnd = px((k - 1) * (scale.glyphPx + spacingPx / k));
+    }
     container.append(el);
     prevContainer = container;
-    lineElements[lineElements.length - 1].push({
+    pushEntry({
       el,
       seg: segment,
       marginEndEl,
       paintEndEl,
+      scaleEl,
     });
   }
 
@@ -8285,8 +8407,20 @@ function fragmentForLine(rects, lineRect, rtl) {
  * stays standing instead.
  */
 function foreignMutated(entries) {
-  return entries.some(({ el, seg }) => {
+  return entries.some(({ el, seg, scaleEl }) => {
     if (seg === null) return false;
+    if (scaleEl !== undefined) {
+      // A scaled segment: its edge spaces as text nodes around the
+      // inline-block, which holds the rest in the shape an unscaled segment
+      // would (see RenderSegment.scale).
+      const { lead, trail } = seg.edgeTrim;
+      return (
+        scaleEl.parentNode !== el ||
+        el.childNodes.length !== (lead > 0 ? 1 : 0) + 1 + (trail > 0 ? 1 : 0) ||
+        el.textContent !== seg.text ||
+        !ownTextShape(scaleEl, seg.text.slice(lead, seg.text.length - trail), seg)
+      );
+    }
     if (seg.atomic !== undefined) {
       // The writer's own shape for an object: one cloned element, with a
       // word joiner on each side the line does not break at. Nothing here
@@ -8298,30 +8432,34 @@ function foreignMutated(entries) {
       }
       return elements !== 1;
     }
-    const singleText =
-      el.childNodes.length === 1 &&
-      el.firstChild?.nodeType === 3 &&
-      el.firstChild.data === seg.text;
-    // The shed — a terminal glyph's hang, the wrap-safety pad, or both — is
-    // what puts a span in the segment, so it is also what says which shape is
-    // the writer's own. Reading the hang alone called a pad-only segment's
-    // carrier foreign and skipped an ordinary line's correction.
-    if (hangCarrierShed(seg) <= 0) {
-      return !singleText;
-    }
-    // A shedding segment legitimately holds text around its own
-    // hanging-cluster span (or a lone text node when every cluster is
-    // whitespace); anything else is foreign.
-    const mid = el.childNodes[1];
-    const hangShape =
-      el.childNodes.length === 3 &&
-      el.firstChild?.nodeType === 3 &&
-      mid?.nodeType === 1 &&
-      mid.className === "justif-hanging-end" &&
-      el.lastChild?.nodeType === 3 &&
-      el.textContent === seg.text;
-    return !(singleText || hangShape);
+    return !ownTextShape(el, seg.text, seg);
   });
+}
+
+/** Whether `host` holds `text` in the shape the writer gave it: one text node,
+ * or for a segment that sheds advance, text around its hanging-cluster span. */
+function ownTextShape(host, text, seg) {
+  const singleText =
+    host.childNodes.length === 1 &&
+    host.firstChild?.nodeType === 3 &&
+    host.firstChild.data === text;
+  // The shed — a terminal glyph's hang, the wrap-safety pad, or both — is
+  // what puts a span in the segment, so it is also what says which shape is
+  // the writer's own. Reading the hang alone called a pad-only segment's
+  // carrier foreign and skipped an ordinary line's correction.
+  if (hangCarrierShed(seg) <= 0) return singleText;
+  // A shedding segment legitimately holds text around its own
+  // hanging-cluster span (or a lone text node when every cluster is
+  // whitespace); anything else is foreign.
+  const mid = host.childNodes[1];
+  const hangShape =
+    host.childNodes.length === 3 &&
+    host.firstChild?.nodeType === 3 &&
+    mid?.nodeType === 1 &&
+    mid.className === "justif-hanging-end" &&
+    host.lastChild?.nodeType === 3 &&
+    host.textContent === text;
+  return singleText || hangShape;
 }
 
 /**
@@ -8507,6 +8645,11 @@ function paintedEndOf(entries, endText, range, rtl) {
     paintRect = paintEndEntry.marginEndEl.getBoundingClientRect();
   } else if (paintEndEntry.seg === null) {
     paintRect = paintEndEntry.el.getBoundingClientRect();
+  } else if (endText?.scaleEl !== undefined) {
+    // The scaled glyphs' own box, transformed: where they paint, which the
+    // segment's box, ending at the modeled margin, only approximates. Its
+    // trailing spaces are outside it, so there is nothing to strip.
+    paintRect = endText.scaleEl.getBoundingClientRect();
   } else {
     const node = endText?.el.firstChild;
     const end = endText === undefined ? 0 : endWithoutCollapsibleSpaces(endText.seg.text);
@@ -8548,6 +8691,13 @@ function paintedEndOf(entries, endText, range, rtl) {
   return { value, rect: paintRect };
 }
 
+/** What a scaled segment's transform multiplies the spacing written on it by
+ * (see RenderSegment.scale); 1 for any other entry. Its edge spaces are
+ * outside the transform, and take a hair less than they should. */
+function scaleFactorOf(entry) {
+  return entry.scaleEl === undefined ? 1 : entry.seg.scale.factor;
+}
+
 /**
  * Spreads `adjustmentPx` (measured painted edge minus modeled edge) over the
  * line's word spaces, or over its characters when the line has no adjustable
@@ -8577,7 +8727,7 @@ function distributeAdjustment(textEntries, adjustmentPx) {
       spacing.push({
         el: entry.el,
         property: "word-spacing",
-        px: (parseFloat(entry.el.style.wordSpacing) || 0) - delta,
+        px: (parseFloat(entry.el.style.wordSpacing) || 0) - delta / scaleFactorOf(entry),
       });
     }
     return spacing;
@@ -8597,7 +8747,7 @@ function distributeAdjustment(textEntries, adjustmentPx) {
     spacing.push({
       el: entry.el,
       property: "letter-spacing",
-      px: (parseFloat(computed?.letterSpacing ?? "") || 0) - delta,
+      px: (parseFloat(computed?.letterSpacing ?? "") || 0) - delta / scaleFactorOf(entry),
     });
   }
   return spacing;
@@ -10956,16 +11106,19 @@ function buildRunMetrics(scan, expansion, spacing, protrusion) {
     // (TeX semantics), pull 1 = base-font flex.
     const flexWidth =
       naturalSpace + (Math.min(naturalSpace, baseSpaceWidth) - naturalSpace) * pull;
+    const scaleExpansion = expansion !== false && expansion.method === "scale";
     const calibration =
       expansion === false
         ? NO_EXPANSION
-        : calibrateStretch(
-            spec,
-            100 + 100 * expansion.max,
-            100 - 100 * expansion.shrink,
-            samplePcts,
-            run.text,
-          );
+        : scaleExpansion
+          ? scaleCalibration(100 + 100 * expansion.max, 100 - 100 * expansion.shrink, samplePcts)
+          : calibrateStretch(
+              spec,
+              100 + 100 * expansion.max,
+              100 - 100 * expansion.shrink,
+              samplePcts,
+              run.text,
+            );
     return {
       fontKey: spec.key,
       space: {
@@ -10977,6 +11130,7 @@ function buildRunMetrics(scan, expansion, spacing, protrusion) {
       ratioAtMax: calibration.ratioAtMax,
       ratioAtMin: calibration.ratioAtMin,
       expansionRatios: calibration.ratios,
+      scaleExpansion,
       // RTL paragraphs never hyphenate: Arabic cursive joining makes the
       // prefix-incremental fragment measurement in buildItems invalid
       // (splitting changes the glyphs on both sides of the cut), and
@@ -12804,6 +12958,28 @@ function buildRenderSegments(scan, runsMetrics, para, lines, lineOffset = 0) {
         leadingSyntheticNbsp && flowText.charCodeAt(0) === 0xa0
           ? nbspExcessIn(spec, run) * ratio
           : 0;
+      // See RenderSegment.scale. The glyphs are measured whole, like a box,
+      // and without the author's spacing, which the renderer adds back with
+      // its own.
+      let scale;
+      if (runsMetrics[run].scaleExpansion === true && ratio !== 1) {
+        const core = flowText.slice(lead, flowText.length - trail);
+        let separators = 0;
+        for (const ch of core) if (ch === " " || ch === " ") separators++;
+        const graphemes = core.length === 0 ? 0 : graphemeCount(core);
+        scale = {
+          factor: ratio,
+          glyphPx:
+            core.length === 0
+              ? 0
+              : measureWidth(core, spec) -
+                spec.letterSpacingPx * graphemes -
+                spec.wordSpacingPx * separators,
+          graphemes,
+          separators,
+          rtl: scan.direction === "rtl",
+        };
+      }
       const srcRun = scan.runs[run];
       let decorPx;
       let generatedWeldStart = false;
@@ -12839,6 +13015,7 @@ function buildRenderSegments(scan, runsMetrics, para, lines, lineOffset = 0) {
         ),
         isolateShaping: spec.variantPosition !== "normal",
         fontStretchPct: line.fontStretch,
+        scale,
         marginStartPx: (first ? -line.leftHang : 0) - nbspExcessPx,
         marginEndPx: 0, // the line's last segment is patched after the loop
         edgeTrim: { lead, trail, modelPx: (lead + trail) * spacePx },
@@ -13865,7 +14042,7 @@ const LAYOUT_OPTION_KEYS = [
   "lastLineMinWidth",
   "lastLineFit",
 ];
-const DEFAULT_EXPANSION = { max: 0.02, shrink: 0.02, step: 0.005 };
+const DEFAULT_EXPANSION = { max: 0.02, shrink: 0.02, step: 0.005, method: "font" };
 const DEFAULT_SPACING = { stretch: 0.5, shrink: 1 / 3, pull: 0.7, boundaryShrink: 0 };
 /** Bringhurst's tolerance: letterspacing in justified text may vary ±3%. */
 const DEFAULT_TRACKING = { max: 0.03, shrink: 0.03 };
@@ -15013,6 +15190,7 @@ const CSS_PROPERTIES = [
   "--justif-hanging-characters-end",
   "--justif-protrusion",
   "--justif-expansion",
+  "--justif-expansion-method",
   "--justif-tracking",
   "--justif-last-line-min-width",
   "--justif-last-line-fit",
@@ -15056,6 +15234,8 @@ const PROPERTY_SYNTAX = {
   "--justif-hanging-characters-end": "*",
   "--justif-protrusion": "auto | none | true | false",
   "--justif-expansion": "auto | none | <percentage> | <number> | true | false",
+  // ExpansionOptions.method. `font` is the default and `auto` means it.
+  "--justif-expansion-method": "auto | font | scale",
   "--justif-tracking": "auto | none | <percentage> | <number> | true | false",
   "--justif-last-line-min-width":
     "auto | none | <percentage> | <number> | true | false",
@@ -15239,6 +15419,11 @@ function parseOne(property, raw) {
   if (property === "--justif-protrusion") return "invalid";
   // Rivers are a switch too: their weights stay API-only.
   if (property === "--justif-rivers") return "invalid";
+  if (property === "--justif-expansion-method") {
+    if (raw === layoutDefaults.expansion.method) return "default";
+    if (raw === "scale") return { options: { expansion: { method: raw } }, keyPart: raw };
+    return "invalid";
+  }
 
   const fraction = parseFraction(raw);
   if (fraction === undefined) return "invalid";
@@ -15345,6 +15530,12 @@ function parseCssOptions(read) {
         options.hangingPunctuation,
         parsed.options.hangingPunctuation,
       );
+    } else if (parsed.options.expansion !== undefined && options.expansion !== undefined) {
+      // The method joins the limits `--justif-expansion` set, unless it
+      // switched expansion off.
+      if (options.expansion !== false) {
+        options.expansion = { ...options.expansion, ...parsed.options.expansion };
+      }
     } else {
       Object.assign(options, parsed.options);
     }
