@@ -34,7 +34,7 @@ If you know the syntactical constructs in Odin, the syntax does not make much se
 
 ## Two Different Distinctions
 
-Most people treat "private" as a single concept when it is in actuality two different distinctions which happen to share a keyword in most languages. The first is whether something is part of the *public interface* or part of the *internals* (what the author advertises and supports versus what is only there to make the advertised parts work)[^parnas]. The second is whether something is *accessible* or *inaccessible* (whether the compiler will actually stop you from using it).
+Most people treat "private" as if it was a single concept when in actuality it is two different distinct ones which just happen to share a keyword in most languages. The first distinction is whether something is part of the *public interface* or part of the *internals* (what the author of the library advertises and supports versus what is only there to make the advertised parts work)[^parnas]. The second distinction *accessible* or *inaccessible* (whether the compiler will actually stop you from using it).
 
 [^parnas]: The first distinction goes back to David Parnas's ["On the Criteria To Be Used in Decomposing Systems into Modules"](https://doi.org/10.1145/361598.361623) from 1972, where each module is designed to hide from the others a design decision which is likely to change. Hiding a decision behind an interface is a different thing from a compiler refusing access to it.
 
@@ -42,11 +42,11 @@ In most languages with a `private` keyword (or something equivalent), that one k
 
 Java is a good example of what happens when these mechanisms are merged together. `sun.misc.Unsafe` was never part of Java's "interface" but it had to be `public` for the rest of the JDK to use it, which means it was public to everyone else too. The ecosystem then did what ecosystems naturally do and much of it was built on top of this poor abstraction, to the point that [JEP 260](https://openjdk.org/jeps/260) had to leave it accessible when Java 9 began locking down most of the JDK's other internals. It took until Java 23 for its memory-access methods to be [deprecated for removal](https://openjdk.org/jeps/471).
 
-Python is the mirror image of Java with no access control in the language at all. The `_` prefix is the only "tool" it has, which means it has to say both "internal" and "please do not touch" at once[^python]. 
+Python is the mirror image of Java with no access control in the language at all. Python's only tool is the prefix of `_` and it has to say both "internal" and "please do not touch" at once[^python]. 
 
-[^python]: [PEP 8](https://peps.python.org/pep-0008/#public-and-internal-interfaces) defines Python's public interface through documentation, `__all__`, and the `_` prefix, and it notes that no attribute is "really private in Python". Whether that is enough is still being argued about. [PEP 842](https://peps.python.org/pep-0842/) proposed hiding the names a module does not export and was withdrawn in August 2026, and the [discussion afterwards](https://discuss.python.org/t/pep-842-postmortem-how-do-we-protect-the-standard-library/108575) shows how many different jobs people expect the `_` prefix to do.
+[^python]: [PEP 8](https://peps.python.org/pep-0008/#public-and-internal-interfaces) defines Python's public interface through documentation, `__all__`, and the `_` prefix, and it notes that no attribute is "really private in Python". The [PEP 842](https://peps.python.org/pep-0842/) proposed hiding the names a module does not export but was withdrawn in August 2026 (only 4 months ago) and the [discussion afterwards](https://discuss.python.org/t/pep-842-postmortem-how-do-we-protect-the-standard-library/108575) does show how many different roles are expected of the `_` prefix to do which kind of furthers my point on the distinctions.
 
-Go merges the two as well, but without a keyword. Instead, exporting is done through the name itself, and a name is public only if its first letter is [upper case](https://go.dev/ref/spec#Exported_identifiers). Because both distinctions are placed into the name, a name which starts with a letter from a script with no case (such as Chinese) cannot be exported in the first place. The [Go FAQ](https://go.dev/doc/faq#unicode_identifiers) admits that the only workaround is something like `X日本語`, and that document calls it "clearly unsatisfactory".
+Go merges the two ideas as well without the use of a keyword by exporting is done through the name itself, and a name is public only if its first letter is [upper case](https://go.dev/ref/spec#Exported_identifiers). Because both distinctions are placed into the name, a name which starts with a letter from a script with no case (such as Chinese) cannot be exported in the first place. The [Go FAQ](https://go.dev/doc/faq#unicode_identifiers) admits that the only workaround is something like `X日本語`, and that document calls it "clearly unsatisfactory".
 
 According to Russ Cox, the [original proposal](https://github.com/golang/go/issues/5763#issuecomment-333669300) for Go was to export everything by default (which is what Odin does) and mark unexported names with a leading `_` (as Python does); the approach with names could have easily gone the other way. Unfortunately, this was rejected because they wanted exporting to always be an explicit decision, which Russ Cox justifies as a matter of large-scale software engineering[^large-scale].
 
@@ -61,9 +61,9 @@ Odin keeps the two aspects apart, with the *convention* of a leading `_` marking
 
 ## Ugly on Purpose
 
-My suggestion of prefixing internals with `_` is commonly objected to as it "looks ugly", and yes, that is the point. The underscore is a [nudge](https://en.wikipedia.org/wiki/Nudge_theory) which tells the reader that this is not part of the interface and that they are on their own if they use it. But if they genuinely need it, it is still there and accessible, and they do not have to resort to unsafe pointer arithmetic or copying the source code to get at it. For anyone who only uses the interface, an internal marked with `_` costs exactly as much as one marked `@(private)` (i.e. nothing). The difference only shows up when the interface is not enough which in my experience is more often than I would like.
+My suggestion of prefixing internals with `_` is commonly objected to as it "looks ugly", and yes, that is the point. The underscore is a [nudge](https://en.wikipedia.org/wiki/Nudge_theory) telling the reader that this is not part of the interface and that they are "on their own" if they use it inappropriately. But if the user genuinely does need those internals, they are still there and accessible, and they do not have to resort to unsafe pointer arithmetic or copying the source code to get at it like they would have to do so in C++. For anyone who only uses the interface, an internal marked with `_` costs exactly as much to the compiler as one marked `@(private)` (i.e. nothing) with the only difference showing up when the interface is not enough (which in my experience is more often than I would like).
 
-The other objection is about autocompletion as some people do not want to see every internal procedure each time they type the name of a package or struct. But that is a problem for the autocompleter to solve and not for the language. Nothing is stopping an autocompleter from hiding everything which starts with `_` until you type the underscore yourself, at which point you clearly do want to see the internals.
+The other objection I have been given for the `_` prefix is with regards to autocompletion, as some people do not want to see every internal procedure each time they type the name of a package or struct. But that is a problem for the autocompleter to solve and not for the language itself. Nothing is stopping an autocompleter from hiding everything which starts with `_` until you type the underscore yourself, at which point you clearly do want to see the internals.
 
 Odin's own [package documentation](https://pkg.odin-lang.org/) works this way and does not list any declaration whose name starts with `_`. The distinction between the interface and the internals is already there and implemented in the tooling with no help from the language itself[^tooling].
 
@@ -72,7 +72,7 @@ Odin's own [package documentation](https://pkg.odin-lang.org/) works this way an
 
 ## When Something Really Is Private
 
-Some things genuinely should not be touched[^invariants] and Odin provides [`@(private)`](https://odin-lang.org/docs/attributes/#privatestring) attributes along with `#+private`. Putting `#+private` at the top of a file makes every declaration in it `private` to the package, which again nudges you towards gathering the truly private parts of a package into one place. The private block people ask for effectively already exists: it is a file.
+Some time you want some declarations to be not be touchable[^invariants], and Odin provides [`@(private)`](https://odin-lang.org/docs/attributes/#privatestring) attributes along with `#+private`. Placing `#+private` at the top of a file makes every declaration in it `private` to the package; again nudges you towards gathering the truly private parts of a package into one place, which is effectively the private block people asked which already exists: it is a file.
 
 [^invariants]: The strongest case for enforcement is protecting invariants, the things which must stay true inside a data structure. In Rust, privacy is what keeps `unsafe` code sound, and the [Rustonomicon](https://doc.rust-lang.org/nomicon/working-with-unsafe.html) calls the module boundary with privacy "the only bullet-proof way to limit the scope of unsafe code".
 
@@ -80,18 +80,18 @@ Some things genuinely should not be touched[^invariants] and Odin provides [`@(p
 
 The remaining combination is something which is part of the interface but whose contents are inaccessible. This is typically solved by [type erasure](https://en.wikipedia.org/wiki/Type_erasure) rather than by a form of access control. 
 
-A [file descriptor](https://en.wikipedia.org/wiki/File_descriptor) on Unix is just an `int`, and the same `int` can stand for a file, a socket, or a pipe. It is passed around freely as part of the interface. However, the kernel object behind it has no type the user can name, which prevents the user from reaching into it at all[^opaque].
+For an example of type erasure, a [file descriptor](https://en.wikipedia.org/wiki/File_descriptor) on Unix-like systems is just an `int`, and the same `int` can represent a file, a socket, or a pipe. However, the kernel object behind the `int` has no direct type that the user can call, preventing the user from reaching into that data to begin with (the entire point of type erasure)[^opaque].
 
 [^opaque]: Libraries do the same with an [opaque pointer](https://en.wikipedia.org/wiki/Opaque_pointer), a pointer to a struct which is declared in a header but only ever defined in the implementation. The only way into one of those is to reverse engineer its layout.
 
-Both distinctions together make a simple grid with a different answer in each corner. Most languages collapse the grid into a single `private` keyword, which treats the bottom row and the right-hand column as if they were the same thing.
+Both distinctions together make a simple table with a different answer in each corner. Most languages collapse this table into a single `private` keyword, treating everything but an accessible interface as as if they were the same thing as "private".
 
 |               | Accessible | Inaccessible   |
 |---------------|------------|----------------|
 | **Interface** | `foo`      | *type erasure* |
 | **Internal**  | `_foo`     | `@(private)`   |
 
-Every declaration in a library belongs in one of the four corners and it is the role of the library's author to answer two separate questions each time: whether it is part of the interface and whether the user ought to be able to reach it. Treating those as one question is how people end up making things inaccessible when the desire was to say that something is internal.
+Every declaration in a library belongs to one of the four corners and it is the role of the library's author to answer each time whether it is part of the interface and whether the user ought to be able to reach it. Treating those as one question is how people end up making things inaccessible when the desire was to just say that something is internal.
 
 
 ## Contract Versus Enforcement
@@ -100,31 +100,31 @@ I have lost count of the number of times I have wanted to get at the internals o
 
 [^leaky]: Joel Spolsky put the general case in 2002 as [the Law of Leaky Abstractions](https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions/), that "all non-trivial abstractions, to some degree, are leaky".
 
-[^bloch]: The mainstream advice, from Joshua Bloch's [*Effective Java*](https://www.informit.com/store/effective-java-9780134685991) (Item 15), is to make everything as inaccessible as possible because anything public must be supported forever. That treats being accessible and being part of the interface as the same thing.
+[^bloch]: The mainstream advice, from Joshua Bloch's [*Effective Java*](https://www.informit.com/store/effective-java-9780134685991) (Item 15), is to make everything as inaccessible as possible because anything public must be supported forever, treating accessibility and being part of the interface as the same thing.
 
-That statement is a *contract*, and a contract lives in the documentation and the conventions around a library rather than in the language[^perl]. `private` turns that contract into *enforcement* in the language itself. A convention which lives in the name can still be checked by a computer, with a linter warning whenever a `_` name is used from outside its package (as [pylint already does](https://pylint.readthedocs.io/en/stable/user_guide/messages/warning/protected-access.html) for Python classes). A warning automates the bookkeeping without taking away the escape hatch. Effectively the author of the library is trying to solve a problem in the wrong place, which is exactly the same mistake as the person asking for a `@(private)` block.
+That statement is a *contract* and a contract lives in the documentation and the conventions around a library rather than in the language[^perl]. `private` in the language itself turns that contract into *enforcement*. A convention which is described in the identifier of the declaration (i.e. the name) can still be checked, but by an external tool such as a linter, warning whenever a prefixed `_` name is used from outside its package (as [pylint already does](https://pylint.readthedocs.io/en/stable/user_guide/messages/warning/protected-access.html) for Python classes), and a warning from an outside tool automates the bookkeeping without taking away the escape hatch. Effectively when only using `private`, the library author is trying to solve a problem in the wrong place, the same mistake as a person asking for a `@(private)` block.
 
 [^perl]: Perl framed it the same way long ago, with its [perlmodlib](https://perldoc.perl.org/perlmodlib#NOTE) documentation describing a contract between a module and its user and saying that Perl "doesn't have an infatuation with enforced privacy". It would rather you stayed out of its living room because you were not invited than because it has a shotgun.
 
-People will rely on internals regardless of what the author does, and [Hyrum's Law](https://www.hyrumslaw.com/) states that every observable behaviour of a system will be depended on by somebody once it has enough users, whatever the contract promises. Making things private does not stop that from happening[^unsafe]. It only makes the workarounds uglier and more fragile. The actual answer to this problem is *vendoring*. If the user owns their copy of a library, the author is free to change its internals and nothing breaks for anyone until they choose to update—another reason I think [package managers are evil](/article/2025/09/08/package-managers-are-evil/).
+Regardless of the author's indent, people will rely on internals, and [Hyrum's Law](https://www.hyrumslaw.com/) states that every observable behaviour of a system will be depended on by somebody once it has enough users, whatever a contract of any kind promises. Making things private does not stop that from happening[^unsafe] and it only makes workarounds uglier and more fragile. The actual answer to this problem is *vendoring* since the user owns their copy of a library, allowing the author to be free to change its internals. Vendoring your own code breaks nothing for anyone until you choose to update—another reason I think [package managers are evil](/article/2025/09/08/package-managers-are-evil/).
 
 [^unsafe]: Java's [`Unsafe.getUnsafe()`](https://github.com/openjdk/jdk8u/blob/master/jdk/src/share/classes/sun/misc/Unsafe.java) even checked that it was being called from inside the JDK. People read its private `theUnsafe` field through reflection instead.
 
-This is why I designed Odin to be public by default, with the convention of `_` and the language-level attribute `@(private)` there for when something genuinely needs them; I have made the [longer case for it](/article/2026/05/13/aesthetic-namespacing/#heading-2-2) before.
+This is a big as to why I designed Odin to be public by default, language-level attribute `@(private)` exists for when something genuinely needs them, along with the convention of `_` . I have made the [longer case for it](/article/2026/05/13/aesthetic-namespacing/#heading-2-2) before.
 
 
 ## Four Different Things
 
-The reason people keep trying to fix things in the wrong place is that most people do not distinguish between the different concepts correctly:
+The reason people keep trying to fix things in the wrong place is that most people do not make distinction between the different concepts of a "language" correctly:
 
 * The language,
 * The compiler,
 * The core library,
 * The ecosystem. 
 
-They treat all four distinct concepts as if they are one thing. By the language I mean its syntax and semantics (denotational and operational), and the compiler is what implements those semantics. The core library is what typically comes bundled with the compiler. The ecosystem is everything else (third-party libraries, conventions, and all of the external tooling such as editors, autocompleters, and documentation generators)[^four-meanings].
+They treat all four distinct concepts as if they are one thing. By the language I mean its syntax and semantics (denotational and operational), and the compiler is what implements those semantics. The core library is typically what comes bundled with the compiler. The ecosystem is everything else (third-party libraries, conventions, and all of the external tooling such as editors, autocompleters, and documentation generators)[^four-meanings].
 
-[^four-meanings]: Luther Tychonievich [made a similar split](https://luthert.web.illinois.edu/blog/posts/216.html) into syntax, semantics, library, and runtime. For me the language is the syntax and semantics together, the compiler and core library share his runtime and library between them, and the ecosystem is something his list does not cover at all.
+[^four-meanings]: Luther Tychonievich [makes a similar split](https://luthert.web.illinois.edu/blog/posts/216.html) into syntax, semantics, library, and runtime. But I find that the language is the syntax and semantics together in this example (even if you can separate the concepts), the compiler and core library overlap with the use of the runtime and library, and he does not even mention the ecosystem.
 
 Once you understand this perspective, the private block is a problem in the ecosystem (e.g. the autocompleter shows too much) which someone has tried to solve in the language, and the library author who makes their internals inaccessible is doing the same thing with a contract which belongs in the documentation.
 
@@ -141,7 +141,7 @@ You cannot help but notice that these are four different things. In a language w
 
 [^cpython]: Python does have [other implementations](https://www.python.org/download/alternatives/) such as PyPy and MicroPython, but CPython is what nearly everyone means by Python.
 
-Fernando Borretti has argued that [languages are not separable from their ecosystems](https://borretti.me/article/languages-not-ecosystems). That is how most people treat them, but it is not true. The distinction is useful exactly because it tells you where a problem should be solved. The language should not change to hide things from an autocompleter, nor should the compiler be used to enforce what one sentence in the documentation could have said.
+Fernando Borretti argues that [languages are not separable from their ecosystems](https://borretti.me/article/languages-not-ecosystems) and I argue that is just how most people treat them, but it is not true. That specific distinction is useful because it tells you exactly where a problem should be solved. The language should not change to hide things from an autocompleter nor should the compiler be used to enforce what one sentence in the documentation could have said. 
 
 
 ## Further Reading
