@@ -508,6 +508,14 @@ function calibrateStretch(spec, maxPct, minPct, samplePcts = [], runText) {
   return result;
 }
 
+function scaleCalibration(maxPct, minPct, samplePcts) {
+  return {
+    ratioAtMax: maxPct / 100,
+    ratioAtMin: minPct / 100,
+    ratios: new Map(samplePcts.map((pct) => [pct, pct / 100])),
+  };
+}
+
 function clearCalibrationCache() {
   calibrationCache.clear();
 }
@@ -3587,6 +3595,10 @@ function removeVoidJoints(fragment) {
   for (const joint of fragment.querySelectorAll(".justif-joint-void")) joint.remove();
 }
 
+function unwrapScaled(fragment) {
+  for (const el of fragment.querySelectorAll(".justif-scale")) el.replaceWith(...el.childNodes);
+}
+
 function removeGeneratedMetadata(fragment) {
   for (const el of fragment.querySelectorAll(
     ".justif-generated-before,.justif-generated-after," +
@@ -3638,6 +3650,7 @@ const onDocumentCopy = (e) => {
     removeCopiedBoundaryJoints(range, frag);
     removeVoidJoints(frag);
     removeGeneratedMetadata(frag);
+    unwrapScaled(frag);
     const walker = document.createTreeWalker(frag, NodeFilter.SHOW_TEXT);
     for (let n = walker.nextNode(); n !== null; n = walker.nextNode()) {
       n.nodeValue = clean(n.nodeValue ?? "");
@@ -3714,7 +3727,9 @@ const GENERATED_RESET_RULE =
 const SHEET_TEXT =
   ".justif-seg,.justif-hyphen,.justif-break{overflow-wrap:normal;word-break:normal;line-break:auto}" +
   ".justif-seg{white-space:nowrap}" +
+  ".justif-scale{display:inline-block;transform-origin:0 0;text-indent:0;hanging-punctuation:none}" +
   '.justif-generated-weld-start::before{content:"\u2060";letter-spacing:0!important}' +
+  '.justif-scale-weld::before{content:"\u2060";letter-spacing:0!important}' +
   '.justif-generated-weld-end::after{content:"\u2060";letter-spacing:0!important}' +
   '.justif-generated-outer-weld::before{content:"\u2060";letter-spacing:0!important}' +
   "[data-justif]::before,[data-justif]::after{content:none!important}" +
@@ -3734,6 +3749,7 @@ const SHEET_TEXT =
   '.justif-break::after{content:"\u200B" / ""}' +
   '.justif-weld-end::after{content:"\u2060" / ""}' +
   '.justif-generated-weld-start::before{content:"\u2060" / ""}' +
+  '.justif-scale-weld::before{content:"\u2060" / ""}' +
   '.justif-generated-weld-end::after{content:"\u2060" / ""}' +
   '.justif-generated-outer-weld::before{content:"\u2060" / ""}}';
 
@@ -3874,6 +3890,15 @@ function writeParagraph(
     return depth < 0 ? undefined : (stack[depth]?.clone);
   };
 
+  const pushEntry = (entry) => {
+    const line = lineElements[lineElements.length - 1];
+    const prev = line[line.length - 1];
+    if (prev !== undefined && (entry.scaleEl !== undefined || prev.scaleEl !== undefined)) {
+      entry.el.classList.add("justif-scale-weld");
+    }
+    line.push(entry);
+  };
+
   let prevContainer = fragment;
   let floatSource = null;
   const segments = contents.filter(
@@ -3913,7 +3938,7 @@ function writeParagraph(
         hyphen.style.letterSpacing = px(prevEntry.seg.hyphenLetterSpacingPx);
       }
       prevContainer.append(hyphen);
-      entries.push({ el: hyphen, seg: null, marginEndEl: hyphen });
+      pushEntry({ el: hyphen, seg: null, marginEndEl: hyphen });
     }
     if (segment.joint !== "none") {
       lineElements.push([]);
@@ -3989,7 +4014,7 @@ function writeParagraph(
       if (segment.marginEndPx !== 0) marginEndEl.style.marginInlineEnd = px(segment.marginEndPx);
       container.append(el);
       prevContainer = container;
-      lineElements[lineElements.length - 1].push({
+      pushEntry({
         el,
         seg: segment,
         marginEndEl,
@@ -4009,15 +4034,20 @@ function writeParagraph(
       segment.generatedWeldEnd === true ? "justif-generated-weld-end" : "",
     ].filter(Boolean).join(" ");
     disableTextAutosizing(el);
-    el.style.wordSpacing = px(segment.wordSpacingPx);
+    const scale =
+      segment.scale !== undefined && segment.scale.graphemes > 0 ? segment.scale : undefined;
+    const k = scale?.factor ?? 1;
+    el.style.wordSpacing = px(segment.wordSpacingPx / k);
     if (segment.letterSpacingPx !== null) {
-      el.style.letterSpacing = px(segment.letterSpacingPx);
+      el.style.letterSpacing = px(segment.letterSpacingPx / k);
       if (segment.fontFeatureSettings !== undefined) {
         el.style.fontFeatureSettings = segment.fontFeatureSettings;
       }
+    } else if (k !== 1 && segment.resolvedLetterSpacingPx !== 0) {
+      el.style.letterSpacing = px(segment.resolvedLetterSpacingPx / k);
     }
     if (segment.isolateShaping === true) el.style.unicodeBidi = "isolate";
-    if (segment.fontStretchPct !== 100) {
+    if (segment.scale === undefined && segment.fontStretchPct !== 100) {
       el.style.fontStretch = `${Math.round(segment.fontStretchPct * 100) / 100}%`;
     }
     const marginStartEl = cloneFor(segment.marginStartOwner, segment.ancestors) ?? el;
@@ -4031,30 +4061,56 @@ function writeParagraph(
       el.style.fontKerning = "none";
       el.style.setProperty("text-spacing-trim", "space-all");
     }
+    let host = el;
+    let text = segment.text;
+    let scaleEl;
+    if (scale !== undefined) {
+      const { lead, trail } = segment.edgeTrim;
+      scaleEl = doc.createElement("span");
+      scaleEl.className = "justif-scale";
+      scaleEl.style.transform = `scaleX(${k})`;
+      if (scale.rtl) scaleEl.style.transformOrigin = "100% 0";
+      if (lead > 0) el.append(text.slice(0, lead));
+      el.append(scaleEl);
+      if (trail > 0) el.append(text.slice(text.length - trail));
+      host = scaleEl;
+      text = text.slice(lead, text.length - trail);
+    }
     const shedPx = hangCarrierShed(segment);
+    let terminalKernPx = 0;
     if (shedPx > 0) {
-      const { before, terminal, after } = terminalSplit(segment.text);
-      if (terminal === undefined) el.textContent = segment.text;
+      const { before, terminal, after } = terminalSplit(text);
+      if (terminal === undefined) host.textContent = text;
       else {
-        el.append(before);
+        host.append(before);
         const span = doc.createElement("span");
         span.className = "justif-hanging-end";
-        span.style.letterSpacing = px(segment.resolvedLetterSpacingPx - shedPx);
+        span.style.letterSpacing = px((segment.resolvedLetterSpacingPx - shedPx) / k);
         if (segment.terminalKernPx !== undefined) {
           span.style.fontKerning = "none";
-          span.style.marginInlineStart = px(segment.terminalKernPx);
+          span.style.marginInlineStart = px(segment.terminalKernPx / k);
+          terminalKernPx = segment.terminalKernPx;
         }
         span.textContent = terminal;
-        el.append(span, after);
+        host.append(span, after);
       }
-    } else el.textContent = segment.text;
+    } else host.textContent = text;
+    if (scaleEl !== undefined) {
+      const spacingPx =
+        scale.separators * segment.wordSpacingPx +
+        scale.graphemes * segment.resolvedLetterSpacingPx -
+        shedPx +
+        terminalKernPx;
+      scaleEl.style.marginInlineEnd = px((k - 1) * (scale.glyphPx + spacingPx / k));
+    }
     container.append(el);
     prevContainer = container;
-    lineElements[lineElements.length - 1].push({
+    pushEntry({
       el,
       seg: segment,
       marginEndEl,
       paintEndEl,
+      scaleEl,
     });
   }
 
@@ -4553,8 +4609,17 @@ function fragmentForLine(rects, lineRect, rtl) {
 }
 
 function foreignMutated(entries) {
-  return entries.some(({ el, seg }) => {
+  return entries.some(({ el, seg, scaleEl }) => {
     if (seg === null) return false;
+    if (scaleEl !== undefined) {
+      const { lead, trail } = seg.edgeTrim;
+      return (
+        scaleEl.parentNode !== el ||
+        el.childNodes.length !== (lead > 0 ? 1 : 0) + 1 + (trail > 0 ? 1 : 0) ||
+        el.textContent !== seg.text ||
+        !ownTextShape(scaleEl, seg.text.slice(lead, seg.text.length - trail), seg)
+      );
+    }
     if (seg.atomic !== undefined) {
       let elements = 0;
       for (const node of el.childNodes) {
@@ -4563,23 +4628,25 @@ function foreignMutated(entries) {
       }
       return elements !== 1;
     }
-    const singleText =
-      el.childNodes.length === 1 &&
-      el.firstChild?.nodeType === 3 &&
-      el.firstChild.data === seg.text;
-    if (hangCarrierShed(seg) <= 0) {
-      return !singleText;
-    }
-    const mid = el.childNodes[1];
-    const hangShape =
-      el.childNodes.length === 3 &&
-      el.firstChild?.nodeType === 3 &&
-      mid?.nodeType === 1 &&
-      mid.className === "justif-hanging-end" &&
-      el.lastChild?.nodeType === 3 &&
-      el.textContent === seg.text;
-    return !(singleText || hangShape);
+    return !ownTextShape(el, seg.text, seg);
   });
+}
+
+function ownTextShape(host, text, seg) {
+  const singleText =
+    host.childNodes.length === 1 &&
+    host.firstChild?.nodeType === 3 &&
+    host.firstChild.data === text;
+  if (hangCarrierShed(seg) <= 0) return singleText;
+  const mid = host.childNodes[1];
+  const hangShape =
+    host.childNodes.length === 3 &&
+    host.firstChild?.nodeType === 3 &&
+    mid?.nodeType === 1 &&
+    mid.className === "justif-hanging-end" &&
+    host.lastChild?.nodeType === 3 &&
+    host.textContent === text;
+  return singleText || hangShape;
 }
 
 function segmentTextPoint(el, index) {
@@ -4674,6 +4741,8 @@ function paintedEndOf(entries, endText, range, rtl) {
     paintRect = paintEndEntry.marginEndEl.getBoundingClientRect();
   } else if (paintEndEntry.seg === null) {
     paintRect = paintEndEntry.el.getBoundingClientRect();
+  } else if (endText?.scaleEl !== undefined) {
+    paintRect = endText.scaleEl.getBoundingClientRect();
   } else {
     const node = endText?.el.firstChild;
     const end = endText === undefined ? 0 : endWithoutCollapsibleSpaces(endText.seg.text);
@@ -4701,6 +4770,10 @@ function paintedEndOf(entries, endText, range, rtl) {
   return { value, rect: paintRect };
 }
 
+function scaleFactorOf(entry) {
+  return entry.scaleEl === undefined ? 1 : entry.seg.scale.factor;
+}
+
 function distributeAdjustment(textEntries, adjustmentPx) {
   if (Math.abs(adjustmentPx) <= 0.001) return [];
   const spaceCounts = textEntries.map((entry, entryIndex) =>
@@ -4719,7 +4792,7 @@ function distributeAdjustment(textEntries, adjustmentPx) {
       spacing.push({
         el: entry.el,
         property: "word-spacing",
-        px: (parseFloat(entry.el.style.wordSpacing) || 0) - delta,
+        px: (parseFloat(entry.el.style.wordSpacing) || 0) - delta / scaleFactorOf(entry),
       });
     }
     return spacing;
@@ -4739,7 +4812,7 @@ function distributeAdjustment(textEntries, adjustmentPx) {
     spacing.push({
       el: entry.el,
       property: "letter-spacing",
-      px: (parseFloat(computed?.letterSpacing ?? "") || 0) - delta,
+      px: (parseFloat(computed?.letterSpacing ?? "") || 0) - delta / scaleFactorOf(entry),
     });
   }
   return spacing;
@@ -6173,16 +6246,19 @@ function buildRunMetrics(scan, expansion, spacing, protrusion) {
         : naturalSpace;
     const flexWidth =
       naturalSpace + (Math.min(naturalSpace, baseSpaceWidth) - naturalSpace) * pull;
+    const scaleExpansion = expansion !== false && expansion.method === "scale";
     const calibration =
       expansion === false
         ? NO_EXPANSION
-        : calibrateStretch(
-            spec,
-            100 + 100 * expansion.max,
-            100 - 100 * expansion.shrink,
-            samplePcts,
-            run.text,
-          );
+        : scaleExpansion
+          ? scaleCalibration(100 + 100 * expansion.max, 100 - 100 * expansion.shrink, samplePcts)
+          : calibrateStretch(
+              spec,
+              100 + 100 * expansion.max,
+              100 - 100 * expansion.shrink,
+              samplePcts,
+              run.text,
+            );
     return {
       fontKey: spec.key,
       space: {
@@ -6194,6 +6270,7 @@ function buildRunMetrics(scan, expansion, spacing, protrusion) {
       ratioAtMax: calibration.ratioAtMax,
       ratioAtMin: calibration.ratioAtMin,
       expansionRatios: calibration.ratios,
+      scaleExpansion,
       noHyphens: spec.hyphens === "none" || scan.direction === "rtl",
       familyKey: spec.family,
       protrudeInkOnly: isMonospace(spec) && spec.key !== baseSpec.key,
@@ -7330,6 +7407,25 @@ function buildRenderSegments(scan, runsMetrics, para, lines, lineOffset = 0) {
         leadingSyntheticNbsp && flowText.charCodeAt(0) === 0xa0
           ? nbspExcessIn(spec, run) * ratio
           : 0;
+      let scale;
+      if (runsMetrics[run].scaleExpansion === true && ratio !== 1) {
+        const core = flowText.slice(lead, flowText.length - trail);
+        let separators = 0;
+        for (const ch of core) if (ch === " " || ch === " ") separators++;
+        const graphemes = core.length === 0 ? 0 : graphemeCount(core);
+        scale = {
+          factor: ratio,
+          glyphPx:
+            core.length === 0
+              ? 0
+              : measureWidth(core, spec) -
+                spec.letterSpacingPx * graphemes -
+                spec.wordSpacingPx * separators,
+          graphemes,
+          separators,
+          rtl: scan.direction === "rtl",
+        };
+      }
       const srcRun = scan.runs[run];
       let decorPx;
       let generatedWeldStart = false;
@@ -7365,6 +7461,7 @@ function buildRenderSegments(scan, runsMetrics, para, lines, lineOffset = 0) {
         ),
         isolateShaping: spec.variantPosition !== "normal",
         fontStretchPct: line.fontStretch,
+        scale,
         marginStartPx: (first ? -line.leftHang : 0) - nbspExcessPx,
         marginEndPx: 0,
         edgeTrim: { lead, trail, modelPx: (lead + trail) * spacePx },
@@ -7921,7 +8018,7 @@ const LAYOUT_OPTION_KEYS = [
   "lastLineMinWidth",
   "lastLineFit",
 ];
-const DEFAULT_EXPANSION = { max: 0.02, shrink: 0.02, step: 0.005 };
+const DEFAULT_EXPANSION = { max: 0.02, shrink: 0.02, step: 0.005, method: "font" };
 const DEFAULT_SPACING = { stretch: 0.5, shrink: 1 / 3, pull: 0.7, boundaryShrink: 0 };
 const DEFAULT_TRACKING = { max: 0.03, shrink: 0.03 };
 const DEFAULT_LAST_LINE_MIN_WIDTH = 0.33;
@@ -8615,6 +8712,7 @@ const CSS_PROPERTIES = [
   "--justif-hanging-characters-end",
   "--justif-protrusion",
   "--justif-expansion",
+  "--justif-expansion-method",
   "--justif-tracking",
   "--justif-last-line-min-width",
   "--justif-last-line-fit",
@@ -8631,6 +8729,7 @@ const PROPERTY_SYNTAX = {
   "--justif-hanging-characters-end": "*",
   "--justif-protrusion": "auto | none | true | false",
   "--justif-expansion": "auto | none | <percentage> | <number> | true | false",
+  "--justif-expansion-method": "auto | font | scale",
   "--justif-tracking": "auto | none | <percentage> | <number> | true | false",
   "--justif-last-line-min-width":
     "auto | none | <percentage> | <number> | true | false",
@@ -8752,6 +8851,11 @@ function parseOne(property, raw) {
   }
   if (property === "--justif-protrusion") return "invalid";
   if (property === "--justif-rivers") return "invalid";
+  if (property === "--justif-expansion-method") {
+    if (raw === layoutDefaults.expansion.method) return "default";
+    if (raw === "scale") return { options: { expansion: { method: raw } }, keyPart: raw };
+    return "invalid";
+  }
 
   const fraction = parseFraction(raw);
   if (fraction === undefined) return "invalid";
@@ -8831,6 +8935,10 @@ function parseCssOptions(read) {
         options.hangingPunctuation,
         parsed.options.hangingPunctuation,
       );
+    } else if (parsed.options.expansion !== undefined && options.expansion !== undefined) {
+      if (options.expansion !== false) {
+        options.expansion = { ...options.expansion, ...parsed.options.expansion };
+      }
     } else {
       Object.assign(options, parsed.options);
     }

@@ -44,6 +44,9 @@
 
 :root {
   --off-white: #fffff8;
+  /* ETbb has no width axis, and justif.js scales the glyphs of a line by up to 2% instead to
+     widen or narrow it */
+  --justif-expansion-method: scale;
 }
 
 ::-webkit-selection {
@@ -399,6 +402,12 @@ a {
 }
 
 a:hover {
+  text-decoration: underline;
+}
+
+/* the glyphs of a line justif.js scaled are in a block of their own, which an underline does
+   not reach from the link around it */
+a:hover .justif-scale {
   text-decoration: underline;
 }
 
@@ -1374,7 +1383,8 @@ aside.detail > :last-child {
     display: inline;
   }
 
-  label.sidenote-number:hover {
+  label.sidenote-number:hover,
+  label.sidenote-number:hover .justif-scale {
     text-decoration: underline;
   }
 
@@ -1597,7 +1607,9 @@ html.print-measure main {
      paper before printing, but not those of a note or a caption, which are not as wide on
      paper as on the screen, nor any if that did not happen. Those spans are let wrap and the
      hyphens and breaks are left out, which puts the words back together, and the browser
-     justifies and hyphenates the lines itself */
+     justifies and hyphenates the lines itself. The glyphs of a line it scaled are in a block
+     of their own inside its span, which goes back to being inline and unscaled, and the word
+     joiner keeping that block on its line goes */
   .sidenote {
     white-space: normal !important;
   }
@@ -1608,6 +1620,18 @@ html.print-measure main {
     word-spacing: normal !important;
     letter-spacing: normal !important;
     margin-inline: 0 !important;
+  }
+  html:not(.print-measure) .justif-scale,
+  .sidenote .justif-scale,
+  figcaption .justif-scale {
+    display: inline !important;
+    transform: none !important;
+    margin-inline: 0 !important;
+  }
+  html:not(.print-measure) .justif-scale-weld::before,
+  .sidenote .justif-scale-weld::before,
+  figcaption .justif-scale-weld::before {
+    content: none !important;
   }
   html:not(.print-measure) :is(.justif-hyphen, .justif-break),
   .sidenote :is(.justif-hyphen, .justif-break),
