@@ -7115,12 +7115,27 @@ function writeParagraph(
    * (see RenderSegment.scale) is a break opportunity on both sides, where the
    * text around it would not be: measured, a line set to its measure broke
    * between two scaled segments. So an entry that meets one mid-line is
-   * welded to what comes before it. A line's first entry is not, which
-   * leaves the joint before it free to break. */
+   * welded to what comes before it.
+   *
+   * A line's first entry is welded only when it is scaled and follows a
+   * zero-width joint (a hyphen or a dash break), and there the weld is what
+   * lets the joint break at all. Firefox decides a break before an
+   * inline-block by the white-space of the inline holding it, which is the
+   * nowrap segment, and ignores the generated ZWSP before it: measured, the
+   * line after every such hyphen stayed on the hyphen's line and painted
+   * over it. A word joiner at the segment's start puts text before the
+   * inline-block, and the break after a ZWSP survives it (UAX14 rules on ZW
+   * before WJ) in Firefox and Chromium alike. A space joint needs none: both
+   * break there before an inline-block as they are. */
   const pushEntry = (entry) => {
     const line = lineElements[lineElements.length - 1];
     const prev = line[line.length - 1];
-    if (prev !== undefined && (entry.scaleEl !== undefined || prev.scaleEl !== undefined)) {
+    if (
+      prev !== undefined
+        ? entry.scaleEl !== undefined || prev.scaleEl !== undefined
+        : entry.scaleEl !== undefined &&
+          (entry.seg.joint === "hyphen" || entry.seg.joint === "wbr")
+    ) {
       entry.el.classList.add("justif-scale-weld");
     }
     line.push(entry);
@@ -8945,10 +8960,16 @@ function measureCorrections(
           // breaks there on the cumulative advance at the junction — which an
           // end margin cannot reduce, sitting behind it. The writer leaves the
           // same slack (see WRAP_SAFETY_PAD_PX in segments.ts); this is what
-          // keeps it once the correction has replaced the pad.
-          const objectSpare = entries.some((entry) => entry.seg?.atomic !== undefined)
-            ? OBJECT_WRAP_SPARE_PX
-            : 0;
+          // keeps it once the correction has replaced the pad. The inline-block
+          // of a scaled segment is such an object wherever it shares its line
+          // (see hasObjectJunction), and it lays out a hair off where it
+          // paints, since its end margin is modelled and this pass corrects to
+          // the painted edge. The spare covers that too.
+          const objectSpare =
+            entries.some((entry) => entry.seg?.atomic !== undefined) ||
+            (entries.length > 1 && entries.some((entry) => entry.scaleEl !== undefined))
+              ? OBJECT_WRAP_SPARE_PX
+              : 0;
           // Set lines should PAINT at the modeled edge too. The former
           // margin-only correction made their layout advance fit but left
           // Firefox's Georgia glyphs visibly 2–3px outside the column. Away
@@ -12702,12 +12723,25 @@ function terminalPairKern(segment, endBox, scan) {
 }
 
 /** Whether this line holds an atomic object, and so a break opportunity
- * between two of its own segments that nothing in the line can forbid. */
-function hasObjectJunction(segments, first) {
+ * between two of its own segments that nothing in the line can forbid.
+ *
+ * The inline-block holding a scaled segment's glyphs (see RenderSegment.scale)
+ * is one too, wherever something else shares its line: another segment, or
+ * the hyphen carrier. Chromium and Firefox honour the word joiner the writer
+ * puts at its side, but WebKit breaks beside an inline-block whatever stands
+ * there. Measured on an iPhone, Safari moved a hyphen to a line of its own,
+ * and the word after an italic one, whenever the corrected line came out a
+ * rounding unit over its measure. */
+function hasObjectJunction(segments, first, hyphenated) {
+  let scaled = false;
+  let written = 0;
   for (let i = first; i < segments.length; i++) {
-    if (segments[i].atomic !== undefined) return true;
+    const segment = segments[i];
+    if (segment.atomic !== undefined) return true;
+    if (segment.text.length > 0) written++;
+    if (segment.scale !== undefined && segment.scale.graphemes > 0) scaled = true;
   }
-  return false;
+  return scaled && (hyphenated || written > 1);
 }
 
 /** Tighten a line without collapsing protected word spaces. Returns the amount
@@ -13438,7 +13472,7 @@ function buildRenderSegments(scan, runsMetrics, para, lines, lineOffset = 0) {
       // Measured without it: Firefox moved everything after a native <math> to
       // the next line as soon as the advance reached the measure, which a
       // hanging comma after the formula makes exact.
-      if (!raggedEnding && hasObjectJunction(segments, lineFirstSegment)) {
+      if (!raggedEnding && hasObjectJunction(segments, lineFirstSegment, line.hyphenated)) {
         // What the line could actually give up, not what was asked of it: the
         // correction pass widens its set-or-ragged window by this, and a line
         // of fixed boxes that gave up nothing must not move that window.
