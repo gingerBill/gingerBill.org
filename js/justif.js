@@ -3892,7 +3892,12 @@ function writeParagraph(
   const pushEntry = (entry) => {
     const line = lineElements[lineElements.length - 1];
     const prev = line[line.length - 1];
-    if (prev !== undefined && (entry.scaleEl !== undefined || prev.scaleEl !== undefined)) {
+    if (
+      prev !== undefined
+        ? entry.scaleEl !== undefined || prev.scaleEl !== undefined
+        : entry.scaleEl !== undefined &&
+          (entry.seg.joint === "hyphen" || entry.seg.joint === "wbr")
+    ) {
       entry.el.classList.add("justif-scale-weld");
     }
     line.push(entry);
@@ -4946,9 +4951,11 @@ function measureCorrections(
           const deliberateOverflow = endText?.seg.overflowPx ?? 0;
           const besideFloat = li < physicalFitLines;
           const physicalFit = besideFloat || split;
-          const objectSpare = entries.some((entry) => entry.seg?.atomic !== undefined)
-            ? OBJECT_WRAP_SPARE_PX
-            : 0;
+          const objectSpare =
+            entries.some((entry) => entry.seg?.atomic !== undefined) ||
+            (entries.length > 1 && entries.some((entry) => entry.scaleEl !== undefined))
+              ? OBJECT_WRAP_SPARE_PX
+              : 0;
           const physicalLayout = layout - ownMargins;
           let adjustmentPx;
           if (physicalFit) {
@@ -7244,11 +7251,16 @@ function terminalPairKern(segment, endBox, scan) {
   return Math.abs(kern) > KERN_EPSILON ? kern : undefined;
 }
 
-function hasObjectJunction(segments, first) {
+function hasObjectJunction(segments, first, hyphenated) {
+  let scaled = false;
+  let written = 0;
   for (let i = first; i < segments.length; i++) {
-    if (segments[i].atomic !== undefined) return true;
+    const segment = segments[i];
+    if (segment.atomic !== undefined) return true;
+    if (segment.text.length > 0) written++;
+    if (segment.scale !== undefined && segment.scale.graphemes > 0) scaled = true;
   }
-  return false;
+  return scaled && (hyphenated || written > 1);
 }
 
 function tightenLine(segments, first, px) {
@@ -7757,7 +7769,7 @@ function buildRenderSegments(scan, runsMetrics, para, lines, lineOffset = 0) {
           floorOverflowPx + unshed + (WRAP_SAFETY_PAD_PX - pad),
         );
       }
-      if (!raggedEnding && hasObjectJunction(segments, lineFirstSegment)) {
+      if (!raggedEnding && hasObjectJunction(segments, lineFirstSegment, line.hyphenated)) {
         const slack = tightenLine(segments, lineFirstSegment, WRAP_SAFETY_PAD_PX);
         if (slack > 0.001) last.objectTightenPx = slack;
       }
