@@ -1,7 +1,7 @@
 ---
 {
 	"title": "Internal Is Not Private",
-	"description": "Why people keep asking a language to do what should be done by its tooling",
+	"description": "What a language cannot replace proper tooling",
 	"slug": "internal-is-not-private",
 	"author": "Ginger Bill",
 	"date": "2026-12-12",
