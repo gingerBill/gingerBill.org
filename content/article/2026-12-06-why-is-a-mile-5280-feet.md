@@ -95,7 +95,7 @@ The first was the bookish one I have just described, ⅛ of a mile of 5,000 feet
 
 [^furlong-len]: 40 × 16½ = 660 feet, and 660 × 0.3048 = 201.168 m.
 
-Both of these furlongs were in use at the same time (sometimes in the same book). Richard Arnold's *Customs of London* (printed around 1500) gives a table of lengths in which 5 feet make a pace, 125 paces make a furlong, and 8 furlongs make an English mile (i.e. the bookish mile of 5,000 feet). But since Arnold gives his perch as 16½ feet, his feet are effectively the same as ours today and his mile is 1,524 m. But he then goes on to describe that very same furlong in the farmer's unit, as "xxxviij perchis sauf ij fote"[^arnold], i.e. 38 perches less 2 feet.
+Both of these furlongs were in use at the same time (sometimes in the same book). Richard Arnold's *Customs of London* (printed around 1500) gives a table of lengths in which 5 feet make a pace, 125 paces make a furlong, and 8 furlongs make an English mile (i.e. the bookish mile of 5,000 feet). But since Arnold gives his perch (another name for the rod) as 16½ feet, his feet are effectively the same as ours today and his mile is 1,524 m. But he then goes on to describe that very same furlong in the farmer's unit, as "xxxviij perchis sauf ij fote"[^arnold], i.e. 38 perches less 2 feet.
 
 <div class="equation">38 × 16½ − 2 = 625</div>
 
@@ -254,7 +254,7 @@ But this agreement only held for the English pole, as the pole almost certainly 
 
 [^not-quarter]: I did wonder whether it was the other way around, with the pole being a quarter of a day's ploughing, but the surviving ridge and furrow does not support it. David Hall, *The Open Fields of England* (Oxford, 2014), gives ridges of about 5 yards in the East Midlands (close to a rod) but only about 4 elsewhere, and M. Clark, ["Selion Size and Soil Type"](https://www.bahs.org.uk/AGHR/ARTICLES/08n2a4.pdf), *Agricultural History Review* 8, finds anything from 4 to 18 yards and puts it down to the soil.
 
-However as we have seen, "the rod" was not one length either, with Ronald Zupko accounting for around 20 different versions of the perch (another name for it) in English records, ranging from 9 to 26 feet depending on whether the land being measured was forest, waste, agricultural, or town[^zupko]. There was a Dorset goad of a little over 5 yards, a 6-yard rod in Cornwall, 7 yards in Lancashire and Ireland, and 8 in Cheshire[^local-rods]; and in Kent the *gyrd* was a cut pole of about 16 feet[^kent].
+However as we have seen, "the rod" was not one length either, with Ronald Zupko accounting for around 20 different versions of the perch (another name for the rod) in English records, ranging from 9 to 26 feet depending on whether the land being measured was forest, waste, agricultural, or town[^zupko]. There was a Dorset goad of a little over 5 yards, a 6-yard rod in Cornwall, 7 yards in Lancashire and Ireland, and 8 in Cheshire[^local-rods]; and in Kent the *gyrd* was a cut pole of about 16 feet[^kent].
 
 [^local-rods]: Nicholson, [*Men and Measures*](https://www.gutenberg.org/ebooks/56290) (1912), pp. 84–85.
 
