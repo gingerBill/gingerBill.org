@@ -36,7 +36,7 @@
 	<link rel="preload" href="/font/etbb/ETbb-Regular.woff2" as="font" type="font/woff2" crossorigin />
 	<link rel="preload" href="/font/etbb/ETbb-Italic-OsF.woff2" as="font" type="font/woff2" crossorigin />
 	<link rel="stylesheet" href="/css/normalize.css" />
-	<link rel="stylesheet" href="/css/style.css?v=41" />
+	<link rel="stylesheet" href="/css/style.css?v=42" />
 	<script type="module" blocking="render" src="/js/justif.js" data-justif-selector=":is(p, li, dd, blockquote, figcaption):not(td *, nav *)"></script>
 	<script>
 		// justif.js leaves the padding of inline code that ends a line out of the line's width;
@@ -281,6 +281,346 @@
 <p>Now suppose I came back the following morning and showed you how we could do the whole job locally, in the same amount of time and at no additional cost. I would have thought you would be just as pleased as I was. Instead you ask me “Well what is wrong with sending it off as we originally intended to?”</p>
 <p>If the only reason we were going to send the file away was to get it processed, how did I end up having to justify <em>keeping</em> my word?</p>
 <p>What I find so peculiar about this form of idealistic thinking is that I can have a very lengthy discussion with somebody about all of the things they are willing to give up in order to achieve their ideal, and the one thing which never seems to be up for discussion is their <em>implementation</em>.</p>
+<details id="appendix">
+<summary><span class="gb-stem" aria-hidden="true"></span><span class="gb-label">Appendix — Distinctions and Propositions<svg class="gb-caret" aria-hidden="true" viewBox="0 0 12 8"><path d="M1 1.5 6 6.5 11 1.5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></span><span class="gb-stem" aria-hidden="true"></span></summary>
+<p>Considering how many distinctions I have made throughout this article, I thought it might be worthwhile collecting them together in one place, along with a few examples of what does <em>not</em> follow from them.</p>
+<p><em>A note on notation.</em> I have written out a few of the arguments in symbols so you can see what follows from what. You might agree with me on every step of the argument and still want to know why you ought to grant me any of the premises in the first place.</p>
+<p>I am using classical logic throughout and, in a few places, an extension of it called <em>modal logic</em>. Having told you what my program <em>does</em>, I might also want to tell you what it <em>must</em> do (□) or what it <em>could</em> do (◇) given the constraints of the problem.</p>
+<nav class="gb-views" hidden aria-label="Appendix view">
+<button type="button" aria-pressed="true" aria-controls="gb-props">Propositions</button>
+<button type="button" aria-pressed="false" aria-controls="gb-fallacies">Non sequiturs</button>
+<button type="button" class="gb-expand">Expand all</button>
+</nav>
+<div class="gb-register" id="gb-props">
+<details><summary><span>i</span>A conception and its object</summary><div class="gb-entry"><div>
+<p><em>Definition.</em> You and I might have quite different ideas as to what would constitute a perfect watch. If there were such a thing as <em>the ideal watch</em>, we could both be wrong about it. Now suppose I went a step further and said that the very thing which made your watch a better watch than mine was that it more closely resembled that perfect watch. That is the sense in which I am using the word <em>ideal</em>.</p>
+<p id="proposition-1"><a href="#proposition-1"><em>Proposition 1.</em></a> I could tell you exactly what a watch would have to do for me to call it the ideal watch. I have yet to show you that any one watch <em>could</em> do all of those things, let alone that there is one which does.</p>
+<p id="proposition-2"><a href="#proposition-2"><em>Proposition 2.</em></a> Suppose there is such a thing as the ideal watch. Could I ever find out what it was? And supposing I knew, could I make one? I might find the design I have in mind quite useful in working out how to improve my own watch even if I knew I could never build the thing.</p>
+<p><em>My position.</em> I do not think there is an ideal anything in the sense given above. You could grant me both propositions and still disagree with me entirely.</p>
+<p>Even supposing there were such a standard, how did <em>my description</em> of it acquire the authority of the standard itself?</p>
+</div><div class="gb-margin">
+<aside>
+<span class="gb-side-title">Non sequitur</span>
+<p>I can tell you precisely what I mean by the greatest natural number.</p>
+<span class="gb-arrow" aria-label="does not imply">⇏</span>
+<p>There could be such a number.</p>
+<p>I can tell you just as precisely why there cannot be one. Whatever natural number you give me, I can add one to it and give you back a larger one.</p>
+</aside>
+</div></div></details>
+<details><summary><span>ii</span>Purpose, function, and use</summary><div class="gb-entry"><div>
+<p><em>Distinction.</em> I could tell you exactly what I wrote a program to do. You might have to run it to find out what it actually does, and I might still have to ask you what you are using it for.</p>
+<p id="proposition-3"><a href="#proposition-3"><em>Proposition 3.</em></a> You might have to ask me where I live before you could tell me whether I had taken the right road home. How convinced I am that I have taken the right road makes no difference whatsoever to where it goes.</p>
+<p id="proposition-4"><a href="#proposition-4"><em>Proposition 4.</em></a> If every use of a particular tool to do <em>X</em> entails doing <em>Y</em>, no amount of care on the part of the user will enable him to do <em>X</em> with that tool whilst avoiding <em>Y</em>.</p>
+<p><em>Example.</em> If every time I use this tool to process a file it has to send a copy to somebody else, how am I supposed to use it to process a file which must never leave my machine?</p>
+</div><div class="gb-margin">
+<aside>
+<span class="gb-side-title">Non sequitur</span>
+<p>I know what a watch is for.</p>
+<span class="gb-arrow" aria-label="does not imply">⇏</span>
+<p>I know what you want a watch for.</p>
+<p>You might be trying to catch a train. You might be timing an experiment.</p>
+</aside>
+</div></div></details>
+<details><summary><span>iii</span>Perfection, absence, and privation</summary><div class="gb-entry"><div>
+<p id="proposition-5"><a href="#proposition-5"><em>Proposition 5.</em></a> For the absence of a feature to constitute a defect, there has to be some reason why the program ought to have had it in the first place. Even if I could show you that it would have been quite handy, have I established that there is anything wrong with the program for lacking it?</p>
+<p id="proposition-6"><a href="#proposition-6"><em>Proposition 6.</em></a> Conformity to a specification alone does not establish that I was right to specify everything I did. Where the program and the specification disagree, the fault may lie in either or both.</p>
+<p><em>Distinction.</em> That my watch keeps perfect time establishes its perfection in one respect. Even if it were the best watch by every criterion I had specified, I would still have to show you that I had accounted for everything relevant to its goodness as a watch.</p>
+<p>Removing a qualification from a statement about perfection does not establish the existence of an unqualified perfection. If I leave out “at keeping time”, have I made a more general statement about my watch or have I just removed the bit which told you what I meant?</p>
+<p><em>My position.</em> I think only God is perfect without qualification. God is <a href="https://www.newadvent.org/summa/1003.htm#article5">not a member of a genus</a>, and the likeness of created things to God is <a href="https://www.newadvent.org/summa/1004.htm#article3">analogical</a>. I do not see how it follows that there is an ideal watch which other watches are better for resembling. Even if I granted that this were the best of all possible worlds, it would hardly follow that every part of it was perfect.</p>
+</div><div class="gb-margin">
+<aside>
+<span class="gb-side-title">Non sequitur</span>
+<p>The program does exactly what I asked for.</p>
+<span class="gb-arrow" aria-label="does not imply">⇏</span>
+<p>The program solves my problem.</p>
+<p>I asked you to make <em>Y</em> twice as fast. The delay I wanted to get rid of occurs before <em>Y</em> even starts.</p>
+</aside>
+<aside>
+<span class="gb-side-title">Non sequitur</span>
+<p>I can tell you precisely in what respects something is perfect.</p>
+<span class="gb-arrow" aria-label="does not imply">⇏</span>
+<p>I can tell you what it means for that thing to be perfect without qualification.</p>
+<p>What have I established by leaving out “at keeping time”?</p>
+</aside>
+</div></div></details>
+<details><summary><span>iv</span>Comparison, measurement, and attribution</summary><div class="gb-entry"><div>
+<p id="proposition-7"><a href="#proposition-7"><em>Proposition 7.</em></a> I told you I preferred A to B. You gave A a score of 100 and B a score of 1. Had you given A a score of 2 instead, which bit of what I told you would you have got wrong? Both sets of numbers give you the same <em>ordinal</em> ranking, and I have yet to tell you how much I prefer A to B.</p>
+<p><em>Distinction.</em> I might be unable to tell you which of two things is better because they are equally good, because they are incomparable in the respects in question, or because I simply do not know.</p>
+<p id="proposition-8"><a href="#proposition-8"><em>Proposition 8.</em></a> If I asked you whereabouts in your program you had stopped the clock, you might quite understandably think I was querying the accuracy of your timings. I might have been trying to find out whether you had included the time it took to flush the output buffer. If I have to wait for the output and you stopped the clock whilst half of it was still sitting in the buffer, how much use is that timing to me?</p>
+<p>Now suppose we go through both programs together and I am quite satisfied that you have measured exactly what I wanted to know, to a far greater degree of accuracy than I could possibly have asked for. How much of the difference in the running times, if any, can we put down to the choice of programming language?</p>
+<div data-form="8">
+<p><em>Example.</em> Suppose I pick one of the programs in your benchmarks uniformly at random. Let <em>A</em> mean that it finishes in under a second and <em>B</em> that it was written in a particular language represented in your benchmarks.</p>
+<dl class="gb-logic">
+<dt>Pr(<em>A</em> | <em>B</em>)</dt><dd>The proportion finishing in under a second amongst those written in that language.</dd>
+<dt>Pr(<em>A</em>)</dt><dd>The corresponding proportion amongst all the programs tested.</dd>
+</dl>
+<p class="gb-proof">Pr(<em>A</em> | <em>B</em>) &gt; Pr(<em>A</em>) <span class="gb-nonimp" aria-label="does not imply">⇏</span> <em><em>B</em> made <em>A</em> more likely.</em></p>
+<p>Before I go to the trouble of rewriting my program in your language I would quite like to try your algorithm in mine.</p>
+</div>
+</div><div class="gb-margin">
+<aside>
+<span class="gb-side-title">Non sequitur</span>
+<p>On average, the second group took 37% less time to answer my question correctly.</p>
+<span class="gb-arrow" aria-label="does not imply">⇏</span>
+<p>The second implementation was 37% easier to read.</p>
+<p>I know where you got the 37% from. Where did you get the unit of readability from? Even if you defined ease as the reciprocal of the <em>average</em> time taken, the increase would be nearly 59%.</p>
+</aside>
+<aside data-proof="8">
+<span class="gb-side-title">Non sequitur</span>
+<p>Programs written in that language were more likely to finish in under a second.</p>
+<span class="gb-arrow" aria-label="does not imply">⇏</span>
+<p>Using that language made them faster.</p>
+<p>What if those programmers were the only ones who picked a better algorithm?</p>
+</aside>
+</div></div></details>
+<details><summary><span>v</span>Better, best, and optimal</summary><div class="gb-entry"><div>
+<p id="proposition-9"><a href="#proposition-9"><em>Proposition 9.</em></a> A finite, non-empty set with a complete and transitive ranking has at least one best member. There may be several tied for first place. For an infinite set there need be no best member at all.</p>
+<div data-form="9">
+<p>Let <em>x</em> and <em>y</em> range over the natural numbers. How much difference does it make which of us has to go first?</p>
+<dl class="gb-logic">
+<dt>∀<em>x</em> ∃<em>y</em> (<em>y</em> &gt; <em>x</em>)</dt><dd>For any <em>x</em> you give me, I can give you a larger&nbsp;<em>y</em>.</dd>
+<dt>∃<em>y</em> ∀<em>x</em> (<em>y</em> ≥ <em>x</em>)</dt><dd>There is a single <em>y</em> at least as large as every <em>x</em> you could give me.</dd>
+</dl>
+<p>In the first case I can always give you <em>x</em>&nbsp;+&nbsp;1. In the second, whatever <em>y</em> I propose, you can give me <em>y</em>&nbsp;+&nbsp;1. For the natural numbers, the first statement is equivalent to the negation of the second.</p>
+<p class="gb-proof">∀<em>x</em> ∃<em>y</em> (<em>y</em> &gt; <em>x</em>) ≡ ¬∃<em>y</em> ∀<em>x</em> (<em>y</em> ≥ <em>x</em>)</p>
+</div>
+<p><em>Distinction.</em> “Nothing is better than A” and “A is at least as good as everything else” need not mean the same thing. Suppose A and B are my only alternatives and they are incomparable. Nothing is better than A. Nothing is better than B either. Both are <em>maximal</em>. Neither is <em>greatest</em> since neither is at least as good as the other.</p>
+<p>Suppose I cannot make any more money by altering any one day of my production schedule. What happens if I alter two days? If I take the schedules which differ from mine by at most one day as my neighbourhood, I have found a <em>local maximum</em>. For it to be a <em>global maximum</em> there must be no more profitable schedule however much of the week I rearrange.</p>
+<p>Now suppose I ask you to pick a real number less than 1. The <em>least upper bound</em> is 1, the very number I have just excluded. If I let you pick 1 as well, there is now a maximum. You could still give me a strictly increasing sequence of numbers which converges to ½.</p>
+<p id="proposition-10"><a href="#proposition-10"><em>Proposition 10.</em></a> My two production schedules differed by £1 in annual profit. By how many hours did they differ on a Friday? For all you know I had to rearrange the entire working week. I could have shown you two schedules which earned me <em>exactly</em> the same amount and you would have been none the wiser as to how closely the schedules resembled one another.</p>
+</div><div class="gb-margin">
+<aside data-proof="9">
+<span class="gb-side-title">Non sequitur</span>
+<p>Of any two distinct alternatives I can tell you which is better.</p>
+<span class="gb-arrow" aria-label="does not imply">⇏</span>
+<p>There is a best alternative.</p>
+<p>Take the natural numbers and let “better” mean “larger”.</p>
+</aside>
+</div></div></details>
+<details><summary><span>vi</span>Goods, compromises, and trade-offs</summary><div class="gb-entry"><div>
+<p id="proposition-11"><a href="#proposition-11"><em>Proposition 11.</em></a> I could give you a very good reason for wanting my program to run in half the time and an equally good reason for wanting it to use half the memory. Have I given you any reason to think I can do both at once? And even if I can, ought I to go to the trouble of doing so?</p>
+<div data-form="11">
+<p>Let <em>A</em> mean that my program meets the time limit and <em>B</em> that it meets the memory limit. The diamond (◇) means “it is possible that”, and ∧ means “and”.</p>
+<p class="gb-proof">◇<em>A</em> ∧ ◇<em>B</em> <span class="gb-nonimp" aria-label="does not imply">⇏</span> ◇(<em>A</em> ∧ <em>B</em>)</p>
+<p>I can establish the left hand side by showing you two different implementations. On the right I have to show that <em>one and the same implementation</em> could satisfy both requirements at once.</p>
+</div>
+<p><em>Distinction.</em> I might be unable to afford both. Alternatively, having the one may preclude having the other by definition. I can tell you what I would do with more money in the former case.</p>
+<p>They might even be perfectly feasible together. I have two patches, either of which fixes the bug. If I apply both I introduce another one.</p>
+<p id="proposition-12"><a href="#proposition-12"><em>Proposition 12.</em></a> Suppose all I am interested in is how long the program takes to run and how much memory it uses. If every possible implementation quicker than mine uses more memory and every one which uses less memory takes longer to run, mine is <em>Pareto optimal</em> in those two respects. Now yours runs twice as fast, uses three times as much memory, and is also Pareto optimal. Which one do I use?</p>
+<p><em>My position.</em> I see no reason why two things cannot both be objectively good and yet be incompatible with one another. Nor does the fact that I have to choose between them imply that there must be some common unit in which to measure their goodness.</p>
+<p><em>Distinction.</em> If I cannot have both goods in the circumstances, they are <em>incompatible</em>. If there is no such common unit, they are <em>incommensurable</em>. Neither implies the other.</p>
+</div><div class="gb-margin">
+<aside data-proof="11">
+<span class="gb-side-title">Non sequitur</span>
+<p>I can meet the time limit. I can also meet the memory limit.</p>
+<span class="gb-arrow" aria-label="does not imply">⇏</span>
+<p>I can meet both limits simultaneously.</p>
+<p>Suppose there are only two possible implementations. The one which meets the time limit uses too much memory, and the one which meets the memory limit takes too long.</p>
+</aside>
+<aside>
+<span class="gb-side-title">Non sequitur</span>
+<p>We agree as to what we would gain and what we would sacrifice in each case.</p>
+<span class="gb-arrow" aria-label="does not imply">⇏</span>
+<p>We agree as to which sacrifices are worth making.</p>
+<p>We could agree to the penny on the cost of having Fridays off. You might quite enjoy working Fridays.</p>
+</aside>
+</div></div></details>
+<details><summary><span>vii</span>The direction of explanation</summary><div class="gb-entry"><div>
+<p><em>Distinction.</em> What initially drew my attention to a fact, what justifies my belief in that fact, and what makes that fact true need not be the same thing.</p>
+<p id="proposition-13"><a href="#proposition-13"><em>Proposition 13.</em></a> You ask me why I think your program is better than mine at doing <em>X</em>. I tell you it is closer to the ideal. Now if the only reason I had for saying it was closer to the ideal was that I thought it did <em>X</em> better, what have I explained to you? If I can tell you quite independently in what respect it resembles the ideal more closely, I still owe you an explanation as to why resembling it in <em>that respect</em> makes it any better at doing <em>X</em>.</p>
+<p><em>Example.</em> Suppose I am trying to recover a corrupted file. I can tell you exactly why I want my copy to resemble the original, down to the very last bit. How good a file did the original have to be?</p>
+<p id="proposition-14"><a href="#proposition-14"><em>Proposition 14.</em></a> If my sole reason for including a requirement in a specification is <em>R</em>, its subsequent appearance in that specification supplies me with no independent justification for including it.</p>
+<p><em>Qualification.</em> I can use the specification to explain why I implemented the requirement. You might have been asking me why I specified it. If somebody has since written a program which relies upon it, I may now have a very good reason for retaining it which I could hardly have given you at the time.</p>
+</div><div class="gb-margin">
+<aside>
+<span class="gb-side-title">Non sequitur</span>
+<p>I can compare two programs without referring to an ideal.</p>
+<span class="gb-arrow" aria-label="does not imply">⇏</span>
+<p>I have thereby established that there is no ideal.</p>
+<p>Somebody who disagrees with me could quite consistently say that I know which program is better without knowing what ultimately makes it so.</p>
+</aside>
+</div></div></details>
+<details><summary><span>viii</span>Necessity, sufficiency, and ignorance</summary><div class="gb-entry"><div>
+<p><em>Notation.</em> Let <em>X</em> stand for the achievement of my end and <em>Y</em> for my use of the proposed means. I am holding the constraints fixed throughout and including the actual case amongst the possible ones. □ means “necessarily” and ◇ means “possibly”.</p>
+<p>I am assuming that I can achieve <em>X</em> and that I can do <em>Y</em>. As we saw earlier, ◇<em>X</em>&nbsp;∧&nbsp;◇<em>Y</em> leaves open whether I can do both together.</p>
+<dl class="gb-logic">
+<dt>□(<em>X</em> → <em>Y</em>)</dt><dd><em>Y</em> is necessary for <em>X</em>. I cannot achieve <em>X</em> without doing <em>Y</em>.</dd>
+<dt>□(<em>Y</em> → <em>X</em>)</dt><dd><em>Y</em> is sufficient for <em>X</em>. Doing <em>Y</em> guarantees that I achieve <em>X</em>.</dd>
+</dl>
+<p id="proposition-15"><a href="#proposition-15"><em>Proposition 15.</em></a> If you tell me I <em>have</em> to do <em>Y</em> to achieve <em>X</em>, I can prove you wrong by showing you how I achieved <em>X</em> without doing <em>Y</em>. If you tell me <em>all</em> I have to do is <em>Y</em>, I can prove you wrong by showing you that I did <em>Y</em> and still failed to achieve <em>X</em>. You could be wrong on either count and quite right on the other.</p>
+<dl class="gb-logic">
+<dt>¬□(<em>X</em> → <em>Y</em>) ≡ ◇(<em>X</em> ∧ ¬<em>Y</em>)</dt><dd>I can achieve <em>X</em> without doing <em>Y</em>.</dd>
+<dt>¬□(<em>Y</em> → <em>X</em>) ≡ ◇(<em>Y</em> ∧ ¬<em>X</em>)</dt><dd>I can do <em>Y</em> and fail to achieve <em>X</em>.</dd>
+</dl>
+<p>¬ means “not”, ∧ “and”, → “if … then”, and ≡ “is equivalent to”.</p>
+<p id="proposition-16"><a href="#proposition-16"><em>Proposition 16.</em></a> Even if <em>Y</em> is indispensable to the achievement of <em>X</em>, my wanting <em>X</em> does not settle whether I ought to do <em>Y</em>. You might just have given me a very good reason for giving up on <em>X</em>.</p>
+<p><em>Observation.</em> Asking how to do <em>Y</em> and forgetting to mention <em>X</em> is quite a different matter from insisting on <em>Y</em> after discovering that it prevents <em>X</em>.</p>
+</div><div class="gb-margin">
+<aside>
+<span class="gb-side-title">Non sequitur</span>
+<p>I do not know how to do <em>X</em> without <em>Y</em>.</p>
+<span class="gb-arrow" aria-label="does not imply">⇏</span>
+<p>It is impossible to do <em>X</em> without <em>Y</em>.</p>
+<p>Both have a habit of appearing in the documentation as “<em>Y</em> is required”.</p>
+</aside>
+</div></div></details>
+<details><summary><span>ix</span>How a means becomes a requirement</summary><div class="gb-entry"><div>
+<p id="proposition-17"><a href="#proposition-17"><em>Proposition 17.</em></a> Describing how desirable it would be to achieve <em>X</em> does not in itself establish that doing <em>Y</em> will achieve it. I might agree with you entirely as to what the tool ought to do and doubt very much that it will do it.</p>
+<p><em>Distinction.</em> “Your program cannot do <em>X</em> without <em>Y</em>” and “Even if it does, I object to the omission of <em>Y</em>” are two different objections.</p>
+<p id="proposition-18"><a href="#proposition-18"><em>Proposition 18.</em></a> If my only justification for insisting upon <em>Y</em> is that it is impossible to achieve <em>X</em> without it, demonstrating that it is possible to achieve <em>X</em> without <em>Y</em> disposes of my justification for insisting upon it.</p>
+<p class="gb-proof">(<em>X</em> ∧ ¬<em>Y</em>) ⇒ ¬□(<em>X</em> → <em>Y</em>)</p>
+<p>The implication (⇒) only goes one way. Proving that I could write such a program would hardly establish that I had written one. In this case you have actually written it. It still differs from my specification. What has become of my reason for calling that difference a <em>defect</em>?</p>
+<p><em>Observation.</em> “But it says here that your program has to do <em>Y</em>.” Who put that in the specification? I did, because I thought you could not do <em>X</em> without it. If I think I merely <em>discovered</em> that <em>Y</em> belonged there, I can quite happily withdraw my first objection and carry on waiting for you to answer the second.</p>
+<p>Had I also promised you <em>Y</em>, you would have quite a different reason for asking me where it was. You could ask me that knowing perfectly well that <em>X</em> was possible without it.</p>
+</div><div class="gb-margin">
+<aside>
+<span class="gb-side-title">Non sequitur</span>
+<p>I cannot run my benchmark for <em>Y</em> on your program.</p>
+<span class="gb-arrow" aria-label="does not imply">⇏</span>
+<p>I cannot compare our programs at doing <em>X</em>.</p>
+<p>Before I wrote that benchmark I was timing how long it took to do <em>X</em>. I could always try doing that again.</p>
+</aside>
+<aside>
+<span class="gb-side-title">Non sequitur</span>
+<p>I have disposed of your only argument for doing <em>Y</em>.</p>
+<span class="gb-arrow" aria-label="does not imply">⇏</span>
+<p>There is no conceivable reason for doing <em>Y</em>.</p>
+<p>How would I go about demonstrating that you had thought of every possible reason?</p>
+</aside>
+</div></div></details>
+<details><summary><span>x</span>Principles, obligations, and consequences</summary><div class="gb-entry"><div>
+<p><em>Distinction.</em> A principle is a general rule which guides my conduct. I may adopt one because of what I expect adherence to it to achieve. It does not follow that every principle I act upon is a means of achieving some further end.</p>
+<p id="proposition-19"><a href="#proposition-19"><em>Proposition 19.</em></a> However many times I explain why I ought to do something <em>if</em> I want a particular end, I have yet to establish that I ought to want that end. Equally, the existence of an obligation independent of my wants would not establish a single end towards which all my obligations were directed.</p>
+<p id="proposition-20"><a href="#proposition-20"><em>Proposition 20.</em></a> If I included fidelity in my description of an ideal world because I already thought I ought to keep my word, I cannot appeal to its inclusion as an independent justification for that obligation.</p>
+<p><em>My position.</em> Having given somebody my word is in itself a reason for keeping it. Whether it is a <em>sufficient</em> reason in the circumstances is a separate question.</p>
+<p><em>Qualification.</em> In addition to holding that moral properties are real, I hold that they are irreducible to natural properties. In explaining what makes a watch a good watch I have given you no account of moral goodness.</p>
+</div><div class="gb-margin">
+<aside>
+<span class="gb-side-title">Non sequitur</span>
+<p>I have given you a reason for keeping my promise.</p>
+<span class="gb-arrow" aria-label="does not imply">⇏</span>
+<p>I have told you what I expect to happen if I break it.</p>
+<p>I told you something I had <em>already done</em>.</p>
+</aside>
+</div></div></details>
+<details><summary><span>xi</span>What I am prepared to dispense with</summary><div class="gb-entry"><div>
+<p id="proposition-21"><a href="#proposition-21"><em>Proposition 21.</em></a> Even if I grant you that the end justifies the means, if your defence of <em>Y</em> is that it will help me achieve <em>X</em>, what grounds have you for thinking it will help? You might give me a very good reason for trying it without being able to guarantee that it will work.</p>
+<p id="proposition-22"><a href="#proposition-22"><em>Proposition 22.</em></a> Suppose the only justification I have <em>offered you</em> for breaking my promise is that I cannot otherwise get the file processed. Before I send it off you show me how to do the whole job locally, in the same time, at no additional cost, and without divulging the contents to anybody. You have disposed of the reason I gave you. You have no need to establish that a promise ought never to be broken.</p>
+<div data-form="22">
+<p>Let <em>P</em> mean that breaking my word is the only way of processing the file, and <em>Q</em> that I am justified in breaking it. Suppose you grant me that <em>if P, then Q</em>. We now know that <em>P</em> is false.</p>
+<dl class="gb-logic">
+<dt>(<em>P</em> → <em>Q</em>) ∧ ¬<em>P</em> <span class="gb-nonimp" aria-label="does not imply">⇏</span> <em>Q</em></dt><dd>I have failed to establish that I am justified in breaking my word.</dd>
+<dt>(<em>P</em> → <em>Q</em>) ∧ ¬<em>P</em> <span class="gb-nonimp" aria-label="does not imply">⇏</span> ¬<em>Q</em></dt><dd>Have you established from those same premises that I am unjustified in breaking it?</dd>
+</dl>
+<p>Drawing the second conclusion would be <em>denying the antecedent</em>. Had I said I was justified in breaking my word <em>only if</em> there were no other way of processing the file, I would have given you the reverse implication, <em>Q</em>&nbsp;→&nbsp;<em>P</em>. Then the second conclusion would follow.</p>
+<p>How would you know that the only reason I gave you was the only one I had? And even if it were, how would either of us know it was the only one I could possibly have had?</p>
+</div>
+<p><em>Observation.</em> What I find peculiar is how readily I can be persuaded to dispense with a principle because it gets in the way of achieving my ideal, and how difficult you might find it to persuade me to dispense with a particular means of achieving it for the very same reason.</p>
+<p><em>Qualification.</em> An appeal to consequences in defence of a proposal hardly establishes that the person making it is a consequentialist. What I think of a particular ethical doctrine and what I think of the character of somebody who professes it are two quite different matters.</p>
+</div><div class="gb-margin">
+<aside data-proof="22">
+<span class="gb-side-title">Non sequitur</span>
+<p>I would be justified in breaking my word if that were the only way of processing the file. We can process it locally without breaking my word.</p>
+<span class="gb-arrow" aria-label="does not imply">⇏</span>
+<p>I am justified in breaking it.</p>
+<p>What happened to the “if”? Nor does the opposite conclusion follow from those two statements alone.</p>
+</aside>
+</div></div></details>
+<details><summary><span>xii</span>Understanding, agreement, and dissent</summary><div class="gb-entry"><div>
+<p><em>Distinction.</em> I can doubt that your proposal would work, object to it even if it did work, or object to the very thing you are trying to achieve. I can also be quite indifferent to your end and still give you good engineering advice.</p>
+<p id="proposition-23"><a href="#proposition-23"><em>Proposition 23.</em></a> We may agree as to what ought to be done for entirely different reasons. We may agree on every consequence of an action and disagree as to whether we ought to perform it.</p>
+<p id="proposition-24"><a href="#proposition-24"><em>Proposition 24.</em></a> My being able to explain your objection to your satisfaction entails neither that I share it nor that you can do the same for me. Your failure to do so on this occasion does not establish your incapacity to do so.</p>
+<p><em>Observation.</em> I am least likely to bother finding out whether you have understood my reasons when you agree with me.</p>
+</div><div class="gb-margin">
+<aside>
+<span class="gb-side-title">Non sequitur</span>
+<p>You object to my doing <em>Y</em>.</p>
+<span class="gb-arrow" aria-label="does not imply">⇏</span>
+<p>You do not want me to achieve <em>X</em>.</p>
+<p>You may object precisely because you want me to achieve <em>X</em>. You may even know that <em>Y</em> works and object to my breaking a promise.</p>
+</aside>
+</div></div></details>
+<details><summary><span>xiii</span>Belief, desire, and competing wills</summary><div class="gb-entry"><div>
+<p id="proposition-25"><a href="#proposition-25"><em>Proposition 25.</em></a> Incompatible propositions cannot both be true. If one is the negation of the other, they cannot both be false either.</p>
+<p>Suppose we are counting how many copies of the file I sent you yesterday. Let <em>P</em> mean that I sent exactly one. Here ◇ and □ range over all possible counts.</p>
+<dl class="gb-logic">
+<dt>¬◇(<em>P</em> ∧ <em>Q</em>)</dt><dd><em>Incompatible.</em> Suppose <em>Q</em> means that I sent exactly two copies. Both statements could be false. I might never have sent the file.</dd>
+<dt>□(<em>Q</em> ↔ ¬<em>P</em>)</dt><dd><em>Contradictory.</em> Now let <em>Q</em> mean that I did not send exactly one copy. In every case <em>Q</em> is true if and only if <em>P</em> is false.</dd>
+</dl>
+<div data-form="25">
+<p>Let <em>P</em> stand for my showing you the file and <em>W(P)</em> for my wanting to do so. What happens if I move the negation outside the parentheses?</p>
+<dl class="gb-logic">
+<dt><em>W</em>(<em>P</em>) ∧ <em>W</em>(¬<em>P</em>)</dt><dd>I want to show you the file and I want to refrain from showing it to you. My desires conflict.</dd>
+<dt><em>W</em>(<em>P</em>) ∧ ¬<em>W</em>(<em>P</em>)</dt><dd>I want to show you the file and it is false that I want to show it to you. Assuming I mean the same thing by “want” at the same time and in the same respect, I have contradicted myself.</dd>
+</dl>
+</div>
+<p id="proposition-26"><a href="#proposition-26"><em>Proposition 26.</em></a> A reason why I ought to do something need not be what prompted me to want to do it. Nor does my wanting to do it establish that I ought to.</p>
+<p><em>Observation.</em> I may have started off wanting to do <em>Y</em> and subsequently gone looking for an <em>X</em> which would justify it. How convenient for me if I can convince myself that I can achieve <em>X</em>, but only by doing <em>Y</em>. I need never decide which I want more.</p>
+</div><div class="gb-margin">
+<aside data-proof="25">
+<span class="gb-side-title">Non sequitur</span>
+<p>I want to refrain from showing you the file.</p>
+<span class="gb-arrow" aria-label="does not imply">⇏</span>
+<p>It is false that I want to show it to you.</p>
+<p>How much of a struggle would I have keeping my word if I had no inclination to break it?</p>
+</aside>
+<aside>
+<span class="gb-side-title">Non sequitur</span>
+<p>I want to achieve <em>X</em> and I want to do <em>Y</em>.</p>
+<span class="gb-arrow" aria-label="does not imply">⇏</span>
+<p>The only reason I want to do <em>Y</em> is to achieve <em>X</em>.</p>
+<p>I might have been looking forward to writing the program myself.</p>
+</aside>
+</div></div></details>
+<details><summary><span>xiv</span>Consistency, coherence, and improvement</summary><div class="gb-entry"><div>
+<p><em>Distinction.</em> I can be inconsistent in my choice of conventions and still have a coherent program. I have quite a different problem if one procedure invalidates an assumption upon which the other relies.</p>
+<p id="proposition-27"><a href="#proposition-27"><em>Proposition 27.</em></a> An unsuccessful attempt to achieve a particular end can still be rational in the light of what I knew at the time. Two decisions, each justifiable in isolation, may depend upon mutually incompatible assumptions.</p>
+<p><em>Example.</em> I have written my procedure on the assumption that it has exclusive use of a particular block of memory until it returns. You have made precisely the same assumption about yours. I call your procedure halfway through mine and only find out on its return that we were both referring to the very same block of memory.</p>
+<p id="proposition-28"><a href="#proposition-28"><em>Proposition 28.</em></a> Improving part of a program need not improve the whole. Even a proof that I could do no better at implementing <em>Y</em> leaves open the possibility of dispensing with <em>Y</em> altogether.</p>
+</div><div class="gb-margin">
+<aside>
+<span class="gb-side-title">Non sequitur</span>
+<p>Both procedures do exactly what I intended them to do.</p>
+<span class="gb-arrow" aria-label="does not imply">⇏</span>
+<p>I can pass the result of the first straight to the second.</p>
+<p>One returns the length including the terminating zero. The other expects the length without it.</p>
+</aside>
+</div></div></details>
+<details><summary><span>xv</span>Is the improvement worth making?</summary><div class="gb-entry"><div>
+<p id="proposition-29"><a href="#proposition-29"><em>Proposition 29.</em></a> An improvement in a particular respect need not constitute an improvement for the purpose in question. Even where it does, it need not be worth making.⁠<label class="sidenote-number" tabindex="0"><sup>1</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">1</span> Jonathan Blow once objected to <em>Doom</em>’s <a href="https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/w_wad.c#L325-L365">linear search</a> for an asset by name. He later found that the time spent looking up the name was negligible compared with the time spent loading the data. See <a href="https://www.youtube.com/watch?v=JjDsP5n2kSM&amp;t=825s"><em>How to Program Independent Games</em></a> (2011), <a href="https://www.youtube.com/watch?v=JjDsP5n2kSM&amp;t=955s">15:55</a> for the comparison and <a href="https://www.youtube.com/watch?v=JjDsP5n2kSM&amp;t=987s">16:27</a> for the cost of his proposed hash table.</span></p>
+<p>Suppose you have shown me that your sorting procedure is twice as fast as mine. You even went to the trouble of timing it on the five things I have to sort. How often am I sorting them?</p>
+<p>If I sort them once on starting the program, how much sooner can I start using it? If I sort five things a few million times a second, I might be quite interested in a copy of your procedure.</p>
+<p>Suppose it takes twice as much memory. Can I afford it? Now suppose it costs me absolutely nothing in memory, code size, or any other respect once it is installed. How long will it take me to replace mine and establish that yours works?</p>
+<p><em>Distinction.</em> Why your procedure is quicker, what difference that makes to my program, and whether it is worth my while replacing mine are three different questions. I might quite happily use yours if I were starting from scratch.</p>
+</div><div class="gb-margin">
+<aside>
+<span class="gb-side-title">Non sequitur</span>
+<p>Your program would save me time every time I ran it.</p>
+<span class="gb-arrow" aria-label="does not imply">⇏</span>
+<p>It is worth my while replacing mine.</p>
+<p>How many times would I have to run it to make up for the afternoon I spent replacing it?</p>
+</aside>
+</div></div></details>
+<details><summary><span>xvi</span>Calculation, discovery, and engineering</summary><div class="gb-entry"><div>
+<p><em>Distinction.</em> The only tool I know how to use, the only tool I am at liberty to use, and the only tool capable of doing the job may be three different answers to three different questions.</p>
+<p id="proposition-30"><a href="#proposition-30"><em>Proposition 30.</em></a> I went to the trouble of working out how to make as much money as I possibly could, knowing full well that I might never use the schedule I came up with. I wanted to know how much it would cost me to have Fridays off. Whereabouts in my calculation did I establish that I ought to maximize my profit or that it was worth working every Friday for the extra £1 a year?</p>
+<p id="proposition-31"><a href="#proposition-31"><em>Proposition 31.</em></a> If you asked me what was involved in engineering something, I could give you a fairly detailed account of how I went about it the last time I got it completely wrong. I doubt you would accuse me of having described the ideal engineer. Why would an account of what we do as engineers commit me to there being any one best way of going about it?</p>
+<p><em>My position.</em> I take the investigation of alternatives and their trade-offs to be part of the art of engineering. In trying to solve a problem I may discover that I ought to have been solving a different one. How I go about finding that out is itself open to improvement.</p>
+</div><div class="gb-margin">
+<aside>
+<span class="gb-side-title">Non sequitur</span>
+<p>This is the best tool available to me.</p>
+<span class="gb-arrow" aria-label="does not imply">⇏</span>
+<p>It is adequate for the job.</p>
+<p>I might be able to demonstrate quite conclusively why it is better than any of the others. They might all corrupt my data.</p>
+</aside>
+</div></div></details></div>
+<div id="gb-fallacies" hidden>
+<p class="gb-hint"><em>A</em> <span class="gb-nonimp" aria-label="does not imply">⇏</span> <em>B</em> means that <em>B</em> does not follow from <em>A</em> alone. To show this, one case in which <em>A</em> is true and <em>B</em> is false will suffice.</p>
+</div>
+<div class="abstract-end" aria-hidden="true"><svg width="29" height="26" viewBox="-14.5 -13 29 26" fill="currentColor"><path d="M-13 2 C-7 -3 -3 -5 4 -3 Q10 -2 14 -5 Q10 3 3 3 Q-2 3 -6 1 Q-1 0 3 0 C0 -1 -5 -1 -13 2Z"/></svg></div>
+</details>
+<script src="/js/appendix.js"></script>
 </article></main>
 <footer>© 2007–2026 Ginger Bill</footer>
 <!-- </div> -->
