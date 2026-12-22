@@ -82,6 +82,7 @@ Archetype :: struct {
 	margins:     string, // "right" (the default) or "both"
 	tables:      string, // "boxed" (the default) or "ruled" (the default with "both" margins)
 	paragraphs:  string, // "spaced" (the default) or "indented"
+	appendix:    string, // optional filename in content/appendix, e.g. "myth-of-the-ideal.appendix"
 	image:       string, // the picture for a link to the article, e.g. "/images/name.png" at 1200x630
 	image_alt:   string, // what that picture shows, for anyone who cannot see it, or else its title is used
 	part:        int,    // where it comes in its series, for parts which share a date
@@ -438,6 +439,26 @@ build_article :: proc(website: ^Website, fi: os.File_Info, archetype: Archetype,
 	} else {
 		io.write_string(w, html)
 	}
+	if archetype.appendix != "" {
+		if strings.index_any(archetype.appendix, "/\\:") >= 0 || archetype.appendix == "." || archetype.appendix == ".." {
+			fmt.eprintfln("Expected an appendix filename in %q, got %q", fi.name, archetype.appendix)
+			return false
+		}
+		path := fmt.aprintf("content/appendix/%s", archetype.appendix, allocator=website.scratch_allocator)
+		data, err := os.read_entire_file(path, website.scratch_allocator)
+		if err != nil {
+			fmt.eprintfln("Could not read appendix %q for %q: %v", path, fi.name, err)
+			return false
+		}
+		appendix := string(data)
+		if strings.trim_space(appendix) == "" {
+			fmt.eprintfln("Empty appendix %q for %q", path, fi.name)
+			return false
+		}
+		// Process named notes separately so the appendix has its own numbering.
+		appendix = preprocessor_pass_over_article(website, appendix)
+		write_appendix(w, appendix, path, website.scratch_allocator) or_return
+	}
 	for series in archetype.series {
 		if archetype.draft {
 			break
@@ -567,7 +588,7 @@ preprocessor_pass_over_article :: proc(website: ^Website, text: string) -> strin
 			}
 			assert(i > 0, "invalid margin_note syntax")
 			margin_note_label := margin_note_text[:i]
-			if margin_note_text[i+1] == ':' {
+			if i+1 < len(margin_note_text) && margin_note_text[i+1] == ':' {
 				j := strings.index(margin_note_text, "\n")
 				if j < 0 {
 					j = len(margin_note_text)
@@ -693,7 +714,7 @@ preprocessor_pass_over_article :: proc(website: ^Website, text: string) -> strin
 			}
 			assert(i > 0, "invalid margin_note syntax")
 			margin_note_label := margin_note_text[:i]
-			if margin_note_text[i+1] == ':' {
+			if i+1 < len(margin_note_text) && margin_note_text[i+1] == ':' {
 				j := strings.index(margin_note_text, "\n")
 				if j < 0 {
 					j = len(margin_note_text)
@@ -866,7 +887,6 @@ handle_article :: proc(website: ^Website, fi: os.File_Info) -> bool {
 	validate_archetype(&archetype, website.scratch_allocator) or_return
 
 	article := strings.trim_space(text[archetype_end+len(archetype_end_text):])
-
 	article = preprocessor_pass_over_article(website, article)
 	article = tables_to_html(website, article)
 
@@ -1119,17 +1139,21 @@ build_rss_feed :: proc(website: ^Website) -> bool {
 }
 
 @(require_results)
-handle_articles :: proc(website: ^Website, path: string) -> os.Error {
+handle_articles :: proc(website: ^Website, path: string) -> bool {
 	defer virtual.arena_free_all(&website.scratch_arena)
 
-	files := os.read_all_directory_by_path(path, website.scratch_allocator) or_return
+	files, err := os.read_all_directory_by_path(path, website.scratch_allocator)
+	if err != nil {
+		fmt.eprintfln("Could not read %q: %v", path, err)
+		return false
+	}
 
 	// os.remove_all(PUBLIC_PREFIX+"/article")
 
 	for f in files {
-		ok := handle_article(website, f)
-		if !ok {
-			return nil
+		if !handle_article(website, f) {
+			fmt.eprintfln("Failed to build %q", f.name)
+			return false
 		}
 	}
 
@@ -1138,12 +1162,7 @@ handle_articles :: proc(website: ^Website, path: string) -> os.Error {
 		return a.date < b.date if a.date != b.date else a.part < b.part
 	})
 
-	_ = build_article_index(website)
-
-	_ = build_rss_feed(website)
-
-
-	return nil
+	return build_article_index(website) && build_rss_feed(website)
 }
 
 // An SVG which sets its own colours for a dark screen, with `@media (prefers-color-scheme: dark)` inside it,
@@ -1547,7 +1566,9 @@ main :: proc() {
 	write_scripts(&website, "js", PUBLIC_PREFIX+"/js")
 	virtual.arena_free_all(&website.scratch_arena)
 
-	_ = handle_articles(&website, "content/article")
+	if !handle_articles(&website, "content/article") {
+		os.exit(1)
+	}
 
 	_ = build_home(&website)
 	_ = build_404(&website)

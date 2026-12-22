@@ -1,0 +1,336 @@
+Distinctions and Propositions
+
+Considering how many distinctions I have made throughout this article, I thought it might be worthwhile collecting them together in one place, along with a few examples of what does *not* follow from them.
+
+*A note on notation.* I have written out a few of the arguments in symbols so you can see what follows from what. You might agree with me on every step of the argument and still want to know why you ought to grant me any of the premises in the first place.
+
+I am using classical logic throughout and, in a few places, an extension of it called *modal logic*. Having told you what my program *does*, I might also want to tell you what it *must* do (□) or what it *could* do (◇) given the constraints of the problem.
+
+## i. A conception and its object
+
+*Definition.* You and I might have quite different ideas as to what would constitute a perfect watch. If there were such a thing as *the ideal watch*, we could both be wrong about it. Now suppose I went a step further and said that the very thing which made your watch a better watch than mine was that it more closely resembled that perfect watch. That is the sense in which I am using the word *ideal*.
+
+1. I could tell you exactly what a watch would have to do for me to call it the ideal watch. I have yet to show you that any one watch *could* do all of those things, let alone that there is one which does.
+
+2. Suppose there is such a thing as the ideal watch. Could I ever find out what it was? And supposing I knew, could I make one? I might find the design I have in mind quite useful in working out how to improve my own watch even if I knew I could never build the thing.
+
+*My position.* I do not think there is an ideal anything in the sense given above. You could grant me both propositions and still disagree with me entirely.
+
+Even supposing there were such a standard, how did *my description* of it acquire the authority of the standard itself?
+
+> I can tell you precisely what I mean by the greatest natural number.
+> ⇏ There could be such a number.
+> I can tell you just as precisely why there cannot be one. Whatever natural number you give me, I can add one to it and give you back a larger one.
+
+## ii. Purpose, function, and use
+
+*Distinction.* I could tell you exactly what I wrote a program to do. You might have to run it to find out what it actually does, and I might still have to ask you what you are using it for.
+
+3. You might have to ask me where I live before you could tell me whether I had taken the right road home. How convinced I am that I have taken the right road makes no difference whatsoever to where it goes.
+
+4. If every use of a particular tool to do *X* entails doing *Y*, no amount of care on the part of the user will enable him to do *X* with that tool whilst avoiding *Y*.
+
+*Example.* If every time I use this tool to process a file it has to send a copy to somebody else, how am I supposed to use it to process a file which must never leave my machine?
+
+> I know what a watch is for.
+> ⇏ I know what you want a watch for.
+> You might be trying to catch a train. You might be timing an experiment.
+
+## iii. Perfection, absence, and privation
+
+5. For the absence of a feature to constitute a defect, there has to be some reason why the program ought to have had it in the first place. Even if I could show you that it would have been quite handy, have I established that there is anything wrong with the program for lacking it?
+
+6. Conformity to a specification alone does not establish that I was right to specify everything I did. Where the program and the specification disagree, the fault may lie in either or both.
+
+*Distinction.* That my watch keeps perfect time establishes its perfection in one respect. Even if it were the best watch by every criterion I had specified, I would still have to show you that I had accounted for everything relevant to its goodness as a watch.
+
+Removing a qualification from a statement about perfection does not establish the existence of an unqualified perfection. If I leave out “at keeping time”, have I made a more general statement about my watch or have I just removed the bit which told you what I meant?
+
+*My position.* I think only God is perfect without qualification. God is [not a member of a genus](https://www.newadvent.org/summa/1003.htm#article5), and the likeness of created things to God is [analogical](https://www.newadvent.org/summa/1004.htm#article3). I do not see how it follows that there is an ideal watch which other watches are better for resembling. Even if I granted that this were the best of all possible worlds, it would hardly follow that every part of it was perfect.
+
+> The program does exactly what I asked for.
+> ⇏ The program solves my problem.
+> I asked you to make *Y* twice as fast. The delay I wanted to get rid of occurs before *Y* even starts.
+
+> I can tell you precisely in what respects something is perfect.
+> ⇏ I can tell you what it means for that thing to be perfect without qualification.
+> What have I established by leaving out “at keeping time”?
+
+## iv. Comparison, measurement, and attribution
+
+7. I told you I preferred A to B. You gave A a score of 100 and B a score of 1. Had you given A a score of 2 instead, which bit of what I told you would you have got wrong? Both sets of numbers give you the same *ordinal* ranking, and I have yet to tell you how much I prefer A to B.
+
+*Distinction.* I might be unable to tell you which of two things is better because they are equally good, because they are incomparable in the respects in question, or because I simply do not know.
+
+> On average, the second group took 37% less time to answer my question correctly.
+> ⇏ The second implementation was 37% easier to read.
+> I know where you got the 37% from. Where did you get the unit of readability from? Even if you defined ease as the reciprocal of the *average* time taken, the increase would be nearly 59%.
+
+8. If I asked you whereabouts in your program you had stopped the clock, you might quite understandably think I was querying the accuracy of your timings. I might have been trying to find out whether you had included the time it took to flush the output buffer. If I have to wait for the output and you stopped the clock whilst half of it was still sitting in the buffer, how much use is that timing to me?
+
+Now suppose we go through both programs together and I am quite satisfied that you have measured exactly what I wanted to know, to a far greater degree of accuracy than I could possibly have asked for. How much of the difference in the running times, if any, can we put down to the choice of programming language?
+
+:::
+*Example.* Suppose I pick one of the programs in your benchmarks uniformly at random. Let *A* mean that it finishes in under a second and *B* that it was written in a particular language represented in your benchmarks.
+
+= Pr(*A* | *B*) :: The proportion finishing in under a second amongst those written in that language.
+= Pr(*A*) :: The corresponding proportion amongst all the programs tested.
+
+= Pr(*A* | *B*) > Pr(*A*) ⇏ _*B* made *A* more likely._
+
+Before I go to the trouble of rewriting my program in your language I would quite like to try your algorithm in mine.
+:::
+
+> Programs written in that language were more likely to finish in under a second.
+> ⇏ Using that language made them faster.
+> What if those programmers were the only ones who picked a better algorithm?
+
+## v. Better, best, and optimal
+
+9. A finite, non-empty set with a complete and transitive ranking has at least one best member. There may be several tied for first place. For an infinite set there need be no best member at all.
+
+:::
+Let *x* and *y* range over the natural numbers. How much difference does it make which of us has to go first?
+
+= ∀*x* ∃*y* (*y* > *x*) :: For any *x* you give me, I can give you a larger&nbsp;*y*.
+= ∃*y* ∀*x* (*y* ≥ *x*) :: There is a single *y* at least as large as every *x* you could give me.
+
+In the first case I can always give you *x*&nbsp;+&nbsp;1. In the second, whatever *y* I propose, you can give me *y*&nbsp;+&nbsp;1. For the natural numbers, the first statement is equivalent to the negation of the second.
+
+= ∀*x* ∃*y* (*y* > *x*) ≡ ¬∃*y* ∀*x* (*y* ≥ *x*)
+:::
+
+> Of any two distinct alternatives I can tell you which is better.
+> ⇏ There is a best alternative.
+> Take the natural numbers and let “better” mean “larger”.
+
+*Distinction.* “Nothing is better than A” and “A is at least as good as everything else” need not mean the same thing. Suppose A and B are my only alternatives and they are incomparable. Nothing is better than A. Nothing is better than B either. Both are *maximal*. Neither is *greatest* since neither is at least as good as the other.
+
+Suppose I cannot make any more money by altering any one day of my production schedule. What happens if I alter two days? If I take the schedules which differ from mine by at most one day as my neighbourhood, I have found a *local maximum*. For it to be a *global maximum* there must be no more profitable schedule however much of the week I rearrange.
+
+Now suppose I ask you to pick a real number less than 1. The *least upper bound* is 1, the very number I have just excluded. If I let you pick 1 as well, there is now a maximum. You could still give me a strictly increasing sequence of numbers which converges to ½.
+
+10. My two production schedules differed by £1 in annual profit. By how many hours did they differ on a Friday? For all you know I had to rearrange the entire working week. I could have shown you two schedules which earned me *exactly* the same amount and you would have been none the wiser as to how closely the schedules resembled one another.
+
+## vi. Goods, compromises, and trade-offs
+
+11. I could give you a very good reason for wanting my program to run in half the time and an equally good reason for wanting it to use half the memory. Have I given you any reason to think I can do both at once? And even if I can, ought I to go to the trouble of doing so?
+
+:::
+Let *A* mean that my program meets the time limit and *B* that it meets the memory limit. The diamond (◇) means “it is possible that”, and ∧ means “and”.
+
+= ◇*A* ∧ ◇*B* ⇏ ◇(*A* ∧ *B*)
+
+I can establish the left hand side by showing you two different implementations. On the right I have to show that *one and the same implementation* could satisfy both requirements at once.
+:::
+
+> I can meet the time limit. I can also meet the memory limit.
+> ⇏ I can meet both limits simultaneously.
+> Suppose there are only two possible implementations. The one which meets the time limit uses too much memory, and the one which meets the memory limit takes too long.
+
+*Distinction.* I might be unable to afford both. Alternatively, having the one may preclude having the other by definition. I can tell you what I would do with more money in the former case.
+
+They might even be perfectly feasible together. I have two patches, either of which fixes the bug. If I apply both I introduce another one.
+
+12. Suppose all I am interested in is how long the program takes to run and how much memory it uses. If every possible implementation quicker than mine uses more memory and every one which uses less memory takes longer to run, mine is *Pareto optimal* in those two respects. Now yours runs twice as fast, uses three times as much memory, and is also Pareto optimal. Which one do I use?
+
+*My position.* I see no reason why two things cannot both be objectively good and yet be incompatible with one another. Nor does the fact that I have to choose between them imply that there must be some common unit in which to measure their goodness.
+
+*Distinction.* If I cannot have both goods in the circumstances, they are *incompatible*. If there is no such common unit, they are *incommensurable*. Neither implies the other.
+
+> We agree as to what we would gain and what we would sacrifice in each case.
+> ⇏ We agree as to which sacrifices are worth making.
+> We could agree to the penny on the cost of having Fridays off. You might quite enjoy working Fridays.
+
+## vii. The direction of explanation
+
+*Distinction.* What initially drew my attention to a fact, what justifies my belief in that fact, and what makes that fact true need not be the same thing.
+
+13. You ask me why I think your program is better than mine at doing *X*. I tell you it is closer to the ideal. Now if the only reason I had for saying it was closer to the ideal was that I thought it did *X* better, what have I explained to you? If I can tell you quite independently in what respect it resembles the ideal more closely, I still owe you an explanation as to why resembling it in *that respect* makes it any better at doing *X*.
+
+*Example.* Suppose I am trying to recover a corrupted file. I can tell you exactly why I want my copy to resemble the original, down to the very last bit. How good a file did the original have to be?
+
+14. If my sole reason for including a requirement in a specification is *R*, its subsequent appearance in that specification supplies me with no independent justification for including it.
+
+*Qualification.* I can use the specification to explain why I implemented the requirement. You might have been asking me why I specified it. If somebody has since written a program which relies upon it, I may now have a very good reason for retaining it which I could hardly have given you at the time.
+
+> I can compare two programs without referring to an ideal.
+> ⇏ I have thereby established that there is no ideal.
+> Somebody who disagrees with me could quite consistently say that I know which program is better without knowing what ultimately makes it so.
+
+## viii. Necessity, sufficiency, and ignorance
+
+*Notation.* Let *X* stand for the achievement of my end and *Y* for my use of the proposed means. I am holding the constraints fixed throughout and including the actual case amongst the possible ones. □ means “necessarily” and ◇ means “possibly”.
+
+I am assuming that I can achieve *X* and that I can do *Y*. As we saw earlier, ◇*X*&nbsp;∧&nbsp;◇*Y* leaves open whether I can do both together.
+
+= □(*X* → *Y*) :: *Y* is necessary for *X*. I cannot achieve *X* without doing *Y*.
+= □(*Y* → *X*) :: *Y* is sufficient for *X*. Doing *Y* guarantees that I achieve *X*.
+
+15. If you tell me I *have* to do *Y* to achieve *X*, I can prove you wrong by showing you how I achieved *X* without doing *Y*. If you tell me *all* I have to do is *Y*, I can prove you wrong by showing you that I did *Y* and still failed to achieve *X*. You could be wrong on either count and quite right on the other.
+
+= ¬□(*X* → *Y*) ≡ ◇(*X* ∧ ¬*Y*) :: I can achieve *X* without doing *Y*.
+= ¬□(*Y* → *X*) ≡ ◇(*Y* ∧ ¬*X*) :: I can do *Y* and fail to achieve *X*.
+
+¬ means “not”, ∧ “and”, → “if … then”, and ≡ “is equivalent to”.
+
+16. Even if *Y* is indispensable to the achievement of *X*, my wanting *X* does not settle whether I ought to do *Y*. You might just have given me a very good reason for giving up on *X*.
+
+*Observation.* Asking how to do *Y* and forgetting to mention *X* is quite a different matter from insisting on *Y* after discovering that it prevents *X*.
+
+> I do not know how to do *X* without *Y*.
+> ⇏ It is impossible to do *X* without *Y*.
+> Both have a habit of appearing in the documentation as “*Y* is required”.
+
+## ix. How a means becomes a requirement
+
+17. Describing how desirable it would be to achieve *X* does not in itself establish that doing *Y* will achieve it. I might agree with you entirely as to what the tool ought to do and doubt very much that it will do it.
+
+*Distinction.* “Your program cannot do *X* without *Y*” and “Even if it does, I object to the omission of *Y*” are two different objections.
+
+18. If my only justification for insisting upon *Y* is that it is impossible to achieve *X* without it, demonstrating that it is possible to achieve *X* without *Y* disposes of my justification for insisting upon it.
+
+= (*X* ∧ ¬*Y*) ⇒ ¬□(*X* → *Y*)
+
+The implication (⇒) only goes one way. Proving that I could write such a program would hardly establish that I had written one. In this case you have actually written it. It still differs from my specification. What has become of my reason for calling that difference a *defect*?
+
+*Observation.* “But it says here that your program has to do *Y*.” Who put that in the specification? I did, because I thought you could not do *X* without it. If I think I merely *discovered* that *Y* belonged there, I can quite happily withdraw my first objection and carry on waiting for you to answer the second.
+
+Had I also promised you *Y*, you would have quite a different reason for asking me where it was. You could ask me that knowing perfectly well that *X* was possible without it.
+
+> I cannot run my benchmark for *Y* on your program.
+> ⇏ I cannot compare our programs at doing *X*.
+> Before I wrote that benchmark I was timing how long it took to do *X*. I could always try doing that again.
+
+> I have disposed of your only argument for doing *Y*.
+> ⇏ There is no conceivable reason for doing *Y*.
+> How would I go about demonstrating that you had thought of every possible reason?
+
+## x. Principles, obligations, and consequences
+
+*Distinction.* A principle is a general rule which guides my conduct. I may adopt one because of what I expect adherence to it to achieve. It does not follow that every principle I act upon is a means of achieving some further end.
+
+19. However many times I explain why I ought to do something *if* I want a particular end, I have yet to establish that I ought to want that end. Equally, the existence of an obligation independent of my wants would not establish a single end towards which all my obligations were directed.
+
+20. If I included fidelity in my description of an ideal world because I already thought I ought to keep my word, I cannot appeal to its inclusion as an independent justification for that obligation.
+
+*My position.* Having given somebody my word is in itself a reason for keeping it. Whether it is a *sufficient* reason in the circumstances is a separate question.
+
+*Qualification.* In addition to holding that moral properties are real, I hold that they are irreducible to natural properties. In explaining what makes a watch a good watch I have given you no account of moral goodness.
+
+> I have given you a reason for keeping my promise.
+> ⇏ I have told you what I expect to happen if I break it.
+> I told you something I had *already done*.
+
+## xi. What I am prepared to dispense with
+
+21. Even if I grant you that the end justifies the means, if your defence of *Y* is that it will help me achieve *X*, what grounds have you for thinking it will help? You might give me a very good reason for trying it without being able to guarantee that it will work.
+
+22. Suppose the only justification I have *offered you* for breaking my promise is that I cannot otherwise get the file processed. Before I send it off you show me how to do the whole job locally, in the same time, at no additional cost, and without divulging the contents to anybody. You have disposed of the reason I gave you. You have no need to establish that a promise ought never to be broken.
+
+:::
+Let *P* mean that breaking my word is the only way of processing the file, and *Q* that I am justified in breaking it. Suppose you grant me that *if P, then Q*. We now know that *P* is false.
+
+= (*P* → *Q*) ∧ ¬*P* ⇏ *Q* :: I have failed to establish that I am justified in breaking my word.
+= (*P* → *Q*) ∧ ¬*P* ⇏ ¬*Q* :: Have you established from those same premises that I am unjustified in breaking it?
+
+Drawing the second conclusion would be *denying the antecedent*. Had I said I was justified in breaking my word *only if* there were no other way of processing the file, I would have given you the reverse implication, *Q*&nbsp;→&nbsp;*P*. Then the second conclusion would follow.
+
+How would you know that the only reason I gave you was the only one I had? And even if it were, how would either of us know it was the only one I could possibly have had?
+:::
+
+> I would be justified in breaking my word if that were the only way of processing the file. We can process it locally without breaking my word.
+> ⇏ I am justified in breaking it.
+> What happened to the “if”? Nor does the opposite conclusion follow from those two statements alone.
+
+*Observation.* What I find peculiar is how readily I can be persuaded to dispense with a principle because it gets in the way of achieving my ideal, and how difficult you might find it to persuade me to dispense with a particular means of achieving it for the very same reason.
+
+*Qualification.* An appeal to consequences in defence of a proposal hardly establishes that the person making it is a consequentialist. What I think of a particular ethical doctrine and what I think of the character of somebody who professes it are two quite different matters.
+
+## xii. Understanding, agreement, and dissent
+
+*Distinction.* I can doubt that your proposal would work, object to it even if it did work, or object to the very thing you are trying to achieve. I can also be quite indifferent to your end and still give you good engineering advice.
+
+23. We may agree as to what ought to be done for entirely different reasons. We may agree on every consequence of an action and disagree as to whether we ought to perform it.
+
+24. My being able to explain your objection to your satisfaction entails neither that I share it nor that you can do the same for me. Your failure to do so on this occasion does not establish your incapacity to do so.
+
+*Observation.* I am least likely to bother finding out whether you have understood my reasons when you agree with me.
+
+> You object to my doing *Y*.
+> ⇏ You do not want me to achieve *X*.
+> You may object precisely because you want me to achieve *X*. You may even know that *Y* works and object to my breaking a promise.
+
+## xiii. Belief, desire, and competing wills
+
+25. Incompatible propositions cannot both be true. If one is the negation of the other, they cannot both be false either.
+
+Suppose we are counting how many copies of the file I sent you yesterday. Let *P* mean that I sent exactly one. Here ◇ and □ range over all possible counts.
+
+= ¬◇(*P* ∧ *Q*) :: *Incompatible.* Suppose *Q* means that I sent exactly two copies. Both statements could be false. I might never have sent the file.
+= □(*Q* ↔ ¬*P*) :: *Contradictory.* Now let *Q* mean that I did not send exactly one copy. In every case *Q* is true if and only if *P* is false.
+
+:::
+Let *P* stand for my showing you the file and *W(P)* for my wanting to do so. What happens if I move the negation outside the parentheses?
+
+= *W*(*P*) ∧ *W*(¬*P*) :: I want to show you the file and I want to refrain from showing it to you. My desires conflict.
+= *W*(*P*) ∧ ¬*W*(*P*) :: I want to show you the file and it is false that I want to show it to you. Assuming I mean the same thing by “want” at the same time and in the same respect, I have contradicted myself.
+:::
+
+> I want to refrain from showing you the file.
+> ⇏ It is false that I want to show it to you.
+> How much of a struggle would I have keeping my word if I had no inclination to break it?
+
+26. A reason why I ought to do something need not be what prompted me to want to do it. Nor does my wanting to do it establish that I ought to.
+
+*Observation.* I may have started off wanting to do *Y* and subsequently gone looking for an *X* which would justify it. How convenient for me if I can convince myself that I can achieve *X*, but only by doing *Y*. I need never decide which I want more.
+
+> I want to achieve *X* and I want to do *Y*.
+> ⇏ The only reason I want to do *Y* is to achieve *X*.
+> I might have been looking forward to writing the program myself.
+
+## xiv. Consistency, coherence, and improvement
+
+*Distinction.* I can be inconsistent in my choice of conventions and still have a coherent program. I have quite a different problem if one procedure invalidates an assumption upon which the other relies.
+
+27. An unsuccessful attempt to achieve a particular end can still be rational in the light of what I knew at the time. Two decisions, each justifiable in isolation, may depend upon mutually incompatible assumptions.
+
+*Example.* I have written my procedure on the assumption that it has exclusive use of a particular block of memory until it returns. You have made precisely the same assumption about yours. I call your procedure halfway through mine and only find out on its return that we were both referring to the very same block of memory.
+
+28. Improving part of a program need not improve the whole. Even a proof that I could do no better at implementing *Y* leaves open the possibility of dispensing with *Y* altogether.
+
+> Both procedures do exactly what I intended them to do.
+> ⇏ I can pass the result of the first straight to the second.
+> One returns the length including the terminating zero. The other expects the length without it.
+
+## xv. Is the improvement worth making?
+
+29. An improvement in a particular respect need not constitute an improvement for the purpose in question. Even where it does, it need not be worth making[^blow].
+
+Suppose you have shown me that your sorting procedure is twice as fast as mine. You even went to the trouble of timing it on the five things I have to sort. How often am I sorting them?
+
+If I sort them once on starting the program, how much sooner can I start using it? If I sort five things a few million times a second, I might be quite interested in a copy of your procedure.
+
+Suppose it takes twice as much memory. Can I afford it? Now suppose it costs me absolutely nothing in memory, code size, or any other respect once it is installed. How long will it take me to replace mine and establish that yours works?
+
+*Distinction.* Why your procedure is quicker, what difference that makes to my program, and whether it is worth my while replacing mine are three different questions. I might quite happily use yours if I were starting from scratch.
+
+> Your program would save me time every time I ran it.
+> ⇏ It is worth my while replacing mine.
+> How many times would I have to run it to make up for the afternoon I spent replacing it?
+
+[^blow]: Jonathan Blow once objected to *Doom*’s [linear search](https://github.com/id-Software/DOOM/blob/master/linuxdoom-1.10/w_wad.c#L325-L365) for an asset by name. He later found that the time spent looking up the name was negligible compared with the time spent loading the data. See [*How to Program Independent Games*](https://www.youtube.com/watch?v=JjDsP5n2kSM&t=825s) (2011), [15:55](https://www.youtube.com/watch?v=JjDsP5n2kSM&t=955s) for the comparison and [16:27](https://www.youtube.com/watch?v=JjDsP5n2kSM&t=987s) for the cost of his proposed hash table.
+
+## xvi. Calculation, discovery, and engineering
+
+*Distinction.* The only tool I know how to use, the only tool I am at liberty to use, and the only tool capable of doing the job may be three different answers to three different questions.
+
+30. I went to the trouble of working out how to make as much money as I possibly could, knowing full well that I might never use the schedule I came up with. I wanted to know how much it would cost me to have Fridays off. Whereabouts in my calculation did I establish that I ought to maximize my profit or that it was worth working every Friday for the extra £1 a year?
+
+31. If you asked me what was involved in engineering something, I could give you a fairly detailed account of how I went about it the last time I got it completely wrong. I doubt you would accuse me of having described the ideal engineer. Why would an account of what we do as engineers commit me to there being any one best way of going about it?
+
+*My position.* I take the investigation of alternatives and their trade-offs to be part of the art of engineering. In trying to solve a problem I may discover that I ought to have been solving a different one. How I go about finding that out is itself open to improvement.
+
+> This is the best tool available to me.
+> ⇏ It is adequate for the job.
+> I might be able to demonstrate quite conclusively why it is better than any of the others. They might all corrupt my data.

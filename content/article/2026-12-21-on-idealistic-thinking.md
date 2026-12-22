@@ -3,6 +3,7 @@
 	"title": "The Myth of the Ideal",
 	"description": "On idealistic thinking & the nature of engineering",
 	"slug": "myth-of-the-ideal",
+	"appendix": "myth-of-the-ideal.appendix",
 	"author": "Ginger Bill",
 	"date": "2026-12-22",
 	"categories": [
