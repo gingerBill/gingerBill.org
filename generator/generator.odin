@@ -81,6 +81,7 @@ Archetype :: struct {
 	series:      []string,
 	margins:     string, // "right" (the default) or "both"
 	tables:      string, // "boxed" (the default) or "ruled" (the default with "both" margins)
+	paragraphs:  string, // "spaced" (the default) or "indented"
 	image:       string, // the picture for a link to the article, e.g. "/images/name.png" at 1200x630
 	image_alt:   string, // what that picture shows, for anyone who cannot see it, or else its title is used
 	part:        int,    // where it comes in its series, for parts which share a date
@@ -210,14 +211,15 @@ image_size :: proc(path: string) -> (width, height: int, ok: bool) {
 
 // info is an article or series for a page which is shown with a description when it is linked to, else only the title of the page.
 // url is where the page is, and series what starts its description, if it is part of a series
-write_header :: proc(w: io.Writer, info: union{Archetype, string}, summary := "", url := "", series := "") {
+write_header :: proc(w: io.Writer, info: union{Archetype, string}, abstract := "", url := "", series := "") {
 	SITE :: "https://www.gingerbill.org"
 
 	io.write_string(w, #load("header-01.html", string))
 
 	#partial switch v in info {
 	case Archetype:
-		desc, ellipsis := short_description(v.description if v.description != "" else summary)
+		subtitle := strings.trim_space(v.description)
+		desc, ellipsis := short_description(subtitle if subtitle != "" else abstract)
 
 		// a page with no picture of its own is shown with the logo, and as a small card rather than a large one
 		image := v.image if v.image != "" else "/apple-touch-icon.png"
@@ -227,7 +229,11 @@ write_header :: proc(w: io.Writer, info: union{Archetype, string}, summary := ""
 			alt = v.title if v.image != "" else "gingerBill"
 		}
 
-		fmt.wprintfln(w, `<meta name="description" content="%s%s%s" />`, series, desc, ellipsis)
+		if desc != "" {
+			fmt.wprintfln(w, `<meta name="description" content="%s%s%s" />`, series, desc, ellipsis)
+			fmt.wprintfln(w, `<meta name="twitter:description" content="%s%s%s" />`, series, desc, ellipsis)
+			fmt.wprintfln(w, `<meta property="og:description" content="%s%s%s" />`, series, desc, ellipsis)
+		}
 		if url != "" {
 			fmt.wprintfln(w, `<link rel="canonical" href="%s%s" />`, SITE, url)
 			fmt.wprintfln(w, `<meta property="og:url" content="%s%s" />`, SITE, url)
@@ -239,11 +245,9 @@ write_header :: proc(w: io.Writer, info: union{Archetype, string}, summary := ""
 		fmt.wprintfln(w, `<meta name="twitter:site" content="@TheGingerBill" />`)
 		fmt.wprintfln(w, `<meta name="twitter:creator" content="@TheGingerBill" />`)
 		fmt.wprintfln(w, `<meta name="twitter:title" content="%s" />`, v.title)
-		fmt.wprintfln(w, `<meta name="twitter:description" content="%s%s%s" />`, series, desc, ellipsis)
 		fmt.wprintfln(w, `<meta name="twitter:image" content="%s%s" />`, SITE, image)
 		fmt.wprintfln(w, `<meta name="twitter:image:alt" content="%s" />`, alt)
 		fmt.wprintfln(w, `<meta property="og:title" content="%s" />`, v.title)
-		fmt.wprintfln(w, `<meta property="og:description" content="%s%s%s" />`, series, desc, ellipsis)
 		fmt.wprintfln(w, `<meta property="og:image" content="%s%s" />`, SITE, image)
 		// with its size given, Facebook shows the picture on the first share of a page rather than only after it has fetched it
 		if width, height, ok := image_size(image); ok {
@@ -351,7 +355,7 @@ write_contents :: proc(w: io.Writer, html: string) {
 }
 
 @(require_results)
-build_article :: proc(website: ^Website, fi: os.File_Info, archetype: Archetype, html: string, summary: string) -> bool {
+build_article :: proc(website: ^Website, fi: os.File_Info, archetype: Archetype, html, summary, abstract: string) -> bool {
 	b := strings.builder_make(website.scratch_allocator)
 	w := strings.to_writer(&b)
 
@@ -369,13 +373,14 @@ build_article :: proc(website: ^Website, fi: os.File_Info, archetype: Archetype,
 			series = fmt.aprintf("<!--series-description:%s-->", series_url_name(archetype.series[0], website.scratch_allocator), allocator=website.scratch_allocator)
 		}
 	}
-	write_header(w, archetype, summary, page_url, series)
+	write_header(w, archetype, abstract, page_url, series)
 
 	if archetype.draft {
 		// the pre-push hook looks for this, so that a draft cannot be pushed by mistake
 		io.write_string(w, DRAFT_MARKER+"\n")
 	}
-	fmt.wprintfln(w, `<main class="margins-%s tables-%s"><article class="article-meta">`, archetype.margins, archetype.tables)
+	paragraphs := " paragraphs-indented" if archetype.paragraphs == "indented" else ""
+	fmt.wprintfln(w, `<main class="margins-%s tables-%s%s"><article class="article-meta">`, archetype.margins, archetype.tables, paragraphs)
 	{
 		io.write_string(w, `<header>`+"\n")
 		defer io.write_string(w, `</header>`+"\n")
@@ -869,9 +874,9 @@ handle_article :: proc(website: ^Website, fi: os.File_Info) -> bool {
 	article_html := render_html(&website.scratch_arena, article)
 	article_html  = add_dark_sources(website, article_html)
 
-	summary := render_summary(&website.scratch_arena, article)
+	summary, abstract := render_summary(&website.scratch_arena, article)
 
-	return build_article(website, fi, archetype, article_html, summary)
+	return build_article(website, fi, archetype, article_html, summary, abstract)
 }
 
 // The name of a series as it is in its URL. It is always the allocator's to keep:

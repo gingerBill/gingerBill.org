@@ -78,6 +78,21 @@
 		if (!main) {
 			return;
 		}
+		// Fit the drawings to the text column. On a one-margin page the longest
+		// label determines how far they can all hang left at the same scale.
+		let drawings = main.querySelectorAll(':scope.margins-right figure.hang-left:not(.full-width) svg.wide');
+		function fitDrawings(column) {
+			const HANG = 250, WIDTH = 720, INSET = 16;
+			let left = Infinity;
+			for (let svg of drawings) {
+				if (svg.clientWidth && svg.viewBox.baseVal.width === WIDTH) {
+					left = Math.min(left, svg.getBBox().x);
+				}
+			}
+			if (left === Infinity) return;
+			let scale = Math.min(column.width / (WIDTH - HANG), (column.right - INSET) / (WIDTH - left));
+			main.style.setProperty('--drawing-width', (WIDTH * scale) + 'px');
+		}
 		let queued = false;
 		function stack() {
 			queued = false;
@@ -87,6 +102,7 @@
 
 			// a figure, or its caption, which reaches into a margin takes that room from the notes
 			let column = main.getBoundingClientRect();
+			fitDrawings(column);
 			let reach = column.width/20;
 			let blocked = {left: [], right: []};
 			main.querySelectorAll('figure').forEach(function(figure){

@@ -446,7 +446,23 @@ render_summary_node :: proc(state: ^Render_State, node: ^cm.Node, ev_type: cm.Ev
 }
 
 
-render_summary :: proc(arena: ^virtual.Arena, article: string) -> string {
+// An abstract starts with either a Markdown heading or the site's decorated section.
+is_abstract_heading :: proc(node: ^cm.Node) -> bool {
+	if node == nil {
+		return false
+	}
+	#partial switch node.type {
+	case .Heading:
+		text := node.first_child
+		return text != nil && text.next == nil && text.type == .Text && string(text.data[:text.len]) == "Abstract"
+	case .HTML_Block:
+		block := strings.trim_space(string(node.data[:node.len]))
+		return strings.has_prefix(block, `<section class="abstract"`) && !strings.contains(block, "</section>")
+	}
+	return false
+}
+
+render_summary :: proc(arena: ^virtual.Arena, article: string) -> (summary, abstract: string) {
 	options := CMARK_OPTIONS - {.Smart}
 
 	p := cm.parser_new(options)
@@ -464,6 +480,9 @@ render_summary :: proc(arena: ^virtual.Arena, article: string) -> string {
 	iter := cm.iter_new(root)
 	defer cm.iter_free(iter)
 
+	// Keep the whole summary for RSS. Only the opening sentence on the first
+	// line of an abstract can stand in for a missing subtitle on a link.
+	start := -1
 	for {
 		ev_type := cm.iter_next(iter)
 		if ev_type == .Done {
@@ -471,10 +490,23 @@ render_summary :: proc(arena: ^virtual.Arena, article: string) -> string {
 		}
 
 		curr := cm.iter_get_node(iter)
+		if curr.type == .Paragraph && ev_type == .Enter && curr.parent == root && is_abstract_heading(curr.prev) {
+			start = len(buf.buf)
+		} else if start >= 0 && (curr.type == .Paragraph || curr.type == .Soft_Break || curr.type == .Line_Break) {
+			line := strings.trim_space(strings.to_string(buf)[start:])
+			for i in 1..<len(line) {
+				if line[i] == ' ' && strings.index_byte(".?!", line[i-1]) >= 0 {
+					line = line[:i]
+					break
+				}
+			}
+			abstract, _ = strings.remove_all(line, "\u2060")
+			start = -1
+		}
 		render_summary_node(&state, curr, ev_type)
 	}
 
 	// the word joiner which keeps the number of a margin note on the line of the word before it
-	summary, _ := strings.remove_all(strings.to_string(buf), "\u2060")
-	return summary
+	summary, _ = strings.remove_all(strings.to_string(buf), "\u2060")
+	return
 }
