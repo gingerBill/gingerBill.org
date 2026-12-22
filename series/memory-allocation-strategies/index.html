@@ -11,6 +11,8 @@
 	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5" />
 	<meta name="msapplication-TileColor" content="#da532c" />
 	<meta name="theme-color" content="#fd8000" /><meta name="description" content="A series in 8 parts" />
+<meta name="twitter:description" content="A series in 8 parts" />
+<meta property="og:description" content="A series in 8 parts" />
 <link rel="canonical" href="https://www.gingerbill.org/series/memory-allocation-strategies/" />
 <meta property="og:url" content="https://www.gingerbill.org/series/memory-allocation-strategies/" />
 <meta property="og:site_name" content="gingerBill" />
@@ -19,11 +21,9 @@
 <meta name="twitter:site" content="@TheGingerBill" />
 <meta name="twitter:creator" content="@TheGingerBill" />
 <meta name="twitter:title" content="Memory Allocation Strategies" />
-<meta name="twitter:description" content="A series in 8 parts" />
 <meta name="twitter:image" content="https://www.gingerbill.org/images/memory-allocation-strategies.jpg" />
 <meta name="twitter:image:alt" content="Memory Allocation Strategies" />
 <meta property="og:title" content="Memory Allocation Strategies" />
-<meta property="og:description" content="A series in 8 parts" />
 <meta property="og:image" content="https://www.gingerbill.org/images/memory-allocation-strategies.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -35,7 +35,7 @@
 	<link rel="preload" href="/font/etbb/ETbb-Regular.woff2" as="font" type="font/woff2" crossorigin />
 	<link rel="preload" href="/font/etbb/ETbb-Italic-OsF.woff2" as="font" type="font/woff2" crossorigin />
 	<link rel="stylesheet" href="/css/normalize.css" />
-	<link rel="stylesheet" href="/css/style.css?v=37" />
+	<link rel="stylesheet" href="/css/style.css?v=41" />
 	<script type="module" blocking="render" src="/js/justif.js" data-justif-selector=":is(p, li, dd, blockquote, figcaption):not(td *, nav *)"></script>
 	<script>
 		// justif.js leaves the padding of inline code that ends a line out of the line's width;
@@ -65,7 +65,8 @@
 			<li><a href="/article/index.xml">Subscribe</a></li>
 		</ul>
 	</nav>
-</header><div class="hero"><img src="/images/memory-allocation-strategies-wide.jpg" alt="" style="object-position: 50% 70%"><div class="title"><h1>Memory Allocation Strategies</h1>
+</header>
+<div class="hero"><img src="/images/memory-allocation-strategies-wide.jpg" alt="" style="object-position: 50% 70%"><div class="title"><h1>Memory Allocation Strategies</h1>
 <p class="series-count">A series in 8 parts</p></div><p class="credit">Jan Davidsz. de Heem, <em>Still Life with Books and a Violin</em>, 1628</p></div>
 
 <ul class="series">
@@ -159,6 +160,21 @@
 		if (!main) {
 			return;
 		}
+		// Fit the drawings to the text column. On a one-margin page the longest
+		// label determines how far they can all hang left at the same scale.
+		let drawings = main.querySelectorAll(':scope.margins-right figure.hang-left:not(.full-width) svg.wide');
+		function fitDrawings(column) {
+			const HANG = 250, WIDTH = 720, INSET = 16;
+			let left = Infinity;
+			for (let svg of drawings) {
+				if (svg.clientWidth && svg.viewBox.baseVal.width === WIDTH) {
+					left = Math.min(left, svg.getBBox().x);
+				}
+			}
+			if (left === Infinity) return;
+			let scale = Math.min(column.width / (WIDTH - HANG), (column.right - INSET) / (WIDTH - left));
+			main.style.setProperty('--drawing-width', (WIDTH * scale) + 'px');
+		}
 		let queued = false;
 		function stack() {
 			queued = false;
@@ -168,6 +184,7 @@
 
 			// a figure, or its caption, which reaches into a margin takes that room from the notes
 			let column = main.getBoundingClientRect();
+			fitDrawings(column);
 			let reach = column.width/20;
 			let blocked = {left: [], right: []};
 			main.querySelectorAll('figure').forEach(function(figure){

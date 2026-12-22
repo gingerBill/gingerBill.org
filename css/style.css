@@ -208,6 +208,74 @@ body > header nav {
   font-weight: 600;
 }
 
+section.abstract {
+  margin: 1.65rem 0 1.25rem;
+}
+section.abstract h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9em;
+  font-size: 1.13rem;
+  line-height: 1.3;
+  font-style: normal;
+  font-variant: small-caps;
+  letter-spacing: 0.1em;
+  margin: 0 0 0.82em;
+}
+main section.abstract p {
+  font-size: 1.09375rem;
+  line-height: 1.46rem;
+  margin: 0 4.5%;
+}
+section.abstract p + p {
+  text-indent: 1.55em;
+}
+.abstract-end {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 0.72rem;
+  opacity: 0.77;
+}
+/* Mirror the stem and the tapered rule on either side of the heading and leaf. */
+@supports (mask-image: url("")) {
+  .abstract h2::before, .abstract h2::after,
+  .abstract-end::before, .abstract-end::after {
+    content: "";
+    flex: 1;
+    background: currentColor;
+    print-color-adjust: exact;
+  }
+  .abstract h2::before, .abstract h2::after {
+    height: 1.47rem;
+    max-width: 16.065rem;
+    mask: url("/images/abstract-stem.svg") center / contain no-repeat;
+    opacity: 0.77;
+  }
+  .abstract-end::before, .abstract-end::after {
+    height: 26px;
+    mask: url("/images/abstract-rule.svg") center / 100% 100% no-repeat;
+  }
+  .abstract h2::after, .abstract-end::after {
+    transform: scaleX(-1);
+  }
+}
+@media (max-width: 600px) {
+  main section.abstract p {
+    margin-inline: 0;
+  }
+}
+@media (max-width: 560px) {
+  section.abstract h2 {
+    gap: 0.65em;
+  }
+  .abstract h2::before, .abstract h2::after {
+    mask-image: url("/images/abstract-stem-small.svg");
+  }
+}
+
 footer {
   margin: 1em 0 0;
   padding: 1em 0 2em 0;
@@ -383,6 +451,16 @@ a.direct {
 
 main p:not(:last-child) {
   margin: 0 0 1em;
+}
+
+/* Within a run of prose the indent takes the place of the space between
+   paragraphs. The first paragraph after a heading or a figure sets flush. */
+main.paragraphs-indented > article > p:has(+ p) {
+  margin-bottom: 0;
+}
+main.paragraphs-indented > article > p + p {
+  margin-top: 0;
+  text-indent: 1.55em;
 }
 
 main ul, main ol {
@@ -1267,6 +1345,27 @@ aside.detail > :last-child {
   /* back under the text (22/122) */
   figure.hang-left figcaption {
     margin-left: 18%;
+  }
+  /* On an ordinary article only the drawing hangs left. Its caption uses
+     the same column as the notes. stackSidenotes fits the drawing to the
+     space available and keeps the notes clear of the caption. */
+  main.margins-right figure.hang-left:not(.full-width) {
+    position: relative;
+    width: 100%;
+    margin-left: 0;
+  }
+  main.margins-right figure.hang-left:not(.full-width) svg.wide {
+    width: var(--drawing-width, 122%);
+    margin-left: calc(100% - var(--drawing-width, 122%));
+  }
+  main.margins-right figure.hang-left:not(.full-width) figcaption {
+    position: absolute;
+    left: 105%;
+    bottom: 0;
+    width: 40%;
+    margin: 0;
+    font-size: 1.109375rem;
+    line-height: 1.2;
   }
   /* a figure with no labels to hang reaches across the margin on the right instead
      (to the right edge of the notes, at 145%), and only a little to the left of the
