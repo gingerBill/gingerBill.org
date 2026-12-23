@@ -97,7 +97,7 @@ Both sets of numbers satisfy everything I have told you so far. They even give m
 
 Now if all you wanted to know was which of the three I would pick given the choice, why would you even care which row you used? Provided I pick the fruit I prefer, an *ordinal* utility function is perfectly adequate for the job. But if you wanted to know whether I preferred apples to bananas *twice as much*[^strength] as I preferred bananas to coconuts, what have I told you which would allow you to pick one row over the other?
 
-[^strength]: For an example of where this matters, see [Abdellaoui, Barrios, and Wakker (2007), §5.2](https://personal.eur.nl/wakker/pdfspubld/07.1mocawa.pdf#page=10). In one of their experiments they assume that if I judge two preferences to be equally strong, the corresponding differences in utility are equal.
+[^strength]: For an example of where this matters, see [Abdellaoui, Barrios, and Wakker (2007), §5.2](https://personal.eur.nl/wakker/pdfspubld/07.1mocawa.pdf#page=10). Their strength-of-preference method assumes that if I judge two preferences to be equally strong, the corresponding differences in utility are equal.
 
 It might seem that my problem here is that I have too many rows to choose from. Can I always come up with even *one* such row?
 
@@ -264,7 +264,7 @@ I am right-handed. It may simply be more convenient for me to pick up the bottle
 
 You have gone to great lengths to ensure that the two *objects* are identical. As far as quenching my thirst is concerned, I am quite happy to grant you that the *outcome* is the same in either case. Have you gone to the same lengths to ensure that the two *actions* available to me are equally convenient[^edwards-bottles]?
 
-[^edwards-bottles]: Jonathan Edwards puts it quite succinctly in [*Freedom of the Will*, II.VI](https://ccel.org/ccel/edwards/will/will.iii.vi.html). "In such a case, choosing the thing taken, and choosing to take, are diverse".
+[^edwards-bottles]: As Jonathan Edwards puts it in [*Freedom of the Will*, II.VI](https://ccel.org/ccel/edwards/will/will.iii.vi.html), "choosing the thing taken, and choosing to take, are diverse".
 
 Let \\(E\\) mean that I picked up the bottle on the right, and \\(I_o\\) that I was indifferent as to which bottle you handed me.
 
@@ -325,7 +325,7 @@ What is it about an attribute or relation which makes it quantitative, independe
 
 Are there necessary and sufficient structural conditions which distinguish a merely ordered property from a quantitative one[^ordinal-quantity]? If so, what are they?
 
-[^ordinal-quantity]: The *International Vocabulary of Metrology* uses the term [*ordinal quantity*](https://jcgm.bipm.org/vim/en/1.26.html) and points out that neither differences nor ratios of such quantities have any physical meaning. What else would have to be true of the property itself before I could say *how much more*, or even *how many times as much*?
+[^ordinal-quantity]: The *International Vocabulary of Metrology* uses the term [*ordinal quantity*](https://jcgm.bipm.org/vim/en/1.26.html) and even speaks of ordering such quantities according to their *magnitude*. I am using the word *magnitude* in a stronger sense here. Having established which of two things is greater, what else would have to be true of the property itself before I could say *how much greater*?
 
 ### II. The Particular Question of Human Preferences
 
@@ -371,7 +371,9 @@ Even if I could account for every last one of those alterations, I might still h
 
 Suppose you and I had independently devised two quite different ways of measuring what we both took to be the same property. How would we establish that we were in fact measuring the same thing?
 
-I would be particularly interested in an example where somebody had good reason to doubt that a particular property was quantitative in the first place. How did they go about establishing that it was? What would they have had to observe to convince them otherwise?
+I would be particularly interested in an example where somebody had good reason to doubt that a particular property was quantitative in the first place. How did they go about establishing that it was? What could they have observed which would have convinced them otherwise[^loudness]?
+
+[^loudness]: For an idea of the sort of test I have in mind, see [Steingrimsson and Luce (2005)](https://doi.org/10.1016/j.jmp.2005.03.003). They worked out how certain judgements of loudness would have to agree with one another if their model were correct, and then asked people to make those judgements.
 
 <div class="fleuron">&#10086;</div>
 
