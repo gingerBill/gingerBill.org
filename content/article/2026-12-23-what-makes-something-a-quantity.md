@@ -9,7 +9,9 @@
 		"philosophy",
 		"metrology",
 		"economics"
-	]
+	],
+	"image": "/images/what-makes-something-a-quantity.jpg",
+	"image_alt": "Order does not imply magnitude, written in white with an orange crossed-out implication arrow over Johannes Vermeer’s painting Woman Holding a Balance."
 }
 ---
 
