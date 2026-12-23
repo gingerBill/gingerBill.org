@@ -31,6 +31,7 @@ Website :: struct {
 	scratch_allocator: runtime.Allocator,
 
 	articles: [dynamic]Article,
+	article_pages: map[string]string, // path to the HTML, including drafts, until the series links are filled in
 
 	aliases: map[string]string,
 
@@ -470,19 +471,12 @@ build_article :: proc(website: ^Website, fi: os.File_Info, archetype: Archetype,
 
 	write_footer(w)
 
-	path := fmt.aprintf(PUBLIC_PREFIX+"/article/%04d/%02d/%02d/%s/index.html", archetype.year, archetype.month, archetype.day, archetype.slug, allocator=website.scratch_allocator)
+	path := fmt.aprintf("%s%sindex.html", PUBLIC_PREFIX, page_url, allocator=website.perm_allocator)
+	website.article_pages[path] = strings.clone(strings.to_string(b), website.perm_allocator)
 	if archetype.draft {
-		// A draft is only a page to read locally. It is not an article yet, so it is in no list,
-		// feed or series, and the page it would have as an article is removed if it was ever built
-		_ = os.remove(path)
-		path = fmt.aprintf(PUBLIC_PREFIX+"/draft/%s/index.html", archetype.slug, allocator=website.scratch_allocator)
-		dir, _ := os.split_path(path)
-		_ = os.make_directory_all(dir)
 		fmt.println("[draft]   ", path[len(PUBLIC_PREFIX):len(path)-len("index.html")])
-		return os.write_entire_file(path, strings.to_string(b)) == nil
+		return true
 	}
-	dir, _ := os.split_path(path)
-	_ = os.make_directory_all(dir)
 
 	url := path[len(PUBLIC_PREFIX):]
 	article := add_article(website, url, archetype, summary)
@@ -511,7 +505,7 @@ build_article :: proc(website: ^Website, fi: os.File_Info, archetype: Archetype,
 		append(&s.articles, article)
 	}
 
-	return os.write_entire_file(path, strings.to_string(b)) == nil
+	return true
 }
 
 
@@ -883,7 +877,10 @@ handle_article :: proc(website: ^Website, fi: os.File_Info) -> bool {
 	}
 
 	archetype: Archetype
-	json.unmarshal_string(text[:archetype_end], &archetype, .JSON5, website.scratch_allocator)
+	if err := json.unmarshal_string(text[:archetype_end], &archetype, .JSON5, website.scratch_allocator); err != nil {
+		fmt.eprintfln("Invalid article metadata in %q: %v", fi.name, err)
+		return false
+	}
 	validate_archetype(&archetype, website.scratch_allocator) or_return
 
 	article := strings.trim_space(text[archetype_end+len(archetype_end_text):])
@@ -1147,8 +1144,6 @@ handle_articles :: proc(website: ^Website, path: string) -> bool {
 		fmt.eprintfln("Could not read %q: %v", path, err)
 		return false
 	}
-
-	// os.remove_all(PUBLIC_PREFIX+"/article")
 
 	for f in files {
 		if !handle_article(website, f) {
@@ -1470,11 +1465,6 @@ build_series :: proc(website: ^Website, name: string, series: ^Series) -> bool {
 	// which are filled in here with the part that it is and the parts on either side of it
 	for article, i in series.articles {
 		path := fmt.aprintf("%s%sindex.html", PUBLIC_PREFIX, article.url, allocator=website.scratch_allocator)
-		data, err := os.read_entire_file(path, website.scratch_allocator)
-		if err != nil {
-			continue
-		}
-
 		nb := strings.builder_make(website.scratch_allocator)
 		nw := strings.to_writer(&nb)
 		io.write_string(nw, `<nav class="series-nav">`)
@@ -1488,7 +1478,7 @@ build_series :: proc(website: ^Website, name: string, series: ^Series) -> bool {
 		}
 		io.write_string(nw, `</nav>`)
 
-		page := string(data)
+		page := website.article_pages[path]
 		page, _ = strings.replace_all(page,
 			fmt.aprintf("<!--series-part:%s-->Series:", series.url_name, allocator=website.scratch_allocator),
 			fmt.aprintf("Part %d of", part_of(article, i, prefaces), allocator=website.scratch_allocator),
@@ -1504,7 +1494,7 @@ build_series :: proc(website: ^Website, name: string, series: ^Series) -> bool {
 			strings.to_string(nb),
 			website.scratch_allocator,
 		)
-		_ = os.write_entire_file(path, page)
+		website.article_pages[path] = strings.clone(page, website.perm_allocator)
 	}
 
 	// each part is set like a line of a contents page, with the picture for its link beside it if it has one
@@ -1557,6 +1547,7 @@ main :: proc() {
 	defer virtual.arena_destroy(&website.scratch_arena)
 
 	website.articles.allocator = website.perm_allocator
+	website.article_pages.allocator = website.perm_allocator
 	website.aliases.allocator  = website.perm_allocator
 	website.series.allocator   = website.perm_allocator
 
@@ -1570,14 +1561,23 @@ main :: proc() {
 		os.exit(1)
 	}
 
-	_ = build_home(&website)
-	_ = build_404(&website)
+	if !build_home(&website) || !build_404(&website) {
+		fmt.eprintln("Failed to build the home page or 404 page")
+		os.exit(1)
+	}
 
 	for from, to in website.aliases {
 		_ = build_alias(&website, from, to)
 	}
 
 	for name, series in website.series {
-		_ = build_series(&website, name, series)
+		if !build_series(&website, name, series) {
+			fmt.eprintfln("Failed to build series %q", name)
+			os.exit(1)
+		}
+	}
+
+	if !write_article_pages(&website) {
+		os.exit(1)
 	}
 }
