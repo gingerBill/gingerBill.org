@@ -59,6 +59,10 @@
 <h1>Articles</h1>
 
 <ul class="articles">
+	<li><a href="/article/2026/12/23/what-makes-something-a-quantity/">What Makes Something a Quantity?</a>
+<p class="description">An open enquiry into the nature of measurement and human preferences</p>
+<p class="date">2026-12-23</p>
+</li>
 	<li><a href="/article/2026/12/22/myth-of-the-ideal/">The Myth of the Ideal</a>
 <p class="description">On idealistic thinking & the nature of engineering</p>
 <p class="date">2026-12-22</p>
@@ -255,12 +259,28 @@
 	// which is kept in /js/katex/: version 0.19.1, with its fonts as .woff2 only
 	(function setMathematics(){
 		let main = document.getElementsByTagName('main')[0];
-		if (!main || !/\$\$|\\\[|\\\(/.test(main.textContent)) {
+		let hasMath = /\$\$|\\\[|\\\(/;
+		if (!main || !hasMath.test(main.textContent)) {
 			return;
 		}
+
+		// The deferred justif.js module can set the lines before KaTeX arrives.
+		// Keep the TeX intact until we can measure the typeset expressions.
+		let justif = document.querySelector('script[data-justif-selector]');
+		let pending = [];
+		if (justif) {
+			for (let el of main.querySelectorAll(justif.dataset.justifSelector)) {
+				if (!hasMath.test(el.textContent)) continue;
+				el.classList.add('math-pending');
+				pending.push(el);
+			}
+			justif.dataset.justifSelector += ':not(.math-pending)';
+		}
+
 		let style = document.createElement('link');
 		style.rel  = 'stylesheet';
 		style.href = '/js/katex/katex.min.css';
+		let styled = new Promise(resolve => { style.onload = style.onerror = resolve; });
 		document.head.appendChild(style);
 
 		// the 2 scripts are run in the order they are added, and the second of them finds the mathematics
@@ -270,7 +290,8 @@
 		render.src   = '/js/katex/auto-render.min.js';
 		katex.async  = false;
 		render.async = false;
-		render.onload = function(){
+		render.onload = async function(){
+			await styled;
 			renderMathInElement(main, {
 				delimiters: [
 					{left: '$$',  right: '$$',  display: true},
@@ -279,6 +300,14 @@
 				],
 				throwOnError: false,
 			});
+			if (pending.length) {
+				// Measure each inline expression as one box, including its internal spacing.
+				for (let formula of main.querySelectorAll(':not(.katex-display) > .katex')) {
+					formula.style.display = 'inline-block';
+				}
+				for (let el of pending) el.classList.remove('math-pending');
+				window.justif?.reconfigure();
+			}
 		};
 		document.head.appendChild(katex);
 		document.head.appendChild(render);

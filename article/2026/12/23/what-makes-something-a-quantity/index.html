@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en-gb">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+	<link rel="manifest" href="/site.webmanifest" />
+	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5" />
+	<meta name="msapplication-TileColor" content="#da532c" />
+	<meta name="theme-color" content="#fd8000" /><meta name="description" content="An open enquiry into the nature of measurement and human preferences" />
+<meta name="twitter:description" content="An open enquiry into the nature of measurement and human preferences" />
+<meta property="og:description" content="An open enquiry into the nature of measurement and human preferences" />
+<link rel="canonical" href="https://www.gingerbill.org/article/2026/12/23/what-makes-something-a-quantity/" />
+<meta property="og:url" content="https://www.gingerbill.org/article/2026/12/23/what-makes-something-a-quantity/" />
+<meta property="og:site_name" content="gingerBill" />
+<meta property="og:locale" content="en_GB" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:site" content="@TheGingerBill" />
+<meta name="twitter:creator" content="@TheGingerBill" />
+<meta name="twitter:title" content="What Makes Something a Quantity?" />
+<meta name="twitter:image" content="https://www.gingerbill.org/apple-touch-icon.png" />
+<meta name="twitter:image:alt" content="gingerBill" />
+<meta property="og:title" content="What Makes Something a Quantity?" />
+<meta property="og:image" content="https://www.gingerbill.org/apple-touch-icon.png" />
+<meta property="og:image:width" content="180" />
+<meta property="og:image:height" content="180" />
+<meta property="og:image:alt" content="gingerBill" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-23" />
+ <title>What Makes Something a Quantity? - gingerBill</title>
+	<!-- every page sets text in ET Book's roman and italic, and justif.js sets the lines again
+	     once a font arrives, so fetching these with the stylesheet saves setting them twice -->
+	<link rel="preload" href="/font/etbb/ETbb-Regular.woff2" as="font" type="font/woff2" crossorigin />
+	<link rel="preload" href="/font/etbb/ETbb-Italic-OsF.woff2" as="font" type="font/woff2" crossorigin />
+	<link rel="stylesheet" href="/css/normalize.css" />
+	<link rel="stylesheet" href="/css/style.css?v=42" />
+	<script type="module" blocking="render" src="/js/justif.js" data-justif-selector=":is(p, li, dd, blockquote, figcaption):not(td *, nav *)"></script>
+	<script>
+		// justif.js leaves the padding of inline code that ends a line out of the line's width;
+		// Firefox then wraps that line and justif.js stretches it, so leave those to the browser
+		if (/\bGecko\/\d/.test(navigator.userAgent) && CSS.supports('selector(:has(a))')) {
+			let justif = document.querySelector('script[data-justif-selector]');
+			justif.dataset.justifSelector += ':not(:has(code))';
+		}
+	</script>
+	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-67516878-1"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('js', new Date());
+
+		gtag('config', 'UA-67516878-1');
+	</script>
+</head>
+<body>
+<!-- <div class="wrapper"> -->
+<header>
+	<nav>
+		<h1 id="logo"><a href="/"><span class="ginger">ginger</span>Bill</a></h1>
+		<ul class="menu">
+			<li><a href="/article/">Articles</a></li>
+			<li><a href="https://odin-lang.org">Odin</a></li>
+			<li><a href="/article/index.xml">Subscribe</a></li>
+		</ul>
+	</nav>
+</header>
+<main class="margins-right tables-boxed"><article class="article-meta">
+<header>
+<h1>What Makes Something a Quantity?</h1>
+
+<h2>An open enquiry into the nature of measurement and human preferences</h2>
+
+<div class="info" id="article-info">
+<p><span class="date">2026-12-23</span></p>
+<p class="print-url">www.gingerbill.org/article/2026/12/23/what-makes-something-a-quantity/</p>
+</div>
+</header>
+<p>Dear Philosophers, Microeconomists, &amp; Metrologists,</p>
+<p>I have been trying to find answers to a few related questions for quite some time now. Considering the variety of backgrounds of the people who read my articles, I thought I might as well ask here.</p>
+<p>For those of you who would prefer to get straight to the point, I have <a href="#questions">listed the questions at the end</a>.</p>
+<h2 id="heading-2-1">What Makes Something Quantitative?</h2/>
+<p>I have very little difficulty understanding what somebody means when they tell me that one piece of wood is twice as long as another.⁠<label class="sidenote-number" tabindex="0"><sup>1</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">1</span> I could measure the same piece of wood a dozen times with a badly calibrated rule and get precisely the same wrong answer each time. See the distinction between <a href="https://jcgm.bipm.org/vim/en/2.15.html">precision</a>, <a href="https://jcgm.bipm.org/vim/en/2.16.html">error</a>, and <a href="https://jcgm.bipm.org/vim/en/2.26.html">uncertainty</a> in the <em>International Vocabulary of Metrology</em>.</span> What I have had a lot more difficulty trying to understand is what it is about length in the first place which allows me to make such a statement.</p>
+<p>Suppose I asked you which pigment had been used in a particular painting. You could give me a perfectly good answer to that question without telling me how much of the pigment had been used. Both questions concern physical properties of the painting. I could even give each of the pigments a number if I wanted to.</p>
+<p>Now all I have done in numbering the pigments is classify them. What about properties which admit of degrees? I could tell you which of two patches of paint looked the redder to me. What else would I have to be able to tell you before I could say <em>how much</em> redder one looked than the other?</p>
+<p>Suppose you gave me another two patches of paint and I told you that there was a greater difference in redness between the first two than between the last two. This time I have put the <em>differences</em> in order. Under what circumstances, if any, could you work out <em>how much</em> redder one patch looked to me than another by asking me a whole series of questions of this sort?</p>
+<h2 id="heading-2-2">Does a Preference Have a Magnitude?</h2/>
+<p>One of the reasons I started looking into this in the first place was that I was trying to understand something quite fundamental to microeconomics.</p>
+<p>Suppose I told you that I preferred apples to bananas. If I were feeling particularly mathematical I could write the following, where A and B stand for apples and bananas respectively.</p>
+<div>$$
+A \succ B
+$$</div>
+<p>All I mean by \(A \succ B\) is that I strictly prefer A to B. I could also tell you that I prefer bananas to coconuts (C) and apples to coconuts. You may have wondered why I bothered telling you the last bit. Had I already told you that my preferences were <em>transitive</em>, I could have saved myself the trouble.</p>
+<div>$$
+(A \succ B \land B \succ C) \Rightarrow A \succ C
+$$</div>
+<p>Had I left it at the first two comparisons, what grounds would you have had for assuming that my preferences were transitive?⁠<label class="sidenote-number" tabindex="0"><sup>2</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">2</span> I would consider myself irrational if, under identical circumstances, I strictly preferred A to B, B to C, and C to A. Whether my preferences <em>ought</em> to be transitive and whether they actually <em>are</em> transitive are two entirely different questions.</span> As it happens, I have told you which I prefer out of every pair, so you can put all three in order without having to make that assumption. So far all I have given you is an <em>ordinal</em> ranking of the fruit.</p>
+<p>Now suppose I told you that I preferred apples to bananas more strongly than I preferred bananas to coconuts. I could just as easily have told you it was the other way round without having to change the order of the fruit. So what extra information have I given you?</p>
+<p>Previously I was comparing apples with bananas and bananas with coconuts. This time I am comparing my <em>preference</em> for apples over bananas with my <em>preference</em> for bananas over coconuts. If I use \(\succ_s\) to mean “is a stronger preference than”, I could write what I have just told you as follows.</p>
+<div>$$
+(A,B) \succ_s (B,C)
+$$</div>
+<p>Have I done anything more than put two of my preferences in order? And if I can tell you which of the two is the stronger, does it follow that either of them possesses a <em>magnitude</em>?</p>
+<p>I am only asking about my own preferences here. I have enough difficulty trying to understand what it would mean to compare the strengths of two of my preferences without having to compare either of them with yours.⁠<label class="sidenote-number" tabindex="0"><sup>3</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">3</span> Even granting each of us a cardinal <em>intrapersonal</em> utility scale, what reason have I to believe that a unit on my scale corresponds to a unit on yours? See Amartya Sen, <a href="https://www.sciencedirect.com/science/chapter/edited-volume/abs/pii/B9780121188504500163"><em>Interpersonal Comparisons of Welfare</em> (1979)</a>.</span></p>
+<p>Suppose you had convinced me that the strength of my preference for apples over bananas was indeed a quantity. I would still have another question. Why should I be able to arrive at that quantity by assigning a number to the apple, assigning another number to the banana, and <em>subtracting one from the other</em>?⁠<label class="sidenote-number" tabindex="0"><sup>4</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">4</span> E. H. Phelps Brown raised this objection <a href="https://doi.org/10.2307/2967552">in 1934</a>, pp. 67–69. His suggestion of using <a href="https://hope.econ.duke.edu/sites/hope.econ.duke.edu/files/Moscati_How_Cardinal_Utility_%20FINAL_July%202013.pdf#page=13">words instead of numbers</a> makes it a lot less tempting to add them together.</span></p>
+<p>Consider what I would be committing myself to if I said I could do this for every pair using the same three numbers throughout. If the strength of my preference for A over B were \(u(A)-u(B)\), and that for B over C were \(u(B)-u(C)\), what would happen if I added the two together?</p>
+<div>$$
+[u(A) - u(B)] + [u(B) - u(C)] = u(A) - u(C)
+$$</div>
+<p>I know why the two bananas cancel out. What I would like to know is why the strength of my preference for apples over coconuts ought to be the <em>sum</em>⁠<label class="sidenote-number" tabindex="0"><sup>5</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">5</span> Paul Samuelson makes this assumption explicit in <a href="https://doi.org/10.2307/2967540">equation (15), p. 68 (1938)</a>, and questions how plausible it is on p. 70.</span> of the strengths of the other two preferences.⁠<label class="sidenote-number" tabindex="0"><sup>6</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">6</span> See also <a href="https://suppescorpus.stanford.edu/sites/g/files/sbiybj32751/files/media/file/an_axiomatization_utility_based_notion_of_utility_differences_11_1.pdf">Patrick Suppes and Muriel Winet (1955)</a> for an axiomatization of utility in terms of utility differences. What grounds have I for believing that my preferences satisfy those axioms?</span></p>
+<p>Let us assume considerably less for the sake of argument. All I ask of the numbers you assign to the fruit is that they put the fruit in the order I gave you earlier and that the larger of the two arithmetic differences corresponds to the stronger of the two preferences. Which of the following would you have given me?</p>
+<div>$$
+\begin{array}{c|rrr}
+  & A & B & C \\ \hline
+u & 3 & 1 & 0 \\
+v & 10 & 1 & 0
+\end{array}
+$$</div>
+<p>Both sets of numbers satisfy everything I have told you so far. They even give me the same ordering of <em>all the differences</em> between the numbers. Yet in the first row the difference between A and B is twice that between B and C, whilst in the second it is nine times as much.</p>
+<p>Now if all you wanted to know was which of the three I would pick given the choice, why would you even care which row you used? Provided I pick the fruit I prefer, an <em>ordinal</em> utility function is perfectly adequate for the job. But if you wanted to know whether I preferred apples to bananas <em>twice as much</em>⁠<label class="sidenote-number" tabindex="0"><sup>7</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">7</span> For an example of where this matters, see <a href="https://personal.eur.nl/wakker/pdfspubld/07.1mocawa.pdf#page=10">Abdellaoui, Barrios, and Wakker (2007), §5.2</a>. In one of their experiments they assume that if I judge two preferences to be equally strong, the corresponding differences in utility are equal.</span> as I preferred bananas to coconuts, what have I told you which would allow you to pick one row over the other?</p>
+<p>It might seem that my problem here is that I have too many rows to choose from. Can I always come up with even <em>one</em> such row?</p>
+<p>Let us start again, this time with apples, bananas, coconuts, and dates (D), in that order of preference. Suppose I also told you the following.⁠<label class="sidenote-number" tabindex="0"><sup>8</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">8</span> I have taken the two comparisons needed here from Georgios Gerasimou, <a href="https://georgiosgerasimou.com/_static/paper-INTENSITY.pdf#page=7"><em>Simple Preference Intensity Comparisons</em> (2021), Example 1, pp. 7–8</a>. He gives the full ordering of all six pairs.</span></p>
+<div>$$
+\begin{aligned}
+(A,B) &\succ_s (C,D) \\
+(B,D) &\succ_s (A,C)
+\end{aligned}
+$$</div>
+<p>Try assigning a number to each fruit. Take the inequality you need for the first comparison and add \(u(B)-u(C)\) to both sides.</p>
+<div>$$
+\begin{gathered}
+u(A)-u(B) > u(C)-u(D) \\
+\Downarrow \\
+u(A)-u(C) > u(B)-u(D)
+\end{gathered}
+$$</div>
+<p>You have just “proved” that I prefer apples to coconuts more strongly than I prefer bananas to dates. I explicitly told you it was the other way round. How would you go about showing that I had contradicted myself without first assuming that you could represent the strengths of my preferences by subtraction?</p>
+<p>Gerasimou has no difficulty numbering the six <em>pairs</em> of fruit from 1 to 6 in order of increasing strength. In his example he gives 2 to my preference for apples over bananas and 1 to my preference for coconuts over dates. Did I tell you that the first preference was <em>twice</em> as strong as the second?</p>
+<p>Have I demonstrated that these preferences cannot possess a magnitude? No. All I have shown is that I cannot assign a number to each of the four <em>fruit</em> and get that same ordering by subtracting one number from another.</p>
+<p>I am familiar with a few of the representation theorems concerning utility.⁠<label class="sidenote-number" tabindex="0"><sup>9</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">9</span> For ordinal utility, see Gérard Debreu, <a href="https://cowles.yale.edu/sites/default/files/2022-09/m17-all.pdf#page=68"><em>Theory of Value</em>, §4.6</a>.</span><label class="sidenote-number" tabindex="0"><sup>, 10</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">10</span> For preferences over lotteries, see the <a href="https://plato.stanford.edu/entries/decision-theory/#VNMRepThe">von Neumann–Morgenstern representation theorem</a> (§2.3).</span><label class="sidenote-number" tabindex="0"><sup>, 11</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">11</span> For comparisons of improvements, see <a href="https://arxiv.org/pdf/2304.09973#page=5">Yuhki Hosoya on Alt’s system, §2.2</a>. The theorem assumes, amongst other things, a path-connected space of alternatives. A finite discrete set with more than one element cannot be path-connected.</span> Given a particular set of axioms, I can follow how you arrive at the conclusion. What I am having difficulty finding out is what grounds I have for believing that my preferences satisfy those particular axioms to begin with.</p>
+<p>Suppose I strictly prefer the first of two offers. Is it necessarily the case that I would still strictly prefer the first provided the changes you made to either offer were sufficiently small? Or could there be a pair of offers for which an arbitrarily small change would be enough to reverse my preference?</p>
+<p>If my preferences are <em>continuous</em>,⁠<label class="sidenote-number" tabindex="0"><sup>12</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">12</span> You would only have to find <em>one</em> such pair of offers to rule out continuity. It does not follow that you could reverse <em>every</em> preference of mine by making an arbitrarily small change.</span> the answer to the first question is yes. But what grounds do I have for assuming that they are continuous in the first place?</p>
+<p>Now suppose you had kept a record of every purchase I had ever made. However long I had lived, you would still only have a finite number of observations. Suppose you managed to construct a continuous utility function consistent with every single one of those observations. What have you established about the continuity of my preferences, as opposed to the continuity of the function you have just constructed?⁠<label class="sidenote-number" tabindex="0"><sup>13</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">13</span> See <a href="https://cpb-us-e1.wpmucdn.com/sites.psu.edu/dist/c/13885/files/2014/07/Varian1982_Nonparametric-Approach-to-Demand-Analysis.pdf#page=3">Hal Varian on Afriat’s theorem (1982), p. 946</a>. In the setting of the theorem, any finite set of demand observations consistent with maximizing a locally nonsatiated utility function is also consistent with maximizing a continuous one.</span></p>
+<p>Even if you could establish continuity, I would still have my original question about <em>cardinality</em>. An <em>ordinal</em> utility function can be continuous too.</p>
+<h2 id="heading-2-3">What Am I Actually Measuring?</h2/>
+<p>Suppose you asked me whether I would prefer an apple or a banana. I tell you that I would prefer the apple. You then ask me whether I would prefer an apple or a banana and £5.</p>
+<p>Are you still asking me the same question?</p>
+<p>I can see how, by varying the amount of money offered, you might get a very good idea of how much you would have to offer me to take the banana. If that was what you wanted to find out, I would have very little to complain about.</p>
+<p>Suppose I took the apple when you offered me a banana and £4.99, and took the banana and the money when you offered me £5. At what point during this little experiment did I demonstrate that I was indifferent⁠<label class="sidenote-number" tabindex="0"><sup>14</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">14</span> Murray N. Rothbard, <a href="https://cdn.mises.org/Toward%20a%20Reconstruction%20of%20Utility%20and%20Welfare%20Economics_3.pdf#page=15"><em>Toward a Reconstruction of Utility and Welfare Economics</em> (1956)</a>. His conclusion about choice is stronger than the observational difficulty I am raising here.</span> between the two alternatives?</p>
+<p>Let me go a little further and tell you that I <em>strictly preferred</em> the apple in the first case and the banana and the money in the second. Surely there must be some amount of money in between the two at which I would be indifferent?</p>
+<p>Well, why must there be? If you could only offer me whole pennies, what amount of money did you have in mind?</p>
+<p>There is nothing stopping you from putting £4.995 into your model even if you cannot offer me half a penny. In fact, let us allow the amount of money in the model to take <em>any</em> real value between £4.99 and £5. Suppose you also assume that I can compare the apple with each of those offers and that my preferences remain fixed and are <em>continuous</em> as you vary the amount of money. Writing the amount alongside the fruit and using \(\sim\) for indifference, what can you deduce from those assumptions and the two preferences I gave you?</p>
+<div>$$
+\begin{gathered}
+(B,4.99) \prec (A,0) \prec (B,5) \\
+\Downarrow \\
+\exists m \!\in\! (4.99,5){:}\; (A,0) \sim (B,m)
+\end{gathered}
+$$</div>
+<p>I told you which offer I preferred at either end of the interval. When did I tell you that my preferences were continuous?</p>
+<p>Let us try two different models. In <em>both</em> of them you can vary the amount of money continuously. It is only when you come to do the experiment that I am going to restrict you to whole pennies.⁠<label class="sidenote-number" tabindex="0"><sup>15</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">15</span> With the usual topology inherited from the real numbers, the amounts you can offer me in whole pennies form a <em>discrete</em> set. Each amount is isolated, so any preference relation restricted to these offers is continuous. There is no amount in this set between £4.99 and £5.</span></p>
+<p>In the first model my preferences are continuous. I have put the point of indifference halfway between £4.99 and £5 for convenience. Below £4.995 I strictly prefer the apple, and above it the banana and the money.</p>
+<p>In the second my preferences are discontinuous. I strictly prefer the apple for every offer below £5 and the banana and the money from £5 onwards. There is no point of indifference in this model.</p>
+<table>
+<thead>
+<tr><th class="right">With the banana</th><th>First model</th><th>Second model</th></tr>
+</thead>
+<tbody>
+<tr><td class="right">£4.99</td><td>Apple</td><td>Apple</td></tr>
+<tr><td class="right">£4.995</td><td>Indifferent</td><td>Apple</td></tr>
+<tr><td class="right">£5.00</td><td>Banana and money</td><td>Banana and money</td></tr>
+</tbody>
+</table>
+<p>The only row in that table on which the two models disagree is the very one you cannot try. Assuming I take whichever I strictly prefer, you could try <em>every single amount</em> you can offer me in whole pennies and both models would predict exactly the same choices.</p>
+<p>Now suppose you could offer me that extra halfpenny after all. You offer me the apple or the banana and £4.995, and I take the apple. If it were <em>you</em> filling in the table and all you were recording was what I actually did, what would I have had to do for you to write “Indifferent” in that middle row?</p>
+<p>I could of course have <em>told</em> you that I was indifferent, and you might have every reason to believe me.</p>
+<p>Let \(P\) mean that I strictly preferred the apple to the banana and £4.995, and \(I\) that I was indifferent between the two offers. Suppose you know that I can compare the offers, that I always take whichever I strictly prefer, and that in the event of a tie I could take either.⁠<label class="sidenote-number" tabindex="0"><sup>16</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">16</span> Whether an act of volition necessarily entails a preference, whether a preference determines an act of volition, and whether one can freely choose between alternatives to which one is genuinely indifferent are quite different questions. I am not attempting to settle any of them here. My concern is what one can establish about a person’s preferences from observing their actions.</span><label class="sidenote-number" tabindex="0"><sup>, 17</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">17</span> Compare Jonathan Edwards on choosing a square on a chessboard in <a href="https://ccel.org/ccel/edwards/will/will.iii.vi.html"><em>Freedom of the Will</em>, II.VI</a> with Thomas Reid on choosing which coin to spend in <a href="https://upload.wikimedia.org/wikipedia/commons/7/72/The_works_of_Thomas_Reid%2C_D._D._now_fully_collected%2C_with_selections_from_his_unpublished_letters_%28IA_worksofthomasrei02reid%29.pdf#page=109"><em>Essays on the Active Powers of Man</em>, IV.IV</a>.</span> I shall write \(K_E P\) for “you know that \(P\) given the evidence \(E\)”. In this case the only evidence you have is that I took the apple.</p>
+<div>$$
+K_E(P \lor I) \;\not\models\; K_E P \lor K_E I
+$$</div>
+<p>You know that I either strictly preferred the apple or was indifferent, but you cannot tell which from my choice alone. According to the first model I <em>could</em> have taken the apple. According to the second I <em>would</em> have taken it.</p>
+<p>Had I taken the banana and £4.995 instead, you could have ruled out the second model. Would that have established my indifference? Who said those were the only two models you could have come up with? I might well have <em>strictly preferred</em> the banana and the money.</p>
+<p>What if I took neither? Well, you have just given me a third option. I could prefer it to both and still have a very definite preference for the apple over the banana and £4.995.</p>
+<h2 id="heading-2-4">Could You Establish Indifference Indirectly?</h2/>
+<p>Why bother offering me <em>precisely</em> £4.995? Why could you not find out by offering me slightly more and slightly less?</p>
+<p>For one thing, how would you establish that my preferences had remained the same⁠<label class="sidenote-number" tabindex="0"><sup>18</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">18</span> See Rothbard on Samuelson in <a href="https://mises.org/online-book/freedom-and-free-enterprise-essays-honor-ludwig-von-mises/xvii-toward-reconstruction-utility-and-welfare-economics-murray-n-rothbard">the same essay</a>. Consistency at an instant and constancy over time are different assumptions.</span> from one offer to the next? I might even have had to give the matter some thought before making up my mind. Did I have a preference for one over the other before you asked me?</p>
+<p>Let us grant that my preferences have remained the same and are continuous. Go back to the first model and move the point of indifference from £4.995 to £4.996. As long as you offer me whole pennies you will get exactly the same answers. Even if I took the apple at £4.995 and the banana and the money at £4.996, either figure would do, as would any amount in between. You could keep halving the interval, but at what point could you tell me <em>exactly</em> where I was indifferent?⁠<label class="sidenote-number" tabindex="0"><sup>19</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">19</span> However carefully I measure a continuous physical quantity such as the length of my piece of wood, there will still be some <a href="https://www.bipm.org/documents/20126/2071204/JCGM_100_2008_E.pdf#page=17">uncertainty</a> associated with the result. But being uncertain as to the value of a quantity is a very different thing from being uncertain as to whether there is a quantity to measure in the first place.</span></p>
+<p>Now suppose that for <em>every possible pair of offers</em> you knew which I would take. Eric Danan⁠<label class="sidenote-number" tabindex="0"><sup>20</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">20</span> Eric Danan, <a href="https://www.ericdanan.net/research/indifferent.pdf#page=6"><em>Revealed Preference and Indifferent Selection</em> (2008), §4</a>. Theorem 1 assumes completeness, compatibility, upper semicontinuity, and strong upper nonsatiation. I assume transitivity in my example. <a href="https://www.ericdanan.net/research/indifferent.pdf#page=4">Danan does not require it</a>. See also <a href="https://www.ericdanan.net/research/indifferent.pdf#page=13">§7</a> on the practical difficulty with monetary bonuses.</span> shows that, given certain assumptions about my preferences and how I act upon them, you could work out exactly which offers I was indifferent between.</p>
+<p>To see how this might work, suppose that, given the same fruit, I always prefer more money to less. Earlier I spoke of the transitivity of <em>strict</em> preference. Here I shall also assume that <em>weak</em> preference is transitive, i.e. if I like A at least as much as B, and B at least as much as C, then I like A at least as much as C.</p>
+<p>If I strictly preferred the apple at £4.995, then by continuity you could increase the offer by a sufficiently small amount and I would still take the apple. If I were indifferent, <em>any</em> increase, however small, would give me an offer I strictly preferred to the original one, and hence to the apple.</p>
+<p>How would you obtain all that information? And even if I gave you the lot, how would you establish that my preferences satisfied those assumptions?</p>
+<p>Suppose you managed to do both. What have you actually measured?</p>
+<p>Before you offered me any money I told you that I preferred the apple. I am assuming here that offering me either fruit with £0 thrown in amounts to offering me the fruit on its own.</p>
+<div>$$
+(A,0) \succ (B,0)
+$$</div>
+<p>Let us say you have established that I would be indifferent if you threw in £4.995 with the banana, and only at that amount.</p>
+<div>$$
+(A,0) \sim (B,4.995)
+$$</div>
+<p>Had I asked you “How much money would make up for my having the banana instead of the apple?” you could quite rightly have replied “£4.995”. But had I asked you “<em>How much do I prefer the apple to the banana?</em>” what would have entitled you to give me the same answer?⁠<label class="sidenote-number" tabindex="0"><sup>21</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">21</span> If I assume my utility function is <em>quasilinear in money</em>, I can express the difference in utility in pounds. What entitles me to make that assumption? Peter Caradonna even uses apples and money in <a href="https://www.petercaradonna.com/files/regression.pdf#page=5"><em>A Least Squares Theory of Revealed Preference</em>, p. 5</a>.</span></p>
+<p>When did we establish that the strength of my original preference had a magnitude at all?</p>
+<h2 id="heading-2-5">Have I Changed the Question?</h2/>
+<p>You could quite easily change the question without offering me a penny. Suppose you put two identical bottles of water in front of me and ask me to pick one. Surely I must be indifferent between the two?</p>
+<p>Well, what exactly are you asking me to compare?</p>
+<p>I am right-handed. It may simply be more convenient for me to pick up the bottle nearest my right hand. You could swap the two bottles around without my knowledge and I might still pick up the one on the right. Mind you, all I have done here is give you <em>a</em> reason why I might have picked that one. How did you establish that it was <em>the</em> reason?</p>
+<p>You have gone to great lengths to ensure that the two <em>objects</em> are identical. As far as quenching my thirst is concerned, I am quite happy to grant you that the <em>outcome</em> is the same in either case. Have you gone to the same lengths to ensure that the two <em>actions</em> available to me are equally convenient?⁠<label class="sidenote-number" tabindex="0"><sup>22</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">22</span> Jonathan Edwards puts it quite succinctly in <a href="https://ccel.org/ccel/edwards/will/will.iii.vi.html"><em>Freedom of the Will</em>, II.VI</a>. “In such a case, choosing the thing taken, and choosing to take, are diverse”.</span></p>
+<p>Let \(E\) mean that I picked up the bottle on the right, and \(I_o\) that I was indifferent as to which bottle you handed me.</p>
+<div>$$
+\begin{gathered}
+E \not\models I_o \qquad E \not\models \neg I_o \\
+K_E E \not\models (K_E I_o \lor K_E \neg I_o)
+\end{gathered}
+$$</div>
+<p>You know which bottle I picked up. Do you know whether I cared which bottle I ended up with?</p>
+<p>Now let \(P_a\) mean that I strictly preferred reaching for the bottle on the right to reaching for the one on the left. With the apple and the banana I was asking you to distinguish between a strict preference and indifference with respect to the <em>same two offers</em>. In this example, why could I not have both?</p>
+<div>$$
+\Diamond (I_o \land P_a)
+$$</div>
+<p>The \(\Diamond\) means “it is possible that”. I might have no preference whatsoever as to which bottle you handed me and still have a very definite preference as to which one I would pick up myself.</p>
+<p>Suppose that in asking me which bottle I preferred you happened to mention that the one on the left had cost you ten times as much as the one on the right. In trying to find out whether I had a preference you might very well have given me one.</p>
+<p>If you did, you <em>altered the very thing you were trying to measure</em>. But you could have kept the prices to yourself, left my opinion of both bottles completely alone, and still <em>measured something else entirely</em>. Did you find out which bottle I preferred, which one I found easier to reach, or neither?</p>
+<p>Suppose we could establish that offering me money had done absolutely nothing to alter my preference for apples over bananas. How much closer would we be to establishing that we had measured the strength of that preference in pounds sterling?⁠<label class="sidenote-number" tabindex="0"><sup>23</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">23</span> Farquhar and Keller discuss both the introduction of money into the original problem and the assumption of additivity in <a href="https://cpb-us-e2.wpmucdn.com/faculty.sites.uci.edu/dist/2/77/files/2011/06/Preference-Intensity-Measurement.pdf#page=4"><em>Preference Intensity Measurement</em> (1989), §2.2</a>.</span></p>
+<p>Now there is a perfectly good objection to this. How often do we go about measuring something by measuring something else? I have very little difficulty accepting that you could find out something about my original preference by offering me money. What I would like to know is how you established the relationship between the two. If you had to offer me twice as much money on one occasion as on another, how would you tell whether I wanted the apple more or had less use for the money?</p>
+<p>Much the same question arises when you offer me a lottery.⁠<label class="sidenote-number" tabindex="0"><sup>24</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">24</span> See <a href="https://cpb-us-e2.wpmucdn.com/faculty.sites.uci.edu/dist/2/77/files/2011/06/Preference-Intensity-Measurement.pdf#page=5">§2.3 of the same paper</a> on introducing risk into a choice where there was none to begin with.</span><label class="sidenote-number" tabindex="0"><sup>, 25</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">25</span> Peter Wakker, <a href="https://personal.eur.nl/wakker/pdfspubld/94.1sepmarguprobrav.pdf#page=3"><em>Separating Marginal Utility and Probabilistic Risk Aversion</em> (1994), §2</a>.</span> You can certainly find things out about me that you could never have found out by asking me to choose between the individual prizes. How would you go about checking whether the strength of my preference for one prize over another, inferred from my choices between lotteries, agreed with my own assessment of it?</p>
+<p>Abdellaoui, Barrios, and Wakker⁠<label class="sidenote-number" tabindex="0"><sup>26</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">26</span> <a href="https://personal.eur.nl/wakker/pdfspubld/07.1mocawa.pdf#page=14"><em>Reconciling Introspective Utility with Revealed Preference</em> (2007), pp. 368–369</a>. See especially the discussion on p. 369 of how much more data they would need for each person.</span> actually tried this with sums of money. Once they allowed for how people weighted the probabilities, they found quite good agreement between the two methods <em>on average</em>. What I was particularly interested in was how well the two methods agreed for any one person. The authors point out that their results for individuals were inconclusive.</p>
+<h2 id="heading-2-6">Where Ought I to Be Looking?</h2/>
+<p>I have been reading about this from a few different directions. Joel Michell⁠<label class="sidenote-number" tabindex="0"><sup>27</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">27</span> <a href="https://errorstatistics.com/wp-content/uploads/2015/02/michell-1997-1.pdf#page=5"><em>Quantitative Science and the Definition of Measurement in Psychology</em> (1997), §1.4</a>.</span> makes a distinction between investigating whether something is quantitative and devising a procedure for measuring it. J. E. Wolff⁠<label class="sidenote-number" tabindex="0"><sup>28</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">28</span> J. E. Wolff, <a href="https://www.research.ed.ac.uk/en/publications/quantitative-properties/"><em>Quantitative Properties</em>, §§5–6</a>. The condition she gives for continuous scalar quantities is <em>sufficient</em>. She leaves open whether it is also <em>necessary</em>.</span> gives a possible criterion for what makes certain physical properties quantitative. Peter Farquhar and L. Robin Keller⁠<label class="sidenote-number" tabindex="0"><sup>29</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">29</span> <a href="https://cpb-us-e2.wpmucdn.com/faculty.sites.uci.edu/dist/2/77/files/2011/06/Preference-Intensity-Measurement.pdf#page=7"><em>Preference Intensity Measurement</em> (1989), §4</a>.</span> discuss the difficulty of measuring the strength of a preference without introducing something extraneous to the decision.</p>
+<p>Suppose you used the first row of numbers I gave you earlier to predict which fruit I would pick and got it right every single time. I could have done exactly the same thing with the second row. How much nearer are we to answering the question of whether I prefer apples to bananas <em>twice as much</em> as I prefer bananas to coconuts?</p>
+<h2 id="questions">The Questions</h2>
+<h3 id="heading-3-7">I. The Metaphysical Question</h3/>
+<p>What is it about an attribute or relation which makes it quantitative, independently of our ability to represent it numerically?</p>
+<p>Are there necessary and sufficient structural conditions which distinguish a merely ordered property from a quantitative one?⁠<label class="sidenote-number" tabindex="0"><sup>30</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">30</span> The <em>International Vocabulary of Metrology</em> uses the term <a href="https://jcgm.bipm.org/vim/en/1.26.html"><em>ordinal quantity</em></a> and points out that neither differences nor ratios of such quantities have any physical meaning. What else would have to be true of the property itself before I could say <em>how much more</em>, or even <em>how many times as much</em>?</span> If so, what are they?</p>
+<h3 id="heading-3-8">II. The Particular Question of Human Preferences</h3/>
+<p>Does the strength of an individual’s preference for one thing over another possess a magnitude? Is there anything more to the relation than an ordering of the alternatives, or even an ordering of the strengths of the preferences between them?</p>
+<p>Even if the strength of a preference does possess a magnitude, what grounds do we have for assuming that we can assign a number to each alternative such that the arithmetic difference between any two of those numbers gives us the strength of the corresponding preference? Bear in mind that I am asking you to use the <em>same assignment of numbers</em> throughout.</p>
+<p>Even if an individual’s preferences admit of a cardinal utility representation, what grounds do we have for believing that the cardinal structure of that representation corresponds to an independently existing property of those preferences?⁠<label class="sidenote-number" tabindex="0"><sup>31</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">31</span> Faruk Gul and Wolfgang Pesendorfer are quite happy to dispense with a psychological interpretation of utility in <a href="https://www.princeton.edu/~fgul/mindless.pdf"><em>The Case for Mindless Economics</em></a>. I have no difficulty seeing how useful a model of my choices might be. How much does it tell me about what goes on in my head?</span></p>
+<p>Suppose I preferred an apple to a banana and you had worked out how much money you would have to offer me to take the banana instead. I am now comparing the apple with the banana <em>and the money</em>. What entitles you to say that the amount of money measures the strength of my <em>original</em> preference for the apple over the banana?</p>
+<h3 id="heading-3-9">III. The Justification of the Axioms</h3/>
+<p>What independent grounds do we have for believing that human preferences satisfy the structural axioms employed in the various utility representation theorems?</p>
+<p>How would we go about establishing <em>transitivity</em>, <em>continuity</em>, <em>independence</em>, or <em>solvability</em>, depending on the theorem in question?</p>
+<p>Which of these axioms, if any, are <em>synthetic a priori</em>⁠<label class="sidenote-number" tabindex="0"><sup>32</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">32</span> Take transitivity, for instance. Suppose it forms no part of what I mean by a preference. Could I nevertheless know, independently of experience, that my preferences are transitive? See Immanuel Kant, <a href="https://depts.washington.edu/lsearlec/TEXTS/KANT/CR_PURE_R/1-PREFS.HTM"><em>Critique of Pure Reason</em>, Introduction, §§I and IV</a>.</span> truths about human action?</p>
+<p>Which of them have we actually found to hold by observing people? Which do we think <em>ought</em> to hold if we are to consider somebody rational? And have we assumed any of them simply because it makes the mathematics easier?</p>
+<p>Suppose you wanted to work out what I preferred from watching what I did.⁠<label class="sidenote-number" tabindex="0"><sup>33</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">33</span> Ludwig von Mises gives the example of somebody observing the crowds at Grand Central Terminal during rush hour. I could conceivably predict the movements of the crowd with a remarkable degree of accuracy without having the slightest conception of what a train was, let alone why anybody would want to catch one. See <a href="https://mises.org/online-book/money-method-and-market-process/method/3-epistemological-relativism-sciences-human-action"><em>Epistemological Relativism in the Sciences of Human Action</em>, §VI</a>.</span> I could quite happily grant you that my preferences satisfied every single axiom of your representation theorem. What, if anything, would that tell you about how I act upon those preferences? Would it tell you, for instance, that given the choice between two things I would always pick the one I strictly preferred? If you have to make any further assumptions, how would you go about justifying them independently?</p>
+<h3 id="heading-3-10">IV. The Epistemological Question</h3/>
+<p>Given a particular property, how would we go about establishing whether it was even possible to identify it empirically, either directly or indirectly?</p>
+<p>Suppose you and I disagreed as to whether I was indifferent between two offers, yet we could both account for every choice you had seen me make. Have you simply not seen me make enough choices? How would we go about showing that <em>no</em> further observation of my choices could possibly settle the matter?</p>
+<p>Suppose we both agreed that the results of my experiment exhibited a particular quantitative structure. How would I convince you that the property itself possessed that quantitative structure? You might quite reasonably ask whether I had introduced that very structure in devising the experiment.</p>
+<p>To what extent does the act of measurement⁠<label class="sidenote-number" tabindex="0"><sup>34</sup></label><span class="sidenote" tabindex="-1"><span class="sidenote-mark">34</span> That I have interacted with a system does not in itself tell you what I have done to the particular property I am interested in. On measurement as an interaction between physical systems, see Carlo Rovelli, <a href="https://arxiv.org/pdf/quant-ph/9609002#page=15"><em>Relational Quantum Mechanics</em> (1996), p. 15</a>.</span> alter the property we are attempting to measure, and how do we account for any such alteration?</p>
+<p>Even if I could account for every last one of those alterations, I might still have made a mistake. In trying to find some way of measuring one thing I might very well have ended up measuring something else entirely. How would I find out if I had?</p>
+<p>Suppose you and I had independently devised two quite different ways of measuring what we both took to be the same property. How would we establish that we were in fact measuring the same thing?</p>
+<p>I would be particularly interested in an example where somebody had good reason to doubt that a particular property was quantitative in the first place. How did they go about establishing that it was? What would they have had to observe to convince them otherwise?</p>
+<div class="fleuron">&#10086;</div>
+<p>If you know of any books, papers, or arguments which address any of these questions, I would be very grateful for the references. I would be equally interested to find out where I have misunderstood something.</p>
+<p>Regards,</p>
+<p>Ginger Bill</p>
+</article></main>
+<footer>© 2007–2026 Ginger Bill</footer>
+<!-- </div> -->
+</body>
+<script>
+	// KaTeX sets the mathematics between $$ and $$, \[ and \], and \( and \). Only a page with some in it fetches KaTeX,
+	// which is kept in /js/katex/: version 0.19.1, with its fonts as .woff2 only
+	(function setMathematics(){
+		let main = document.getElementsByTagName('main')[0];
+		let hasMath = /\$\$|\\\[|\\\(/;
+		if (!main || !hasMath.test(main.textContent)) {
+			return;
+		}
+
+		// The deferred justif.js module can set the lines before KaTeX arrives.
+		// Keep the TeX intact until we can measure the typeset expressions.
+		let justif = document.querySelector('script[data-justif-selector]');
+		let pending = [];
+		if (justif) {
+			for (let el of main.querySelectorAll(justif.dataset.justifSelector)) {
+				if (!hasMath.test(el.textContent)) continue;
+				el.classList.add('math-pending');
+				pending.push(el);
+			}
+			justif.dataset.justifSelector += ':not(.math-pending)';
+		}
+
+		let style = document.createElement('link');
+		style.rel  = 'stylesheet';
+		style.href = '/js/katex/katex.min.css';
+		let styled = new Promise(resolve => { style.onload = style.onerror = resolve; });
+		document.head.appendChild(style);
+
+		// the 2 scripts are run in the order they are added, and the second of them finds the mathematics
+		let katex  = document.createElement('script');
+		let render = document.createElement('script');
+		katex.src    = '/js/katex/katex.min.js';
+		render.src   = '/js/katex/auto-render.min.js';
+		katex.async  = false;
+		render.async = false;
+		render.onload = async function(){
+			await styled;
+			renderMathInElement(main, {
+				delimiters: [
+					{left: '$$',  right: '$$',  display: true},
+					{left: '\\[', right: '\\]', display: true},
+					{left: '\\(', right: '\\)', display: false},
+				],
+				throwOnError: false,
+			});
+			if (pending.length) {
+				// Measure each inline expression as one box, including its internal spacing.
+				for (let formula of main.querySelectorAll(':not(.katex-display) > .katex')) {
+					formula.style.display = 'inline-block';
+				}
+				for (let el of pending) el.classList.remove('math-pending');
+				window.justif?.reconfigure();
+			}
+		};
+		document.head.appendChild(katex);
+		document.head.appendChild(render);
+	})();
+</script>
+<script>
+	// highlight.js colours the blocks of code. Only a page with some in it fetches it, and the text is
+	// drawn without waiting for it: a block is grey from the stylesheet and gains its colours once it arrives
+	(function highlightCode(){
+		if (!document.querySelector('pre code')) {
+			return;
+		}
+		let style = document.createElement('link');
+		style.rel  = 'stylesheet';
+		style.href = '/highlight/style.css';
+		document.head.appendChild(style);
+
+		let script = document.createElement('script');
+		script.src = '/highlight/highlight.pack.js';
+		script.onload = function(){
+			hljs.initHighlighting();
+		};
+		document.head.appendChild(script);
+	})();
+</script>
+<script>
+	(function addHeadingLinks(){
+		let article = document.getElementsByClassName('article-meta')[0];
+		if (!article) {
+			return; // pages which are not articles, such as the home page
+		}
+		let headings = article.querySelectorAll('h1, h2, h3');
+		headings.forEach(function(heading){
+			if (heading.id) {
+				let a = document.createElement('a');
+				a.innerHTML = heading.innerHTML;
+				a.href = '#'+heading.id;
+				heading.innerHTML = '';
+				heading.appendChild(a);
+			}
+		});
+	})();
+</script>
+<script>
+	(function stackSidenotes(){
+		let main = document.getElementsByTagName('main')[0];
+		if (!main) {
+			return;
+		}
+		// Fit the drawings to the text column. On a one-margin page the longest
+		// label determines how far they can all hang left at the same scale.
+		let drawings = main.querySelectorAll(':scope.margins-right figure.hang-left:not(.full-width) svg.wide');
+		function fitDrawings(column) {
+			const HANG = 250, WIDTH = 720, INSET = 16;
+			let left = Infinity;
+			for (let svg of drawings) {
+				if (svg.clientWidth && svg.viewBox.baseVal.width === WIDTH) {
+					left = Math.min(left, svg.getBBox().x);
+				}
+			}
+			if (left === Infinity) return;
+			let scale = Math.min(column.width / (WIDTH - HANG), (column.right - INSET) / (WIDTH - left));
+			main.style.setProperty('--drawing-width', (WIDTH * scale) + 'px');
+		}
+		let queued = false;
+		function stack() {
+			queued = false;
+			// the stylesheet says whether there is a margin on both sides at this width
+			let both = getComputedStyle(main).getPropertyValue('--sidenote-margins').trim() === 'both';
+			let bottom = {left: -Infinity, right: -Infinity};
+
+			// a figure, or its caption, which reaches into a margin takes that room from the notes
+			let column = main.getBoundingClientRect();
+			fitDrawings(column);
+			let reach = column.width/20;
+			let blocked = {left: [], right: []};
+			main.querySelectorAll('figure').forEach(function(figure){
+				let rect = figure.getBoundingClientRect();
+				if (rect.left < column.left - reach) {
+					blocked.left.push(rect);
+				}
+				if (rect.right > column.right + reach) {
+					blocked.right.push(rect);
+				}
+				let caption = figure.querySelector('figcaption');
+				if (caption && caption.getBoundingClientRect().left > column.right) {
+					blocked.right.push(caption.getBoundingClientRect());
+				}
+			});
+
+			// where a note would start on a side: under the last note there and clear of any figure
+			function place(side, rect, gap) {
+				let top = Math.max(rect.top, bottom[side]);
+				blocked[side].forEach(function(area){
+					if (top < area.bottom + gap && top + rect.height + gap > area.top) {
+						top = area.bottom + gap;
+					}
+				});
+				return top;
+			}
+
+			main.querySelectorAll('.sidenote').forEach(function(box){
+				box.style.marginTop = '';
+				box.classList.remove('left');
+				let rect = box.getBoundingClientRect();
+				if (rect.height === 0) {
+					return; // hidden on narrow screens
+				}
+				let gap = parseFloat(getComputedStyle(box).fontSize)/2;
+
+				// a note goes on the right, and only on the left when it would sit nearer to
+				// the line of its number there
+				let side = 'right';
+				let top = place('right', rect, gap);
+				if (both) {
+					let left = place('left', rect, gap);
+					if (left < top) {
+						side = 'left';
+						top = left;
+						box.classList.add('left');
+					}
+				}
+				if (top > rect.top) {
+					box.style.marginTop = (top - rect.top) + 'px';
+				}
+				bottom[side] = top + rect.height + gap;
+			});
+		}
+		function queue() {
+			if (!queued) {
+				queued = true;
+				requestAnimationFrame(stack);
+			}
+		}
+
+		// justif.js re-renders paragraphs on resize and font loads, and MathJax changes them too
+		new MutationObserver(queue).observe(main, {childList: true, subtree: true});
+		window.addEventListener('resize', queue);
+		document.fonts.ready.then(queue);
+		queue();
+	})();
+</script>
+<script>
+	// On paper there is a margin on the right only, as in Tufte's books, so the labels which hang
+	// left of a drawing (the 250 units left of it, of its 720) are moved into that margin, right of
+	// the drawing and level with what they label, and the drawing takes the width of the text.
+	// Their place is set when the page is to be printed and put back after.
+	(function moveLabelsForPrint(){
+		const HANG = 250, WIDTH = 720, GAP = 12;
+		let drawings = [];
+		document.querySelectorAll('figure.hang-left svg.wide').forEach(function(svg){
+			let labels = Array.from(svg.querySelectorAll(':scope > text[text-anchor="end"]')).filter(function(text){
+				return parseFloat(text.getAttribute('x')) < HANG;
+			});
+			if (labels.length > 0) {
+				drawings.push({svg: svg, labels: labels, view: svg.getAttribute('viewBox'), x: labels.map(function(text){
+					return text.getAttribute('x');
+				})});
+			}
+		});
+
+		window.addEventListener('beforeprint', function(){
+			drawings.forEach(function(d){
+				// the text is 64% of the width of the paper and the drawing 156% of the text, so
+				// the drawing alone is as wide as the text when this is 156% of it, unless a
+				// label is too long for the margin, and then it is all drawn smaller
+				let width = (WIDTH - HANG)*1.56;
+				d.labels.forEach(function(text){
+					text.setAttribute('text-anchor', 'start');
+					text.setAttribute('x', WIDTH + GAP);
+					width = Math.max(width, WIDTH + GAP - HANG + text.getComputedTextLength());
+				});
+				let view = d.view.split(' ');
+				d.svg.setAttribute('viewBox', [HANG, view[1], width, view[3]].join(' '));
+			});
+		});
+		window.addEventListener('afterprint', function(){
+			drawings.forEach(function(d){
+				d.labels.forEach(function(text, i){
+					text.setAttribute('text-anchor', 'end');
+					text.setAttribute('x', d.x[i]);
+				});
+				d.svg.setAttribute('viewBox', d.view);
+			});
+		});
+	})();
+</script>
+<script>
+	// justif.js sets the lines at the width of the text on the screen, which is not that of paper,
+	// so before printing the text is set at the width and size it has on paper (see print-measure
+	// in style.css) and its lines are set again, and after it they are put back. Chrome sends
+	// afterprint while the page is still laid out for paper, so the lines of the screen are set
+	// only once a frame is drawn and the paper styles no longer apply
+	(function justifyForPrint(){
+		let paper = window.matchMedia('print');
+		let restoring = false;
+		function restore() {
+			if (!restoring || paper.matches) {
+				return;
+			}
+			restoring = false;
+			setLines(false);
+		}
+		function setLines(printing) {
+			if (!window.justif) {
+				return;
+			}
+			document.documentElement.classList.toggle('print-measure', printing);
+			// a rescan reads the size of the text again, which a refresh does not
+			window.justif.controllers.forEach(function(controller){
+				controller.rescan();
+			});
+		}
+		window.addEventListener('beforeprint', function(){
+			restoring = false;
+			setLines(true);
+		});
+		window.addEventListener('afterprint', function(){
+			restoring = true;
+			requestAnimationFrame(restore);
+		});
+		paper.addEventListener('change', function(){
+			requestAnimationFrame(restore);
+		});
+	})();
+</script>
+<!-- Chrome and Edge open a page of this site in the background once the pointer has rested on a link to
+     it for 200ms (or a finger touches it), with its lines already set, which shows it at once on a click.
+     The feed and the code files are not pages. Other browsers ignore this. -->
+<script type="speculationrules">
+{
+	"prerender": [{
+		"where": {"and": [
+			{"href_matches": "/*"},
+			{"not": {"href_matches": "/*.xml"}},
+			{"not": {"href_matches": "/code/*"}}
+		]},
+		"eagerness": "moderate"
+	}]
+}
+</script>
+</html>
